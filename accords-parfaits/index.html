@@ -709,7 +709,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.42</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.43</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -2210,6 +2210,7 @@ const DIAG_SENS = {recettes:0, corrigees:0, raisons:{}};
 window.DIAG_SENS = DIAG_SENS;
 // habitude : « chaque matin, une feuille tombe », « elle construit des barrières tous les jours » (pas « la feuille », pas « les barrières » :
 // on ne sait pas de quelles feuilles ni de quelles barrières il s'agit) ; négation : « ne prépare pas de croissants » (pas « le croissant »)
+const VERBES_IMPARFAIT = new Set(['briller','flotter','planer','pousser','couler','rester','attendre']);
 const TEMPS_HABITUDE = new Set(['chaque matin','chaque soir','tous les jours','souvent','le dimanche']);
 function ajusterDeterminants(sp){
   const O=sp.objet && sp.objet.kind==='gn' ? sp.objet : null, S=sp.sujet && sp.sujet.kind==='gn' ? sp.sujet : null;
@@ -2225,7 +2226,9 @@ function ajusterDeterminants(sp){
   }
 }
 function faireRecette(R){
-  const sp=faireRecetteBrute(R);
+  let sp=faireRecetteBrute(R);
+  // un état qui dure (une étoile qui brille, un nuage qui flotte) se raconte à l'imparfait, pas au passé composé : « Une étoile brillait hier soir »
+  for(let k=0;k<20 && sp && sp.verbe && sp.temps==='pc' && VERBES_IMPARFAIT.has(sp.verbe.inf);k++) sp=faireRecetteBrute(R);
   if(sp && sp.verbe) ajusterDeterminants(sp);
   if(sp && sp.verbe){
     DIAG_SENS.recettes++;
