@@ -709,7 +709,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.44</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.45</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1620,6 +1620,337 @@ const SCENES_DATA = [
     "tomber : pluie neige ; l=sur la ville|sur la plaine|dans la vallée|sur la forêt",
     "mouiller : pluie ; O=surfaces ; l=-",
     "frapper : pluie ; O=surfaces ; l=-"
+  ]},
+
+/* ----- nouvelles scènes (v1.45) : hôpital, port, aéroport, pompiers, cirque, boulangerie, récoltes, espace ----- */
+{ id:'hopital',
+  lieux:"dans la salle d'attente|dans le couloir|dans la chambre|dans la salle de soins|devant la porte",
+  cdn:["de l'hôpital|du service|de la clinique","des services voisins"],
+  groupes:{
+    soignants:{p:1, n:"infirmier|infirmière médecin=#2", a:"souriant/souriante#2 attentif/attentive#3 calme#2 aimable#2 occupé/occupée*#2 pressé/pressée*#2 fatigué/fatiguée* doux/douce#3 sérieux/sérieuse#3 rassurant/rassurante#4"},
+    pharmaciens:{p:1, n:"pharmacien|pharmacienne#3", a:"souriant/souriante#2 attentif/attentive#3 calme#2 aimable#2 occupé/occupée*#2 pressé/pressée*#2 fatigué/fatiguée* sérieux/sérieuse#3 poli/polie#3"},
+    patients:{p:1, n:"patient|patiente enfant=", a:"calme#2 courageux/courageuse#2 fatigué/fatiguée* inquiet/inquiète#3 assis/assise*#1 couché/couchée*#2 endormi/endormie*#1 soigné/soignée*#3 rassuré/rassurée*#4 content/contente"},
+    visiteurs:{p:1, n:"visiteur|visiteuse#3 enfant=", a:"inquiet/inquiète#3 pressé/pressée*#2 souriant/souriante#2 content/contente poli/polie#3 silencieux/silencieuse#4 chargé/chargée*#3"}
+  },
+  objets:{
+    pansements:{n:"pansement| |compresse bandage|", a:"propre#1 blanc/blanche petit/petite< grand/grande< neuf/neuve#2 sec/sèche#2 serré/serrée*#3@pansement@bandage posé/posée*#3 rangé/rangée*#2 oublié/oubliée*#2"},
+    medicaments:{n:"sirop| |pilule |crème", a:"petit/petite< bon/bonne< amer/amère#3@sirop prescrit/prescrite*#3 rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#2 préparé/préparée*#3"},
+    ordonnances:{n:"|ordonnance", a:"long/longue< ancien/ancienne#2 signé/signée*#3 oublié/oubliée*#2 perdu/perdue*#1 rangé/rangée*#2 lu/lue*#3"},
+    dossiers:{n:"dossier| |fiche", a:"gros/grosse< petit/petite< bleu/bleue rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#1 rempli/remplie*#3 classé/classée*#3"},
+    equipement:{n:"thermomètre| |seringue stéthoscope|#3 |blouse", a:"petit/petite< neuf/neuve#2 propre#1 lavé/lavée*#2 rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#2 blanc/blanche@blouse"}
+  },
+  verbes:[
+    "soigner : infirmier infirmière médecin ; O=@patients ; l=dans la chambre|dans la salle de soins",
+    "examiner : médecin ; O=@patients ; l=dans la salle de soins|dans la chambre",
+    "rassurer : infirmier infirmière médecin ; O=@patients ; l=dans la chambre|dans le couloir",
+    "écouter : soignants ; O=@patients ; l=dans la salle de soins|dans la chambre",
+    "recevoir : médecin ; O=@patients,@visiteurs ; l=dans la salle de soins|dans le couloir",
+    "poser : infirmier infirmière ; O=pansements ; l=dans la salle de soins|dans la chambre",
+    "préparer : infirmier infirmière pharmaciens ; O=medicaments ; l=à la pharmacie|dans la salle de soins",
+    "donner : infirmier infirmière pharmaciens ; O=medicaments ; l=dans la chambre|à la pharmacie",
+    "écrire : médecin ; O=ordonnances ; l=dans la salle de soins|dans le bureau",
+    "lire : médecin infirmier infirmière ; O=dossiers ; l=dans la salle de soins|dans le couloir",
+    "ranger : infirmier infirmière ; O=dossiers,pansements,equipement,medicaments ; l=dans la salle de soins",
+    "ranger : pharmaciens ; O=medicaments ; l=à la pharmacie",
+    "chercher : infirmier infirmière médecin ; O=dossiers,equipement ; l=dans la salle de soins|dans le couloir",
+    "nettoyer : infirmier infirmière ; O=equipement ; l=dans la salle de soins",
+    "attendre : patients visiteurs ; l=dans la salle d'attente|dans le couloir|devant la porte",
+    "arriver : patients visiteurs ; l=à l'hôpital|devant la porte",
+    "entrer : soignants pharmaciens patients visiteurs ; l=dans la chambre|dans la salle d'attente",
+    "sortir : patients visiteurs ; l=de la chambre|de l'hôpital",
+    "se reposer : patients ; l=dans la chambre",
+    "dormir : patients ; l=dans la chambre",
+    "marcher : patients visiteurs ; l=dans le couloir",
+    "remercier : patients visiteurs ; O=@soignants,@pharmaciens ; l=dans le couloir|dans la chambre",
+    "saluer : visiteurs ; O=@patients,@soignants ; l=dans le couloir|dans la chambre"
+  ]},
+
+{ id:'port',
+  lieux:"dans le port|sur le quai|près des bateaux|au bord de l'eau|devant le phare",
+  cdn:["du port|de la ville|de la côte","des ports voisins|des villes voisines"],
+  groupes:{
+    marins:{p:1, n:"marin|#1 matelot|#2 capitaine=#3 docker|#4", a:"courageux/courageuse#2 fatigué/fatiguée* patient/patiente#3 solide#2 expérimenté/expérimentée#4 habile#3 occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3 mouillé/mouillée*#1 sérieux/sérieuse#3"},
+    promeneurs:{p:1, n:"promeneur|promeneuse touriste=#3 enfant=", a:"curieux/curieuse#2 content/contente émerveillé/émerveillée*#4 joyeux/joyeuse#2 fatigué/fatiguée* souriant/souriante#2"},
+    bateaux:{n:"bateau>bateaux| |barque voilier|#2 cargo|#3 |péniche#3", a:"petit/petite< grand/grande< gros/grosse< blanc/blanche bleu/bleue rouge solide#2 neuf/neuve#2 lourd/lourde#2@cargo@péniche rapide#2@bateau@voilier lent/lente#2@péniche@cargo amarré/amarrée*#3 arrêté/arrêtée*#3 chargé/chargée*#3@cargo@péniche@barque"}
+  },
+  objets:{
+    cordes:{n:"|corde filet|", a:"long/longue< gros/grosse< petit/petite< lourd/lourde#2 solide#2 neuf/neuve#2 usé/usée*#3 rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#2 enroulé/enroulée*#3@corde"},
+    voiles:{n:"|voile", a:"grand/grande< gros/grosse< blanc/blanche rouge bleu/bleue neuf/neuve#2 usé/usée*#3 déchiré/déchirée*#3 plié/pliée*#2 rangé/rangée*#2"},
+    conteneurs:{n:"conteneur|", a:"gros/grosse< grand/grande< lourd/lourde#2 plein/pleine#1 vide#1 fermé/fermée*#2 empilé/empilée*#3 rouge bleu/bleue vert/verte"},
+    caisses:{n:"|caisse |cagette", a:"lourd/lourde#2 gros/grosse< petit/petite< grand/grande< plein/pleine#1 vide#1 fermé/fermée*#2@caisse empilé/empilée*#3 rangé/rangée*#2 perdu/perdue*#2"}
+  },
+  verbes:[
+    "charger : marins ; O=caisses,conteneurs ; l=sur le quai|sur le bateau",
+    "décharger : marins ; O=caisses,conteneurs ; l=sur le quai|près du cargo",
+    "porter : marins ; O=caisses,cordes ; l=sur le quai|jusqu'au bateau",
+    "tirer : marins ; O=cordes ; l=sur le quai|sur le bateau",
+    "lancer : marins ; O=cordes ; l=depuis le quai|vers le bateau",
+    "attacher : marins ; O=@bateaux ; l=au quai|dans le port",
+    "réparer : marins ; O=voiles,cordes,@bateaux ; l=sur le quai|près du port",
+    "plier : marins ; O=voiles ; l=sur le quai|sur le bateau",
+    "nettoyer : marins ; O=@bateaux ; l=sur le quai|dans le port",
+    "ranger : marins ; O=cordes,voiles,caisses ; l=sur le quai|sur le bateau",
+    "regarder : promeneurs ; O=@bateaux ; l=depuis le quai|près du phare",
+    "photographier : promeneurs ; O=@bateaux ; l=depuis le quai|près du phare",
+    "admirer : promeneurs ; O=@bateaux ; l=depuis le quai|au bord de l'eau",
+    "marcher : promeneurs ; l=sur le quai|au bord de l'eau",
+    "se promener : promeneurs ; l=sur le quai|près du phare",
+    "travailler : marins ; l=sur le quai|sur le bateau",
+    "crier : marins ; l=sur le quai|sur le bateau",
+    "se reposer : marins ; l=sur le quai|au bord de l'eau",
+    "monter : marins ; l=sur le bateau|sur le pont",
+    "descendre : marins promeneurs ; l=du bateau|sur le quai",
+    "arriver : bateaux ; l=dans le port|près du quai",
+    "partir : bateaux ; l=du port|vers le large",
+    "entrer : bateaux ; l=dans le port",
+    "sortir : bateaux ; l=du port",
+    "flotter : bateaux ; l=près du quai|dans le port",
+    "naviguer : bateaux ; l=près de la côte|vers le large",
+    "glisser : bateaux ; l=sur l'eau|près de la côte",
+    "tanguer : bateaux ; l=dans les vagues|près du phare"
+  ]},
+
+{ id:'aeroport',
+  lieux:"dans l'aéroport|dans la salle d'embarquement|dans le hall|devant la porte|près de la piste",
+  cdn:["de l'aéroport|de la ville|de la compagnie","des villes voisines|des pays voisins"],
+  groupes:{
+    passagers:{p:1, n:"passager|passagère voyageur|voyageuse#2 touriste=#3 enfant=", a:"joyeux/joyeuse#2 impatient/impatiente#4 fatigué/fatiguée* pressé/pressée*#2 assis/assise*#1 endormi/endormie*#1 perdu/perdue*#2 chargé/chargée*#3 inquiet/inquiète#3 content/contente"},
+    equipage:{p:1, n:"pilote=#2 |hôtesse#3 steward|#4 douanier|douanière#4 mécanicien|mécanicienne#3", a:"souriant/souriante#2 attentif/attentive#3 poli/polie#3 calme#2 concentré/concentrée*#3 occupé/occupée*#2 pressé/pressée*#2 aimable#2 sérieux/sérieuse#3 expérimenté/expérimentée#4"},
+    avions:{cdn:["de l'aéroport|de la compagnie|de la ville","des compagnies voisines|des villes voisines"], n:"avion| hélicoptère|#3", a:"gros/grosse< petit/petite< grand/grande< blanc/blanche bleu/bleue rapide#2 énorme#2 neuf/neuve#2 vide#1@avion plein/pleine#1@avion garé/garée*#3 retardé/retardée*#4"}
+  },
+  objets:{
+    valises:{n:"|valise sac|", a:"lourd/lourde#2 gros/grosse< petit/petite< neuf/neuve#2 rouge bleu/bleue noir/noire fermé/fermée*#2 oublié/oubliée*#2 perdu/perdue*#1 étiqueté/étiquetée*#4 rempli/remplie*#3 posé/posée*#3"},
+    papiers:{n:"billet| passeport|#2 |carte+d'embarquement#3", a:"valable#4 perdu/perdue*#1 oublié/oubliée*#2 plié/pliée*#2 rangé/rangée*#2 neuf/neuve#2 ancien/ancienne#3"}
+  },
+  verbes:[
+    "porter : passagers ; O=valises ; l=dans le hall|jusqu'à la porte",
+    "tirer : passagers ; O=valises ; l=dans le hall|dans l'aéroport",
+    "oublier : passagers ; O=valises,papiers ; l=dans le hall|devant la porte",
+    "chercher : passagers ; O=valises,papiers ; l=dans le hall|près des guichets",
+    "montrer : passagers ; O=papiers ; l=devant la porte|aux guichets",
+    "contrôler : douanier douanière ; O=valises,papiers,@passagers ; l=devant la porte|près des guichets",
+    "vérifier : douanier douanière ; O=papiers ; l=devant la porte|près des guichets",
+    "attendre : passagers ; l=dans la salle d'embarquement|dans le hall",
+    "arriver : passagers ; l=à l'aéroport|dans le hall",
+    "partir : passagers ; l=de l'aéroport|à l'heure",
+    "monter : passagers équipage ; l=dans l'avion|devant la porte",
+    "descendre : passagers équipage ; l=de l'avion|sur la piste",
+    "s'installer : passagers ; l=dans l'avion|dans la salle d'embarquement",
+    "dormir : passagers ; l=dans l'avion|dans la salle d'embarquement",
+    "saluer : hôtesse steward ; O=@passagers ; l=devant la porte|dans l'avion",
+    "aider : hôtesse steward ; O=@passagers ; l=dans l'avion|dans le hall",
+    "piloter : pilote ; O=@avions ; l=au-dessus des nuages|dans le ciel",
+    "réparer : mécanicien mécanicienne ; O=@avions ; l=dans le hangar|près de la piste",
+    "vérifier : mécanicien mécanicienne pilote ; O=@avions ; l=près de la piste|dans le hangar",
+    "décoller : avions ; l=de la piste|à l'heure",
+    "atterrir : avions ; l=sur la piste|à l'heure",
+    "voler : avions ; l=au-dessus des nuages|dans le ciel",
+    "rouler : avions ; l=sur la piste",
+    "partir : avions ; l=à l'heure|de l'aéroport",
+    "arriver : avions ; l=à l'heure|près de la piste"
+  ]},
+
+{ id:'pompiers',
+  lieux:"dans la caserne|devant la caserne|dans la cour|dans la rue|devant l'immeuble",
+  cdn:["de la caserne|de la ville|de la région","des villes voisines|des casernes voisines"],
+  groupes:{
+    pompiers:{p:1, n:"pompier|#1 secouriste=#3 capitaine=#4", a:"courageux/courageuse#1 rapide#2 prudent/prudente#3 sérieux/sérieuse#3 concentré/concentrée*#3 fatigué/fatiguée* mouillé/mouillée*#1 équipé/équipée*#3 attentif/attentive#3 expérimenté/expérimentée#4 calme#2 pressé/pressée*#2 souriant/souriante#2"},
+    habitants:{p:1, n:"habitant|habitante#4 voisin|voisine enfant= passant|passante#3", a:"inquiet/inquiète#3 effrayé/effrayée*#2 rassuré/rassurée*#4 calme#2 sauvé/sauvée*#3 fatigué/fatiguée* content/contente pressé/pressée*#2"},
+    camions:{cdn:["de la caserne|de la ville|de la région","des casernes voisines|des villes voisines"], n:"camion|+de_pompiers |ambulance#2", a:"gros/grosse< grand/grande< rapide#2 neuf/neuve#2 bruyant/bruyante#2 rouge@camion blanc/blanche@ambulance garé/garée*#3 lavé/lavée*#3 arrêté/arrêtée*#3"}
+  },
+  objets:{
+    outils:{n:"|lance |hache |corde tuyau>tuyaux|#2 casque|#1 |combinaison#2", a:"long/longue<@lance@corde@tuyau lourd/lourde#2 gros/grosse< petit/petite< neuf/neuve#2 rouge jaune solide#2 mouillé/mouillée*#2@tuyau@corde@combinaison posé/posée*#3 rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#2 lavé/lavée*#3"},
+    echelles:{n:"|échelle", a:"long/longue< grand/grande< haut/haute#2 lourd/lourde#2 solide#2 neuf/neuve#2 rouge posé/posée*#3 rangé/rangée*#2"},
+    flammes:{n:"|flamme feu>feux|", a:"grand/grande< gros/grosse< petit/petite< vif/vive#3 haut/haute#3@flamme"}
+  },
+  verbes:[
+    "sauver : pompiers ; O=@habitants ; l=devant l'immeuble|dans la rue",
+    "rassurer : pompiers ; O=@habitants ; l=devant l'immeuble|dans la rue",
+    "arroser : pompiers ; O=flammes ; l=devant l'immeuble|dans la rue",
+    "porter : pompiers ; O=outils,echelles ; l=dans la cour|devant l'immeuble",
+    "dresser : pompiers ; O=echelles ; l=devant l'immeuble|dans la rue",
+    "monter : pompiers ; l=sur l'échelle|sur le toit|dans le camion",
+    "descendre : pompiers ; l=de l'échelle|du camion|du toit",
+    "courir : pompiers ; l=dans la rue|dans la cour|vers l'immeuble",
+    "ranger : pompiers ; O=outils,echelles ; l=dans la caserne|dans la cour",
+    "vérifier : pompiers ; O=outils,@camions ; l=dans la caserne|dans la cour",
+    "nettoyer : pompiers ; O=@camions,outils ; l=dans la cour|devant la caserne",
+    "s'entraîner : pompiers ; l=dans la cour|à la caserne",
+    "regarder : habitants ; O=@pompiers,@camions ; l=depuis la rue|devant l'immeuble",
+    "remercier : habitants ; O=@pompiers ; l=dans la rue|devant l'immeuble",
+    "attendre : habitants ; l=devant l'immeuble|dans la rue",
+    "sortir : habitants ; l=de l'immeuble|dans la rue",
+    "arriver : camions ; l=devant l'immeuble|dans la rue",
+    "partir : camions ; l=de la caserne|à toute vitesse",
+    "rouler : camions ; l=dans la rue|à toute vitesse",
+    "s'arrêter : camions ; l=devant l'immeuble|devant la caserne",
+    "freiner : camions ; l=devant l'immeuble|dans la rue",
+    "sortir : camions ; l=de la caserne",
+    "entrer : camions ; l=dans la caserne|dans la cour"
+  ]},
+
+{ id:'cirque',
+  lieux:"sous le chapiteau|sur la piste|dans les gradins|devant l'entrée|derrière le chapiteau|dans la roulotte",
+  cdn:["du cirque|de la troupe|de la fête","des villages voisins|des cirques voisins"],
+  groupes:{
+    artistes:{cdn:["du cirque|de la troupe","des cirques voisins"], p:1, n:"dompteur|dompteuse#3 acrobate=#2 clown|#1 jongleur|jongleuse#2 magicien|magicienne#3", a:"courageux/courageuse#2 habile#3 agile#2 souriant/souriante#2 concentré/concentrée*#3 maquillé/maquillée*#3 déguisé/déguisée*#2 drôle#1 joyeux/joyeuse#1 fatigué/fatiguée* sérieux/sérieuse#3 applaudi/applaudie*#4"},
+    animauxcirque:{cdn:["du cirque|de la troupe|du dompteur","des cirques voisins"], n:"lion|lionne éléphant|éléphante cheval>chevaux|jument poney|#2", a:"gros/grosse< grand/grande< petit/petite< calme#2 puissant/puissante#3 obéissant/obéissante#3 fatigué/fatiguée* endormi/endormie*#2 affamé/affamée*#2 gris/grise@éléphant brun/brune@cheval@jument@poney doré/dorée@lion@lionne"},
+    spectateurs:{cdn:["de la ville|du village|de l'école","des villages voisins|des écoles voisines"], p:1, n:"spectateur|spectatrice enfant= visiteur|visiteuse#3", a:"émerveillé/émerveillée*#4 joyeux/joyeuse#1 content/contente impatient/impatiente#4 surpris/surprise*#3 souriant/souriante#2 ravi/ravie*#3 curieux/curieuse#2 assis/assise*#1 excité/excitée*#4"},
+    maneges:{cdn:["de la fête|de la place|du village","des villages voisins"], n:"manège| carrousel|#3", a:"grand/grande< petit/petite< rapide#2 lent/lente#2 coloré/colorée*#2 éclairé/éclairée*#3 arrêté/arrêtée*#3 rouge bleu/bleue"}
+  },
+  objets:{
+    balles:{n:"|balle |quille anneau|#3", a:"petit/petite< gros/grosse< rouge bleu/bleue jaune lourd/lourde#2 léger/légère#2 coloré/colorée*#2"},
+    costumes:{n:"costume| |robe |cape chapeau>chapeaux|", a:"joli/jolie< grand/grande< petit/petite< rouge bleu/bleue jaune vert/verte brillant/brillante#2 neuf/neuve#2 déchiré/déchirée*#3 coloré/colorée*#2 rangé/rangée*#2 oublié/oubliée*#2"},
+    billets:{n:"billet| ticket|", a:"petit/petite< neuf/neuve#2 perdu/perdue*#1 oublié/oubliée*#2 plié/pliée*#2"}
+  },
+  verbes:[
+    "jongler : jongleur jongleuse clown ; l=sur la piste|sous le chapiteau",
+    "sauter : acrobate clown ; l=sur la piste|sous le chapiteau",
+    "grimper : acrobate ; l=sur le trapèze|jusqu'au sommet du chapiteau",
+    "dresser : dompteur dompteuse ; O=@animauxcirque ; l=sur la piste|sous le chapiteau",
+    "nourrir : dompteur dompteuse ; O=@animauxcirque ; l=derrière le chapiteau|dans la roulotte",
+    "soigner : dompteur dompteuse ; O=@animauxcirque ; l=derrière le chapiteau|dans la roulotte",
+    "lancer : jongleur jongleuse clown ; O=balles ; l=sur la piste|sous le chapiteau",
+    "attraper : jongleur jongleuse clown ; O=balles ; l=sur la piste|sous le chapiteau",
+    "porter : artistes ; O=costumes ; l=sur la piste|sous le chapiteau",
+    "ranger : artistes ; O=costumes,balles ; l=dans la roulotte|derrière le chapiteau",
+    "saluer : artistes ; O=@spectateurs ; l=sur la piste|sous le chapiteau",
+    "entrer : artistes ; l=sur la piste|sous le chapiteau",
+    "applaudir : spectateurs ; l=sous le chapiteau|dans les gradins",
+    "regarder : spectateurs ; O=@artistes,@animauxcirque ; l=sous le chapiteau|dans les gradins",
+    "admirer : spectateurs ; O=@artistes ; l=sous le chapiteau|dans les gradins",
+    "rire : spectateurs ; l=sous le chapiteau|dans les gradins",
+    "acheter : spectateurs ; O=billets ; l=devant l'entrée",
+    "entrer : spectateurs ; l=sous le chapiteau",
+    "rugir : lion lionne ; l=sous le chapiteau|dans la cage",
+    "barrir : éléphant éléphante ; l=sous le chapiteau|derrière le chapiteau",
+    "marcher : animauxcirque ; l=sur la piste|autour du chapiteau",
+    "dormir : lion lionne éléphant éléphante ; l=dans la cage|derrière le chapiteau",
+    "dormir : cheval jument poney ; l=derrière le chapiteau|près de la roulotte",
+    "tourner : maneges ; l=sur la place|dans la fête",
+    "s'arrêter : maneges ; l=sur la place|dans la fête"
+  ]},
+
+{ id:'boulangerie',
+  lieux:"dans la boulangerie|derrière le comptoir|dans le fournil|devant la vitrine",
+  cdn:["de la boulangerie|du village|de la ville","des villages voisins|des boulangeries voisines"],
+  groupes:{
+    boulangers:{p:1, n:"boulanger|boulangère pâtissier|pâtissière#2 apprenti|apprentie#3 vendeur|vendeuse#2", a:"souriant/souriante#2 aimable#2 patient/patiente#3 occupé/occupée*#2 pressé/pressée*#2 fatigué/fatiguée* habile#3 soigneux/soigneuse#3 matinal/matinale#4 concentré/concentrée*#3 courageux/courageuse"},
+    clients:{cdn:["du village|de la ville|de la région","des villages voisins|des villes voisines"], p:1, n:"client|cliente enfant= voisin|voisine", a:"pressé/pressée*#2 content/contente gourmand/gourmande#2 patient/patiente#3 impatient/impatiente#4 poli/polie#3 souriant/souriante#2 affamé/affamée*#2"}
+  },
+  objets:{
+    pains:{n:"pain| |baguette croissant|#1 |brioche#2", a:"chaud/chaude croustillant/croustillante#3 frais/fraîche doré/dorée*#2 délicieux/délicieuse#2 petit/petite< gros/grosse< bon/bonne< cuit/cuite*#3 coupé/coupée*#3@pain@baguette acheté/achetée*#3 oublié/oubliée*#2"},
+    gateaux:{n:"gâteau>gâteaux| |tarte |galette éclair|#3 |meringue#4", a:"bon/bonne< délicieux/délicieuse#2 sucré/sucrée*#2 petit/petite< gros/grosse< joli/jolie< doré/dorée*#3 décoré/décorée*#3 cuit/cuite*#3 préparé/préparée*#3 posé/posée*#3"}
+  },
+  verbes:[
+    "cuire : boulanger boulangère pâtissier pâtissière ; O=pains,gateaux ; l=dans le fournil",
+    "préparer : boulanger boulangère pâtissier pâtissière apprenti apprentie ; O=pains,gateaux ; l=dans le fournil|derrière le comptoir",
+    "décorer : pâtissier pâtissière apprenti apprentie ; O=gateaux ; l=dans le fournil|derrière le comptoir",
+    "vendre : vendeur vendeuse boulanger boulangère ; O=pains,gateaux ; l=derrière le comptoir|dans la boulangerie",
+    "emballer : vendeur vendeuse apprenti apprentie ; O=pains,gateaux ; l=derrière le comptoir",
+    "poser : boulanger boulangère pâtissier pâtissière ; O=pains,gateaux ; l=dans la vitrine|sur le comptoir",
+    "ranger : boulanger boulangère apprenti apprentie ; O=pains,gateaux ; l=dans la vitrine|sur l'étagère",
+    "saluer : boulanger boulangère vendeur vendeuse ; O=@clients ; l=derrière le comptoir|devant la vitrine",
+    "acheter : clients ; O=pains,gateaux ; l=dans la boulangerie|au comptoir",
+    "choisir : clients ; O=pains,gateaux ; l=devant la vitrine|dans la boulangerie",
+    "goûter : clients ; O=gateaux,pains ; l=dans la boulangerie|devant le comptoir",
+    "manger : clients ; O=pains,gateaux ; l=devant la boulangerie|dans la rue",
+    "porter : clients ; O=pains,gateaux ; l=dans la rue|jusqu'à la maison",
+    "attendre : clients ; l=devant la vitrine|dans la boulangerie|devant le comptoir",
+    "bavarder : clients ; l=devant la vitrine|dans la boulangerie",
+    "entrer : clients ; l=dans la boulangerie",
+    "sortir : clients ; l=de la boulangerie"
+  ]},
+
+{ id:'recolte',
+  lieux:"dans le champ|dans la vigne|dans le verger|dans la grange|au bord du chemin",
+  cdn:["de la ferme|du village|de la région","des fermes voisines|des villages voisins"],
+  groupes:{
+    agriculteurs:{p:1, n:"agriculteur|agricultrice paysan|paysanne fermier|fermière", a:"courageux/courageuse#2 fatigué/fatiguée* patient/patiente#3 solide#2 occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3 souriant/souriante#2 expérimenté/expérimentée#4 habile#3"},
+    specialistes:{p:1, n:"vigneron|vigneronne#3 moissonneur|moissonneuse#4", a:"courageux/courageuse#2 fatigué/fatiguée* patient/patiente#3 solide#2 occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3 souriant/souriante#2 expérimenté/expérimentée#4 habile#3"},
+    machines:{cdn:["de la ferme|du fermier|de la coopérative","des fermes voisines|des villages voisins"], n:"tracteur| |moissonneuse#3", a:"gros/grosse< grand/grande< petit/petite< rouge vert/verte bleu/bleue neuf/neuve#2 lourd/lourde#2 bruyant/bruyante#2 garé/garée*#3"}
+  },
+  objets:{
+    fruits:{n:"|pomme |poire |prune |cerise", a:"mûr/mûre petit/petite< gros/grosse< rouge jaune vert/verte juteux/juteuse#2 cueilli/cueillie*#2 ramassé/ramassée*#2 tombé/tombée*#3 abîmé/abîmée*#2 lavé/lavée*#3 trié/triée*#4"},
+    grappes:{n:"|grappe", a:"mûr/mûre petit/petite< gros/grosse< beau/belle< noir/noire blanc/blanche sucré/sucrée*#2 cueilli/cueillie*#2 lavé/lavée*#3 trié/triée*#4"},
+    legumes:{n:"|betterave |carotte |citrouille chou>choux| poireau| |courge", a:"gros/grosse< petit/petite< frais/fraîche lourd/lourde#2 cueilli/cueillie*#2 arraché/arrachée*#3 ramassé/ramassée*#2 lavé/lavée*#3 trié/triée*#4 oublié/oubliée*#2"},
+    remorques:{n:"|remorque", a:"gros/grosse< grand/grande< petit/petite< rouge vert/verte bleu/bleue neuf/neuve#2 lourd/lourde#2 plein/pleine#1 vide#1 chargé/chargée*#3 garé/garée*#3"},
+    bottes:{n:"|botte+de_paille |botte+de_foin", a:"gros/grosse< petit/petite< lourd/lourde#2 sec/sèche#1 rangé/rangée*#2 empilé/empilée*#3 ramassé/ramassée*#2 posé/posée*#3"},
+    outilsagri:{n:"|fourche râteau|#2 |pelle |brouette#3 panier|#1 seau|#1", a:"lourd/lourde#2 petit/petite< grand/grande< gros/grosse< neuf/neuve#2 rouillé/rouillée*#3 usé/usée*#3 solide#2 posé/posée*#3 rangé/rangée*#2 oublié/oubliée*#2 perdu/perdue*#2 plein/pleine#1@panier@seau@brouette vide#1@panier@seau@brouette"}
+  },
+  verbes:[
+    "cueillir : agriculteurs ; O=fruits ; l=dans le verger",
+    "cueillir : vigneron vigneronne ; O=grappes ; l=dans la vigne",
+    "vendanger : vigneron vigneronne ; l=dans la vigne",
+    "moissonner : moissonneur moissonneuse agriculteur agricultrice paysan paysanne ; l=dans le champ",
+    "labourer : agriculteur agricultrice paysan paysanne ; l=dans le champ",
+    "arracher : agriculteurs ; O=legumes ; l=dans le champ",
+    "ramasser : agriculteurs ; O=bottes,legumes ; l=dans le champ|au bord du chemin",
+    "ramasser : agriculteurs ; O=fruits ; l=dans le verger",
+    "charger : agriculteurs ; O=bottes ; l=dans le champ|devant la grange",
+    "empiler : agriculteurs ; O=bottes ; l=dans la grange|devant la grange",
+    "trier : agriculteurs ; O=fruits,legumes,grappes ; l=dans la grange",
+    "laver : agriculteurs ; O=legumes,fruits ; l=dans la cour",
+    "ranger : agriculteurs ; O=outilsagri,bottes ; l=dans la grange",
+    "porter : agriculteurs ; O=outilsagri,bottes ; l=dans le champ|jusqu'à la grange",
+    "conduire : agriculteurs ; O=@machines ; l=dans le champ|sur le chemin",
+    "garer : agriculteurs ; O=@machines,remorques ; l=devant la grange|dans la cour",
+    "réparer : agriculteurs ; O=@machines,remorques ; l=dans la grange|dans la cour",
+    "nettoyer : agriculteurs ; O=@machines,remorques,outilsagri ; l=dans la cour",
+    "rouler : machines ; l=dans le champ|sur le chemin",
+    "démarrer : machines ; l=dans la cour|devant la grange",
+    "avancer : machines ; l=dans le champ|le long du chemin",
+    "s'arrêter : machines ; l=au bord du champ|devant la grange",
+    "entrer : machines ; l=dans la grange|dans la cour",
+    "sortir : machines ; l=de la grange|de la cour"
+  ]},
+
+{ id:'espace',
+  lieux:"dans l'espace|dans le ciel|dans la nuit|autour de la Terre|dans l'observatoire",
+  cdn:["de l'espace|de la base|de l'observatoire","des bases voisines"],
+  groupes:{
+    scientifiques:{cdn:["de l'observatoire|de la base","des bases voisines"], p:1, n:"scientifique=#3 ingénieur|ingénieure#4", a:"courageux/courageuse#2 prudent/prudente#3 concentré/concentrée*#3 fatigué/fatiguée* souriant/souriante#2 attentif/attentive#3 curieux/curieuse#2 calme#2 sérieux/sérieuse#3"},
+    astronautes:{cdn:["de la base|de l'équipage","des bases voisines"], p:1, n:"astronaute=#1 pilote=#3", a:"courageux/courageuse#2 prudent/prudente#3 concentré/concentrée*#3 fatigué/fatiguée* équipé/équipée*#3 souriant/souriante#2 attentif/attentive#3 curieux/curieuse#2 calme#2 sérieux/sérieuse#3 entraîné/entraînée*#4"},
+    fusees:{cdn:["de la base|de l'espace","des bases voisines"], n:"|fusée", a:"grand/grande< gros/grosse< petit/petite< blanc/blanche rapide#2 puissant/puissante#3 lourd/lourde#2 neuf/neuve#2 énorme#2"},
+    satellites:{cdn:["de la Terre|de la base","des bases voisines"], n:"satellite| |sonde#3 |capsule#4", a:"petit/petite< grand/grande< gros/grosse< blanc/blanche rapide#2 neuf/neuve#2 fragile#3 abîmé/abîmée*#3"},
+    planetes:{cdn:["de la galaxie|du système solaire","des galaxies voisines"], n:"|planète |étoile |comète#2", a:"grand/grande< petit/petite< gros/grosse< lointain/lointaine#2 brillant/brillante#2 rouge bleu/bleue froid/froide#2@planète lumineux/lumineuse#3"}
+  },
+  objets:{
+    instruments:{n:"télescope| |lunette |caméra#2", a:"petit/petite< gros/grosse< grand/grande< puissant/puissante#3 neuf/neuve#2 fragile#3 rangé/rangée*#2 posé/posée*#3 oublié/oubliée*#2 perdu/perdue*#2"},
+    combinaisons:{n:"|combinaison casque|", a:"blanc/blanche lourd/lourde#2 neuf/neuve#2 grand/grande< petit/petite< rangé/rangée*#2 oublié/oubliée*#2 lavé/lavée*#3"}
+  },
+  verbes:[
+    "observer : astronautes ; O=@planetes ; l=depuis la capsule|dans l'espace",
+    "observer : scientifiques ; O=@planetes ; l=dans l'observatoire|dans la nuit",
+    "regarder : astronautes ; O=@planetes ; l=par la fenêtre|dans l'espace",
+    "photographier : astronautes ; O=@planetes ; l=dans l'espace|depuis la capsule",
+    "photographier : scientifiques ; O=@planetes ; l=dans l'observatoire|dans la nuit",
+    "piloter : pilote ; O=@fusees ; l=dans l'espace|dans le ciel",
+    "préparer : astronautes ; O=@fusees ; l=dans la base",
+    "préparer : scientifiques ; O=instruments ; l=dans la base|dans l'observatoire",
+    "vérifier : astronautes ; O=@fusees ; l=dans la base",
+    "vérifier : scientifiques ; O=instruments,@satellites ; l=dans la base|dans l'observatoire",
+    "réparer : ingénieur ingénieure ; O=@satellites,instruments ; l=dans la base|dans l'observatoire",
+    "porter : astronautes ; O=combinaisons ; l=dans la base|dans la fusée",
+    "ranger : astronautes ; O=combinaisons ; l=dans la base",
+    "ranger : scientifiques ; O=instruments ; l=dans l'observatoire",
+    "flotter : astronautes ; l=dans l'espace|dans la capsule",
+    "marcher : astronautes ; l=sur la Lune|sur la planète",
+    "s'entraîner : astronautes ; l=dans la base",
+    "monter : astronautes ; l=dans la fusée|dans la capsule",
+    "descendre : astronautes ; l=de la fusée|de la capsule",
+    "dormir : astronautes ; l=dans la capsule",
+    "décoller : fusees ; l=de la base|à l'heure",
+    "monter : fusees ; l=dans le ciel|vers l'espace",
+    "partir : fusees ; l=de la base|vers l'espace",
+    "voler : fusees ; l=dans le ciel|dans l'espace",
+    "tourner : satellites ; l=autour de la Terre|dans l'espace",
+    "flotter : satellites ; l=dans l'espace|autour de la Terre",
+    "s'approcher : sonde capsule ; l=de la Lune|de la planète",
+    "arriver : sonde capsule ; l=sur la Lune|près de la planète",
+    "briller : étoile ; l=dans la nuit|dans le ciel",
+    "tourner : planète ; l=autour du Soleil|dans l'espace",
+    "passer : comète ; l=dans le ciel|près de la Terre"
   ]}
 
 ];
@@ -1645,7 +1976,7 @@ const motQuestion = inf => VERBES_OU.has(inf) ? 'Où' : 'Quand';
    ========================================================= */
 const NIVEAUX = ['CP','CE1','CE2','CM1','CM2'];
 const VOYELLE = /^[aeiouàâäéèêëîïôöûüœ]/i;   // pas le y : « le yaourt »
-const H_MUET = /^(histoire|hippopotame|herbe|hiver|habitant|hôpital|homme|heure)/i;   // l'histoire, mais le hibou
+const H_MUET = /^(hélicoptère|hôtesse|histoire|hippopotame|herbe|hiver|habitant|hôpital|homme|heure)/i;   // l'histoire, mais le hibou
 const commenceVoyelle = w => !!w && (VOYELLE.test(w) || H_MUET.test(w));
 const hasardBrut = a => a[Math.floor(Math.random()*a.length)];
 // variété : on évite de reprendre un nom, un adjectif ou un complément qui vient de servir (« du village », « randonneurs », « ébouriffés » à répétition)
@@ -1718,7 +2049,7 @@ const ATTR_ETATS = new Set(['frais','neuf','plein','vide','propre','sale','chaud
   'prudent','souriant','courageux','curieux','attentif','bruyant','silencieux','patient','impatient','nerveux','hésitant','bavard','gourmand','fier',
   'peureux','sage','sérieux','poli','aimable','enthousiaste']);
 // objets qu'on ne possède pas vraiment : aliments, nature, animaux (pas de possessif « ta crevette », « mon arbre »)
-const OBJETS_SANS_POSS = new Set(['agrumes','animauxforet','animauxmer','animauxmontagne','animauxville','arbres','baies','banquet','bois','champis',
+const OBJETS_SANS_POSS = new Set(['gateaux','grappes','bottes','flammes','agrumes','animauxforet','animauxmer','animauxmontagne','animauxville','arbres','baies','banquet','bois','champis',
   'epluchables','fauves','feuillage','feuilles','fleursmarche','fourmis','herbivores','fourragecheval','fourragelapin','fourragecochon','fromages','fruits','gourmandises','graines','grands','insectes','legumes',
   'marchepoissons','meduses','nids','noix','nourriture','oeufs','oeufsmer','oiseaux','oiseauxjardin','oiseauxmer','oiseauxzoo','pains','patisseries','plage',
   'plantes','poissons','primeurs','proies','rampants','rapaces','recolte','rues','singes','buts','trains','bus','chateaux','tours','igloos','pelouse',
@@ -1861,7 +2192,7 @@ const IRREG = {
   'recevoir':{pr:['reçois','reçois','reçoit','recevons','recevez','reçoivent'], rImp:'recev', rFut:'recevr', pp:'reçu'},
   'peindre':{pr:['peins','peins','peint','peignons','peignez','peignent'], rImp:'peign', rFut:'peindr', pp:'peint'}
 };
-const GROUPE2 = new Set(['finir','choisir','grandir','nourrir','applaudir','rugir','bondir','remplir','réfléchir','obéir','barrir','pétrir','salir','fleurir','grossir']);
+const GROUPE2 = new Set(['atterrir','finir','choisir','grandir','nourrir','applaudir','rugir','bondir','remplir','réfléchir','obéir','barrir','pétrir','salir','fleurir','grossir']);
 const ACCENT_GRAVE = {acheter:['achèt','achèter'], promener:['promèn','promèner'], peser:['pès','pèser'], semer:['sèm','sèmer'], lever:['lèv','lèver'], répéter:['répèt','répéter']};
 
 function premierGroupe(inf,t){
@@ -1936,6 +2267,7 @@ const TEMPO_CLASSE = {'chaque matin':'matin','ce matin':'matin','un matin':'mati
   'pendant les vacances':'conge','le dimanche':'conge','dimanche prochain':'conge',"aujourd'hui":'jour','soudain':'brusque','tout à coup':'brusque'};
 // moments qui n'ont pas de sens dans une scène de journée
 const SCENE_SANS_TEMPO = {ecole:['soir','conge'],bibliotheque:['soir'],musee:['soir'],marche:['soir']};
+const CONGE_NON = new Set(['volaille','betail','animauxforet','oiseaux','rapaces','meduses','animauxmer','oiseauxmer','fauves','grands','singes','oiseauxzoo','insectes','rampants','fourmis','oiseauxjardin','animauxmontagne','animauxchateau','animauxcirque','ciel','chutes','vegetaux','eaux','meteo','planetes','satellites','fusees']);   // groupes sans congé : animaux sauvages ou de ferme, météo, astres
 const HABITUEL = new Set(['chaque matin','chaque soir','tous les jours','souvent','le dimanche','pendant les vacances','autrefois']);   // une fête n'a pas lieu « chaque matin »
 const LIEU_NUIT = /\b(nuit|étoiles?|lune)\b/;   // « dans la nuit » : ni matin ni « aujourd'hui »
 // verbes qui durent : « soudain » ne va pas avec eux (« ils dormirent soudain »)
@@ -1943,6 +2275,8 @@ const VERBES_DUREE = new Set(['dormir','reposer','travailler','attendre','rester
 // adjectifs d'état qui contredisent l'action du sujet : [verbes, adjectifs]
 const INCOMPAT_SUJET = [
   [['dormir','reposer','coucher'],['pressé','occupé','essoufflé','affairé','énervé','excité','agité','réveillé']],
+  [['marcher','courir','grimper','sauter','danser','monter','descendre','porter','tirer','arriver','entrer','sortir','partir','jongler','travailler','nager','voler'],['assis','couché','endormi']],   // « des patients couchés marchent »
+  [['arriver','partir','sortir','entrer','naviguer','glisser','tanguer','décoller','atterrir','voler','rouler','avancer','démarrer','courir','tourner'],['amarré','arrêté','garé']],
   [['pousser','fleurir','grandir','verdir'],['séché','fané','cueilli','coupé','mort']],   // « séchée, cette fleur pousse »
   [['hurler','crier','chanter','aboyer','siffler','rugir','klaxonner','jacasser','barrir','miauler','beugler','caqueter','meugler','bêler'],['silencieux','muet','discret']]];
 // adjectifs de l'objet qui contredisent le verbe : [verbes, adjectifs]
@@ -1950,7 +2284,7 @@ const INCOMPAT_OBJET = [
   [['souffler'],['éteint']], [['allumer'],['allumé']], [['oublier'],['perdu','oublié']],
   [['manger','grignoter','picorer','brouter','goûter'],['abîmé','écrasé','pourri','cassé','déchiré']],
   [['porter','utiliser','nettoyer','ranger'],['perdu']],
-  [['utiliser'],['posé','rangé']], [['composter'],['oublié','perdu','refusé']], [['marquer'],['refusé']], [['écouter','regarder'],['léger']],            // « elle portait les pinces perdues »
+  [['utiliser'],['posé','rangé']], [['porter','tirer','lancer','attraper'],['posé']], [['porter','tirer','montrer'],['oublié','perdu']], [['piloter','conduire'],['garé','retardé']], [['acheter'],['oublié','perdu']], [['arracher','cueillir','ramasser','récolter'],['lavé','trié']], [['composter'],['oublié','perdu','refusé']], [['marquer'],['refusé']], [['écouter','regarder'],['léger']],            // « elle portait les pinces perdues »
   [['scier','poncer','clouer','fabriquer'],['posé','empilé']],       // « elle sciait des poutres posées »
   [['poser'],['posé']],
   [['remplir'],['plein','rempli']],                                  // « il remplissait la caisse pleine »
@@ -2024,6 +2358,24 @@ musee: statue sculpture = des sculpteurs|des artistes ; du musée|du parc|de la 
 musee: salle galerie exposition = ; du musée
 nature: vague = ; de la mer|de l'océan|de la baie
 nature: feuille fleur branche = ; de l'arbre|du jardin|de la forêt
+hopital: pansement compresse bandage sirop pilule crème = des infirmiers|des médecins ; de l'hôpital|de la pharmacie|du service
+hopital: ordonnance dossier fiche = des médecins|des patients ; du médecin|de l'hôpital|du service
+hopital: thermomètre seringue stéthoscope blouse = des infirmiers|des médecins ; de l'hôpital|du service|du médecin
+port: corde filet voile caisse conteneur cagette = des marins|des dockers ; du bateau|du port|du quai
+aeroport: valise sac = des passagers|des voyageurs|des touristes ; du passager|du voyageur|du touriste
+aeroport: billet passeport = des passagers|des voyageurs ; du passager|du voyageur|du touriste
+pompiers: lance hache corde tuyau casque combinaison échelle = des pompiers|des secouristes ; de la caserne|du pompier|du camion
+pompiers: flamme feu = ; de l'immeuble|du toit|de la maison
+cirque: balle quille anneau = des jongleurs|des clowns|des artistes ; du jongleur|du clown|de l'artiste
+cirque: costume robe cape chapeau = des artistes|des clowns|des acrobates ; de l'artiste|du clown|de l'acrobate
+cirque: billet ticket = des spectateurs|des enfants ; du spectateur|de l'enfant|du visiteur
+boulangerie: pain baguette croissant brioche gâteau tarte galette éclair meringue = des clients|des enfants ; de la boulangerie|du boulanger|du pâtissier
+recolte: pomme poire prune cerise = des agriculteurs|des fermiers ; du verger|de la ferme
+recolte: grappe = des vignerons|des agriculteurs ; de la vigne|du vigneron
+recolte: betterave carotte citrouille chou poireau courge = des agriculteurs|des paysans ; du champ|de la ferme|du fermier
+recolte: fourche râteau pelle brouette panier seau = des agriculteurs|des paysans ; de la ferme|de la grange|du fermier
+espace: télescope lunette caméra = des scientifiques|des astronautes ; de l'observatoire|de la base|du scientifique
+espace: combinaison casque = des astronautes ; de la base|de l'astronaute|du pilote
 cuisine: cuisinier = ; du restaurant|de la cantine|de l'école|de l'hôtel
 cuisine: boulanger pâtissier = ; de la boulangerie|de la pâtisserie|de la ville|du marché
 cuisine: marchand = ; du marché|de la place|de la ville|de la halle
@@ -2167,8 +2519,8 @@ function tempoIncompat(sp,t){
   if(c==='brusque' && inf && VERBES_DUREE.has(inf)) return 'temps : « soudain » avec un verbe qui dure';
   if(scene && (SCENE_SANS_TEMPO[scene]||[]).includes(c)) return 'temps : moment absent de la scène';
   // « le dimanche, les panthères… » : les jours de congé n'ont de sens que pour les gens (pas pour les animaux sauvages, la météo, les astres)
-  if(c==='conge' && sp.sujet && sp.sujet.kind==='gn' && (sp.sujet.nom.t==='a' || ['nature','foret','mer','zoo','montagne'].includes(sp.sujet.nom.scene)) && sp.sujet.nom.t!=='p') return 'temps : jour de congé avec un animal ou un phénomène naturel';
-  if((scene==='fete' || (sp.sujet && sp.sujet.nom && sp.sujet.nom.scene==='fete') || /fête/.test(sp.cdn||'')) && HABITUEL.has(t)) return 'temps : habitude dans une fête';
+  if(c==='conge' && sp.sujet && sp.sujet.kind==='gn' && CONGE_NON.has(sp.sujet.nom.groupe)) return 'temps : jour de congé avec un animal ou un phénomène naturel';
+  if((scene==='fete' || (sp.sujet && sp.sujet.nom && (sp.sujet.nom.scene==='fete' || ['fusees','satellites'].includes(sp.sujet.nom.groupe))) || /fête/.test(sp.cdn||'')) && HABITUEL.has(t)) return 'temps : habitude dans une fête';
   if(sp.lieu && LIEU_NUIT.test(sp.lieu) && (c==='matin' || c==='jour')) return 'temps : matin ou jour avec « la nuit »';
   return '';
 }
@@ -2186,6 +2538,7 @@ function validerRecette(sp){
   if(sp.tempo){ const x=tempoIncompat(sp,sp.tempo); if(x) raisons.push(x); }
   if(inf){
     if(sp.neg && (adjsDe(sp.sujet).some(a=>ADJ_EMOTION.has(a.ms)) || (sp.detache && ADJ_EMOTION.has(sp.detache.ms)))) raisons.push('émotion du sujet et négation');
+    if(sp.lieu=="à l'heure" && adjsDe(sp.sujet).some(a=>a.ms==='retardé')) raisons.push('retardé et à l\'heure');
     if(adjsDe(sp.sujet).some(a=>etatIncompat(inf,a.ms)) || (sp.detache && etatIncompat(inf,sp.detache.ms))) raisons.push('état du sujet contraire à l\'action');
     if(sp.objet && sp.objet.det==='def' && VERBES_OBJET_NOUVEAU.has(inf)) raisons.push('objet défini alors qu\'il n\'est pas encore connu');
     const obj=sp.objet||sp.cod;   // le COD antéposé (deux phrases) se contrôle comme un objet ordinaire
@@ -2198,7 +2551,7 @@ function corrigerRecette(sp){
   const inf=sp.verbe && sp.verbe.inf;
   if(sp.tempo && tempoIncompat(sp,sp.tempo)){ sp.tempo=choisirTempo(sp); if(!sp.tempo) sp.tempoDebut=false; else if(DEBUT_SEUL.has(sp.tempo) && !sp.detache) sp.tempoDebut=true; }
   if(inf){
-    retirerAdjs(sp.sujet,a=>etatIncompat(inf,a.ms) || (sp.neg && ADJ_EMOTION.has(a.ms)));
+    retirerAdjs(sp.sujet,a=>etatIncompat(inf,a.ms) || (sp.lieu==="à l'heure" && a.ms==='retardé') || (sp.neg && ADJ_EMOTION.has(a.ms)));
     if(sp.neg && sp.detache && ADJ_EMOTION.has(sp.detache.ms)) sp.detache=null;
     if(sp.detache && etatIncompat(inf,sp.detache.ms)) sp.detache=null;
     // déterminant défini : remplacé par un indéfini ou un démonstratif (« ne … pas des règles » n'existe pas : avec la négation, seulement le démonstratif)
@@ -2783,7 +3136,7 @@ function faireRecetteBrute(R){
   const REDITE={récolter:['cueilli','ramassé'],cueillir:['ramassé','récolté'],ramasser:['cueilli','tombé'],cuire:['cuit','grillé','brûlé','raté'],
     éplucher:['coupé','lavé'],laver:['lavé','essuyé'],ranger:['rangé','plié'],plier:['rangé'],couper:['tranché','coupé'],griller:['cuit','brûlé'],
     arroser:['mouillé'],écrire:['recopié','terminé'],recopier:['écrit'],peindre:['colorié'],colorier:['peint'],réparer:['abîmé','cassé','réparé'],
-    faire:['réussi','terminé'],corriger:['réussi','corrigé'],terminer:['terminé'],accrocher:['crevé','percé','dégonflé'],attraper:['crevé','percé','dégonflé'],lancer:['crevé','percé','dégonflé'],gonfler:['crevé','percé','dégonflé','déchiré','cassé','perdu','abîmé']};   // « il a fait le problème réussi »
+    préparer:['préparé'],lire:['lu'],nettoyer:['lavé','propre'],sauver:['sauvé','rassuré'],rassurer:['rassuré'],arracher:['arraché','cueilli','ramassé','tombé'],trier:['trié'],empiler:['empilé','rangé'],cueillir:['tombé','cueilli','arraché'],garer:['garé'],charger:['chargé','empilé','déchargé'],décharger:['déchargé'],attacher:['amarré','attaché'],décorer:['décoré'],faire:['réussi','terminé'],corriger:['réussi','corrigé'],terminer:['terminé'],accrocher:['crevé','percé','dégonflé'],attraper:['crevé','percé','dégonflé'],lancer:['crevé','percé','dégonflé'],gonfler:['crevé','percé','dégonflé','déchiré','cassé','perdu','abîmé']};   // « il a fait le problème réussi »
   if(sp.objet && REDITE[sp.verbe && sp.verbe.inf]) sp.objet.adjs=sp.objet.adjs.filter(a=>!REDITE[sp.verbe.inf].includes(a.ms));
   // « son, sa, ses » devant l'objet seulement si le sujet est à la 3e personne du singulier
   // (évite « Les tortues pondaient ses œufs » ou « Nous mettions ses assiettes »)
