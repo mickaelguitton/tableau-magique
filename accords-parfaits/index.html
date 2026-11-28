@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.40</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.41</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1650,13 +1650,13 @@ const TIRAGES_RECENTS = {nom:[], adj:[], str:[]};
 const hasard = a => {
   const t=a[0];
   if(a.length>1 && t && typeof t==='object'){
-    const [cle,max] = t.adjs ? ['nom',9] : (t.pos && t.ms ? ['adj',12] : [null,0]);
+    const [cle,max] = t.adjs ? ['nom',25] : (t.pos && t.ms ? ['adj',40] : [null,0]);
     if(cle){ const id=x=>cle==='adj'?x.ms:x, l=a.filter(x=>!TIRAGES_RECENTS[cle].includes(id(x))), x=hasardBrut(l.length?l:a);
       TIRAGES_RECENTS[cle].push(id(x)); if(TIRAGES_RECENTS[cle].length>max) TIRAGES_RECENTS[cle].shift(); return x; }
   }
   if(a.length>2 && typeof t==='string'){
     const l=a.filter(x=>!TIRAGES_RECENTS.str.includes(x)), x=hasardBrut(l.length?l:a);
-    TIRAGES_RECENTS.str.push(x); if(TIRAGES_RECENTS.str.length>10) TIRAGES_RECENTS.str.shift(); return x; }
+    TIRAGES_RECENTS.str.push(x); if(TIRAGES_RECENTS.str.length>25) TIRAGES_RECENTS.str.shift(); return x; }
   return hasardBrut(a);
 };
 const chance = p => Math.random() < p;
@@ -3277,6 +3277,7 @@ const LONG_MAX=[52,58,72,80,85];   // longueur maximale d'une phrase (caractère
 // les mots « pleins » d'une recette (noms, adjectifs, verbe), pour repérer les répétitions
 function motsDe(sp){
   const l=[]; if(sp.verbe) l.push(sp.verbe.inf); if(sp.attribut) l.push(sp.attribut.ms);
+  if(sp.cdn) l.push('cdn:'+sp.cdn); if(sp.lieu) l.push('lieu:'+sp.lieu);   // les compléments et les lieux ne reviennent pas non plus à la suite
   rendre(sp).toks.forEach(t=>{ if(t.nat==='nom'||t.nat==='adj') l.push(((t.forms&&(t.forms.ms||t.forms.fs))||t.w).toLowerCase()); });
   return l;
 }
@@ -3314,9 +3315,9 @@ function recetteVariee(R){
     const p = s.kind==='pro' ? s.p : s.kind==='multi' ? 5 : s.kind==='prenom' ? 2 : (s.n==='s'?2:5);
     return p===vise.p;
   };
-  // on évite de reprendre un nom, un adjectif ou un verbe des 9 dernières phrases
+  // on évite de reprendre un nom, un adjectif, un verbe, un complément ou un lieu des 20 dernières phrases
   let meilleur=null, score=1e9;
-  for(let i=0;i<80;i++){
+  for(let i=0;i<150;i++){
     let sp; try{ sp=faireRecette(Rv); }catch(e){ break; }
     const mots=motsDe(sp), deja=mots.filter(m=>RECENTS.some(l=>l.includes(m))).length;
     const long=texte(rendre(sp).toks).length > LONG_MAX[Rv.niv] + (sp.struct==='cod'?15:0);   // phrase trop longue : police trop petite au tableau (« Les fleurs, Léa les a cueillies » a droit à plus)
@@ -3324,7 +3325,7 @@ function recetteVariee(R){
     if(sc<score){ meilleur=sp; score=sc; meilleur._mots=mots; }
     if(sc===0) break;
   }
-  if(meilleur){ RECENTS.push(meilleur._mots); delete meilleur._mots; if(RECENTS.length>9) RECENTS.shift(); return meilleur; }
+  if(meilleur){ RECENTS.push(meilleur._mots); delete meilleur._mots; if(RECENTS.length>20) RECENTS.shift(); return meilleur; }
   return faireRecette(R);   // combinaison impossible avec ces réglages : on garde une phrase valable
 }
 
