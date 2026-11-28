@@ -70,11 +70,11 @@ input,select{font-family:inherit}
 .signal{position:absolute;left:10px;bottom:6px;z-index:5;display:flex;gap:6px;opacity:.6}
 .signal button{font:inherit;font-size:13px;color:#555;background:#fff;border:1px solid #bbb;border-radius:8px;padding:3px 9px;cursor:pointer}
 .signal button:hover,.signal button:focus-visible{opacity:1;border-color:#666}
-#btnSignal{min-width:160px}
-/* fonction en test : jaune, comme une pastille « bêta » */
-.signal{opacity:.9}
-.signal button,#dSignal #signalEnvoyer{background:#ffe14d;color:#3a2f00;border-color:#d4a900}
-.signal button:hover,.signal button:focus-visible,#dSignal #signalEnvoyer:hover{background:#ffd21a;border-color:#a88100}
+#btnSignal{min-width:128px}
+/* fonction en test : même présentation que la pastille « Bêta / en test » du portail */
+.signal{opacity:1}
+.signal button,#dSignal #signalEnvoyer{background:#FFE08A;color:#5b3a00;border:2px solid #5b3a00;border-radius:999px;font-weight:700}
+.signal button:hover,.signal button:focus-visible,#dSignal #signalEnvoyer:hover{background:#ffd45c;border-color:#5b3a00}
 #dSignal{border:none;border-radius:14px;padding:18px 22px;width:min(640px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.35)}
 #dSignal::backdrop{background:rgba(0,0,0,.4)}
 #dSignal h3{margin:0 0 6px}
@@ -638,11 +638,11 @@ input,select{font-family:inherit}
     <button class="btn clair" id="btnAutre" title="Changer de phrase">Autre phrase</button>
     <button class="btn" id="btnMain"></button>
   </div>
-  <div class="signal"><button id="btnSignal" title="Cette phrase n'a pas de sens : la garder de côté pour la faire corriger">⚑ Signaler (test)</button><button id="btnSignalListe" hidden></button></div>
+  <div class="signal"><button id="btnSignal" title="Cette phrase n'a pas de sens : la garder de côté pour la faire corriger">⚑ Signaler</button><button id="btnSignalListe" hidden></button></div>
   <dialog id="dSignal"><h3>Phrases signalées</h3>
     <div>Copie cette liste et envoie-la pour faire corriger l'outil.</div>
     <textarea id="signalTexte" readonly></textarea>
-    <div class="bt"><button id="signalEnvoyer">Envoyer par e-mail (test)</button><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
+    <div class="bt"><button id="signalEnvoyer">Envoyer par e-mail</button><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
   </dialog>
 </section>
 
@@ -713,7 +713,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.47</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.48</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -4221,7 +4221,7 @@ function initSignalement(){
     const ph=phraseAffichee(); if(!ph) return;
     const liste=lireSignaux(); if(!liste.some(x=>x.t===ph)) liste.push({t:ph,n:REGLAGES.niv});
     try{ localStorage.setItem(SIGNAL_CLE,JSON.stringify(liste.slice(-200))); }catch(e){}
-    b.textContent='Signalée, merci'; setTimeout(()=>{ b.textContent='⚑ Signaler (test)'; },1400); maj();
+    b.textContent='Signalée, merci'; setTimeout(()=>{ b.textContent='⚑ Signaler'; },1400); maj();
   };
   l.onclick=()=>{ t.value=lireSignaux().map(x=>'[niv '+x.n+'] '+x.t).join('\n'); d.showModal(); };
   // l'adresse n'est jamais écrite en entier dans la page : elle est reconstituée au clic (comme la bulle de contact du portail)
