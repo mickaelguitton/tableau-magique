@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.38</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.39</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1291,7 +1291,7 @@ const SCENES_DATA = [
     banquet:{n:"gâteau|#1 |tarte |soupe pain| |galette#3 poulet|#2", a:"chaud/chaude délicieux/délicieuse#3 énorme#2@!soupe doré/dorée*#1@!soupe@!poulet@!gâteau cuit/cuite*#1 grillé/grillée*#3@!soupe"},
     lettres:{n:"|lettre message|#2 |carte#2", a:"long/longue<@!carte court/courte#1@!carte secret/secrète#3 important/importante#4 envoyé/envoyée*#2 déchiré/déchirée*#2 scellé/scellée*#4@lettre@message"},
     // ce que lisent les princes et les princesses (pas des lettres, demande de M. Guitton)
-    grimoires:{n:"livre| conte| |légende#2 parchemin|#3", a:"ancien/ancienne#2 long/longue< gros/grosse<@!légende précieux/précieuse#3 ouvert/ouverte*#2 illustré/illustrée*#3"}
+    grimoires:{n:"livre| grimoire| |légende#2 parchemin|#3", a:"ancien/ancienne#2 long/longue< gros/grosse<@!légende précieux/précieuse#3 ouvert/ouverte*#2 illustré/illustrée*#3"}
   },
   verbes:[
     "galoper : cheval jument ; l=dans la cour du château|près du pont-levis|le long des remparts",
@@ -1388,6 +1388,7 @@ const SCENES_DATA = [
     trains:{cdn:["de la gare|de la ligne|du réseau","des voyageurs|des vacanciers"], n:"train| |locomotive#3 wagon|#3", a:"rapide#1 long/longue<@train@wagon lent/lente#2 vide#1@train@wagon plein/pleine#1@train@wagon arrêté/arrêtée*#3 rempli/remplie*#3@train@wagon retardé/retardée*#4@train"}
   },
   objets:{
+    valises:{n:"|valise chariot|#2", a:"lourd/lourde#2 gros/grosse< grand/grande< petit/petite< neuf/neuve#2 fermé/fermée*#2@valise rempli/remplie*#3 oublié/oubliée*#2 perdu/perdue*#1"},
     bagages:{n:"|valise sac| bagage|#3 |sacoche#4", a:"lourd/lourde#2 gros/grosse< petit/petite< neuf/neuve#2 fermé/fermée*#2 oublié/oubliée*#2 perdu/perdue*#1 rempli/remplie*#3 étiqueté/étiquetée*#4"},
     billets:{n:"billet|#2 ticket|#2", a:"valable#4 perdu/perdue*#1 oublié/oubliée*#2 plié/pliée*#2 composté/compostée*#4"}
   },
@@ -1404,7 +1405,7 @@ const SCENES_DATA = [
     "rouler : trains ; l=vers la mer|à travers la campagne",
     "freiner : trains ; l=à l'entrée de la gare|avant le quai",
     "porter : voyageurs ; O=bagages ; l=sur le quai|jusqu'au train",
-    "tirer : voyageurs ; O=bagages ; l=sur le quai|dans la gare",
+    "tirer : voyageurs ; O=valises ; l=sur le quai|dans la gare",
     "oublier : voyageurs ; O=bagages,billets ; l=dans le train|sur le quai",
     "chercher : voyageurs ; O=billets,bagages ; l=dans la gare|sur le quai",
     "composter : voyageurs ; O=billets ; l=dans la gare|près des guichets",
@@ -1600,7 +1601,7 @@ const SCENES_DATA = [
     "briller : rivière ruisseau vague goutte ; l=au soleil",
     "tomber : flocon goutte ; l=sur le toit|sur la route|dans le jardin",
     "tomber : feuille ; l=dans le jardin|sur la route|au pied de l'arbre",
-    "danser : flocon feuille ; l=dans le vent|autour de la maison",
+    "danser : flocon feuille ; l=dans le vent|au-dessus du jardin",
     "voler : feuille ; l=dans le vent|au-dessus de la route",
     "s'envoler : feuille ; l=dans le vent|au-dessus de la route|autour de la maison",
     "pousser : fleur ; l=dans le jardin|au bord du chemin|dans le pré|entre les pierres",
@@ -1809,6 +1810,7 @@ function formeDet(type,g,n,motSuivant,adjAvant){
     case 'pos2': return n==='p' ? 'tes' : ((g==='m'||v)?'ton':'ta');
     case 'pos3': return n==='p' ? 'ses' : ((g==='m'||v)?'son':'sa');
     case 'dem':  return n==='p' ? 'ces' : (g==='f'?'cette':(v?'cet':'ce'));
+    case 'neg':  return v ? "d'" : 'de';                                                  // « il ne prépare pas de croissants »
     case 'cha':  return n==='p' ? 'plusieurs' : 'chaque';                              // déterminants indéfinis : « chaque élève », « plusieurs élèves »
     case 'quel': return n==='p' ? 'quelques' : (g==='m'?'un seul':'une seule');       // « quelques élèves », « un seul élève »
   }
@@ -1938,6 +1940,7 @@ const VERBES_DUREE = new Set(['dormir','reposer','travailler','attendre','rester
 // adjectifs d'état qui contredisent l'action du sujet : [verbes, adjectifs]
 const INCOMPAT_SUJET = [
   [['dormir','reposer'],['pressé','occupé','essoufflé','affairé','énervé','excité','agité']],
+  [['pousser','fleurir','grandir','verdir'],['séché','fané','cueilli','coupé','mort']],   // « séchée, cette fleur pousse »
   [['hurler','crier','chanter','aboyer','siffler','rugir','klaxonner','jacasser','barrir','miauler','beugler','caqueter','meugler','bêler'],['silencieux','muet','discret']]];
 // adjectifs de l'objet qui contredisent le verbe : [verbes, adjectifs]
 const INCOMPAT_OBJET = [
@@ -2198,8 +2201,25 @@ function corrigerRecette(sp){
 // compteurs du mode diagnostic (page ouverte avec ?diag=1) et du banc de test
 const DIAG_SENS = {recettes:0, corrigees:0, raisons:{}};
 window.DIAG_SENS = DIAG_SENS;
+// habitude : « chaque matin, une feuille tombe », « elle construit des barrières tous les jours » (pas « la feuille », pas « les barrières » :
+// on ne sait pas de quelles feuilles ni de quelles barrières il s'agit) ; négation : « ne prépare pas de croissants » (pas « le croissant »)
+const TEMPS_HABITUDE = new Set(['chaque matin','chaque soir','tous les jours','souvent','le dimanche']);
+function ajusterDeterminants(sp){
+  const O=sp.objet && sp.objet.kind==='gn' ? sp.objet : null, S=sp.sujet && sp.sujet.kind==='gn' ? sp.sujet : null;
+  const unique = g => OBJET_UNIQUE.has(g.nom.fs||g.nom.ms);
+  if(sp.tempo && TEMPS_HABITUDE.has(sp.tempo)){
+    if(O && !unique(O)){ if(O.n==='s' && (O.det==='def' || O.det==='ind' || DET_INDEF.has(O.det))) O.n='p'; if(O.det==='def') O.det='ind'; if(O.det==='quel' && O.n==='s') O.det='ind'; }
+    if(S && S.nom.t!=='p' && S.n==='s' && S.det==='def' && sp.struct!=='inv') S.det='ind';
+  }
+  if(sp.struct==='rel' && sp.rel && sp.rel.objet && sp.rel.objet.kind==='gn' && sp.rel.objet.det==='def' && !unique(sp.rel.objet) && chance(0.7)) sp.rel.objet.det='ind';
+  if(sp.neg && O && !unique(O)){
+    if(O.det==='ind' || DET_INDEF.has(O.det)) O.det='neg';
+    else if(O.det==='def') { if(O.n==='s' || chance(0.5)) O.det='neg'; }
+  }
+}
 function faireRecette(R){
   const sp=faireRecetteBrute(R);
+  if(sp && sp.verbe) ajusterDeterminants(sp);
   if(sp && sp.verbe){
     DIAG_SENS.recettes++;
     const raisons=validerRecette(sp);
@@ -2802,7 +2822,7 @@ function faireRecetteBrute(R){
     // (jamais « naître » ; l'objet est défini, pas de « ne … pas des graines »)
     if(niv>=2 && (struct==='simple'||struct==='multi') && sp.verbe.inf!=='naître' && chance(0.12)){
       sp.neg=true; if(sp.objet) sp.objet.adjs=[];   // « ne ramasse pas les bûches sèches » : la négation sur un adjectif n'a pas de sens
-      if(sp.objet && (sp.objet.det==='ind' || DET_INDEF.has(sp.objet.det))) sp.objet.det=hasard(niv>=3?['def','dem']:['def']); }
+      }
     // dès le CM1 : un adjectif détaché en tête de phrase, qui dit l'état du sujet (« Fatigués, les soldats… »)
     if(niv>=3 && R.doms.adj && struct==='simple' && sp.sujet.kind==='gn' && R.mode!=='bonsujet' && chance(0.18)){
       const pris=sp.sujet.adjs.map(a=>a.ms), immobile=!sp.objet;   // un sujet « endormi » ne court pas
@@ -3352,7 +3372,7 @@ function afficherPhrase(toks,o){
     if(t.br){ el.className='br'+(t.portee?' portee':''); ph.appendChild(el); t.el=el; return; }   // passage à la ligne
     const prev=toks[i-1];
     el.style.marginLeft = (i===0 || (prev&&prev.glue) || t.glueG) ? '0' : '.3em';
-    const fin = o.fin===t.id ? o.racine+'<span class="fin-trou">…</span>' : null;
+    const fin = o.fin===t.id ? (t.cap?majuscule(o.racine):o.racine)+'<span class="fin-trou">…</span>' : null;   // la majuscule du premier mot est déjà là
     el.innerHTML='<span class="w">'+(o.trou===t.id?'_ _ _':fin||htmlMot(t,false))+'</span><span class="lab"></span>';
     if(o.trou===t.id||fin) el.classList.add('trou');
     if(o.numeros && !plain && (o.numeros===true || o.numeros.has(t.id))){   // numéro dans la couleur de son groupe (bleu, ou violet pour le second groupe)
