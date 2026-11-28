@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.33</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.34</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -798,7 +798,10 @@ const SCENES_DATA = [
     oeufs:{n:"œuf|", a:"frais/fraîche gros/grosse< brun/brune blanc/blanche cassé/cassée* cuit/cuite*#1 ramassé/ramassée*#3"},
     fruits:{n:"|pomme |poire |prune |cerise", a:"mûr/mûre juteux/juteuse#2 sucré/sucrée*#1 petit/petite< gros/grosse< coupé/coupée*#1 cueilli/cueillie*#2 abîmé/abîmée*#2 tombé/tombée*#2 pourri/pourrie*#3"},
     legumes:{n:"|carotte |salade poireau|#2 |citrouille#1 |betterave#3 chou>choux|#2", a:"frais/fraîche gros/grosse< énorme#2 croquant/croquante#2@!citrouille@!betterave lavé/lavée*#1 coupé/coupée*#1 abîmé/abîmée*#2 cueilli/cueillie*#2"},
-    fourrage:{n:"brin|+d'herbe épi|+de_maïs#2", a:"frais/fraîche petit/petite< vert/verte coupé/coupée*#1"},
+    herbivores:{n:"brin|+d'herbe |botte+de_foin épi|+de_maïs#2", a:"frais/fraîche petit/petite< coupé/coupée*#1"},     // vaches, moutons, chèvres
+    fourragecheval:{n:"|botte+de_foin |carotte |pomme#2 grain|+d'avoine#3", a:"frais/fraîche petit/petite< lavé/lavée*#1 coupé/coupée*#1"},   // chevaux, ânes
+    fourragelapin:{n:"|carotte |salade |feuille+de_chou#2 brin|+de_trèfle#3", a:"frais/fraîche petit/petite< lavé/lavée*#1 coupé/coupée*#1"},
+    fourragecochon:{n:"gland| |pomme+de_terre#2 |épluchure#2 épi|+de_maïs#3", a:"petit/petite< frais/fraîche"},
     graines:{n:"|graine", a:"petit/petite< doré/dorée*#1@!graine séché/séchée*#2 semé/semée*#3"},
     vehicules:{n:"tracteur| |remorque#2", a:"rouge neuf/neuve#2 bruyant/bruyante#2 gros/grosse< lavé/lavée*#1 garé/garée*#1 abîmé/abîmée*#2 réparé/réparée*#3 cabossé/cabossée*#4"}
   },
@@ -822,7 +825,10 @@ const SCENES_DATA = [
     "dormir : betail ; l=dans l'étable|dans la paille|sous le hangar",
     "dormir : volaille ; l=dans le poulailler|sur le perchoir",
     "dormir : compagnons ; l=dans la paille|dans la grange|près de la porte",
-    "manger : vache mouton chèvre cheval jument âne lapin lapine cochon ; O=fourrage ; l=dans l'étable|dans le pré|près de l'auge",
+    "manger : vache mouton chèvre ; O=herbivores ; l=dans l'étable|dans le pré|près de l'auge",
+    "manger : cheval jument âne ; O=fourragecheval ; l=dans l'étable|dans le pré|près de l'auge",
+    "manger : lapin lapine ; O=fourragelapin ; l=dans la cour|dans le pré|près de l'auge",
+    "manger : cochon ; O=fourragecochon ; l=dans l'étable|dans la cour|près de l'auge",
     "nourrir : fermiers ; O=@volaille,@betail,@compagnons ; l=dans la cour de la ferme|près de l'étable",
     "soigner : fermiers ; O=@betail,@compagnons ; l=dans l'étable|dans la grange",
     "ramasser : fermiers ; O=oeufs ; l=dans le poulailler|sous les poules",
@@ -937,7 +943,7 @@ const SCENES_DATA = [
   lieux:"sur la plage|au bord de l'eau|dans les vagues|près des rochers|sur le sable",
   cdn:["de la plage|du port|de l'île","des îles|des mers chaudes|des côtes bretonnes"],
   groupes:{
-    baigneurs:{cdn:["du camping|de l'hôtel|de la colonie","des îles|des côtes bretonnes"], p:1, n:"baigneur|baigneuse#3 enfant= nageur|nageuse#2 surfeur|surfeuse#4 touriste=#3 vacancier|vacancière#4 plongeur|plongeuse#3", a:"bronzé/bronzée*#2 courageux/courageuse#3 joyeux/joyeuse#2 prudent/prudente#3 fatigué/fatiguée*#1 sportif/sportive#2 mouillé/mouillée* allongé/allongée*#2 essoufflé/essoufflée*#4 équipé/équipée*#4 émerveillé/émerveillée*#4"},
+    baigneurs:{cdn:["du camping|de l'hôtel","des îles|des côtes bretonnes"], p:1, n:"baigneur|baigneuse#3 enfant= nageur|nageuse#2 surfeur|surfeuse#4 touriste=#3 vacancier|vacancière#4 plongeur|plongeuse#3", a:"bronzé/bronzée*#2 courageux/courageuse#3 joyeux/joyeuse#2 prudent/prudente#3 fatigué/fatiguée*#1 sportif/sportive#2 mouillé/mouillée* allongé/allongée*#2 essoufflé/essoufflée*#4 équipé/équipée*#4 émerveillé/émerveillée*#4"},
     pecheurs:{cdn:["du port|de l'île","des îles|des côtes bretonnes"], p:1, n:"pêcheur|pêcheuse#2 marin|#1", a:"patient/patiente#3 courageux/courageuse#3 fatigué/fatiguée*#1 mouillé/mouillée* trempé/trempée*#3 équipé/équipée*#4 satisfait/satisfaite*#4"},
     meduses:{cdn:["de la plage|de la baie","des mers chaudes|des côtes bretonnes"], n:"|méduse#3", a:"transparent/transparente#3 petit/petite< énorme#2 échoué/échouée*#3"},
     animauxmer:{cdn:["de la baie|de la côte|du large","des mers chaudes|des côtes bretonnes"], n:"crabe| poisson| dauphin| |baleine#2 phoque|#3 |tortue requin|#3", a:"petit/petite< gros/grosse< rapide#1@!tortue gris/grise joueur/joueuse#2@dauphin@phoque@baleine énorme#2 curieux/curieuse#2 affamé/affamée*#1 blessé/blessée*#2 caché/cachée*#2@!dauphin@!baleine@!phoque échoué/échouée*#3 effrayé/effrayée*#3"},
@@ -1064,7 +1070,7 @@ const SCENES_DATA = [
   cdn:["du club|de l'équipe|de l'école","des équipes voisines|~de mes amis|des clubs voisins"],
   sansPoss:"sportifs nageurs public",
   groupes:{
-    sportifs:{p:1, n:"joueur|joueuse#2 coureur|coureuse#3 champion|championne#3 athlète=#4 cycliste=#3 gardien|gardienne#3 débutant|débutante#3", a:"rapide#1 fort/forte#1 courageux/courageuse#3 agile#3 fatigué/fatiguée*#1 entraîné/entraînée*#4@!débutant jeune<#2 talentueux/talentueuse#4 blessé/blessée*#2 motivé/motivée*#3 concentré/concentrée*#3 ravi/ravie*#3 essoufflé/essoufflée*#4 épuisé/épuisée*#4 qualifié/qualifiée*#4@!débutant déçu/déçue*#4 ambitieux/ambitieuse#4"},
+    sportifs:{p:1, n:"joueur|joueuse#2 coureur|coureuse#3 champion|championne#3 athlète=#4 cycliste=#3 gardien|gardienne#3 débutant|débutante#3", a:"rapide#1 fort/forte#1@!débutant courageux/courageuse#3 agile#3 fatigué/fatiguée*#1 entraîné/entraînée*#4@!débutant jeune<#2 talentueux/talentueuse#4 blessé/blessée*#2 motivé/motivée*#3 concentré/concentrée*#3 ravi/ravie*#3 essoufflé/essoufflée*#4 épuisé/épuisée*#4 qualifié/qualifiée*#4@!débutant déçu/déçue*#4 ambitieux/ambitieuse#4"},
     nageurs:{p:1, n:"nageur|nageuse#2", a:"rapide#1 courageux/courageuse#3 fatigué/fatiguée*#1 mouillé/mouillée* essoufflé/essoufflée*#4 entraîné/entraînée*#4 épuisé/épuisée*#4"},
     public:{cdn:["du club|du stade|de l'équipe","des clubs voisins|des villages voisins"], p:1, n:"spectateur|spectatrice#3 arbitre=#3 entraîneur|entraîneuse#4 supporter|#4", a:"enthousiaste#4 joyeux/joyeuse#2 nerveux/nerveuse#4 attentif/attentive#3 assis/assise*#1 étonné/étonnée*#3 ravi/ravie*#3 énervé/énervée*#3 déçu/déçue*#4 impressionné/impressionnée*#4"}
   },
@@ -1347,7 +1353,7 @@ const SCENES_DATA = [
     marchands:{p:1, n:"marchand|marchande#1", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
     // commerçants spécialisés : seulement avec des verbes qui ne disent pas ce qu'ils vendent (pas de poissonnier qui emballe un yaourt)
     commercants:{p:1, n:"fleuriste=#3 fromager|fromagère#4 poissonnier|poissonnière#4 maraîcher|maraîchère#4 boucher|bouchère#3 charcutier|charcutière#4", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
-    acheteurs:{cdn:["de la ville|du marché|de la région","des villages voisins|des villes voisines"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4"}
+    acheteurs:{cdn:["de la ville|du centre-ville|de la région","des villages voisins|des villes voisines"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4"}
   },
   objets:{
     fleursmarche:{n:"|fleur |rose |tulipe#2 bouquet|#2 |marguerite#3", a:"joli/jolie< frais/fraîche coupé/coupée* fané/fanée*#2 cueilli/cueillie*#2@!bouquet parfumé/parfumée*#3 emballé/emballée*#3"},
@@ -1698,7 +1704,7 @@ const ATTR_ETATS = new Set(['frais','neuf','plein','vide','propre','sale','chaud
   'peureux','sage','sérieux','poli','aimable','enthousiaste']);
 // objets qu'on ne possède pas vraiment : aliments, nature, animaux (pas de possessif « ta crevette », « mon arbre »)
 const OBJETS_SANS_POSS = new Set(['agrumes','animauxforet','animauxmer','animauxmontagne','animauxville','arbres','baies','banquet','bois','champis',
-  'epluchables','fauves','feuillage','feuilles','fleursmarche','fourmis','fourrage','fromages','fruits','gourmandises','graines','grands','insectes','legumes',
+  'epluchables','fauves','feuillage','feuilles','fleursmarche','fourmis','herbivores','fourragecheval','fourragelapin','fourragecochon','fromages','fruits','gourmandises','graines','grands','insectes','legumes',
   'marchepoissons','meduses','nids','noix','nourriture','oeufs','oeufsmer','oiseaux','oiseauxjardin','oiseauxmer','oiseauxzoo','pains','patisseries','plage',
   'plantes','poissons','primeurs','proies','rampants','rapaces','recolte','rues','singes','buts','trains','bus','chateaux','tours','igloos','pelouse',
   'oeuvres','salles','murs','branches','surfaces','combustible','planches','feux']);
@@ -1946,68 +1952,149 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 // Un nom absent de cette liste reçoit les compléments de son groupe, sauf les personnes au singulier (jamais de complément : « le policier des grandes villes ») et
 // les objets (jamais de lieu voisin : « le crayon des écoles voisines »).
 const CDN_NOM_TXT = `
-chateau: roi reine prince princesse = ;
-ecole: écolier = ; de la classe|de ma classe
 ferme: voisin cousin = ;
-ferme: fermier paysan = ; de la région|de la campagne|du hameau
-gare: locomotive = ; de la gare|de la ligne
-ecole: histoire poésie conte leçon fable phrase lettre mot exercice opération problème calcul = ; de la classe|de l'école
-ecole: fleur maison bateau étoile château = des voisins ;
-foret: noisette châtaigne gland noix mûre fraise myrtille framboise champignon cèpe branche bûche bâton nid arbre souris mulot grenouille = des bois ; de la forêt|du bois
+ferme: fermier paysan = ; de la région|de la campagne|du hameau|de la coopérative
+ferme: œuf = des fermiers|de mes grands-parents|des voisins ; du poulailler|de la ferme|de la fermière|de mon grand-père
+ferme: pomme poire prune cerise = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du verger|de la ferme|de mon grand-père|du marché
+ferme: carotte salade poireau citrouille betterave chou = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du potager|de la ferme|de mon grand-père|du marché
+ferme: tracteur remorque = des fermiers|des voisins|de mes grands-parents ; de la ferme|du fermier|de la coopérative|du voisin
+ecole: maître enseignant = ; de CM2|de CE2|du CP|de l'école
+ecole: écolier = ; de la classe|de ma classe|de CM2|de CE2
+ecole: crayon cahier stylo trousse classeur règle gomme feuille livre = des élèves|des voisins|de mes cousins|des enfants|des camarades ; de la classe|de l'école|de la maîtresse|du maître|de l'élève
+ecole: histoire poésie conte leçon fable phrase lettre mot exercice opération problème calcul = des élèves|des enfants ; de la classe|de l'école|du maître|de la maîtresse|du livre|du cahier
+ecole: fleur maison bateau étoile château = des voisins|des enfants ;
+foret: noisette châtaigne gland noix mûre fraise myrtille framboise champignon cèpe branche bûche bâton nid arbre souris mulot grenouille = des bois ; de la forêt|du bois|de la clairière|du sentier
+foret: promeneur randonneur = ; du refuge|du club|de la colonie|de la forêt
+foret: bûcheron = ; de la scierie|du chantier|de la forêt
 foret: enfant = ; de la colonie|du camp
-mer: serviette parasol bouée ballon pelle seau = des baigneurs|des enfants ; de la plage
-mer: château = des enfants ; de la plage
-mer: coquillage pierre caillou = des îles|des plages ; de la plage|de l'île
-mer: poisson crevette sardine crabe = des mers chaudes|des côtes bretonnes ; du port|de la baie
+mer: enfant = ; de la colonie|du camping|de l'école|du club
+mer: serviette parasol bouée ballon pelle seau = des baigneurs|des enfants|des vacanciers|de mes cousins ; de la plage|du camping|de l'hôtel
+mer: château = des enfants|de mes cousins ; de la plage|du camping
+mer: coquillage pierre caillou = des îles|des plages|des côtes ; de la plage|de l'île|de la baie|du rivage
+mer: poisson crevette sardine crabe = des mers chaudes|des côtes bretonnes|des récifs ; du port|de la baie|du rivage|de l'océan
 mer: œuf = ;
-zoo: banane fruit mangue feuille branche = des singes|des soigneurs ; du zoo
+zoo: banane fruit mangue feuille branche = des singes|des soigneurs|des éléphants ; du zoo|de l'enclos|du soigneur
 zoo: enfant = ; de la classe|de l'école
+zoo: soigneur = ; du zoo|de l'enclos|de la réserve
+zoo: vétérinaire = ; du zoo|de la réserve|de la ville
+zoo: photographe = ; du journal|de la ville|du magazine
+zoo: visiteur = ; du zoo|du parc|de la ville|de la région
+zoo: hippopotame crocodile = des fleuves ; du fleuve|du bassin|de l'enclos
+zoo: gazelle zèbre antilope = des savanes ; du zoo|de la réserve|du parc|de la savane
 jardin: papi = ; de ma voisine|de mon voisin
 jardin: voisin = ; de la rue|de ma tante
-marche: poisson sardine crevette = des pêcheurs ; du marché
-marche: fromage yaourt pomme poire orange carotte tomate melon courgette = des fermes voisines|des voisins ; du marché
-marche: fleur rose tulipe bouquet marguerite = des voisins|de mes amis ; du marché
-marche: panier caisse = des voisins ; du marché
-musee: guide gardien conférencier = ; du musée
-nature: vague = ; de la mer
-nature: feuille fleur branche = ; de l'arbre|du jardin|de la forêt
-zoo: gazelle zèbre antilope = des grands parcs|des réserves voisines ; du zoo|de la réserve|du parc
-cuisine: cuisinier = ; du restaurant|de la cantine|de l'école
-cuisine: boulanger pâtissier = ; de la boulangerie|de la pâtisserie|de la ville
-cuisine: marchand = ; du marché|de la place|de la ville
-cuisine: papa enfant garçon = ; du voisin|de mon ami
-cuisine: client = ; de la boulangerie|du restaurant|de la ville
-cuisine: gâteau tarte croissant brioche biscuit crêpe madeleine pain baguette = des voisins|de mes amis ; de la boulangerie
-cuisine: tomate carotte oignon poireau courgette pomme orange fraise banane poire citron = des voisins|de mes amis ; du marché
-cuisine: assiette verre bol tasse plat casserole = des voisins|de mes amis ;
-sport: ballon balle = de mes amis|des clubs voisins ; du club
-sport: médaille coupe trophée = des champions|des équipes ; du club|de l'équipe
-sport: but point panier = ; de l'équipe
-ville: voisin = ;
-ville: rue place pont avenue = ; de la ville|du centre-ville
-ville: lettre colis carte journal voiture bus camion moto vélo tramway ambulance = des voisins ; de la ville
-ville: chien = des voisins|de mes amis ; de la ville|du centre-ville
-ville: pigeon = ; de la ville
 jardin: jardinier = ; de la voisine|de la mairie|de mon grand-père
 jardin: enfant = ; de la voisine|de mon cousin|de ma tante
-montagne: boule igloo bonhomme = de mes amis ; du chalet|de la station
-montagne: ski luge bâton écharpe bonnet gant anorak = de mes amis|de mes voisins ;
-spectacle: guitare piano tambour trompette violon flûte = des musiciens|de mes amis ; du théâtre
-spectacle: balle quille anneau = des jongleurs|des clowns ; du cirque
-gare: valise sac bagage sacoche = des voyageurs|des vacanciers ;
-gare: billet ticket = des voyageurs ; de la gare
-gare: voyageur passager touriste enfant = ; de la ville|de la région
-gare: contrôleur conducteur = ; de la gare|du train
-bibliotheque: livre roman album revue dictionnaire encyclopédie fiche = des lecteurs|de mes amis ; de la bibliothèque|de la médiathèque
-musee: tableau statue sculpture peinture photographie portrait = des grands peintres|des artistes ; du musée|de la galerie
+jardin: fleur rose tulipe rosier = des voisins|de mes grands-parents|de ma tante ; du jardin|du parterre|de la serre|de la voisine|de mon grand-père
+jardin: arbre = des voisins|de mes grands-parents ; du jardin|du verger|de la voisine|de mon grand-père|du parc
+jardin: pelle bêche râteau arrosoir brouette tuyau = des voisins|de mes grands-parents|des jardiniers ; de l'abri|du jardin|du jardinier|de la serre
+jardin: tomate fraise radis courgette haricot salade = des voisins|de mes grands-parents|des jardiniers ; du potager|du jardin|de la serre|de la voisine|de mon grand-père
+marche: poisson sardine crevette = des pêcheurs|des clients|des poissonniers ; du poissonnier|du port|du marché
+marche: fromage yaourt = des fermiers|des clients|des fromagers ; du fromager|de la ferme|du marché
+marche: pomme poire orange carotte tomate melon courgette = des maraîchers|des fermiers|des clients|des voisins ; du maraîcher|du marché|du primeur|du potager|de la ferme
+marche: fleur rose tulipe bouquet marguerite = des fleuristes|des clients|des voisins ; du fleuriste|du marché|de la serre
+marche: panier caisse sac cagette = des clients|des voisins|des marchands ; du marchand|du marché|du maraîcher
+musee: guide gardien conférencier = ; du musée|de la galerie
+musee: tableau peinture photographie portrait = des grands peintres|des artistes|des peintres ; du musée|de la galerie|de la collection|de la ville
+musee: statue sculpture = des sculpteurs|des artistes ; du musée|du parc|de la place|de la collection
 musee: salle galerie exposition = ; du musée
-camping: tente sac lampe gourde boussole couverture = des campeurs|de mes cousins ; de la colonie
-camping: branche bûche bâton feu soupe omelette crêpe purée = des campeurs ;
-atelier: chaise table étagère armoire banc tabouret planche poutre mur clôture barrière porte fenêtre volet marteau scie tournevis perceuse pinceau = des voisins ; de l'atelier
-atelier: vélo voiture camion camionnette = des voisins ; du garage
+nature: vague = ; de la mer|de l'océan|de la baie
+nature: feuille fleur branche = ; de l'arbre|du jardin|de la forêt
+cuisine: cuisinier = ; du restaurant|de la cantine|de l'école|de l'hôtel
+cuisine: boulanger pâtissier = ; de la boulangerie|de la pâtisserie|de la ville|du marché
+cuisine: marchand = ; du marché|de la place|de la ville|de la halle
+cuisine: papa enfant garçon = ; du voisin|de mon ami
+cuisine: client = ; de la boulangerie|du restaurant|de la ville|de la cantine
+cuisine: gâteau tarte croissant brioche biscuit crêpe madeleine pain baguette = des voisins|de mes amis|de mes cousins|de mes grands-parents|des invités ; de la boulangerie|du pâtissier|de la cantine|de la pâtisserie
+cuisine: tomate carotte oignon poireau courgette pomme orange fraise banane poire citron = des voisins|de mes amis|des maraîchers|de mes grands-parents ; du marché|du jardin|du potager|du primeur|de la ferme
+cuisine: assiette verre bol tasse plat casserole = des voisins|de mes amis|de mes cousins|des invités ; de la cuisine|de la cantine|du restaurant
+sport: ballon balle = de mes amis|des joueurs|des enfants|de mes cousins ; du club|du gymnase|de l'école|de l'équipe
+sport: médaille coupe trophée = des champions|des équipes|des sportifs|des nageurs ; du club|de l'équipe|de la championne|du champion
+sport: but point panier = ; de l'équipe|du joueur|du match
+ville: voisin = ;
+ville: facteur = ; de la poste|de la ville|du centre-ville
+ville: passant piéton habitant = ; de la ville|du centre-ville|de la rue
+ville: rue place pont avenue = ; de la ville|du centre-ville|de la mairie|de la gare|du marché|de l'église
+ville: lettre colis carte journal = des voisins|de mes amis|des habitants|des clients ; de la poste|de la ville
+ville: voiture bus camion moto vélo tramway = des voisins|des habitants|des passants ; de la ville|du centre-ville|de la mairie|de la poste
+ville: ambulance = des voisins ; de l'hôpital|de la ville
+ville: chien = des voisins|de mes amis|des habitants ; de la ville|du centre-ville
+ville: pigeon = ; de la ville
+montagne: boule igloo bonhomme = de mes amis|des enfants|de mes cousins ; du chalet|de la station|de l'école|du jardin
+montagne: ski luge bâton écharpe bonnet gant anorak = des skieurs|des moniteurs|de mes cousins|de nos amis ; du moniteur|du skieur|de l'école de ski|de mon cousin
+spectacle: guitare piano tambour trompette violon flûte = des musiciens|de mes amis|des artistes|de mes cousins ; du théâtre|de l'orchestre|de la fanfare|de l'école de musique
+spectacle: balle quille anneau = des jongleurs|des clowns|des artistes ; du cirque|du jongleur|du clown
+spectacle: chanson mélodie = des musiciens|des chanteurs|des enfants ; du spectacle|du chanteur|de la troupe
+spectacle: tour = des magiciens|des clowns|des jongleurs ; du magicien|du clown|du jongleur
+gare: locomotive = ; de la gare|de la ligne
+gare: valise sac bagage sacoche = des voyageurs|des vacanciers|des touristes|des enfants ;
+gare: billet ticket = des voyageurs|des touristes|des enfants ; de la gare|du train|de la ligne|de Paris
+gare: voyageur passager touriste = ; de la ville|de la région|de Paris|de Lyon|de Bordeaux
+gare: enfant = ; de la colonie|de l'école|du groupe
+gare: contrôleur conducteur = ; de la gare|du train|de la ligne|de la compagnie
+bibliotheque: livre roman album revue dictionnaire encyclopédie fiche = des lecteurs|de mes amis|des enfants|des élèves|de mes cousins|des voisins ; de la bibliothèque|de la médiathèque|de l'école|de la classe
+camping: tente sac lampe gourde boussole couverture = des campeurs|de mes cousins|des scouts|des moniteurs|de mes amis ; de la colonie|du camp|du scout|du moniteur|du groupe
+camping: branche bûche bâton feu soupe omelette crêpe purée = des campeurs|des scouts|des enfants ; du camp|du groupe
+atelier: chaise table étagère armoire banc tabouret = des voisins|de mes grands-parents|des clients|de nos amis ; de l'atelier|de la maison|de l'école|du menuisier|de la cantine
+atelier: marteau scie tournevis perceuse = des ouvriers|des voisins|des menuisiers ; de l'atelier|du menuisier|du chantier|du garage
+atelier: pinceau = des peintres|des voisins ; du peintre|de l'atelier|du chantier
+atelier: planche poutre = des menuisiers|des maçons|des voisins ; de l'atelier|du chantier|de la scierie|du menuisier
+atelier: mur clôture barrière porte fenêtre volet = des voisins|de mes grands-parents|de nos amis|des habitants ; de la maison|de la ferme|du jardin|du chantier|de l'école|du château
+atelier: vélo voiture moto camion camionnette = des voisins|des mécaniciens|des clients ; du garage|de l'atelier|du voisin|de la mairie|de l'entreprise
 nature: toit route rue champ = des voisins ; du hameau|de la ville
 nature: goutte flocon = ;
+chateau: roi reine prince princesse = ;
+chateau: trésor couronne bijou coffre épée bouclier lance casque armure = des chevaliers|des rois|des princes|des seigneurs ; du chevalier|du roi|de la reine|du seigneur|du château|du prince
+chateau: gâteau tarte soupe pain galette poulet = des chevaliers|des seigneurs|des invités ; du château|du roi|de la reine|du cuisinier|du banquet
+chateau: lettre message carte livre conte légende parchemin = des chevaliers|des rois|des princes ; du roi|de la reine|du château|du prince|de la bibliothèque
 `;
+// compléments en plus pour tout un groupe (« scène/groupe: pour un nom au singulier ; pour un nom au pluriel »)
+const CDN_PLUS_TXT = `
+ferme/volaille: des éleveurs|de mes cousins|de nos amis ; de la basse-cour|du fermier|de ma tante
+ferme/betail: des éleveurs|de mes cousins|de nos amis ; du fermier|de l'éleveur|de ma tante|du pré
+ferme/compagnons: de mes cousins|de nos amis|de mes tantes ; de ma voisine|de mon cousin|du fermier
+foret/animauxforet: des clairières|des collines|des vallées ; de la clairière|de la colline|du sentier
+foret/oiseaux: des clairières|des collines ; de la clairière|du sentier|du chêne
+foret/rapaces: des clairières|des collines ; de la clairière|du vieux chêne
+mer/baigneurs: ; du club
+mer/pecheurs: ; du chalutier|de la criée|du bateau|de la côte
+mer/animauxmer: des océans|des récifs ; du récif|de l'océan|du rivage
+mer/oiseauxmer: des falaises|des ports|des dunes ; de la falaise|de la dune|du phare
+zoo/fauves: des savanes|des jungles ; de la savane|de la jungle|de l'enclos
+zoo/grands: des savanes ; de la savane|de l'enclos
+zoo/singes: des jungles|des forêts tropicales ; de la jungle|de l'enclos|de la forêt tropicale
+zoo/oiseauxzoo: des forêts tropicales|des îles ; de la volière|de l'enclos
+sport/sportifs: ; de la ville|de la région|du lycée
+sport/nageurs: ; de la piscine|de la ville|du lycée
+sport/public: ; de la ville|du gymnase|de l'école
+ville/policiers: ; du commissariat
+ville/musiciens: ; de la fanfare|de l'orchestre
+jardin/insectes: ; du verger|du parterre|de la serre
+jardin/rampants: ; du verger|du parterre|du potager
+jardin/fourmis: ; du verger|du parterre|du potager
+jardin/oiseauxjardin: ; du verger|du cerisier|du pommier|du toit
+montagne/skieurs: ; du refuge|du club|de la vallée
+montagne/animauxmontagne: des Vosges|des sommets|du Jura|du Mercantour ; de la falaise|du sommet|du col
+spectacle/artistes: ; de la troupe|du festival|de la ville
+spectacle/musiciens: ; de l'orchestre|de la fanfare|de la troupe
+maison/animauxmaison: de mes parents|de mes grands-parents|de mes sœurs|de mes frères|de mes tantes ; de ma tante|de ma sœur|de mon frère|de la voisine
+chateau/animauxchateau: des chevaliers|des seigneurs|des princes ; du seigneur|du chevalier|du prince|de la princesse
+chateau/serviteurs: ; de la reine|de la princesse|du seigneur|du donjon
+fete/invites: ; de ma sœur|de ma tante|de mon voisin|de ma classe
+marche/marchands: ; de la halle|de la place
+marche/commercants: ; de la halle|de la place
+gare/trains: des touristes|des écoliers|des vacanciers ; de Paris|de Lyon|de Bordeaux|de Nantes|du matin|du soir
+bibliotheque/lecteurs: ; de la classe|de la médiathèque|du collège
+musee/visiteurs: ; du groupe|de la classe|du collège
+camping/campeurs: ; du club|du groupe|de l'école
+camping/moniteurs: ; du club|du groupe|de l'école
+atelier/artisans: ; de l'entreprise|du chantier|de la ville
+nature/ciel: des sommets|des collines|des Alpes ; de la région|de la côte|du massif
+nature/meteo: des sommets|des collines|des plaines|des Alpes|des Pyrénées ; de la côte|du massif|de la région
+nature/eaux: des Alpes|des Pyrénées|des Vosges|des collines ; de la forêt|du massif|du moulin|de la colline
+`;
+const CDN_PLUS = new Map();
+CDN_PLUS_TXT.trim().split('\n').forEach(l=>{ const i=l.indexOf(':'), [a,b]=l.slice(i+1).split(';'), lire=x=>x.trim()?x.trim().split('|'):[]; CDN_PLUS.set(l.slice(0,i),[lire(a),lire(b)]); });
 const CDN_NOM = new Map();
 CDN_NOM_TXT.trim().split('\n').forEach(l=>{
   const [sc,reste]=[l.slice(0,l.indexOf(':')), l.slice(l.indexOf(':')+1)];
@@ -2033,6 +2120,8 @@ function cdnPour(sc,nom,n){
     l = n==='s' ? src[1] : src[0];
     if(nom.t==='p' && n==='s') l=[];                                // une personne au singulier : pas de complément (« le policier des grandes villes »)
     else if(!nom.groupe) l=l.filter(c=>!CDN_HORS_OBJET.test(c));
+    const plus = nom.groupe && CDN_PLUS.get(sc.id+'/'+nom.groupe);
+    if(plus && !(nom.t==='p' && n==='s')) l = [...l, ...plus[n==='s'?0:1].filter(c=>!l.includes(c))];
   }
   if(n==='s'){ const sans=l.filter(c=>!CDN_PLURIEL_LIEU.test(c));
     if(sans.length) l=sans; else { const alt = x ? x[1] : ((nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn)[0]; l = (nom.t==='p'?[]:alt).filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c))); } }
@@ -2673,7 +2762,9 @@ function faireRecetteBrute(R){
       if(enCommun(sp.lieu,obj)){ const autres=sp.verbe.lieux.filter(l=>!enCommun(l,obj)); sp.lieu = autres.length ? hasard(autres) : (BESOIN_LIEU.has(sp.verbe.inf)?sp.lieu:null); } }
     // pas de répétition entre le complément du nom et le lieu (« les enfants du zoo … au zoo »)
     if(sp.cdn && sp.lieu){
-      const commun = (x,y) => { const b=String(y).toLowerCase().split(/[ ',]/).filter(m=>m==='zoo'); return enCommun(x,y) || (b.length>0 && /\bzoo\b/i.test(x)); };   // « zoo » n'a que 3 lettres
+      const MOTS_VIDES = new Set(['les','des','aux','dans','sur','sous','près','pour','vers','chez','une','ces','ses','mon','mes','nos','leur','autour','devant','derrière','dessus','entre','avec']);
+      const mots3 = t => String(t).toLowerCase().split(/[\s',]+/).filter(m=>m.length>=3 && !MOTS_VIDES.has(m)).map(m=>m.replace(/[sx]$/,''));   // « pré », « rue », « zoo » : mots courts compris
+      const commun = (x,y) => { const b=mots3(y); return mots3(x).some(m=>b.includes(m)); };   // « les chevaux du pré … dans le pré »
       if(commun(sp.lieu,sp.cdn)){
         const autres=sp.verbe.lieux.filter(l=>!commun(l,sp.cdn));
         if(autres.length) sp.lieu=hasard(autres);
