@@ -709,7 +709,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.43</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.44</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -2166,6 +2166,8 @@ function tempoIncompat(sp,t){
   if(c==='brusque' && sp.neg) return 'temps : « soudain » avec une négation';
   if(c==='brusque' && inf && VERBES_DUREE.has(inf)) return 'temps : « soudain » avec un verbe qui dure';
   if(scene && (SCENE_SANS_TEMPO[scene]||[]).includes(c)) return 'temps : moment absent de la scène';
+  // « le dimanche, les panthères… » : les jours de congé n'ont de sens que pour les gens (pas pour les animaux sauvages, la météo, les astres)
+  if(c==='conge' && sp.sujet && sp.sujet.kind==='gn' && (sp.sujet.nom.t==='a' || ['nature','foret','mer','zoo','montagne'].includes(sp.sujet.nom.scene)) && sp.sujet.nom.t!=='p') return 'temps : jour de congé avec un animal ou un phénomène naturel';
   if((scene==='fete' || (sp.sujet && sp.sujet.nom && sp.sujet.nom.scene==='fete') || /fête/.test(sp.cdn||'')) && HABITUEL.has(t)) return 'temps : habitude dans une fête';
   if(sp.lieu && LIEU_NUIT.test(sp.lieu) && (c==='matin' || c==='jour')) return 'temps : matin ou jour avec « la nuit »';
   return '';
