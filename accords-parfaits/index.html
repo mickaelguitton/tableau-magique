@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.29</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.30</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -789,7 +789,7 @@ const SCENES_DATA = [
   cdn:["de la ferme|~du voisin|~de la fermière|~de mon grand-père","~des voisins|~de mes grands-parents|~des fermiers|des fermes voisines"],
   sansPoss:"fermiers",
   groupes:{
-    volaille:{poss:1, n:"coq| poussin| |poule canard|cane |oie dindon|dinde#2", a:"petit/petite< affamé/affamée*#1 blanc/blanche bruyant/bruyante#2 curieux/curieuse#2 dodu/dodue#3 endormi/endormie*#1 mouillé/mouillée*#1 apeuré/apeurée*#3 ébouriffé/ébouriffée*#3"},
+    volaille:{poss:1, n:"coq| poussin| |poule canard|cane |oie dindon|dinde#2", a:"petit/petite< affamé/affamée*#1 blanc/blanche bruyant/bruyante#2 curieux/curieuse#2 dodu/dodue#3 endormi/endormie*#1 mouillé/mouillée*#1 apeuré/apeurée*#3 ébouriffé/ébouriffée*#3@coq@poule@canard@oie@dindon"},
     betail:{poss:1, n:"|vache mouton| |chèvre cochon| cheval>chevaux|jument#2 âne|ânesse#3 veau|#2 agneau|#2 taureau|#3", a:"gros/grosse< grand/grande< calme#1 tranquille#2 affamé/affamée*#1 têtu/têtue#3@âne@chèvre brun/brune noir/noire blanc/blanche robuste#4 endormi/endormie* fatigué/fatiguée*#1 mouillé/mouillée*#1 attaché/attachée*#2 apeuré/apeurée*#3"},
     compagnons:{poss:1, n:"chien|chienne chat|chatte chaton|#1 lapin|lapine", a:"petit/petite< joueur/joueuse#2 fidèle#2 noir/noire gris/grise malin/maligne#3 affectueux/affectueuse#4 endormi/endormie* mouillé/mouillée*#1 perdu/perdue*#2 gâté/gâtée*#3 apeuré/apeurée*#3 abandonné/abandonnée*#3"},
     fermiers:{p:1, n:"fermier|fermière#1 paysan|paysanne#3 voisin|voisine cousin|cousine", a:"courageux/courageuse#3 souriant/souriante#2 fatigué/fatiguée*#1 content/contente occupé/occupée*#2 réveillé/réveillée*#2 pressé/pressée*#2 étonné/étonnée*#3 ravi/ravie*#3 essoufflé/essoufflée*#4"}
@@ -888,7 +888,7 @@ const SCENES_DATA = [
   lieux:"dans la forêt|au fond du bois|sous les grands arbres|près de la clairière|au bord du ruisseau",
   cdn:["de la forêt|du bois","des bois|des montagnes|des grandes forêts"],
   groupes:{
-    animauxforet:{cdn:["de la forêt|du bois","des bois|des grandes forêts"], n:"écureuil| renard|renarde#3 cerf|biche#1 sanglier|laie#4 loup|louve#2 hérisson| lapin|lapine ours|ourse#2", a:"petit/petite< sauvage#2 agile#3 rapide#1 peureux/peureuse#2 affamé/affamée*#1 prudent/prudente#3 gros/grosse< silencieux/silencieuse#4 endormi/endormie*#1 blessé/blessée*#2 caché/cachée*#2 perdu/perdue*#2 apeuré/apeurée*#3 effrayé/effrayée*#3"},
+    animauxforet:{cdn:["de la forêt|du bois","des bois|des grandes forêts"], n:"écureuil| renard|renarde#3 cerf|biche#1 sanglier|laie#4 loup|louve#2 hérisson| lapin|lapine ours|ourse#2", a:"petit/petite< sauvage#2 agile#3@écureuil@renard@cerf@lapin@loup rapide#1 peureux/peureuse#2@écureuil@lapin@cerf@biche affamé/affamée*#1 prudent/prudente#3@renard@cerf@écureuil@lapin@hérisson gros/grosse< silencieux/silencieuse#4 endormi/endormie*#1 blessé/blessée*#2 caché/cachée*#2 perdu/perdue*#2 apeuré/apeurée*#3 effrayé/effrayée*#3"},
     oiseaux:{cdn:["de la forêt|du bois","des bois|des clairières"], n:"oiseau|#1 |mésange#3 merle| |pie#1 pinson|#3", a:"petit/petite< noir/noire léger/légère#3 mouillé/mouillée*#1 endormi/endormie*#1 caché/cachée*#2 perché/perchée*#3 effrayé/effrayée*#3"},
     rapaces:{cdn:["de la forêt|du bois","des bois|des grandes forêts"], n:"|chouette hibou>hiboux|#2", a:"silencieux/silencieuse#4 gris/grise grand/grande< endormi/endormie*#1 caché/cachée*#2 perché/perchée*#3"},
     promeneurs:{p:1, n:"promeneur|promeneuse#3 randonneur|randonneuse#4 bûcheron|#3 enfant=", a:"courageux/courageuse#3 prudent/prudente#3 fatigué/fatiguée*#1 silencieux/silencieuse#4 mouillé/mouillée*#1 perdu/perdue*#2 essoufflé/essoufflée*#4 émerveillé/émerveillée*#4 équipé/équipée*#4"}
@@ -1174,7 +1174,7 @@ const SCENES_DATA = [
   cdn:["de la station|du village|du chalet","de mes amis|de mes voisins"],
   groupes:{
     skieurs:{p:1, n:"skieur|skieuse#3 alpiniste=#4 moniteur|monitrice#4 enfant= randonneur|randonneuse#4", a:"prudent/prudente#3 courageux/courageuse#3 rapide#1 content/contente fatigué/fatiguée*#1 emmitouflé/emmitouflée*#4 ravi/ravie*#3 gelé/gelée*#3 essoufflé/essoufflée*#4 équipé/équipée*#4 frigorifié/frigorifiée*#4"},
-    animauxmontagne:{cdn:["de la montagne|de la vallée|du massif","des Alpes|des Pyrénées|des montagnes"], n:"|marmotte#3 |chèvre chamois|#4 aigle|#2 bouquetin|#4", a:"agile#3 prudent/prudente#3 petit/petite< endormi/endormie*#1 caché/cachée*#2 perché/perchée*#3 effrayé/effrayée*#3"}
+    animauxmontagne:{cdn:["de la montagne|de la vallée|du massif","des Alpes|des Pyrénées|des montagnes"], n:"|marmotte#3 |chèvre chamois|#4 aigle|#2 bouquetin|#4", a:"agile#3 prudent/prudente#3 petit/petite< endormi/endormie*#1 caché/cachée*#2 perché/perchée*#3@chèvre@chamois@aigle@bouquetin effrayé/effrayée*#3"}
   },
   objets:{
     boules:{n:"|boule+de_neige#1", a:"gros/grosse< petit/petite< fondu/fondue*#3 gelé/gelée*#3 tassé/tassée*#4"},
@@ -1998,6 +1998,12 @@ CDN_NOM_TXT.trim().split('\n').forEach(l=>{
 });
 // pour un objet (nom sans groupe) : jamais de lieu voisin ni de « du village » (« le crayon des écoles voisines », « les ballons du village »)
 const CDN_HORS_OBJET = /(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves) voisin|environs|grands (cirques|parcs)|théâtres voisins|^du village$|^de la ville$/;
+// complément qui désigne un lieu ou un habitat : « un goéland des côtes bretonnes » (il y en a plusieurs), « des louves du bois » ;
+// avec « le » ou « les », on aurait l'impression qu'il n'y en a qu'un, ou qu'on parle de tous
+const CDN_LIEU = /\b(bois|forêts?|clairières|îles?|plages?|côtes|mers?|parcs?|réserves?|fermes?|jardins?|Alpes|Pyrénées|montagnes?|vallées?|royaumes?|châteaux?|clubs?|villes?|villages?|station|chalet|massif|port|baie|large|colonie|classe|école|place|gare|ligne|réseau|boulangerie|marché|atelier|garage|zoo|cirque|théâtre|spectacle|musée|galerie|bibliothèque|médiathèque|maison|fête|équipes?|potager|clairière|réserve)\b/;
+// un seul nom au singulier ne peut pas être « dans plusieurs parcs » : pas de lieux au pluriel avec un nom au singulier (« ce léopard des grands parcs »)
+const CDN_PLURIEL_LIEU = /(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves|royaumes|châteaux) voisin|grands (parcs|cirques)|théâtres voisins/;
+const detSelonCdn = sp => { if(sp.cdn && sp.sujet.kind==='gn' && CDN_LIEU.test(sp.cdn) && (sp.sujet.n==='p' || /^des /.test(sp.cdn))) sp.sujet.det='ind'; };
 function cdnPour(sc,nom,n){
   const cle=nom.ms||nom.fs||'';
   const x=CDN_NOM.get(sc.id+'/'+cle);
@@ -2009,6 +2015,8 @@ function cdnPour(sc,nom,n){
     if(nom.t==='p' && n==='s') l=[];                                // une personne au singulier : pas de complément (« le policier des grandes villes »)
     else if(!nom.groupe) l=l.filter(c=>!CDN_HORS_OBJET.test(c));
   }
+  if(n==='s'){ const sans=l.filter(c=>!CDN_PLURIEL_LIEU.test(c));
+    if(sans.length) l=sans; else { const alt = x ? x[1] : ((nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn)[0]; l = (nom.t==='p'?[]:alt).filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c))); } }
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
   if(!(nom.groupe && sc.sansPoss.has(nom.groupe))) return l;
@@ -2095,13 +2103,13 @@ const ok = (x,niv) => x.niv<=niv && !(x.epicene && niv<3);
 // Format « a:b c d » = a ne va pas avec b, c, d ; les familles « a b c » = deux à deux. Tout le reste reste permis (associations originales comprises).
 const ADJ_CONTRAIRES = `petit:grand gros énorme vaste|minuscule:grand gros énorme vaste|long:court|large:étroit|épais:fin|gros:fin
 calme:bruyant agité énervé excité agressif féroce nerveux dissipé impatient|tranquille:agité bruyant apeuré effrayé énervé nerveux
-sage:dissipé agité bavard|attentif:distrait|concentré:distrait|studieux:dissipé|sérieux:drôle joueur dissipé|drôle:ennuyeux triste
+sage:dissipé agité bavard puni|attentif:distrait|concentré:distrait|studieux:dissipé|sérieux:drôle joueur dissipé|drôle:ennuyeux triste
 endormi:réveillé agité énervé excité essoufflé bruyant joueur affairé|content:triste déçu|joyeux:triste déçu|ravi:déçu|souriant:déçu triste|satisfait:déçu|amusé:ennuyeux
 frais:pourri cuit séché fané abîmé|mûr:pourri|sec:mouillé trempé|mouillé:séché tondu|propre:sale sali|lavé:sale sali|nettoyé:sale sali
 neuf:abîmé cassé déchiré rouillé cabossé ancien troué percé crevé perdu|plein:vide vidé|rempli:vide vidé|chargé:vide|ouvert:fermé|allumé:éteint
 gelé:chaud fondu brûlant|chaud:froid glacé gelé|doux:froid glacé|froid:brûlant|cassé:réparé|rangé:perdu oublié|réussi:raté refusé
 construit:écroulé|solide:cassé fragile abîmé écroulé|rapide:lent|léger:lourd|agile:lent|vif:lent|assis:allongé accroupi|courageux:peureux apeuré effrayé
-silencieux:bruyant bavard|facile:difficile compliqué|passionnant:ennuyeux|caché:exposé affiché|énorme:gros grand vaste minuscule`;
+silencieux:bruyant bavard|facile:difficile compliqué|passionnant:ennuyeux|caché:exposé affiché rapide|énorme:gros grand vaste minuscule`;
 const ADJ_REDONDANTS = `apeuré effrayé peureux|fatigué épuisé|content ravi satisfait joyeux|agité énervé excité nerveux dissipé|agressif féroce
 soigneux soigné appliqué organisé|difficile compliqué|cassé abîmé déchiré ébréché fendu cabossé troué percé crevé écroulé
 rempli plein|lavé nettoyé essuyé|mouillé trempé|séché sec|cueilli ramassé|perdu oublié|cuit grillé brûlé flambé|froid glacé gelé frigorifié|chaud brûlant|petit minuscule`;
@@ -2633,6 +2641,7 @@ function faireRecetteBrute(R){
     sp.cdn = hasard(propres.length?propres:liste);
     if(!propres.length) sp.sujet.adjs=sp.sujet.adjs.filter(a=>!enCommun(a.ms+' '+a.fs,sp.cdn));
     sp.piege = sp.cdn.split(' ').pop();
+    detSelonCdn(sp);
   }
   if(struct!=='inv' && struct!=='invq'){
     const lieuUtile = BESOIN_LIEU.has(sp.verbe.inf) || !sp.objet;
@@ -2651,7 +2660,7 @@ function faireRecetteBrute(R){
         if(autres.length) sp.lieu=hasard(autres);
         else if(!BESOIN_LIEU.has(sp.verbe.inf)) sp.lieu=null;
         else { const l=cdnPour(sp.verbe.sc,sp.sujet.nom,sp.sujet.n).filter(c=>!commun(sp.lieu,c));
-               if(l.length){ sp.cdn=hasard(l); sp.piege=sp.cdn.split(' ').pop(); } }
+               if(l.length){ sp.cdn=hasard(l); sp.piege=sp.cdn.split(' ').pop(); detSelonCdn(sp); } }
       }
     }
     if(chance([0.08,0.15,0.25,0.25,0.25][niv])){ sp.tempo=choisirTempo(sp);   // moins de compléments au CP et au CE1
