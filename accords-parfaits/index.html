@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.34</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.35</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -903,7 +903,7 @@ const SCENES_DATA = [
     noix:{n:"|noisette |châtaigne gland|#2 |noix", a:"petit/petite< gros/grosse< délicieux/délicieuse#3@!gland cassé/cassée*#1 tombé/tombée*#2 séché/séchée*#2 ramassé/ramassée*#3 grillé/grillée*#3@!gland"},
     baies:{n:"|mûre |fraise |myrtille#3 |framboise#2", a:"petit/petite< sucré/sucrée*#1 délicieux/délicieuse#3 sauvage#2 cueilli/cueillie*#2 écrasé/écrasée*#3"},
     champis:{n:"champignon| cèpe|#4", a:"gros/grosse< petit/petite< énorme#2 caché/cachée*#2 cueilli/cueillie*#2 ramassé/ramassée*#3"},
-    bois:{n:"|branche |bûche#2 bâton|#1", a:"long/longue< sec/sèche#2 gros/grosse< lourd/lourde#2 coupé/coupée* cassé/cassée*#1 mouillé/mouillée*#1 tombé/tombée*#2 ramassé/ramassée*#3 pourri/pourrie*#3 scié/sciée*#4"},
+    bois:{n:"|branche |bûche#2 bâton|#1", a:"long/longue< sec/sèche#2 gros/grosse< lourd/lourde#2 coupé/coupée* cassé/cassée*#1@!bûche mouillé/mouillée*#1 tombé/tombée*#2 ramassé/ramassée*#3 pourri/pourrie*#3 scié/sciée*#4"},
     nids:{n:"nid|", a:"petit/petite< solide#3 douillet/douillette#4 caché/cachée*#2 perché/perchée*#3 abandonné/abandonnée*#3 construit/construite*#4"},
     arbres:{n:"arbre| |branche", a:"grand/grande< mort/morte#3 abîmé/abîmée*#2 fleuri/fleurie*#3"},
     proies:{n:"|souris mulot|#3 |grenouille#2", a:"petit/petite< caché/cachée*#2 apeuré/apeurée*#3 effrayé/effrayée*#3"}
@@ -1353,7 +1353,7 @@ const SCENES_DATA = [
     marchands:{p:1, n:"marchand|marchande#1", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
     // commerçants spécialisés : seulement avec des verbes qui ne disent pas ce qu'ils vendent (pas de poissonnier qui emballe un yaourt)
     commercants:{p:1, n:"fleuriste=#3 fromager|fromagère#4 poissonnier|poissonnière#4 maraîcher|maraîchère#4 boucher|bouchère#3 charcutier|charcutière#4", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
-    acheteurs:{cdn:["de la ville|du centre-ville|de la région","des villages voisins|des villes voisines"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4"}
+    acheteurs:{cdn:["de la ville|du centre-ville","des villages voisins|des villes voisines"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4@client"}
   },
   objets:{
     fleursmarche:{n:"|fleur |rose |tulipe#2 bouquet|#2 |marguerite#3", a:"joli/jolie< frais/fraîche coupé/coupée* fané/fanée*#2 cueilli/cueillie*#2@!bouquet parfumé/parfumée*#3 emballé/emballée*#3"},
@@ -1419,7 +1419,7 @@ const SCENES_DATA = [
   cdn:["de la bibliothèque|de la ville|de l'école","des villages voisins|des environs"],
   groupes:{
     lecteurs:{p:1, n:"lecteur|lectrice visiteur|visiteuse garçon|fille enfant=#3", a:"curieux/curieuse#2 attentif/attentive#3 sage#1 appliqué/appliquée*#2 fatigué/fatiguée* content/contente passionné/passionnée*#4 étonné/étonnée*#3 petit/petite< grand/grande< assis/assise*#1 installé/installée*#2"},
-    bibliothecaires:{p:1, n:"bibliothécaire=#3 documentaliste=#4", a:"aimable#2 souriant/souriante#2 patient/patiente#3 occupé/occupée*#2 pressé/pressée*#2 attentif/attentive#3 poli/polie#3 calme#2 fatigué/fatiguée* serviable#4 organisé/organisée*#4"}
+    bibliothecaires:{cdn:["de la bibliothèque|de la médiathèque|de la ville","des villes voisines"], p:1, n:"bibliothécaire=#3 documentaliste=#4", a:"aimable#2 souriant/souriante#2 patient/patiente#3 occupé/occupée*#2 pressé/pressée*#2 attentif/attentive#3 poli/polie#3 calme#2 fatigué/fatiguée* serviable#4 organisé/organisée*#4"}
   },
   objets:{
     livres:{n:"livre| roman| album| |revue dictionnaire|#2 |encyclopédie#3", a:"gros/grosse< joli/jolie< passionnant/passionnante#4 illustré/illustrée*#3 abîmé/abîmée*#2 déchiré/déchirée*#2 perdu/perdue*#2 oublié/oubliée*#2 rangé/rangée*#2 classé/classée*#3 neuf/neuve#2 emprunté/empruntée*#3"},
@@ -1492,7 +1492,7 @@ const SCENES_DATA = [
     tentes:{n:"|tente", a:"petit/petite< grand/grande< rouge vert/verte bleu/bleue jaune solide#2 neuf/neuve#2 mouillé/mouillée*#2 déchiré/déchirée*#3 abîmé/abîmée*#2"},
     sacs:{n:"sac|+à_dos", a:"petit/petite< grand/grande< gros/grosse< joli/jolie<"},
     materiel:{n:"|lampe |gourde |boussole |couverture", a:"petit/petite< joli/jolie< neuf/neuve#2 rouge bleu/bleue vert/verte perdu/perdue*#2 oublié/oubliée*#2 rangé/rangée*#2 abîmé/abîmée*#2 posé/posée*#3 emporté/emportée*#3"},
-    combustible:{n:"|branche |bûche bâton|", a:"sec/sèche petit/petite< gros/grosse< long/longue< cassé/cassée*#2 ramassé/ramassée*#2 coupé/coupée*#3 tombé/tombée*#3 mouillé/mouillée*#2"},
+    combustible:{n:"|branche |bûche bâton|", a:"sec/sèche petit/petite< gros/grosse< long/longue< cassé/cassée*#2@!bûche ramassé/ramassée*#2 coupé/coupée*#3 tombé/tombée*#3 mouillé/mouillée*#2"},
     feux:{n:"feu>feux|", a:"petit/petite< grand/grande< gros/grosse< joli/jolie< chaud/chaude#2 vif/vive#3"},
     repas:{n:"|soupe |omelette |crêpe |purée", a:"chaud/chaude bon/bonne< délicieux/délicieuse#2 salé/salée*#2 brûlant/brûlante#3"}
   },
@@ -1954,6 +1954,7 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 const CDN_NOM_TXT = `
 ferme: voisin cousin = ;
 ferme: fermier paysan = ; de la région|de la campagne|du hameau|de la coopérative
+ferme: vache mouton chèvre cochon cheval jument âne ânesse veau agneau taureau coq poule canard cane oie dindon dinde poussin = du fermier|de l'éleveur|de la fermière ; des éleveurs|des fermiers|de mes grands-parents|de la ferme
 ferme: œuf = des fermiers|de mes grands-parents|des voisins ; du poulailler|de la ferme|de la fermière|de mon grand-père
 ferme: pomme poire prune cerise = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du verger|de la ferme|de mon grand-père|du marché
 ferme: carotte salade poireau citrouille betterave chou = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du potager|de la ferme|de mon grand-père|du marché
@@ -2016,7 +2017,8 @@ ville: facteur = ; de la poste|de la ville|du centre-ville
 ville: passant piéton habitant = ; de la ville|du centre-ville|de la rue
 ville: rue place pont avenue = ; de la ville|du centre-ville|de la mairie|de la gare|du marché|de l'église
 ville: lettre colis carte journal = des voisins|de mes amis|des habitants|des clients ; de la poste|de la ville
-ville: voiture bus camion moto vélo tramway = des voisins|des habitants|des passants ; de la ville|du centre-ville|de la mairie|de la poste
+ville: voiture camion moto = des voisins|des habitants ; de la ville|du centre-ville|de la mairie|de la poste
+ville: bus tramway vélo = des habitants|des voyageurs ; de la ville|du centre-ville|de la mairie
 ville: ambulance = des voisins ; de l'hôpital|de la ville
 ville: chien = des voisins|de mes amis|des habitants ; de la ville|du centre-ville
 ville: pigeon = ; de la ville
@@ -2050,8 +2052,8 @@ chateau: lettre message carte livre conte légende parchemin = des chevaliers|de
 `;
 // compléments en plus pour tout un groupe (« scène/groupe: pour un nom au singulier ; pour un nom au pluriel »)
 const CDN_PLUS_TXT = `
-ferme/volaille: des éleveurs|de mes cousins|de nos amis ; de la basse-cour|du fermier|de ma tante
-ferme/betail: des éleveurs|de mes cousins|de nos amis ; du fermier|de l'éleveur|de ma tante|du pré
+ferme/volaille: ; de la basse-cour|du fermier|de ma tante
+ferme/betail: ; du fermier|de l'éleveur|de ma tante|du pré
 ferme/compagnons: de mes cousins|de nos amis|de mes tantes ; de ma voisine|de mon cousin|du fermier
 foret/animauxforet: des clairières|des collines|des vallées ; de la clairière|de la colline|du sentier
 foret/oiseaux: des clairières|des collines ; de la clairière|du sentier|du chêne
@@ -2074,7 +2076,7 @@ jardin/rampants: ; du verger|du parterre|du potager
 jardin/fourmis: ; du verger|du parterre|du potager
 jardin/oiseauxjardin: ; du verger|du cerisier|du pommier|du toit
 montagne/skieurs: ; du refuge|du club|de la vallée
-montagne/animauxmontagne: des Vosges|des sommets|du Jura|du Mercantour ; de la falaise|du sommet|du col
+montagne/animauxmontagne: ; de la falaise|du sommet|du col
 spectacle/artistes: ; de la troupe|du festival|de la ville
 spectacle/musiciens: ; de l'orchestre|de la fanfare|de la troupe
 maison/animauxmaison: de mes parents|de mes grands-parents|de mes sœurs|de mes frères|de mes tantes ; de ma tante|de ma sœur|de mon frère|de la voisine
@@ -2108,7 +2110,7 @@ const CDN_HORS_OBJET = /(villes|villages|écoles|classes|clubs|équipes|jardins|
 // avec « le » ou « les », on aurait l'impression qu'il n'y en a qu'un, ou qu'on parle de tous
 const CDN_LIEU = /\b(bois|forêts?|clairières|îles?|plages?|côtes|mers?|parcs?|réserves?|fermes?|jardins?|Alpes|Pyrénées|montagnes?|vallées?|royaumes?|châteaux?|clubs?|villes?|villages?|station|chalet|massif|port|baie|large|colonie|classe|école|place|gare|ligne|réseau|boulangerie|marché|atelier|garage|zoo|cirque|théâtre|spectacle|musée|galerie|bibliothèque|médiathèque|maison|fête|équipes?|potager|clairière|réserve)\b/;
 // un seul nom au singulier ne peut pas être « dans plusieurs parcs » : pas de lieux au pluriel avec un nom au singulier (« ce léopard des grands parcs »)
-const CDN_PLURIEL_LIEU = /(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves|royaumes|châteaux) voisin|grands (parcs|cirques)|théâtres voisins/;
+const CDN_PLURIEL_LIEU = /^des (savanes|jungles|forêts|sommets|collines|plaines|clairières|vallées|océans|récifs|falaises|ports|dunes|îles|côtes|Alpes|Pyrénées|Vosges|montagnes|parcs|bois)|(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves|royaumes|châteaux) voisin|grands (parcs|cirques)|théâtres voisins/;
 const detSelonCdn = sp => { if(sp.cdn && sp.sujet.kind==='gn' && CDN_LIEU.test(sp.cdn) && (sp.sujet.n==='p' || /^des /.test(sp.cdn))) sp.sujet.det='ind'; };
 function cdnPour(sc,nom,n){
   const cle=nom.ms||nom.fs||'';
