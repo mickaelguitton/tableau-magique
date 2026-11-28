@@ -691,7 +691,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.27</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.28</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1005,10 +1005,10 @@ const SCENES_DATA = [
 
 { id:'cuisine',
   lieux:"dans la cuisine|à la boulangerie|au marché|dans la salle à manger",
-  cdn:["de la boulangerie|du marché|du quartier","~des voisins|~de mes amis|du quartier"],
+  cdn:["de la boulangerie|du marché","~des voisins|~de mes amis"],
   sansPoss:"cuisiniers clients",
   groupes:{
-    cuisiniers:{cdn:["du marché|du quartier","du quartier"], p:1, n:"cuisinier|cuisinière#2 boulanger|boulangère#2 pâtissier|pâtissière#3 marchand|marchande#1", a:"habile#4 pressé/pressée*#2 souriant/souriante#2 attentif/attentive#3 fatigué/fatiguée* occupé/occupée*#2 appliqué/appliquée*#2 concentré/concentrée*#3 satisfait/satisfaite*#4"},
+    cuisiniers:{cdn:["du marché|de la boulangerie","de la ville|du village"], p:1, n:"cuisinier|cuisinière#2 boulanger|boulangère#2 pâtissier|pâtissière#3 marchand|marchande#1", a:"habile#4 pressé/pressée*#2 souriant/souriante#2 attentif/attentive#3 fatigué/fatiguée* occupé/occupée*#2 appliqué/appliquée*#2 concentré/concentrée*#3 satisfait/satisfaite*#4"},
     famille:{p:1, poss:1, n:"papa|maman enfant= garçon|fille", a:"gourmand/gourmande#2 affamé/affamée*#1 pressé/pressée*#2 content/contente fatigué/fatiguée* assis/assise*#1 réveillé/réveillée*#2 installé/installée*#3 ravi/ravie*#3"},
     clients:{p:1, n:"client|cliente#2", a:"pressé/pressée*#2 content/contente gourmand/gourmande#2 étonné/étonnée*#3 ravi/ravie*#3 satisfait/satisfaite*#4 déçu/déçue*#4"}
   },
@@ -1080,14 +1080,14 @@ const SCENES_DATA = [
 
 { id:'ville',
   lieux:"dans la rue|au carrefour|sur le trottoir|devant la mairie|dans le parc|près de la gare",
-  cdn:["de la ville|du quartier","~des voisins|des villes voisines|des quartiers voisins"],
+  cdn:["de la ville|du village","~des voisins|des villes voisines|des villages voisins"],
   sansPoss:"policiers citadins musiciens",
   groupes:{
-    policiers:{cdn:["de la ville|du quartier","des villes voisines|des quartiers voisins"], p:1, n:"policier|policière#3", a:"attentif/attentive#3 prudent/prudente#3 souriant/souriante#2 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3"},
+    policiers:{cdn:["de la ville|du village","des villes voisines|des villages voisins"], p:1, n:"policier|policière#3", a:"attentif/attentive#3 prudent/prudente#3 souriant/souriante#2 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3"},
     citadins:{p:1, n:"passant|passante#3 facteur|factrice#3 piéton|piétonne#4 voisin|voisine habitant|habitante#4", a:"pressé/pressée*#2 prudent/prudente#3 souriant/souriante#2 distrait/distraite*#4 poli/polie#1 fatigué/fatiguée* mouillé/mouillée*#1 occupé/occupée*#2 perdu/perdue*#2 étonné/étonnée*#3 chargé/chargée*#3 essoufflé/essoufflée*#4"},
     musiciens:{p:1, n:"musicien|musicienne#3", a:"talentueux/talentueuse#4 souriant/souriante#2 ravi/ravie*#3 concentré/concentrée*#3 applaudi/applaudie*#3"},
-    vehicules:{cdn:["de la ville|du quartier","des voisins|des villes voisines|des quartiers voisins"], n:"|voiture bus| camion| |moto vélo| tramway|#4 |ambulance#3", a:"rouge bleu/bleue rapide#1 bruyant/bruyante#2 lent/lente#2 gros/grosse< petit/petite< garé/garée*#1 lavé/lavée*#1 abîmé/abîmée*#2 arrêté/arrêtée*#3 chargé/chargée*#3 cabossé/cabossée*#4"},
-    animauxville:{cdn:["de la ville|du quartier","des quartiers voisins|des villes voisines"], n:"pigeon| chien|chienne", a:"gris/grise petit/petite< affamé/affamée*#1 endormi/endormie*#1 mouillé/mouillée*#1 perdu/perdue*#2 abandonné/abandonnée*#3"}
+    vehicules:{cdn:["de la ville|du village","des voisins|des villes voisines|des villages voisins"], n:"|voiture bus| camion| |moto vélo| tramway|#4 |ambulance#3", a:"rouge bleu/bleue rapide#1 bruyant/bruyante#2 lent/lente#2 gros/grosse< petit/petite< garé/garée*#1 lavé/lavée*#1 abîmé/abîmée*#2 arrêté/arrêtée*#3 chargé/chargée*#3 cabossé/cabossée*#4"},
+    animauxville:{cdn:["de la ville|du village","des villages voisins|des villes voisines"], n:"pigeon| chien|chienne", a:"gris/grise petit/petite< affamé/affamée*#1 endormi/endormie*#1 mouillé/mouillée*#1 perdu/perdue*#2 abandonné/abandonnée*#3"}
   },
   objets:{
     courrier:{n:"|lettre colis|#3 |carte journal>journaux|#3", a:"lourd/lourde#2@colis@journal petit/petite< gros/grosse<@colis@journal envoyé/envoyée*#2 oublié/oubliée*#2 déchiré/déchirée*#2 plié/pliée*#2 reçu/reçue*#3 timbré/timbrée*#4@!journal"},
@@ -1101,8 +1101,8 @@ const SCENES_DATA = [
     "freiner : vehicules ; l=au feu rouge|au carrefour",
     "démarrer : vehicules ; l=au feu vert",
     "traverser : citadins policiers ; O=rues ; l=-",
-    "distribuer : facteur factrice ; O=courrier ; l=dans le quartier",
-    "porter : facteur factrice passant passante ; O=courrier ; l=dans la rue|dans le quartier",
+    "distribuer : facteur factrice ; O=courrier ; l=dans la ville",
+    "porter : facteur factrice passant passante ; O=courrier ; l=dans la rue|dans le village",
     "attendre : citadins policiers ; O=bus ; l=à l'arrêt|devant la gare",
     "marcher : citadins policiers ; l=sur le trottoir|dans la rue|dans le parc",
     "jouer : musiciens ; l=sur la place|dans le parc",
@@ -1154,7 +1154,7 @@ const SCENES_DATA = [
 
 { id:'montagne',
   lieux:"sur la piste|au sommet de la montagne|dans la neige|près du chalet|au pied des sapins",
-  cdn:["de la station|du village|du chalet","des Alpes|des Pyrénées|des montagnes"],
+  cdn:["de la station|du village|du chalet","de mes amis|de mes voisins"],
   groupes:{
     skieurs:{p:1, n:"skieur|skieuse#3 alpiniste=#4 moniteur|monitrice#4 enfant= randonneur|randonneuse#4", a:"prudent/prudente#3 courageux/courageuse#3 rapide#1 content/contente fatigué/fatiguée*#1 emmitouflé/emmitouflée*#4 ravi/ravie*#3 gelé/gelée*#3 essoufflé/essoufflée*#4 équipé/équipée*#4 frigorifié/frigorifiée*#4"},
     animauxmontagne:{cdn:["de la montagne|de la vallée|du massif","des Alpes|des Pyrénées|des montagnes"], n:"|marmotte#3 |chèvre chamois|#4 aigle|#2 bouquetin|#4", a:"agile#3 prudent/prudente#3 petit/petite< endormi/endormie*#1 caché/cachée*#2 perché/perchée*#3 effrayé/effrayée*#3"}
@@ -1191,7 +1191,7 @@ const SCENES_DATA = [
   groupes:{
     artistes:{p:1, n:"clown|#1 acrobate=#4 jongleur|jongleuse#4 chanteur|chanteuse#2 danseur|danseuse#2 magicien|magicienne#3 comédien|comédienne#4 acteur|actrice#3 animateur|animatrice#4", a:"drôle#1 talentueux/talentueuse#4 agile#3 célèbre#3 souriant/souriante#2 élégant/élégante#4 fatigué/fatiguée* déguisé/déguisée*#2 maquillé/maquillée*#2 costumé/costumée*#3 concentré/concentrée*#3 applaudi/applaudie*#3"},
     musiciens:{p:1, n:"musicien|musicienne#3", a:"talentueux/talentueuse#4 célèbre#3 ravi/ravie*#3 concentré/concentrée*#3 applaudi/applaudie*#3"},
-    spectateurs:{cdn:["du village|du quartier","des villages voisins|des quartiers voisins"], p:1, n:"spectateur|spectatrice#3 enfant= invité|invitée#3", a:"émerveillé/émerveillée*#4 joyeux/joyeuse#2 attentif/attentive#3 ravi/ravie*#3 assis/assise*#1 étonné/étonnée*#3 amusé/amusée*#3 installé/installée*#3 impressionné/impressionnée*#4"}
+    spectateurs:{cdn:["du village|de la ville","des villages voisins|des villes voisines"], p:1, n:"spectateur|spectatrice#3 enfant= invité|invitée#3", a:"émerveillé/émerveillée*#4 joyeux/joyeuse#2 attentif/attentive#3 ravi/ravie*#3 assis/assise*#1 étonné/étonnée*#3 amusé/amusée*#3 installé/installée*#3 impressionné/impressionnée*#4"}
   },
   objets:{
     instruments:{n:"|guitare piano| tambour| |trompette#3 violon|#3 |flûte", a:"petit/petite< grand/grande< neuf/neuve#2 abîmé/abîmée*#2 oublié/oubliée*#2 décoré/décorée*#2 réparé/réparée*#3 accordé/accordée*#4@guitare@piano@violon désaccordé/désaccordée*#4@guitare@piano@violon"},
@@ -1330,7 +1330,7 @@ const SCENES_DATA = [
     marchands:{p:1, n:"marchand|marchande#1", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
     // commerçants spécialisés : seulement avec des verbes qui ne disent pas ce qu'ils vendent (pas de poissonnier qui emballe un yaourt)
     commercants:{p:1, n:"fleuriste=#3 fromager|fromagère#4 poissonnier|poissonnière#4 maraîcher|maraîchère#4 boucher|bouchère#3 charcutier|charcutière#4", a:"souriant/souriante#2 bavard/bavarde#2 aimable#3 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 installé/installée*#3 chargé/chargée*#3"},
-    acheteurs:{cdn:["du village|de la place|du quartier","des villages voisins|des quartiers voisins"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4"}
+    acheteurs:{cdn:["du village|de la place","des villages voisins|des villes voisines"], p:1, n:"client|cliente#2 passant|passante#3 habitant|habitante#4 enfant=", a:"content/contente curieux/curieuse#2 hésitant/hésitante#4 pressé/pressée*#2 chargé/chargée*#3 ravi/ravie*#3 satisfait/satisfaite*#4"}
   },
   objets:{
     fleursmarche:{n:"|fleur |rose |tulipe#2 bouquet|#2 |marguerite#3", a:"joli/jolie< frais/fraîche coupé/coupée* fané/fanée*#2 cueilli/cueillie*#2@!bouquet parfumé/parfumée*#3 emballé/emballée*#3"},
@@ -1393,7 +1393,7 @@ const SCENES_DATA = [
 /* ----- nouvelles scènes (v1.06) : bibliothèque, musée, camping, atelier, nature ----- */
 { id:'bibliotheque',
   lieux:"à la bibliothèque|dans la salle de lecture|devant les rayons|près du comptoir|à la médiathèque",
-  cdn:["du quartier|du village|de la ville","des quartiers voisins|des villages voisins|des environs"],
+  cdn:["du village|de la ville","des villages voisins|des environs"],
   groupes:{
     lecteurs:{p:1, n:"lecteur|lectrice visiteur|visiteuse garçon|fille enfant=#3", a:"curieux/curieuse#2 attentif/attentive#3 sage#1 appliqué/appliquée*#2 fatigué/fatiguée* content/contente passionné/passionnée*#4 étonné/étonnée*#3 petit/petite< grand/grande< assis/assise*#1 installé/installée*#2"},
     bibliothecaires:{p:1, n:"bibliothécaire=#3 documentaliste=#4", a:"aimable#2 souriant/souriante#2 patient/patiente#3 occupé/occupée*#2 pressé/pressée*#2 attentif/attentive#3 poli/polie#3 calme#2 fatigué/fatiguée* serviable#4 organisé/organisée*#4"}
@@ -1503,7 +1503,7 @@ const SCENES_DATA = [
 
 { id:'atelier',
   lieux:"dans l'atelier|au garage|sur le chantier|dans la cour|devant la maison",
-  cdn:["du quartier|du village|de la ville","des villages voisins|des environs|des quartiers voisins"],   // pas « l'ouvrière de nos voisins »
+  cdn:["du village|de la ville","des villages voisins|des environs|des villages voisins"],   // pas « l'ouvrière de nos voisins »
   groupes:{
     artisans:{p:1, n:"menuisier|menuisière#2 mécanicien|mécanicienne#2 ouvrier|ouvrière maçon|maçonne#3 peintre=#3 électricien|électricienne#4", a:"courageux/courageuse patient/patiente#2 soigneux/soigneuse#3 appliqué/appliquée*#2 occupé/occupée*#2 concentré/concentrée*#3 fatigué/fatiguée* habile#3 sérieux/sérieuse#3 pressé/pressée*#2 souriant/souriante#2 expérimenté/expérimentée*#4 petit/petite< grand/grande<"}
   },
@@ -2532,7 +2532,7 @@ function faireRecetteBrute(R){
   if(struct==='eloigne' && sp.sujet.kind==='gn' && sp.verbe.sc.sansCdn.has(sp.sujet.nom.ms||sp.sujet.nom.fs)) return faireRecette(R);   // « les vagues de la vallée » : sans sens
   if(struct==='eloigne' && sp.sujet.kind==='gn'){
     const liste=cdnPour(sp.verbe.sc,sp.sujet.nom,sp.sujet.n), propres=liste.filter(c=>!enCommun(c,formesGN(sp.sujet)));
-    if(!liste.length) return faireRecette(R);                     // aucun complément qui ait du sens pour ce nom (« le voisin des quartiers voisins »)
+    if(!liste.length) return faireRecette(R);                     // aucun complément qui ait du sens pour ce nom (« le voisin des villages voisins »)
     sp.cdn = hasard(propres.length?propres:liste);
     if(!propres.length) sp.sujet.adjs=sp.sujet.adjs.filter(a=>!enCommun(a.ms+' '+a.fs,sp.cdn));
     sp.piege = sp.cdn.split(' ').pop();
