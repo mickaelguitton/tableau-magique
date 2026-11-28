@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.37</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.38</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1532,7 +1532,9 @@ const SCENES_DATA = [
   },
   objets:{
     meubles:{n:"|chaise |table |étagère |armoire banc| tabouret|", a:"petit/petite< grand/grande< joli/jolie< solide#2 lourd/lourde#2 neuf/neuve#2 carré/carrée#3@table@tabouret rond/ronde#3@table@tabouret cassé/cassée*#2 abîmé/abîmée*#2 terminé/terminée*#3 fabriqué/fabriquée*#3"},
-    outils:{n:"marteau>marteaux| |scie tournevis| |perceuse pinceau>pinceaux|", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
+    outils:{n:"marteau>marteaux| tournevis| |perceuse |clé", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
+    outilsbois:{n:"|scie", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
+    outilspeintre:{n:"pinceau>pinceaux| rouleau|", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
     planches:{n:"|planche |poutre", a:"long/longue< gros/grosse< épais/épaisse#2 fin/fine#2 lourd/lourde#2 sec/sèche#2 lisse#3 cassé/cassée*#2 abîmé/abîmée*#2 rangé/rangée*#2 posé/posée*#3 empilé/empilée*#3"},
     murs:{n:"mur| |clôture |barrière", a:"grand/grande< petit/petite< blanc/blanche bleu/bleue vert/verte jaune gris/grise neuf/neuve#2 solide#2 haut/haute#2 abîmé/abîmée*#2 cassé/cassée*#2 terminé/terminée*#3 réparé/réparée*#3"},
     ouvertures:{n:"|porte |fenêtre volet|#3", a:"grand/grande< petit/petite< blanc/blanche bleu/bleue vert/verte jaune gris/grise neuf/neuve#2 solide#2 lourd/lourde#2 abîmé/abîmée*#2 cassé/cassée*#2 terminé/terminée*#3 réparé/réparée*#3"},
@@ -1545,7 +1547,8 @@ const SCENES_DATA = [
     "poncer : menuisier ; O=meubles,planches ; l=dans l'atelier",
     "mesurer : menuisier ouvrier maçon ; O=planches,murs ; l=sur le chantier|dans l'atelier",
     "porter : menuisier ouvrier maçon ; O=planches,outils ; l=sur le chantier|dans la cour|devant la maison",
-    "porter : mécanicien électricien peintre ; O=outils ; l=au garage|dans la cour|devant la maison",
+    "porter : mécanicien électricien ; O=outils ; l=au garage|dans la cour|devant la maison",
+    "porter : peintre ; O=outilspeintre ; l=dans la cour|devant la maison",
     "construire : maçon ouvrier ; O=murs ; l=sur le chantier|devant la maison",
     "peindre : peintre ouvrier ; O=murs,ouvertures,meubles ; l=-",
     "poser : maçon ouvrier électricien menuisier ; O=ouvertures ; l=sur le chantier|devant la maison",
@@ -1553,10 +1556,18 @@ const SCENES_DATA = [
     "réparer : menuisier ouvrier ; O=meubles,ouvertures ; l=dans l'atelier",
     "vérifier : mécanicien ; O=engins ; l=au garage|dans la cour",
     "laver : mécanicien ; O=engins ; l=au garage|dans la cour",
-    "nettoyer : menuisier mécanicien ouvrier peintre ; O=outils ; l=dans l'atelier|dans la cour",
-    "ranger : menuisier mécanicien ouvrier peintre maçon ; O=outils ; l=dans l'atelier|dans la cour",
-    "utiliser : artisans ; O=outils ; l=dans l'atelier|sur le chantier",
-    "chercher : artisans ; O=outils ; l=dans l'atelier|dans la cour|sur le chantier",
+    "nettoyer : mécanicien ; O=outils ; l=dans l'atelier|dans la cour",
+    "nettoyer : menuisier ouvrier ; O=outils,outilsbois ; l=dans l'atelier|dans la cour",
+    "nettoyer : peintre ; O=outilspeintre ; l=dans l'atelier|dans la cour",
+    "ranger : mécanicien maçon ; O=outils ; l=dans l'atelier|dans la cour",
+    "ranger : menuisier ouvrier ; O=outils,outilsbois ; l=dans l'atelier|dans la cour",
+    "ranger : peintre ; O=outilspeintre ; l=dans l'atelier|dans la cour",
+    "utiliser : mécanicien électricien maçon ; O=outils ; l=dans l'atelier|sur le chantier",
+    "utiliser : menuisier ouvrier ; O=outils,outilsbois ; l=dans l'atelier|sur le chantier",
+    "utiliser : peintre ; O=outilspeintre ; l=dans l'atelier|sur le chantier",
+    "chercher : mécanicien électricien maçon ; O=outils ; l=dans l'atelier|dans la cour|sur le chantier",
+    "chercher : menuisier ouvrier ; O=outils,outilsbois ; l=dans l'atelier|dans la cour|sur le chantier",
+    "chercher : peintre ; O=outilspeintre ; l=dans l'atelier|dans la cour|sur le chantier",
     "travailler : artisans ; l=dans l'atelier|sur le chantier|au garage",
     "arriver : artisans ; l=sur le chantier|à l'atelier|au garage|devant la maison",
     "partir : artisans ; l=du chantier|de l'atelier|du garage",
@@ -1920,6 +1931,7 @@ const TEMPO_CLASSE = {'chaque matin':'matin','ce matin':'matin','un matin':'mati
   'pendant les vacances':'conge','le dimanche':'conge','dimanche prochain':'conge',"aujourd'hui":'jour','soudain':'brusque','tout à coup':'brusque'};
 // moments qui n'ont pas de sens dans une scène de journée
 const SCENE_SANS_TEMPO = {ecole:['soir','conge'],bibliotheque:['soir'],musee:['soir'],marche:['soir']};
+const HABITUEL = new Set(['chaque matin','chaque soir','tous les jours','souvent','le dimanche','pendant les vacances','autrefois']);   // une fête n'a pas lieu « chaque matin »
 const LIEU_NUIT = /\b(nuit|étoiles?|lune)\b/;   // « dans la nuit » : ni matin ni « aujourd'hui »
 // verbes qui durent : « soudain » ne va pas avec eux (« ils dormirent soudain »)
 const VERBES_DUREE = new Set(['dormir','reposer','travailler','attendre','rester','promener','marcher','observer','surveiller','lire','jouer','danser','baigner','chanter','discuter','chuchoter','rouler','flotter','briller','nager','regarder','écouter']);
@@ -2041,7 +2053,7 @@ bibliotheque: livre roman album revue dictionnaire encyclopédie fiche = des lec
 camping: tente sac lampe gourde boussole couverture = des campeurs|de mes cousins|des scouts|des moniteurs|de mes amis ; de la colonie|du camp|du scout|du moniteur|du groupe
 camping: branche bûche bâton feu soupe omelette crêpe purée = des campeurs|des scouts|des enfants ; du camp|du groupe
 atelier: chaise table étagère armoire banc tabouret = des voisins|de mes grands-parents|des clients|de nos amis ; de l'atelier|de la maison|de l'école|du menuisier|de la cantine
-atelier: marteau scie tournevis perceuse = des ouvriers|des voisins|des menuisiers ; de l'atelier|du menuisier|du chantier|du garage
+atelier: marteau scie tournevis perceuse clé = des ouvriers|des voisins|des menuisiers ; de l'atelier|du menuisier|du chantier|du garage
 atelier: pinceau = des peintres|des voisins ; du peintre|de l'atelier|du chantier
 atelier: planche poutre = des menuisiers|des maçons|des voisins ; de l'atelier|du chantier|de la scierie|du menuisier
 atelier: mur clôture barrière porte fenêtre volet = des voisins|de mes grands-parents|de nos amis|des habitants ; de la maison|de la ferme|du jardin|du chantier|de l'école|du château
@@ -2077,7 +2089,7 @@ ville/musiciens: ; de la fanfare|de l'orchestre
 jardin/insectes: ; du verger|du parterre|de la serre
 jardin/rampants: ; du verger|du parterre|du potager
 jardin/fourmis: ; du verger|du parterre|du potager
-jardin/oiseauxjardin: ; du verger|du cerisier|du pommier|du toit
+jardin/oiseauxjardin: ; du verger|du potager
 montagne/skieurs: ; du refuge|du club|de la vallée
 montagne/animauxmontagne: ; de la falaise|du sommet|du col
 spectacle/artistes: ; de la troupe|du festival|de la ville
@@ -2146,6 +2158,7 @@ function tempoIncompat(sp,t){
   if(c==='brusque' && sp.neg) return 'temps : « soudain » avec une négation';
   if(c==='brusque' && inf && VERBES_DUREE.has(inf)) return 'temps : « soudain » avec un verbe qui dure';
   if(scene && (SCENE_SANS_TEMPO[scene]||[]).includes(c)) return 'temps : moment absent de la scène';
+  if((scene==='fete' || (sp.sujet && sp.sujet.nom && sp.sujet.nom.scene==='fete') || /fête/.test(sp.cdn||'')) && HABITUEL.has(t)) return 'temps : habitude dans une fête';
   if(sp.lieu && LIEU_NUIT.test(sp.lieu) && (c==='matin' || c==='jour')) return 'temps : matin ou jour avec « la nuit »';
   return '';
 }
