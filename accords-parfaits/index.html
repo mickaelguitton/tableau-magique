@@ -638,7 +638,7 @@ input,select{font-family:inherit}
   <dialog id="dSignal"><h3>Phrases signalées</h3>
     <div>Copie cette liste et envoie-la pour faire corriger l'outil.</div>
     <textarea id="signalTexte" readonly></textarea>
-    <div class="bt"><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
+    <div class="bt"><button id="signalEnvoyer">Envoyer par e-mail</button><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
   </dialog>
 </section>
 
@@ -709,7 +709,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.45</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.46</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -4220,6 +4220,12 @@ function initSignalement(){
     b.textContent='Signalée, merci'; setTimeout(()=>{ b.textContent='⚑ Signaler'; },1400); maj();
   };
   l.onclick=()=>{ t.value=lireSignaux().map(x=>'[niv '+x.n+'] '+x.t).join('\n'); d.showModal(); };
+  // l'adresse n'est jamais écrite en entier dans la page : elle est reconstituée au clic (comme la bulle de contact du portail)
+  $('signalEnvoyer').onclick=()=>{
+    const adr=['mickael','guitton'].join('.')+String.fromCharCode(64)+['yahoo','com'].join('.');
+    const corps='Phrases à corriger (Accords parfaits v'+(document.querySelector('.app-version')||{textContent:''}).textContent.replace(/[^0-9.]/g,'')+') :\n\n'+t.value;
+    location.href='mailto:'+adr+'?subject='+encodeURIComponent('Accords parfaits : phrases à corriger')+'&body='+encodeURIComponent(corps.slice(0,1500));
+  };
   $('signalFermer').onclick=()=>d.close();
   $('signalVider').onclick=()=>{ try{ localStorage.removeItem(SIGNAL_CLE); }catch(e){} t.value=''; maj(); d.close(); };
   $('signalCopier').onclick=()=>{ t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } $('signalCopier').textContent='Copié'; setTimeout(()=>{ $('signalCopier').textContent='Copier'; },1400); };
