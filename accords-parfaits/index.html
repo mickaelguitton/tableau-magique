@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.35</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.36</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1954,7 +1954,7 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 const CDN_NOM_TXT = `
 ferme: voisin cousin = ;
 ferme: fermier paysan = ; de la région|de la campagne|du hameau|de la coopérative
-ferme: vache mouton chèvre cochon cheval jument âne ânesse veau agneau taureau coq poule canard cane oie dindon dinde poussin = du fermier|de l'éleveur|de la fermière ; des éleveurs|des fermiers|de mes grands-parents|de la ferme
+ferme: vache mouton chèvre cochon cheval jument âne ânesse veau agneau taureau coq poule canard cane oie dindon dinde poussin = des éleveurs|des fermiers|de mes grands-parents ; du fermier|de l'éleveur|de la fermière|de la ferme
 ferme: œuf = des fermiers|de mes grands-parents|des voisins ; du poulailler|de la ferme|de la fermière|de mon grand-père
 ferme: pomme poire prune cerise = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du verger|de la ferme|de mon grand-père|du marché
 ferme: carotte salade poireau citrouille betterave chou = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du potager|de la ferme|de mon grand-père|du marché
@@ -2113,20 +2113,23 @@ const CDN_LIEU = /\b(bois|forêts?|clairières|îles?|plages?|côtes|mers?|parcs
 const CDN_PLURIEL_LIEU = /^des (savanes|jungles|forêts|sommets|collines|plaines|clairières|vallées|océans|récifs|falaises|ports|dunes|îles|côtes|Alpes|Pyrénées|Vosges|montagnes|parcs|bois)|(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves|royaumes|châteaux) voisin|grands (parcs|cirques)|théâtres voisins/;
 const detSelonCdn = sp => { if(sp.cdn && sp.sujet.kind==='gn' && CDN_LIEU.test(sp.cdn) && (sp.sujet.n==='p' || /^des /.test(sp.cdn))) sp.sujet.det='ind'; };
 function cdnPour(sc,nom,n){
+  // règle : un sujet au singulier n'a qu'un complément au singulier (« le vélo du voisin ») ;
+  // un sujet au pluriel peut avoir les deux (« les vélos du voisin », « les vélos des passants »)
   const cle=nom.ms||nom.fs||'';
   const x=CDN_NOM.get(sc.id+'/'+cle);
-  let l;
-  if(x) l = n==='s' ? x[0] : x[1];
+  let sing, plur;                                                  // compléments au singulier, compléments au pluriel
+  if(x){ sing=x[1]; plur=x[0]; }
   else {
     const src = (nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn;      // les compléments du groupe, sinon ceux de la scène
-    l = n==='s' ? src[1] : src[0];
-    if(nom.t==='p' && n==='s') l=[];                                // une personne au singulier : pas de complément (« le policier des grandes villes »)
-    else if(!nom.groupe) l=l.filter(c=>!CDN_HORS_OBJET.test(c));
+    sing=src[0]; plur=src[1];
+    if(!nom.groupe){ sing=sing.filter(c=>!CDN_HORS_OBJET.test(c)); plur=plur.filter(c=>!CDN_HORS_OBJET.test(c)); }
     const plus = nom.groupe && CDN_PLUS.get(sc.id+'/'+nom.groupe);
-    if(plus && !(nom.t==='p' && n==='s')) l = [...l, ...plus[n==='s'?0:1].filter(c=>!l.includes(c))];
+    if(plus && !(nom.t==='p' && n==='s')){ sing=[...sing, ...plus[1].filter(c=>!sing.includes(c))]; plur=[...plur, ...plus[0].filter(c=>!plur.includes(c))]; }
   }
-  if(n==='s'){ const sans=l.filter(c=>!CDN_PLURIEL_LIEU.test(c));
-    if(sans.length) l=sans; else { const alt = x ? x[1] : ((nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn)[0]; l = (nom.t==='p'?[]:alt).filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c))); } }
+  let l;
+  if(n==='s') l = nom.t==='p' ? [] : sing;                         // une personne au singulier : pas de complément (« le policier des grandes villes »)
+  else l = [...sing, ...plur.filter(c=>!sing.includes(c))];
+  l = l.filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c)));
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
   if(!(nom.groupe && sc.sansPoss.has(nom.groupe))) return l;
