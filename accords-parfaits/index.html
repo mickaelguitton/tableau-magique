@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.36</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.37</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1798,12 +1798,15 @@ function formeDet(type,g,n,motSuivant,adjAvant){
     case 'pos2': return n==='p' ? 'tes' : ((g==='m'||v)?'ton':'ta');
     case 'pos3': return n==='p' ? 'ses' : ((g==='m'||v)?'son':'sa');
     case 'dem':  return n==='p' ? 'ces' : (g==='f'?'cette':(v?'cet':'ce'));
+    case 'cha':  return n==='p' ? 'plusieurs' : 'chaque';                              // déterminants indéfinis : « chaque élève », « plusieurs élèves »
+    case 'quel': return n==='p' ? 'quelques' : (g==='m'?'un seul':'une seule');       // « quelques élèves », « un seul élève »
   }
 }
-const DETS = [{id:'def',niv:0,p:5},{id:'ind',niv:0,p:4},{id:'pos1',niv:1,p:1},{id:'pos2',niv:2,p:1},{id:'pos3',niv:2,p:1.5},{id:'dem',niv:3,p:1.5}];
+const DETS = [{id:'def',niv:0,p:4},{id:'ind',niv:0,p:3.5},{id:'pos1',niv:1,p:1.6},{id:'pos2',niv:2,p:1.2},{id:'pos3',niv:2,p:2.2},{id:'dem',niv:2,p:3},{id:'cha',niv:2,p:1.3},{id:'quel',niv:3,p:1.3}];
+const DET_INDEF = new Set(['cha','quel']);   // seulement avec un nom que l'on peut compter (celui qui accepte un possessif)
 // possessifs seulement quand ils ont du sens (famille, animaux domestiques, objets…)
 function choisirDet(niv,objet,poss,defini){
-  const l=DETS.filter(d=>d.niv<=niv && !(objet && (d.id==='pos1'||d.id==='pos2')) && (poss || !/^pos/.test(d.id)) && !(defini && d.id==='ind'));
+  const l=DETS.filter(d=>d.niv<=niv && !(objet && (d.id==='pos1'||d.id==='pos2')) && (poss || !(/^pos/.test(d.id) || DET_INDEF.has(d.id))) && !(defini && (d.id==='ind' || DET_INDEF.has(d.id))));
   const tot=l.reduce((s,d)=>s+d.p,0); let r=Math.random()*tot;
   for(const d of l){ r-=d.p; if(r<=0) return d.id; } return 'def';
 }
@@ -2735,7 +2738,7 @@ function faireRecetteBrute(R){
   const REDITE={récolter:['cueilli','ramassé'],cueillir:['ramassé','récolté'],ramasser:['cueilli','tombé'],cuire:['cuit','grillé','brûlé','raté'],
     éplucher:['coupé','lavé'],laver:['lavé','essuyé'],ranger:['rangé','plié'],plier:['rangé'],couper:['tranché','coupé'],griller:['cuit','brûlé'],
     arroser:['mouillé'],écrire:['recopié','terminé'],recopier:['écrit'],peindre:['colorié'],colorier:['peint'],réparer:['abîmé','cassé','réparé'],
-    faire:['réussi','terminé'],corriger:['réussi','corrigé'],terminer:['terminé']};   // « il a fait le problème réussi »
+    faire:['réussi','terminé'],corriger:['réussi','corrigé'],terminer:['terminé'],accrocher:['crevé','percé','dégonflé'],attraper:['crevé','percé','dégonflé'],lancer:['crevé','percé','dégonflé'],gonfler:['crevé','percé','dégonflé','déchiré','cassé','perdu','abîmé']};   // « il a fait le problème réussi »
   if(sp.objet && REDITE[sp.verbe && sp.verbe.inf]) sp.objet.adjs=sp.objet.adjs.filter(a=>!REDITE[sp.verbe.inf].includes(a.ms));
   // « son, sa, ses » devant l'objet seulement si le sujet est à la 3e personne du singulier
   // (évite « Les tortues pondaient ses œufs » ou « Nous mettions ses assiettes »)
@@ -2786,7 +2789,7 @@ function faireRecetteBrute(R){
     // (jamais « naître » ; l'objet est défini, pas de « ne … pas des graines »)
     if(niv>=2 && (struct==='simple'||struct==='multi') && sp.verbe.inf!=='naître' && chance(0.12)){
       sp.neg=true; if(sp.objet) sp.objet.adjs=[];   // « ne ramasse pas les bûches sèches » : la négation sur un adjectif n'a pas de sens
-      if(sp.objet && sp.objet.det==='ind') sp.objet.det=hasard(niv>=3?['def','dem']:['def']); }
+      if(sp.objet && (sp.objet.det==='ind' || DET_INDEF.has(sp.objet.det))) sp.objet.det=hasard(niv>=3?['def','dem']:['def']); }
     // dès le CM1 : un adjectif détaché en tête de phrase, qui dit l'état du sujet (« Fatigués, les soldats… »)
     if(niv>=3 && R.doms.adj && struct==='simple' && sp.sujet.kind==='gn' && R.mode!=='bonsujet' && chance(0.18)){
       const pris=sp.sujet.adjs.map(a=>a.ms), immobile=!sp.objet;   // un sujet « endormi » ne court pas
