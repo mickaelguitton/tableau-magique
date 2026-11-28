@@ -708,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.31</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.32</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -798,7 +798,7 @@ const SCENES_DATA = [
     oeufs:{n:"œuf|", a:"frais/fraîche gros/grosse< brun/brune blanc/blanche cassé/cassée* cuit/cuite*#1 ramassé/ramassée*#3"},
     fruits:{n:"|pomme |poire |prune |cerise", a:"mûr/mûre juteux/juteuse#2 sucré/sucrée*#1 petit/petite< gros/grosse< coupé/coupée*#1 cueilli/cueillie*#2 abîmé/abîmée*#2 tombé/tombée*#2 pourri/pourrie*#3"},
     legumes:{n:"|carotte |salade poireau|#2 |citrouille#1 |betterave#3 chou>choux|#2", a:"frais/fraîche gros/grosse< énorme#2 croquant/croquante#2@!citrouille@!betterave lavé/lavée*#1 coupé/coupée*#1 abîmé/abîmée*#2 cueilli/cueillie*#2"},
-    fourrage:{n:"|carotte |salade |pomme |betterave#3", a:"frais/fraîche gros/grosse< croquant/croquante#2 lavé/lavée*#1 coupé/coupée*#1"},
+    fourrage:{n:"|carotte |pomme |betterave#3", a:"frais/fraîche gros/grosse< croquant/croquante#2 lavé/lavée*#1 coupé/coupée*#1"},
     graines:{n:"|graine", a:"petit/petite< doré/dorée*#1@!graine séché/séchée*#2 semé/semée*#3"},
     vehicules:{n:"tracteur| |remorque#2", a:"rouge neuf/neuve#2 bruyant/bruyante#2 gros/grosse< lavé/lavée*#1 garé/garée*#1 abîmé/abîmée*#2 réparé/réparée*#3 cabossé/cabossée*#4"}
   },
@@ -957,7 +957,7 @@ const SCENES_DATA = [
     "aller : baigneurs ; l=à la plage|au bord de la mer",
     "venir : baigneurs ; l=à la plage|sur la jetée",
     "nager : baigneurs ; l=dans les vagues|au bord de l'eau|près de la bouée",
-    "nager : dauphin baleine phoque poisson tortue requin ; l=au large|près des rochers|sous l'eau",
+    "nager : dauphin baleine phoque poisson tortue requin ; l=au large|près des rochers|dans la baie",
     "plonger : baigneurs ; l=dans les vagues|du haut des rochers",
     "plonger : dauphin phoque ; l=sous l'eau|au large",
     "bronzer : baigneurs ; l=sur la plage|sur le sable",
@@ -1101,7 +1101,7 @@ const SCENES_DATA = [
   sansPoss:"policiers citadins musiciens",
   groupes:{
     policiers:{cdn:["de la ville|de la gare","des villes voisines|des villages voisins"], p:1, n:"policier|policière#3", a:"attentif/attentive#3 prudent/prudente#3 souriant/souriante#2 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3"},
-    citadins:{p:1, n:"passant|passante#3 facteur|factrice#3 piéton|piétonne#4 voisin|voisine habitant|habitante#4", a:"pressé/pressée*#2 prudent/prudente#3 souriant/souriante#2 distrait/distraite*#4 poli/polie#1 fatigué/fatiguée* mouillé/mouillée*#1 occupé/occupée*#2 perdu/perdue*#2 étonné/étonnée*#3 chargé/chargée*#3 essoufflé/essoufflée*#4"},
+    citadins:{p:1, n:"passant|passante#3 facteur|factrice#3 piéton|piétonne#4 voisin|voisine habitant|habitante#4", a:"pressé/pressée*#2 prudent/prudente#3 souriant/souriante#2 distrait/distraite*#4 poli/polie#1 fatigué/fatiguée* mouillé/mouillée*#1 occupé/occupée*#2 perdu/perdue*#2@passant@piéton étonné/étonnée*#3 chargé/chargée*#3 essoufflé/essoufflée*#4"},
     musiciens:{p:1, n:"musicien|musicienne#3", a:"talentueux/talentueuse#4 souriant/souriante#2 ravi/ravie*#3 concentré/concentrée*#3 applaudi/applaudie*#3"},
     vehicules:{cdn:["de la ville|du centre-ville","des voisins|des villes voisines|des villages voisins"], n:"|voiture bus| camion| |moto vélo| tramway|#4 |ambulance#3", a:"rouge bleu/bleue rapide#1 bruyant/bruyante#2 lent/lente#2 gros/grosse< petit/petite< garé/garée*#1 lavé/lavée*#1 abîmé/abîmée*#2 arrêté/arrêtée*#3 chargé/chargée*#3 cabossé/cabossée*#4"},
     animauxville:{cdn:["de la ville|du centre-ville","des villages voisins|des villes voisines"], n:"pigeon| chien|chienne", a:"gris/grise petit/petite< affamé/affamée*#1 endormi/endormie*#1 mouillé/mouillée*#1 perdu/perdue*#2 abandonné/abandonnée*#3"}
@@ -1526,7 +1526,7 @@ const SCENES_DATA = [
   },
   objets:{
     meubles:{n:"|chaise |table |étagère |armoire banc| tabouret|", a:"petit/petite< grand/grande< joli/jolie< solide#2 lourd/lourde#2 neuf/neuve#2 carré/carrée#3@table@tabouret rond/ronde#3@table@tabouret cassé/cassée*#2 abîmé/abîmée*#2 terminé/terminée*#3 fabriqué/fabriquée*#3"},
-    outils:{n:"marteau>marteaux| |scie tournevis| |pince |perceuse pinceau>pinceaux|", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
+    outils:{n:"marteau>marteaux| |scie tournevis| |perceuse pinceau>pinceaux|", a:"petit/petite< gros/grosse< grand/grande< neuf/neuve#2 lourd/lourde#2 léger/légère#2 solide#2 pratique#2 rouillé/rouillée*#3 prêté/prêtée*#3 perdu/perdue*#2 rangé/rangée*#2 nettoyé/nettoyée*#3 posé/posée*#3"},
     planches:{n:"|planche |poutre", a:"long/longue< gros/grosse< épais/épaisse#2 fin/fine#2 lourd/lourde#2 sec/sèche#2 lisse#3 cassé/cassée*#2 abîmé/abîmée*#2 rangé/rangée*#2 posé/posée*#3 empilé/empilée*#3"},
     murs:{n:"mur| |clôture |barrière", a:"grand/grande< petit/petite< blanc/blanche bleu/bleue vert/verte jaune gris/grise neuf/neuve#2 solide#2 haut/haute#2 abîmé/abîmée*#2 cassé/cassée*#2 terminé/terminée*#3 réparé/réparée*#3"},
     ouvertures:{n:"|porte |fenêtre volet|#3", a:"grand/grande< petit/petite< blanc/blanche bleu/bleue vert/verte jaune gris/grise neuf/neuve#2 solide#2 lourd/lourde#2 abîmé/abîmée*#2 cassé/cassée*#2 terminé/terminée*#3 réparé/réparée*#3"},
@@ -1948,7 +1948,8 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 const CDN_NOM_TXT = `
 chateau: roi reine prince princesse = ;
 ecole: écolier = ; de la classe|de ma classe
-ferme: fermier paysan voisin cousin = ; de la région|de la campagne|du hameau
+ferme: voisin cousin = ;
+ferme: fermier paysan = ; de la région|de la campagne|du hameau
 gare: locomotive = ; de la gare|de la ligne
 ecole: histoire poésie conte leçon fable phrase lettre mot exercice opération problème calcul = ; de la classe|de l'école
 ecole: fleur maison bateau étoile château = des voisins ;
@@ -1969,6 +1970,7 @@ marche: fleur rose tulipe bouquet marguerite = des voisins|de mes amis ; du marc
 marche: panier caisse = des voisins ; du marché
 musee: guide gardien conférencier = ; du musée
 nature: vague = ; de la mer
+nature: feuille fleur branche = ; de l'arbre|du jardin|de la forêt
 zoo: gazelle zèbre antilope = des grands parcs|des réserves voisines ; du zoo|de la réserve|du parc
 cuisine: cuisinier = ; du restaurant|de la cantine|de l'école
 cuisine: boulanger pâtissier = ; de la boulangerie|de la pâtisserie|de la ville
@@ -1981,6 +1983,7 @@ cuisine: assiette verre bol tasse plat casserole = des voisins|de mes amis ;
 sport: ballon balle = de mes amis|des clubs voisins ; du club
 sport: médaille coupe trophée = des champions|des équipes ; du club|de l'équipe
 sport: but point panier = ; de l'équipe
+ville: voisin = ;
 ville: rue place pont avenue = ; de la ville|du centre-ville
 ville: lettre colis carte journal voiture bus camion moto vélo tramway ambulance = des voisins ; de la ville
 ville: chien = des voisins|de mes amis ; de la ville|du centre-ville
@@ -2000,7 +2003,7 @@ musee: tableau statue sculpture peinture photographie portrait = des grands pein
 musee: salle galerie exposition = ; du musée
 camping: tente sac lampe gourde boussole couverture = des campeurs|de mes cousins ; de la colonie
 camping: branche bûche bâton feu soupe omelette crêpe purée = des campeurs ;
-atelier: chaise table étagère armoire banc tabouret planche poutre mur clôture barrière porte fenêtre volet marteau scie tournevis pince perceuse pinceau = des voisins ; de l'atelier
+atelier: chaise table étagère armoire banc tabouret planche poutre mur clôture barrière porte fenêtre volet marteau scie tournevis perceuse pinceau = des voisins ; de l'atelier
 atelier: vélo voiture camion camionnette = des voisins ; du garage
 nature: toit route rue champ = des voisins ; du hameau|de la ville
 nature: goutte flocon = ;
@@ -2686,7 +2689,8 @@ function faireRecetteBrute(R){
     // dès le CE2, un peu moins d'une phrase sur dix est négative : « Les poules ne picorent pas les graines. »
     // (jamais « naître » ; l'objet est défini, pas de « ne … pas des graines »)
     if(niv>=2 && (struct==='simple'||struct==='multi') && sp.verbe.inf!=='naître' && chance(0.12)){
-      sp.neg=true; if(sp.objet && sp.objet.det==='ind') sp.objet.det=hasard(niv>=3?['def','dem']:['def']); }
+      sp.neg=true; if(sp.objet) sp.objet.adjs=[];   // « ne ramasse pas les bûches sèches » : la négation sur un adjectif n'a pas de sens
+      if(sp.objet && sp.objet.det==='ind') sp.objet.det=hasard(niv>=3?['def','dem']:['def']); }
     // dès le CM1 : un adjectif détaché en tête de phrase, qui dit l'état du sujet (« Fatigués, les soldats… »)
     if(niv>=3 && R.doms.adj && struct==='simple' && sp.sujet.kind==='gn' && R.mode!=='bonsujet' && chance(0.18)){
       const pris=sp.sujet.adjs.map(a=>a.ms), immobile=!sp.objet;   // un sujet « endormi » ne court pas
