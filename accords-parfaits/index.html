@@ -66,6 +66,17 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
 input,select{font-family:inherit}
 .screen{position:absolute;inset:0;display:none}
+/* signalement d'une phrase absurde : petits boutons fixes dans le coin, rien ne bouge */
+.signal{position:absolute;left:10px;bottom:6px;z-index:5;display:flex;gap:6px;opacity:.6}
+.signal button{font:inherit;font-size:13px;color:#555;background:#fff;border:1px solid #bbb;border-radius:8px;padding:3px 9px;cursor:pointer}
+.signal button:hover,.signal button:focus-visible{opacity:1;border-color:#666}
+#btnSignal{min-width:128px}
+#dSignal{border:none;border-radius:14px;padding:18px 22px;width:min(640px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.35)}
+#dSignal::backdrop{background:rgba(0,0,0,.4)}
+#dSignal h3{margin:0 0 6px}
+#dSignal textarea{width:100%;height:210px;font:15px/1.4 system-ui,sans-serif;box-sizing:border-box;margin:8px 0}
+#dSignal .bt{display:flex;gap:8px;justify-content:flex-end}
+#dSignal .bt button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}
 .screen.on{display:flex}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -622,6 +633,12 @@ input,select{font-family:inherit}
     <button class="btn clair" id="btnAutre" title="Changer de phrase">Autre phrase</button>
     <button class="btn" id="btnMain"></button>
   </div>
+  <div class="signal"><button id="btnSignal" title="Cette phrase n'a pas de sens : la garder de côté pour la faire corriger">⚑ Signaler</button><button id="btnSignalListe" hidden></button></div>
+  <dialog id="dSignal"><h3>Phrases signalées</h3>
+    <div>Copie cette liste et envoie-la pour faire corriger l'outil.</div>
+    <textarea id="signalTexte" readonly></textarea>
+    <div class="bt"><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
+  </dialog>
 </section>
 
 <!-- ===================== MES PHRASES ===================== -->
@@ -691,7 +708,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.28</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.29</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1910,10 +1927,90 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 // compléments du nom permis pour ce nom (singulier : on prend la liste du pluriel, et inversement, pour l'exercice du piège)
 // un « ~ » devant un complément le marque comme possesseur (« de nos voisins ») ; les groupes de sansPoss n'en reçoivent pas :
 // « le policier de nos voisins », « l'abeille de mes cousins » n'ont pas de sens
+// Compléments du nom choisis nom par nom : « scène: noms = pour un nom au singulier ; pour un nom au pluriel »
+// (un nom au singulier reçoit un complément au pluriel : « le chat des voisins » ; un nom au pluriel, un complément au singulier : « les poules de la ferme »).
+// Un nom absent de cette liste reçoit les compléments de son groupe, sauf les personnes au singulier (jamais de complément : « le policier des grandes villes ») et
+// les objets (jamais de lieu voisin : « le crayon des écoles voisines »).
+const CDN_NOM_TXT = `
+ecole: écolier = ; de la classe|du village
+ferme: fermier paysan voisin cousin = ; du village
+gare: locomotive = ; de la gare|de la ligne
+ecole: histoire poésie conte leçon fable phrase lettre mot exercice opération problème calcul = ; de la classe|de l'école
+ecole: fleur maison bateau étoile château = des voisins ;
+foret: noisette châtaigne gland noix mûre fraise myrtille framboise champignon cèpe branche bûche bâton nid arbre souris mulot grenouille = des bois ; de la forêt|du bois
+foret: enfant = ; du village
+mer: serviette parasol bouée ballon pelle seau = des baigneurs|des enfants ; de la plage
+mer: château = des enfants ; de la plage
+mer: coquillage pierre caillou = des îles|des plages ; de la plage|de l'île
+mer: poisson crevette sardine crabe = des mers chaudes|des côtes bretonnes ; du port|de la baie
+mer: œuf = ;
+zoo: banane fruit mangue feuille branche = des singes|des soigneurs ; du zoo
+zoo: enfant = ; de la classe|du village
+jardin: papi voisin = ; du village
+marche: poisson sardine crevette = des pêcheurs ; du marché
+marche: fromage yaourt pomme poire orange carotte tomate melon courgette = des fermes voisines|des voisins ; du marché
+marche: fleur rose tulipe bouquet marguerite = des voisins|de mes amis ; du marché
+marche: panier caisse = des voisins ; du marché
+musee: guide gardien conférencier = ; du musée
+nature: vague = ; de la mer
+zoo: gazelle zèbre antilope = des grands parcs|des réserves voisines ; du zoo|de la réserve|du parc
+cuisine: cuisinier = ; du village|de la ville
+cuisine: boulanger pâtissier = ; de la boulangerie|du village
+cuisine: marchand = ; du marché|du village
+cuisine: papa enfant garçon = ; du voisin|de mon ami
+cuisine: client = ; du village|de la ville
+cuisine: gâteau tarte croissant brioche biscuit crêpe madeleine pain baguette = des voisins|de mes amis ; de la boulangerie
+cuisine: tomate carotte oignon poireau courgette pomme orange fraise banane poire citron = des voisins|de mes amis ; du marché
+cuisine: assiette verre bol tasse plat casserole = des voisins|de mes amis ;
+sport: ballon balle = de mes amis|des clubs voisins ; du club
+sport: médaille coupe trophée = des champions|des équipes ; du club|de l'équipe
+sport: but point panier = ; de l'équipe
+ville: rue place pont avenue = ; de la ville|du village
+ville: lettre colis carte journal voiture bus camion moto vélo tramway ambulance = des voisins ; de la ville
+ville: chien = des voisins|de mes amis ; de la ville|du village
+ville: pigeon = ; de la ville
+jardin: jardinier enfant = ; de la voisine|du village
+jardin: voisin = ; du village
+montagne: boule igloo bonhomme = de mes amis ; du village|du chalet
+montagne: ski luge bâton écharpe bonnet gant anorak = de mes amis|de mes voisins ;
+spectacle: guitare piano tambour trompette violon flûte = des musiciens|de mes amis ; du théâtre
+spectacle: balle quille anneau = des jongleurs|des clowns ; du cirque
+gare: valise sac bagage sacoche = des voyageurs|des vacanciers ;
+gare: billet ticket = des voyageurs ; de la gare
+gare: voyageur passager touriste enfant = ; de la ville|du village
+gare: contrôleur conducteur = ; de la gare|du train
+bibliotheque: livre roman album revue dictionnaire encyclopédie fiche = des lecteurs|de mes amis ; de la bibliothèque|de la médiathèque
+musee: tableau statue sculpture peinture photographie portrait = des grands peintres|des artistes ; du musée|de la galerie
+musee: salle galerie exposition = ; du musée
+camping: tente sac lampe gourde boussole couverture = des campeurs|de mes cousins ; de la colonie
+camping: branche bûche bâton feu soupe omelette crêpe purée = des campeurs ;
+atelier: chaise table étagère armoire banc tabouret planche poutre mur clôture barrière porte fenêtre volet marteau scie tournevis pince perceuse pinceau = des voisins ; de l'atelier
+atelier: vélo voiture camion camionnette = des voisins ; du garage
+nature: toit route rue champ = des voisins ; du village|de la ville
+nature: goutte flocon = ;
+`;
+const CDN_NOM = new Map();
+CDN_NOM_TXT.trim().split('\n').forEach(l=>{
+  const [sc,reste]=[l.slice(0,l.indexOf(':')), l.slice(l.indexOf(':')+1)];
+  const [noms,cdn]=reste.split('='), [a,b]=cdn.split(';');
+  const lire=x=>x.trim()?x.trim().split('|'):[];
+  noms.trim().split(' ').forEach(n=>CDN_NOM.set(sc+'/'+n,[lire(a),lire(b)]));
+});
+// pour un objet (nom sans groupe) : jamais de lieu voisin ni de « du village » (« le crayon des écoles voisines », « les ballons du village »)
+const CDN_HORS_OBJET = /(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves) voisin|environs|grands (cirques|parcs)|théâtres voisins|^du village$|^de la ville$/;
 function cdnPour(sc,nom,n){
-  const src = (nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn;      // les compléments du groupe, sinon ceux de la scène
-  const rac = (nom.ms||nom.fs||'').slice(0,5);
-  const l = (n==='s' ? src[1] : src[0]).filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
+  const cle=nom.ms||nom.fs||'';
+  const x=CDN_NOM.get(sc.id+'/'+cle);
+  let l;
+  if(x) l = n==='s' ? x[0] : x[1];
+  else {
+    const src = (nom.groupe && sc.cdnG[nom.groupe]) || sc.cdn;      // les compléments du groupe, sinon ceux de la scène
+    l = n==='s' ? src[1] : src[0];
+    if(nom.t==='p' && n==='s') l=[];                                // une personne au singulier : pas de complément (« le policier des grandes villes »)
+    else if(!nom.groupe) l=l.filter(c=>!CDN_HORS_OBJET.test(c));
+  }
+  const rac = cle.slice(0,5);
+  l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
   if(!(nom.groupe && sc.sansPoss.has(nom.groupe))) return l;
   const sans=l.filter(c=>!sc.possCdn.has(c));
   return sans.length ? sans : l;
@@ -3574,6 +3671,28 @@ function majAide(){
    12. DÉROULEMENT DE LA PARTIE
    ========================================================= */
 let PARTIE=null, Q=null;
+// ---- signalement des phrases sans sens (gardées dans le navigateur, à copier puis à envoyer) ----
+const SIGNAL_CLE='accords-parfaits-signalements';
+const lireSignaux = () => { try{ const l=JSON.parse(localStorage.getItem(SIGNAL_CLE)||'[]'); return Array.isArray(l)?l:[]; }catch(e){ return []; } };
+function phraseAffichee(){
+  if(Q && Array.isArray(Q.toks)){ let s=''; Q.toks.forEach((t,i)=>{ if(i>0 && !Q.toks[i-1].glue && !t.glueG) s+=' '; s+=t.w; }); if(s.trim()) return s.trim(); }
+  return ($('phrase').textContent||'').replace(/\s+/g,' ').trim();
+}
+function initSignalement(){
+  const b=$('btnSignal'), l=$('btnSignalListe'), d=$('dSignal'), t=$('signalTexte');
+  const maj=()=>{ const n=lireSignaux().length; l.hidden=!n; l.textContent='Voir ('+n+')'; };
+  b.onclick=()=>{
+    const ph=phraseAffichee(); if(!ph) return;
+    const liste=lireSignaux(); if(!liste.some(x=>x.t===ph)) liste.push({t:ph,n:REGLAGES.niv});
+    try{ localStorage.setItem(SIGNAL_CLE,JSON.stringify(liste.slice(-200))); }catch(e){}
+    b.textContent='Signalée, merci'; setTimeout(()=>{ b.textContent='⚑ Signaler'; },1400); maj();
+  };
+  l.onclick=()=>{ t.value=lireSignaux().map(x=>'[niv '+x.n+'] '+x.t).join('\n'); d.showModal(); };
+  $('signalFermer').onclick=()=>d.close();
+  $('signalVider').onclick=()=>{ try{ localStorage.removeItem(SIGNAL_CLE); }catch(e){} t.value=''; maj(); d.close(); };
+  $('signalCopier').onclick=()=>{ t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } $('signalCopier').textContent='Copié'; setTimeout(()=>{ $('signalCopier').textContent='Copier'; },1400); };
+  maj();
+}
 function lancer(){
   PARTIE={R:reglagesEffectifs(),i:0,aideForcee:false}; DICTEE_VUS=new Set();   // conseils 1 2 3 cachés au départ : le bouton d'aide les montre
   $('menu').classList.remove('on'); $('editeur').classList.remove('on'); $('jeu').classList.add('on'); tracerLogos();
@@ -4536,6 +4655,7 @@ function demarrer(){
   $('btnAide').onclick=()=>{ PARTIE.aideForcee = $('btnAide').classList.contains('on') ? false : true; majAide(); };
   $('btnMain').onclick=avancer;
   $('btnAutre').onclick=()=>question();
+  initSignalement();
   $('btnRejouer').onclick=()=>{ $('fin').classList.remove('on'); lancer(); };
   $('btnFinMenu').onclick=retourMenu;
   $('options').addEventListener('click',e=>{ const o=e.target.closest('.opt'); if(!o||!Q) return;
