@@ -255,6 +255,7 @@ input,select{font-family:inherit}
 #arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 .phrase{position:relative;display:flex;justify-content:center;align-items:baseline;flex-wrap:nowrap;font-weight:700;line-height:1.15;width:100%;padding:1.5em 0 1.6em}
 .phrase.wrap{flex-wrap:wrap;row-gap:1.6em}
+.cc{display:inline-flex;align-items:baseline;flex-shrink:0}   /* « l' » et le mot qui suit (ou un mot et sa ponctuation) ne se séparent jamais en fin de ligne */
 .phrase.deux{padding:.6em 0 1em;row-gap:1.15em}
 /* la portée derrière la phrase */
 .phrase:not(.wrap)::before{content:'';position:absolute;left:0;right:0;top:50%;height:1.05em;transform:translateY(-42%);
@@ -708,7 +709,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v1.41</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.42</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -857,6 +858,7 @@ const SCENES_DATA = [
     lectures:{n:"livre| |histoire#1 |poésie conte|#2 album|#2", a:"long/longue< joli/jolie< drôle#1 passionnant/passionnante#4 abîmé/abîmée*#2@livre@album préféré/préférée*#2 connu/connue*#3 illustré/illustrée*#3 emprunté/empruntée*#3@livre@album"},
     recitations:{n:"|poésie |leçon#1 |fable#4", a:"long/longue< court/courte#1 joli/jolie< appris/apprise*#2 préféré/préférée*#2 connu/connue*#3"},
     ecrits:{n:"|phrase |lettre |histoire#1 mot|", a:"long/longue< court/courte#1 joli/jolie< écrit/écrite*#2 terminé/terminée*#2 recopié/recopiée*#3 soigné/soignée*#3"},
+    copies:{n:"|phrase |histoire#1 mot|", a:"long/longue< court/courte#1 joli/jolie< écrit/écrite*#2 terminé/terminée*#2 recopié/recopiée*#3 soigné/soignée*#3"},
     exercices:{n:"exercice|#2 |opération#3 problème|#3 calcul|#1", a:"difficile#2 long/longue< facile#1 terminé/terminée*#2 réussi/réussie*#2 corrigé/corrigée*#3 compliqué/compliquée*#3"},
     dessins:{n:"|fleur |maison bateau| |étoile château|#2", a:"joli/jolie< grand/grande< petit/petite< colorié/coloriée*#1 découpé/découpée*#2 réussi/réussie*#2 terminé/terminée*#2 peint/peinte*#3 affiché/affichée*#3"}
   },
@@ -868,7 +870,7 @@ const SCENES_DATA = [
     "revenir : eleves ; l=de la récréation|de la cantine",
     "lire : eleves adultes ; O=lectures ; l=dans la classe|à la bibliothèque",
     "écrire : eleves ; O=ecrits ; l=dans la classe|au tableau",
-    "copier : eleves ; O=ecrits ; l=dans la classe",
+    "copier : eleves ; O=copies ; l=dans la classe",
     "faire : eleves ; O=exercices ; l=dans la classe|en silence",
     "réciter : eleves ; O=recitations ; l=devant la classe|au tableau",
     "chercher : eleves ; O=fournitures ; l=dans la classe|sous les tables",
@@ -904,6 +906,7 @@ const SCENES_DATA = [
     baies:{n:"|mûre |fraise |myrtille#3 |framboise#2", a:"petit/petite< sucré/sucrée*#1 délicieux/délicieuse#3 sauvage#2 cueilli/cueillie*#2 écrasé/écrasée*#3"},
     champis:{n:"champignon| cèpe|#4", a:"gros/grosse< petit/petite< énorme#2 caché/cachée*#2 cueilli/cueillie*#2 ramassé/ramassée*#3"},
     bois:{n:"|branche |bûche#2 bâton|#1", a:"long/longue< sec/sèche#2 gros/grosse< lourd/lourde#2 coupé/coupée* cassé/cassée*#1@!bûche mouillé/mouillée*#1 tombé/tombée*#2 ramassé/ramassée*#3 pourri/pourrie*#3 scié/sciée*#4"},
+    boiscoupe:{n:"|branche |bûche#2", a:"long/longue< sec/sèche#2 gros/grosse< lourd/lourde#2 coupé/coupée* cassé/cassée*#1@!bûche mouillé/mouillée*#1 tombé/tombée*#2 ramassé/ramassée*#3 pourri/pourrie*#3 scié/sciée*#4"},
     nids:{n:"nid|", a:"petit/petite< solide#3 douillet/douillette#4 caché/cachée*#2 perché/perchée*#3 abandonné/abandonnée*#3 construit/construite*#4"},
     arbres:{n:"arbre| |branche", a:"grand/grande< mort/morte#3 abîmé/abîmée*#2 fleuri/fleurie*#3"},
     proies:{n:"|souris mulot|#3 |grenouille#2", a:"petit/petite< caché/cachée*#2 apeuré/apeurée*#3 effrayé/effrayée*#3"}
@@ -930,7 +933,7 @@ const SCENES_DATA = [
     "marcher : promeneurs ; l=sur le sentier|dans la forêt|vers la cabane",
     "observer : promeneurs ; O=@animauxforet,@oiseaux,@rapaces ; l=en silence|derrière un buisson",
     "écouter : promeneurs ; O=@oiseaux ; l=en silence|sous les arbres",
-    "couper : bûcheron ; O=arbres,bois ; l=dans la forêt|près de la cabane",
+    "couper : bûcheron ; O=arbres,boiscoupe ; l=dans la forêt|près de la cabane",
     "chasser : renard renarde rapaces ; O=proies ; l=dans la nuit|près de la clairière",
     "hululer : rapaces ; l=dans la nuit|sur une branche|au sommet du chêne",
     "voler : rapaces ; l=dans la nuit|au-dessus de la clairière",
@@ -1719,7 +1722,7 @@ const OBJETS_SANS_POSS = new Set(['agrumes','animauxforet','animauxmer','animaux
   'epluchables','fauves','feuillage','feuilles','fleursmarche','fourmis','herbivores','fourragecheval','fourragelapin','fourragecochon','fromages','fruits','gourmandises','graines','grands','insectes','legumes',
   'marchepoissons','meduses','nids','noix','nourriture','oeufs','oeufsmer','oiseaux','oiseauxjardin','oiseauxmer','oiseauxzoo','pains','patisseries','plage',
   'plantes','poissons','primeurs','proies','rampants','rapaces','recolte','rues','singes','buts','trains','bus','chateaux','tours','igloos','pelouse',
-  'oeuvres','salles','murs','branches','surfaces','combustible','planches','feux']);
+  'boiscoupe','copies','oeuvres','salles','murs','branches','surfaces','combustible','planches','feux']);
 const UNIQUES = new Set(['papa','maman','papi','mamie']);
 const FAMILLE = new Set(['papa','maman','papi','mamie','frère','sœur','cousin','cousine','oncle','tante','parrain','marraine']);
 const OBJET_UNIQUE = new Set(['pelouse']);   // objets qu'on a en un seul exemplaire
@@ -1939,14 +1942,15 @@ const LIEU_NUIT = /\b(nuit|étoiles?|lune)\b/;   // « dans la nuit » : ni mati
 const VERBES_DUREE = new Set(['dormir','reposer','travailler','attendre','rester','promener','marcher','observer','surveiller','lire','jouer','danser','baigner','chanter','discuter','chuchoter','rouler','flotter','briller','nager','regarder','écouter']);
 // adjectifs d'état qui contredisent l'action du sujet : [verbes, adjectifs]
 const INCOMPAT_SUJET = [
-  [['dormir','reposer'],['pressé','occupé','essoufflé','affairé','énervé','excité','agité']],
+  [['dormir','reposer','coucher'],['pressé','occupé','essoufflé','affairé','énervé','excité','agité','réveillé']],
   [['pousser','fleurir','grandir','verdir'],['séché','fané','cueilli','coupé','mort']],   // « séchée, cette fleur pousse »
   [['hurler','crier','chanter','aboyer','siffler','rugir','klaxonner','jacasser','barrir','miauler','beugler','caqueter','meugler','bêler'],['silencieux','muet','discret']]];
 // adjectifs de l'objet qui contredisent le verbe : [verbes, adjectifs]
 const INCOMPAT_OBJET = [
   [['souffler'],['éteint']], [['allumer'],['allumé']], [['oublier'],['perdu','oublié']],
   [['manger','grignoter','picorer','brouter','goûter'],['abîmé','écrasé','pourri','cassé','déchiré']],
-  [['porter','utiliser','nettoyer','ranger'],['perdu']],            // « elle portait les pinces perdues »
+  [['porter','utiliser','nettoyer','ranger'],['perdu']],
+  [['utiliser'],['posé','rangé']], [['composter'],['oublié','perdu','refusé']], [['marquer'],['refusé']], [['écouter','regarder'],['léger']],            // « elle portait les pinces perdues »
   [['scier','poncer','clouer','fabriquer'],['posé','empilé']],       // « elle sciait des poutres posées »
   [['poser'],['posé']],
   [['remplir'],['plein','rempli']],                                  // « il remplissait la caisse pleine »
@@ -1955,7 +1959,8 @@ const INCOMPAT_OBJET = [
 const verbeAdjIncompat = (table,inf,ms) => table.some(([v,a])=>v.includes(inf) && a.includes(ms));
 // « pressé, occupé, essoufflé, affairé » : on les accepte seulement avec un verbe de déplacement, d'effort ou de travail
 // (liste blanche : « un facteur pressé arrivait », mais pas « un campeur pressé chantait »)
-const ADJ_URGENCE = new Set(['pressé','occupé','essoufflé','affairé']);
+const ADJ_EMOTION = new Set(['impressionné','émerveillé','ému']);   // pas avec une négation : « une entraîneuse impressionnée n'a pas regardé »
+const ADJ_URGENCE = new Set(['pressé','occupé','essoufflé','affairé','chargé']);
 const VERBES_EFFORT = new Set(['aller','arriver','partir','venir','revenir','rentrer','repartir','sortir','entrer','descendre','monter','redescendre','ressortir','retourner','passer','courir','traverser','dépêcher','approcher','fuir','sauter','sautiller','grimper','nager','pédaler','rouler','démarrer','freiner','galoper','glisser','skier','surfer','porter','emporter','apporter','ranger','préparer','travailler','vendre','acheter','emballer','distribuer','réparer','nettoyer','laver','fabriquer','construire','poncer','scier','clouer','peser','mesurer','vérifier','corriger','classer','remplir','cuisiner','cuire','écrire','copier','chercher','composter','conduire','attraper','arroser','planter','semer','tondre','récolter','cueillir','ramasser','éplucher','installer','dresser','mettre','poser','tirer','pousser','creuser','surveiller','soigner','nourrir','guider','aider','éloigner','échauffer','entraîner']);
 // l'état de ce sujet contredit-il l'action ? (deux sortes de règles : liste noire par verbe, liste blanche pour l'urgence)
 const etatIncompat = (inf,ms) => verbeAdjIncompat(INCOMPAT_SUJET,inf,ms) || (ADJ_URGENCE.has(ms) && !VERBES_EFFORT.has(inf));
@@ -2178,6 +2183,7 @@ function validerRecette(sp){
   const raisons=[], inf=sp.verbe && sp.verbe.inf;
   if(sp.tempo){ const x=tempoIncompat(sp,sp.tempo); if(x) raisons.push(x); }
   if(inf){
+    if(sp.neg && (adjsDe(sp.sujet).some(a=>ADJ_EMOTION.has(a.ms)) || (sp.detache && ADJ_EMOTION.has(sp.detache.ms)))) raisons.push('émotion du sujet et négation');
     if(adjsDe(sp.sujet).some(a=>etatIncompat(inf,a.ms)) || (sp.detache && etatIncompat(inf,sp.detache.ms))) raisons.push('état du sujet contraire à l\'action');
     if(sp.objet && sp.objet.det==='def' && VERBES_OBJET_NOUVEAU.has(inf)) raisons.push('objet défini alors qu\'il n\'est pas encore connu');
     const obj=sp.objet||sp.cod;   // le COD antéposé (deux phrases) se contrôle comme un objet ordinaire
@@ -2190,7 +2196,8 @@ function corrigerRecette(sp){
   const inf=sp.verbe && sp.verbe.inf;
   if(sp.tempo && tempoIncompat(sp,sp.tempo)){ sp.tempo=choisirTempo(sp); if(!sp.tempo) sp.tempoDebut=false; else if(DEBUT_SEUL.has(sp.tempo) && !sp.detache) sp.tempoDebut=true; }
   if(inf){
-    retirerAdjs(sp.sujet,a=>etatIncompat(inf,a.ms));
+    retirerAdjs(sp.sujet,a=>etatIncompat(inf,a.ms) || (sp.neg && ADJ_EMOTION.has(a.ms)));
+    if(sp.neg && sp.detache && ADJ_EMOTION.has(sp.detache.ms)) sp.detache=null;
     if(sp.detache && etatIncompat(inf,sp.detache.ms)) sp.detache=null;
     // déterminant défini : remplacé par un indéfini ou un démonstratif (« ne … pas des règles » n'existe pas : avec la négation, seulement le démonstratif)
     if(sp.objet && sp.objet.det==='def' && VERBES_OBJET_NOUVEAU.has(inf)) sp.objet.det = sp.neg ? 'dem' : hasard(['ind','ind','dem']);
@@ -3381,7 +3388,12 @@ function afficherPhrase(toks,o){
       el.insertAdjacentHTML('afterbegin','<span class="num"'+(coul?' style="background:'+coul+'"':'')+'>'+(++num)+'</span>'); }
     if(fin) el.classList.add('fin');
     if(poser){ el.classList.add('pose'); el.style.setProperty('--d',Math.round(i*320/Math.max(1,toks.length-1))+'ms'); }
-    ph.appendChild(el);
+    // un mot élidé (l', s', qu'…) reste collé au mot suivant, une ponctuation au mot précédent : jamais de coupure de ligne entre eux
+    if(prev && !prev.br && prev.el && (prev.glue || t.glueG)){
+      let hote=prev.el.parentNode;
+      if(hote===ph){ hote=document.createElement('span'); hote.className='cc'; ph.insertBefore(hote,prev.el); hote.appendChild(prev.el); }
+      hote.appendChild(el);
+    } else ph.appendChild(el);
     t.el=el;
   });
   ajuster();
