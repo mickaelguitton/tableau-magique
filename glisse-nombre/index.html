@@ -296,14 +296,17 @@ select.btn{appearance:none;-webkit-appearance:none}
 .clavier button{font-size:30px;font-weight:700;height:62px;border-radius:14px;border:3px solid var(--ink);background:#fff}
 .clavier button:active{background:#eee}
 .ligne{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-/* fenêtre des réglages : plus compacte que celle d'impression (marges et lignes resserrées, texte inchangé) */
-.fenetre.reglages{padding:14px 22px;min-width:min(600px,92vw)}
-.fenetre.reglages h2{font-size:28px;margin:0 0 4px}
-.fenetre.reglages .reglage{padding:5px 0}
-.fenetre.reglages .seg button{height:40px;min-width:50px;font-size:20px;padding:0 8px}
-.fenetre.reglages .btn.bascule{padding:6px 14px;font-size:20px}
-.fenetre.reglages .btn.chip{padding:5px 12px}
-.fenetre.reglages .ligne{margin-top:10px}
+/* fenêtre des réglages : compacte (texte un peu plus petit, deux réglages courts sur la même ligne) */
+.fenetre.reglages{padding:12px 20px;min-width:min(560px,92vw)}
+.fenetre.reglages h2{font-size:26px;margin:0 0 2px}
+.fenetre.reglages .reglage{padding:4px 0;font-size:18px;gap:14px}
+.fenetre.reglages .seg button{height:36px;min-width:44px;font-size:18px;padding:0 7px}
+.fenetre.reglages .btn.bascule{padding:4px 12px;font-size:18px}
+.fenetre.reglages .btn.chip{padding:4px 10px;font-size:17px;min-width:60px}
+.fenetre.reglages .ligne{margin-top:8px}
+.fenetre.reglages .btn.plein{font-size:20px;padding:8px 24px}
+.fenetre.reglages .deux{display:flex;gap:28px;border-bottom:2px solid #eee}
+.fenetre.reglages .deux .reglage{flex:1;border-bottom:none}
 .reglage{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:2px solid #eee;font-size:20px;font-weight:700}
 .pp{font-size:19px;line-height:1.35}
 .pp fieldset{border:0;margin:.6rem 0 0;padding:0}
@@ -505,8 +508,10 @@ html.dans-portail .portail-accueil{display:grid !important}
     <div class="reglage">Calculs <div class="seg" id="grpOpsSerie"></div></div>
     <div class="reglage">Calculs à trous (série) <button class="btn bascule" id="cTrous">À trous</button></div>
     <div class="reglage">Nombre de calculs (série) <div class="seg" id="segNb"><button data-n="6">6</button><button data-n="10">10</button></div></div>
-    <div class="reglage">Partie décimale <button class="btn chip" id="cDecimale">Oui</button></div>
-    <div class="reglage">Ligne de départ <button class="btn chip" id="cTemoin">Oui</button></div>
+    <div class="deux">
+      <div class="reglage">Partie décimale <button class="btn chip" id="cDecimale">Oui</button></div>
+      <div class="reglage">Ligne de départ <button class="btn chip" id="cTemoin">Oui</button></div>
+    </div>
     <div class="ligne"><button class="btn plein" id="affFermer">Fermer</button></div>
   </div>
 </div>
