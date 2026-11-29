@@ -12,10 +12,14 @@ Texte officiel de la licence :
 https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr  (résumé)
 https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr  (texte complet)
 
+Exception : l'outil « Copie guidée » (copie-guidee/), inspiré de l'outil Copilote de Mathilde Lollier,
+reste sous licence CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/deed.fr).
+
 Historique de la licence :
-- À partir de la version 1.00 (29 novembre 2026), le portail et tous ses outils sont sous licence CC BY-NC-ND 4.0.
-  Tous les numéros de version ont été remis à 1.00 à cette date.
-- Les versions diffusées avant le 29 novembre 2026 (numérotées autrement) étaient sous licence CC BY-NC 4.0.
+- Le 29 novembre 2026, le portail et ses outils (sauf Copie guidée) sont passés de la licence CC BY-NC 4.0
+  à la licence CC BY-NC-ND 4.0. Sont concernées les versions suivantes et toutes les versions publiées après :
+  portail 5.00 ; Fabrique à figures 3.00 ; tous les autres outils 2.00.
+- Les versions antérieures, publiées avec des numéros inférieurs, étaient sous licence CC BY-NC 4.0.
 
 Le fichier nature-des-mots/lexique.js (dictionnaire des natures des mots) contient des données tirées de
 Lexique 3.83 (B. New, C. Pallier et al., www.lexique.org), sous licence CC BY-SA 4.0 :

@@ -16,12 +16,13 @@ CONTENU DU DÉPÔT
   sw.js                    fonctionnement hors ligne + mises à jour outil par outil (ne pas modifier)
   manifest.webmanifest     nom, icônes et affichage plein écran de l'application
   fonts/, icon-*.png, icone-tbi-apple.png, icone-tbi-favicon.png
-  LICENSE                  la licence CC BY-NC-ND 4.0 (et l'historique : CC BY-NC 4.0 avant la version 1.00 du 29 novembre 2026)
+  LICENSE                  la licence CC BY-NC-ND 4.0 (Copie guidée : CC BY-NC 4.0). Historique : CC BY-NC 4.0 avant le 29 novembre 2026,
+                           CC BY-NC-ND 4.0 à partir du portail 5.00, de la Fabrique à figures 3.00 et des autres outils 2.00
   .nojekyll                fichier vide utile à GitHub Pages
 
 PUBLIER UNE NOUVELLE VERSION D'UN OUTIL
   1. Remplacer le fichier index.html dans le dossier de l'outil.
-  2. Changer le numéro « version » de cet outil dans outils.js (1.00 → 1.01).
+  2. Changer le numéro « version » de cet outil dans outils.js (2.00 → 2.01).
   Au prochain lancement avec internet, l'application se met à jour toute seule : seul cet outil
   est retéléchargé, et son nouveau numéro s'affiche dans sa signature.
 
