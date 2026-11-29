@@ -296,6 +296,14 @@ select.btn{appearance:none;-webkit-appearance:none}
 .clavier button{font-size:30px;font-weight:700;height:62px;border-radius:14px;border:3px solid var(--ink);background:#fff}
 .clavier button:active{background:#eee}
 .ligne{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+/* fenêtre des réglages : plus compacte que celle d'impression (marges et lignes resserrées, texte inchangé) */
+.fenetre.reglages{padding:14px 22px;min-width:min(600px,92vw)}
+.fenetre.reglages h2{font-size:28px;margin:0 0 4px}
+.fenetre.reglages .reglage{padding:5px 0}
+.fenetre.reglages .seg button{height:40px;min-width:50px;font-size:20px;padding:0 8px}
+.fenetre.reglages .btn.bascule{padding:6px 14px;font-size:20px}
+.fenetre.reglages .btn.chip{padding:5px 12px}
+.fenetre.reglages .ligne{margin-top:10px}
 .reglage{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:2px solid #eee;font-size:20px;font-weight:700}
 .pp{font-size:19px;line-height:1.35}
 .pp fieldset{border:0;margin:.6rem 0 0;padding:0}
@@ -487,7 +495,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 </div>
 
 <div class="voile" id="fAffichage">
-  <div class="fenetre" style="min-width:min(780px,92vw)">
+  <div class="fenetre reglages">
     <h2>Réglages</h2>
     <div class="reglage">Niveau
       <div class="seg" id="grpNiveau">
@@ -587,7 +595,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v1.0</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v1.1</span></div>
 
 <script>
 /* =========================================================
