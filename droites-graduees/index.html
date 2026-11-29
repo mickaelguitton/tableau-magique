@@ -23,7 +23,7 @@
 <script src="../outils.js"></script>
 <script src="../portail.js"></script>
 <!--
-  La route des nombres – M. Guitton – licence CC BY-NC 4.0 – v1.1
+  La route des nombres – M. Guitton – licence CC BY-NC-ND 4.0 – v1.00
   Intégré au portail « Le tableau magique » (bouton Accueil, version, hors ligne : voir ../portail.js).
   Mis au point avec l'aide de Claude AI.
 
@@ -327,7 +327,7 @@
   </div>
 </div>
 
-<footer>M. Guitton<span class="app-version"> – v1.8</span></footer>
+<footer>M. Guitton<span class="app-version"> – v1.00</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
@@ -368,7 +368,7 @@
 
     <h3>Les programmes</h3>
     <p>Placer et repérer des nombres sur une demi-droite graduée fait partie des programmes de mathématiques du cycle 2 (2024) et du cycle 3. La compréhension de la droite numérique est un très bon appui pour les fractions et les décimaux.</p>
-    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC 4.0 : on peut l’utiliser, le copier et le modifier en citant l’auteur, sans usage commercial.</p>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
   </article>
   <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
 </dialog>
@@ -381,8 +381,8 @@
    ===================================================================== */
 
 // Signature (pied de page et fiches Word) ; la version vient du portail (outils.js) quand il est là
-const VERSION = 'v' + ((self.OUTILS || []).find(o => o.dossier === 'droites-graduees') || { version: '1.7' }).version;
-const SIGNATURE = 'La route des nombres – M. Guitton – licence CC BY-NC 4.0 – ' + VERSION;
+const VERSION = 'v' + ((self.OUTILS || []).find(o => o.dossier === 'droites-graduees') || { version: '1.00' }).version;
+const SIGNATURE = 'La route des nombres – M. Guitton – licence CC BY-NC-ND 4.0 – ' + VERSION;
 
 // Niveaux proposés pour chaque type de nombres
 const NIVEAUX = {

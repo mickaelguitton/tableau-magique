@@ -33,4 +33,4 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 
 ## Licence
 
-Créé par Mickaël Guitton, enseignant en CM2, avec l'aide de Claude AI. Licence CC BY-NC 4.0 : utilisation, copie et modification libres en citant l'auteur, sans usage commercial. Voir [LICENSE](LICENSE).
+Créé par Mickaël Guitton, enseignant en CM2, avec l'aide de Claude AI. Licence CC BY-NC-ND 4.0 : utilisation et partage tel quel libres en citant l'auteur, sans usage commercial et sans modification. Voir [LICENSE](LICENSE).

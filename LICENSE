@@ -1,17 +1,23 @@
 Le tableau magique – M. Guitton (Mickaël Guitton)
 
-Licence Creative Commons Attribution - Pas d'Utilisation Commerciale 4.0 International (CC BY-NC 4.0)
+Licence Creative Commons Attribution - Pas d'Utilisation Commerciale - Pas de Modification 4.0 International (CC BY-NC-ND 4.0)
 
-Vous pouvez partager et adapter cette œuvre, à condition d'en citer l'auteur (M. Guitton),
-d'indiquer les modifications apportées, et de ne pas en faire un usage commercial.
+Vous pouvez partager cette œuvre telle quelle (copier, redistribuer sur tout support), à condition d'en citer
+l'auteur (M. Guitton), de ne pas en faire un usage commercial et de ne pas la modifier :
+aucune version modifiée ne peut être diffusée.
 
 La gym des mots est inspirée de l'article « Grammaire Gym » du blog Charivari à l'école.
 
 Texte officiel de la licence :
-https://creativecommons.org/licenses/by-nc/4.0/deed.fr  (résumé)
-https://creativecommons.org/licenses/by-nc/4.0/legalcode.fr  (texte complet)
+https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr  (résumé)
+https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr  (texte complet)
+
+Historique de la licence :
+- À partir de la version 1.00 (29 novembre 2026), le portail et tous ses outils sont sous licence CC BY-NC-ND 4.0.
+  Tous les numéros de version ont été remis à 1.00 à cette date.
+- Les versions diffusées avant le 29 novembre 2026 (numérotées autrement) étaient sous licence CC BY-NC 4.0.
 
 Le fichier nature-des-mots/lexique.js (dictionnaire des natures des mots) contient des données tirées de
 Lexique 3.83 (B. New, C. Pallier et al., www.lexique.org), sous licence CC BY-SA 4.0 :
-ce fichier de données est lui aussi sous licence CC BY-SA 4.0
+ce fichier de données reste sous licence CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
