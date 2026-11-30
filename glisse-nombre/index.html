@@ -600,7 +600,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.00</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.01</span></div>
 
 <script>
 /* =========================================================
@@ -839,11 +839,14 @@ function courant(){ return { d: etat.depart.d, hi: etat.depart.hi + etat.decal }
 // Un zéro est noir s'il fait partie du nombre de départ A du calcul (0 de 0,25 ou de 780 quand la bande est sur A),
 // orange s'il apparaît à cause du glissement (2,5 : 10 = 0,25 ; 3,15 × 1 000 = 3 150).
 function decalDeA(){ return etat.defi && etat.defi.item.type==='trouA' ? etat.defi.attendu : 0; }
-function afficherZeros(anime=true){
-  const cz = etat.calqueZeros, g = etat.geo, cw = etat.cw; cz.innerHTML = '';
-  const n = courant();
+// decal : rang à montrer (par défaut celui de la bande ; pendant le glissement, le rang le plus proche du doigt)
+function afficherZeros(anime=true, decal=etat.decal){
+  const cz = etat.calqueZeros, g = etat.geo, cw = etat.cw;
+  if(cz.childElementCount && etat.zerosPour === decal) return;     // déjà affichés pour ce rang : on ne rejoue pas l'animation
+  cz.innerHTML = ''; etat.zerosPour = decal;
+  const n = { d: etat.depart.d, hi: etat.depart.hi + decal };
   rangsZeros(n.d, n.hi).forEach(r => {
-    const e = el('zero' + (etat.decal === decalDeA() ? ' depart' : ''), colDe(r)*cw, g.yRang, cw, g.rangH, '0', cz);
+    const e = el('zero' + (decal === decalDeA() ? ' depart' : ''), colDe(r)*cw, g.yRang, cw, g.rangH, '0', cz);
     Object.assign(e.style,{fontSize:g.taille+'px',lineHeight:g.rangH+'px'});
     if(!anime) e.style.animation = 'none';
   });
@@ -923,11 +926,13 @@ function brancherGlisser(b){
   });
   b.addEventListener('pointermove', e => {
     if(x0===null) return;
-    const dx = e.clientX - x0; if(Math.abs(dx) > 4 && !bouge){ bouge = true; etat.calqueZeros.innerHTML=''; }
+    const dx = e.clientX - x0; if(Math.abs(dx) > 4 && !bouge) bouge = true;
     if(!bouge) return;
     const lim = bornes(etat.depart);
     const s = Math.max(lim.min - .3, Math.min(lim.max + .3, base - dx/etat.cw));
     b.style.transition = 'none'; b.style.transform = `translateX(${-s*etat.cw}px)`;
+    // les zéros suivent le glissement : ils apparaissent dès que la bande est plus proche d'un rang que du précédent
+    afficherZeros(false, Math.max(lim.min, Math.min(lim.max, Math.round(s))));
   });
   const fin = e => {
     if(x0===null) return;
@@ -936,7 +941,7 @@ function brancherGlisser(b){
     const lim = bornes(etat.depart);
     const s = Math.max(lim.min, Math.min(lim.max, Math.round(base - dx/etat.cw)));
     if(s !== base) sonRang();
-    etat.decal = s; placerBande(); setTimeout(() => apresMouvement(), 260);
+    etat.decal = s; placerBande(); afficherZeros(false, s); setTimeout(() => apresMouvement(), 260);
   };
   b.addEventListener('pointerup', fin); b.addEventListener('pointercancel', fin);
 }
