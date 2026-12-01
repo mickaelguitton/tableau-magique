@@ -1264,7 +1264,7 @@ function toggleFullscreen() {
    ========================================================================== */
 let soundOn = true;
 let audioCtx = null;
-let tickStyle = 'tic';          // réglage du son de la roue : clé de TICK_SOUNDS ou 'hasard'
+let tickStyle = 'hasard';       // réglage du son de la roue : clé de TICK_SOUNDS ou 'hasard' (comme la 1re option affichée de la liste)
 let activeTick = 'tic';         // son réellement utilisé pour le tour en cours
 let lastTickSound = '';         // évite deux fois le même son de roue d'affilée
 let winStyle = 'hasard';        // son de fin : clé de WIN_SOUNDS, 'hasard' ou 'aucun'
@@ -2112,7 +2112,7 @@ async function init() {
 init();
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.00</span></div>
+<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.01</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
