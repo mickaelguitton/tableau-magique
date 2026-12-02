@@ -40,7 +40,7 @@ self.OUTILS = [
   {
     dossier: 'machine-conjugaison',
     domaine: 'francais',
-    version: '2.00',
+    version: '2.01',
     nom: 'Machine à conjuguer',
     niveau: 'cycles 2 et 3',
     texte: 'La machine tire au sort un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise puis on affiche '
@@ -122,7 +122,7 @@ self.OUTILS = [
   {
     dossier: 'glisse-nombre',
     domaine: 'maths',
-    version: '2.01',
+    version: '2.02',
     nom: 'Le glisse-nombre',
     niveau: 'calcul mental · du CE1 au CM2',
     texte: 'Un glisse-nombre interactif à projeter au tableau : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier '
@@ -149,7 +149,7 @@ self.OUTILS = [
   {
     dossier: 'droites-graduees',
     domaine: 'maths',
-    version: '2.00',
+    version: '2.01',
     nom: 'La route des nombres',
     niveau: 'droites graduées · du CP au CM2',
     texte: 'Des droites graduées à projeter, sur le modèle des évaluations nationales. Trouver le nombre montré par la flèche, '
@@ -176,7 +176,7 @@ self.OUTILS = [
   {
     dossier: 'lire-l-heure',
     domaine: 'maths',
-    version: '2.00',
+    version: '2.01',
     nom: 'Les aiguilles du temps\u00a0· Tic\u2011Tac\u00a0Time',   // coupure seulement après « · »
     niveau: 'lire l’heure · français et anglais',
     texte: 'Une horloge à aiguilles à faire tourner au tableau pour apprendre à lire l’heure en français et en anglais, '
@@ -203,7 +203,7 @@ self.OUTILS = [
   {
     dossier: 'tirage-au-sort',
     domaine: 'classe',
-    version: '2.01',
+    version: '2.02',
     nom: 'À qui le tour ?',
     niveau: 'tous niveaux',
     texte: 'Une roue colorée tire au sort un élève de la liste de la classe, avec l’historique des tirages.',
@@ -214,7 +214,7 @@ self.OUTILS = [
   {
     dossier: 'minuteur-visuel',
     domaine: 'classe',
-    version: '2.00',
+    version: '2.01',
     nom: 'Le temps en couleur',
     niveau: 'minuteur visuel · tous niveaux',
     texte: 'Un minuteur visuel à projeter : le temps qui reste se voit sur un disque qui se vide, une barre ou un sablier. '

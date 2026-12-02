@@ -67,6 +67,7 @@ body.calme{--taille:min(62vh,90vw);--reserve:16px}
 .picto{width:44px;height:44px;border:none;background:var(--teinte);color:#fff;border-radius:12px;display:grid;place-items:center;transition:opacity .6s;opacity:.85}
 .picto:hover{opacity:1}
 .picto svg{width:24px;height:24px}
+#btnAccueil{width:fit-content;justify-self:start;padding:0 16px;font-size:20px;font-weight:700;text-decoration:none}   /* bouton écrit « Accueil » */
 .titre-etape{text-align:center}
 .etiquette{font-size:clamp(1.6rem,5vh,3.2rem);font-weight:800;min-height:1.3em;line-height:1.25}
 body.fini .etiquette{color:var(--accent)}
@@ -188,9 +189,7 @@ label.case input{width:1.2em;height:1.2em;accent-color:var(--accent)}
 <div id="app">
   <header class="haut">
     <div>
-      <a id="btnAccueil" class="picto portail-accueil" href="../" aria-label="Accueil" title="Revenir à l'accueil du tableau magique">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
-      </a>
+      <a id="btnAccueil" class="picto portail-accueil" href="../" aria-label="Accueil" title="Revenir à l'accueil du tableau magique">Accueil</a>
     </div>
     <div class="titre-etape">
       <div id="consigne" class="consigne" hidden></div>
@@ -312,7 +311,7 @@ label.case input{width:1.2em;height:1.2em;accent-color:var(--accent)}
   <!-- « pied » et non « bas » : la classe .bas est déjà celle des boutons du minuteur -->
   <div class="pied"><button type="button" data-fermer-a-propos>Fermer</button></div>
 </dialog>
-<div class="signature">M. Guitton<span class="app-version"> – v2.00</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.01</span></div>
 
 <script>
 'use strict';

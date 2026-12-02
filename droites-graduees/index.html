@@ -141,6 +141,7 @@
     box-shadow:0 2px 5px rgba(0,0,0,.12); display:grid; place-items:center;
   }
   .picto svg{width:20px; height:20px}
+  #accueil{width:auto; padding:0 12px; font-size:15px; font-weight:700; text-decoration:none}   /* bouton écrit « Accueil » */
   #accueil{display:none}                         /* l'accueil n'existe que dans le portail (classe posée par portail.js) */
   html.dans-portail #accueil{display:grid}
 
@@ -263,11 +264,7 @@
 
 <header>
   <div class="haut-colonne">
-    <a id="accueil" class="picto" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>
-      </svg>
-    </a>
+    <a id="accueil" class="picto" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</a>
     <button id="pleinEcran" class="picto" title="Plein écran" aria-label="Plein écran"></button>
   </div>
   <div class="titre">
@@ -327,7 +324,7 @@
   </div>
 </div>
 
-<footer>M. Guitton<span class="app-version"> – v2.00</span></footer>
+<footer>M. Guitton<span class="app-version"> – v2.01</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
