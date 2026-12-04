@@ -174,6 +174,20 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'code-en-chemin',
+    domaine: 'maths',
+    version: '1.00',
+    nom: 'Code en chemin',
+    niveau: 'programmation · cycle 3',
+    texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
+         + 'jusqu\u2019au drapeau, en ramassant les gemmes. 7 mondes et 42 niveaux, du plus simple au quadrillage avec points cardinaux. '
+         + 'Mode Découverte ou Défi avec étoiles, lecture de programmes, recherche de l\u2019erreur, création de ses propres niveaux, '
+         + 'profils d\u2019élèves et fiches Word à imprimer.',
+    donnees: ['pas-a-pas-v1'],
+    couleur: '#2F5FB0', ombre: '#C9D8F5'
+  },
+
+  {
     dossier: 'lire-l-heure',
     domaine: 'maths',
     version: '2.01',
