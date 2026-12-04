@@ -1178,6 +1178,15 @@ function problem(){
 }
 
 /* Tirage complet. prev = tirage précédent {p, v, t} : on évite de le répéter (et de répéter son verbe) */
+/* Verbes déjà tirés depuis l'ouverture de la page : un verbe ne revient qu'une fois toute la liste cochée passée
+   (ou si les réglages ne laissent aucun autre verbe possible). La mémoire repart à zéro quand on rouvre la machine. */
+let usedVerbs = new Set();
+function markVerb(v){
+  usedVerbs.add(v);
+  if(verbsOn().every(x => usedVerbs.has(x))) usedVerbs = new Set([v]);   // tour complet : on recommence, sans resservir ce verbe tout de suite
+}
+/* Verbes pas encore tirés parmi ceux d'une liste (liste complète si tous sont déjà passés) */
+const freshVerbs = list => { const f = list.filter(x => !usedVerbs.has(x)); return f.length ? f : list; };
 function drawFull(prev){
   const tenses = tensesOn(), verbs = verbsOn();
   const usable = subjectFamilies().filter(f => tenses.some(t => compat(f.p3, t)));
@@ -1188,7 +1197,10 @@ function drawFull(prev){
     const f = pick(usable.filter(x => x.p===p));
     const s = pick(f.items);
     const t = pick(tenses.filter(t => compat(f.p3, t)));
-    const v = pick(verbs.filter(x => verbOk(s, x)));
+    const ok = verbs.filter(x => verbOk(s, x));
+    const fresh = ok.filter(x => !usedVerbs.has(x));
+    if(!fresh.length && n < 12) continue;          // ce sujet n'a plus de verbe neuf : on essaie un autre sujet
+    const v = pick(fresh.length ? fresh : ok);
     last = [s.t, v, t];
     if(!prev) return last;
     const sameTriple = (s.t===prev.p && v===prev.v && t===prev.t);
@@ -1220,7 +1232,7 @@ function drawTenseFor(subject, avoidTense){
 /* Nouveau verbe */
 function drawVerbFor(avoid, subject){
   const alt = verbsOn().filter(v => v !== avoid && (!subject || verbOk(subject, v)));
-  return alt.length ? pick(alt) : null;
+  return alt.length ? pick(freshVerbs(alt)) : null;
 }
 
 /* Dessins de récompense : un « sac » mélangé, pour ne jamais montrer deux fois de suite le même dessin */
@@ -1381,6 +1393,7 @@ async function spin(which){
   }else if(idx.length===3){
     const d = drawFull(prevDraw);
     next[0] = d[0]; next[1] = d[1]; next[2] = d[2];
+    markVerb(d[1]);
   }else{
     const i = idx[0];
     if(i===0){
@@ -1390,7 +1403,7 @@ async function spin(which){
     }else if(i===1){
       const v = drawVerbFor(cur[1], SUBJ_BY_TEXT[cur[0]]);
       if(!v){ toast('Aucun autre verbe possible avec ce sujet (voir les options).'); return; }
-      next[1] = v;
+      next[1] = v; markVerb(v);
     }else{
       const t = drawTenseFor(SUBJ_BY_TEXT[cur[0]], cur[2]);
       if(!t){ toast('Aucun autre temps possible avec ce sujet (voir les options).'); return; }
@@ -1459,8 +1472,8 @@ function drawPrintItem(tense){
 /* n exercices différents : jamais deux fois le même, pas le même verbe ni le même sujet sur deux lignes qui se suivent,
    et tous les verbes cochés passent avant qu'un verbe revienne. Ces deux dernières règles sont levées
    si les réglages sont trop restreints. La liste peut être plus courte que n s'il n'existe pas assez d'exercices différents. */
-function makePrintItems(tense, n){
-  const out = [], seen = new Set(), used = new Set(), nVerbs = verbsOn().length;
+function makePrintItems(tense, n, used = new Set()){
+  const out = [], seen = new Set(), nVerbs = verbsOn().length;
   for(let k=0; out.length<n && k<n*120; k++){
     const it = drawPrintItem(tense); if(!it) break;
     const key = it.s+'|'+it.v+'|'+it.t;
@@ -1478,10 +1491,10 @@ const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const printTenses = () => tensesOn().filter(t => subjectFamilies().some(f => compat(f.p3, t)));
 /* Séries de la fiche : une seule (temps mélangés) ou une par temps coché */
 function printSections(mode, n){
-  const pt = printTenses();
-  if(pt.length===1) return [{title:'', tense:pt[0], items:makePrintItems(pt[0], n)}];   // un seul temps : il va dans la consigne
-  if(mode==='mix') return [{title:'', tense:null, items:makePrintItems(null, n)}];
-  return printTenses().map(t => ({title:capFirst(t), tense:t, items:makePrintItems(t, n)}));
+  const pt = printTenses(), used = new Set();     // verbes partagés par toutes les séries de la fiche
+  if(pt.length===1) return [{title:'', tense:pt[0], items:makePrintItems(pt[0], n, used)}];   // un seul temps : il va dans la consigne
+  if(mode==='mix') return [{title:'', tense:null, items:makePrintItems(null, n, used)}];
+  return printTenses().map(t => ({title:capFirst(t), tense:t, items:makePrintItems(t, n, used)}));
 }
 
 /* ---------- 2. Corrigé : la correction de la machine, découpée en morceaux mis en forme ---------- */
@@ -1723,7 +1736,7 @@ document.getElementById('ppgo').onclick = ()=>{
 };
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.01</span></div>
+<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.02</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
