@@ -176,7 +176,7 @@ self.OUTILS = [
   {
     dossier: 'code-en-chemin',
     domaine: 'maths',
-    version: '1.00',
+    version: '1.01',
     nom: 'Code en chemin',
     niveau: 'programmation · cycle 3',
     texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
