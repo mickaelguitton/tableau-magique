@@ -539,6 +539,13 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .fenetre p,.fenetre li{font-size:1.45rem;line-height:1.45;margin-bottom:.7rem}
 .fenetre ul{padding-left:1.6rem}
 .fenetre h3{font-size:1.75rem;font-weight:900;color:var(--bleu);margin:1.6rem 0 .5rem}
+/* Pied de la fenêtre « À propos » : lien vers le portail et bouton Fermer, comme dans les autres outils */
+.pied-aide{display:flex;align-items:center;justify-content:flex-end;gap:1.2rem;margin-top:1.4rem;padding-top:1rem;border-top:.15rem solid #e6edf7}
+.pied-aide .lien-portail{margin-right:auto;display:flex;align-items:center;gap:.6rem;color:#2B3A67;font-weight:700;font-size:1.3rem;text-decoration:none}
+.pied-aide .lien-portail img{width:2.8rem;height:2.8rem;border-radius:22%}
+.pied-aide .lien-portail b{color:#7048E8}
+.pied-aide .lien-portail:hover span{text-decoration:underline}
+.pied-aide .fermer-texte{all:unset;cursor:pointer;border-radius:999px;padding:.7rem 1.8rem;background:var(--bleu);color:#fff;font-weight:800;font-size:1.4rem}
 .fenetre .fermer{position:absolute;top:1rem;right:1rem}
 /* fiche d'un monde (toucher le panneau sur la carte) */
 .info-monde{text-align:center;min-width:min(46rem,90vw);border:.5rem solid var(--teinte)}
@@ -865,6 +872,10 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 
     <p style="color:var(--doux)">Sons et musiques : Pixabay (patrizioyoga, floraphonic, cryptologymedia, shidenbeatsmusic, freesound_community).</p>
     <p class="licence" style="color:var(--doux)">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
+    <div class="pied-aide">
+      <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
+      <button type="button" class="fermer-texte" data-action="fermer-aide">Fermer</button>
+    </div>
   </div>
 </div>
 
@@ -872,7 +883,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.01</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.02</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -2386,7 +2397,7 @@ function majBoutonsGlobaux(){
   $$('[data-action="musique"]').forEach(b => { b.innerHTML = ICONES.musique; b.classList.toggle('coupe', !SAUVE.musique); });
   $$('[data-action="plein-ecran"]').forEach(b => b.innerHTML = ICONES.pleinEcran);
   $$('[data-action="accueil"]').forEach(b => b.innerHTML = ICONES.maison);
-  $$('[data-action="fermer-aide"], [data-action="fermer-joueurs"]').forEach(b => b.innerHTML = ICONES.fermer);
+  $$('.rond[data-action="fermer-aide"], [data-action="fermer-joueurs"]').forEach(b => b.innerHTML = ICONES.fermer);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
