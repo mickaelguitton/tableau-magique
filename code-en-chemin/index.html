@@ -82,6 +82,11 @@ svg{display:block}
 .rond svg{width:2.15rem;height:2.15rem}
 .rond.coupe{opacity:.45}
 .espace{flex:1}
+/* « Lire un programme » : discret, bleu clair, juste au-dessus de « Lancer » */
+.btn-lire{display:flex;align-items:center;justify-content:center;gap:.5rem;flex:none;width:100%;margin-bottom:.6rem;padding:.4rem .8rem;border-radius:1rem;
+  border:.2rem solid #aacafb;background:#dcebff;color:#1f4f9e;font:inherit;font-weight:900;font-size:1.15rem;box-shadow:0 .2rem 0 #aacafb;cursor:pointer;transition:transform .15s,background .15s}
+.btn-lire:hover{background:#cfe3ff;transform:translateY(-.1rem)}
+.btn-lire svg{width:1.6rem;height:1.6rem;flex:none;color:#1f4f9e}
 /* Accueil du portail : caché quand l'outil est ouvert seul, visible dans le portail (classe ajoutée par portail.js) */
 .portail-accueil{display:none !important}
 html.dans-portail .portail-accueil{display:inline-flex !important;align-items:center}
@@ -691,7 +696,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
   </header>
   <div class="barre-modes">
-    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles">Découverte</button><button data-mode="mini" title="Blocs limités, trois étoiles pour le programme le plus court">Défi</button></div>
+    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles">Découverte</button><button data-mode="mini" title="Blocs limités, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
     <div class="total-etoiles" id="acc-total"></div>
     <button class="gros-bouton" id="acc-joueur" title="Choisir qui joue"></button>
   </div>
@@ -714,7 +719,6 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <span class="espace"></span>
     <button class="gros-bouton" id="btn-origine" title="Remettre le niveau d'origine" aria-label="Remettre le niveau d'origine"></button>
     <button class="rond" id="btn-solution" title="Voir une solution" aria-label="Voir une solution"></button>
-    <button class="gros-bouton" id="btn-lire" title="Lire un programme" aria-label="Lire un programme"></button>
     <button class="rond" data-action="musique" title="Musique" aria-label="Musique"></button>
     <button class="rond" data-action="son" title="Son" aria-label="Son"></button>
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
@@ -724,6 +728,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <div class="panneau">
       <div class="col-gauche">
         <div class="boite palette" id="palette"></div>
+        <button class="btn-lire" id="btn-lire" title="Lire un programme" aria-label="Lire un programme"></button>
         <div class="commandes">
         <button class="cmd petit" id="btn-annuler" title="Annuler" aria-label="Annuler"></button>
         <button class="cmd petit" id="btn-effacer" title="Tout effacer" aria-label="Tout effacer"></button>
@@ -851,16 +856,17 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
       <li>Le bouton pas à pas (flèche et barre) exécute un bloc à la fois, pour chercher l'erreur.</li>
     </ul>
 
-    <h3>Découverte ou Défi</h3>
+    <h3>Découverte, Défi ou Lire</h3>
     <p>Le mode se choisit sur la carte.</p>
     <ul>
       <li><b>Découverte</b> : pas de limite de blocs, pas d'étoiles. Pour se lancer, ou pour un programme long sans « Répéter ».</li>
       <li><b>Défi</b> : le nombre de blocs est limité (indiqué au-dessus du programme) et trois étoiles récompensent le programme le plus court. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois.</li>
+      <li><b>Lire</b> : pas d'étoiles. Chaque niveau s'ouvre directement sur la lecture d'un programme (voir plus bas).</li>
       <li><b>L'ampoule</b> dévoile une solution bloc par bloc, grisée à côté du programme. Un niveau réussi avec cette aide ne rapporte pas d'étoile.</li>
     </ul>
 
     <h3>Lire un programme</h3>
-    <p>Le bouton « Lire » propose trois exercices ; « Écrire » ramène à son propre programme. La consigne s'affiche sous les boutons, et « Nouveau programme » en tire un autre.</p>
+    <p>Le bouton « Lire un programme », au-dessus de « Lancer » (ou le mode « Lire » de la carte), propose trois exercices ; « Écrire » ramène à son propre programme. La consigne s'affiche sous les boutons, et « Nouveau programme » en tire un autre.</p>
     <ul>
       <li><b>Où arrive le robot ?</b> Les colonnes portent des lettres et les lignes des numéros : on peut répondre sur l'ardoise (par exemple C2), puis toucher la case et lancer pour vérifier. Pas dans l'espace, qui n'a pas de quadrillage.</li>
       <li><b>Quel programme ?</b> Trois programmes, un seul mène au drapeau.</li>
@@ -893,7 +899,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.04</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.05</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -2254,7 +2260,7 @@ delete SAUVE.vitesse;   // ancien réglage (la vitesse est maintenant fixe)
 // anciens décors : la prairie et la rivière sont devenues « Prés et rivières »
 const themeValide = t => THEMES[t] ? t : 'pres';
 SAUVE.defis.forEach(d => d.theme = themeValide(d.theme));
-const LIBRE = () => SAUVE.mode === 'libre';
+const LIBRE = () => SAUVE.mode === 'libre' || SAUVE.mode === 'lire';   // Découverte et Lire : ni limite de blocs ni étoiles
 
 /* Joueurs : chacun a ses étoiles, ses niveaux réussis et son mode (Découverte ou Défi).
    Le son et les niveaux créés restent communs à l'ordinateur.
@@ -2993,6 +2999,7 @@ function ouvrirJeu(lv, titre, sous){
   montrer('jeu');
   ajusterTaille();
   requestAnimationFrame(() => calerAnimations($('#zone-plateau')));
+  if (SAUVE.mode === 'lire' && lv.sol && sous !== 'Test') entrerLecture();   // mode « Lire » choisi sur la carte : on arrive directement dans la lecture
 }
 // quand la zone change de taille (plein écran, rotation…), les animations se recalent
 if (window.ResizeObserver) new ResizeObserver(es => es.forEach(e => calerAnimations(e.target))).observe($('#zone-plateau'));
@@ -3844,7 +3851,7 @@ async function jouerEvenement(e){
 function majBoutonLire(){
   const b = $('#btn-lire');
   // « Lire » : lire un programme tout fait ; une fois dedans, « Écrire » ramène à son propre programme
-  b.innerHTML = J.lire ? `${ICONES.crayon}<span>Écrire</span>` : `${ICONES.oeil}<span>Lire</span>`;
+  b.innerHTML = J.lire ? `${ICONES.crayon}<span>Écrire</span>` : `${ICONES.oeil}<span>Lire un programme</span>`;
   b.style.display = J.lv.sol ? '' : 'none';
   $('#btn-solution').style.display = J.lv.sol && !J.lire ? '' : 'none';
 }
