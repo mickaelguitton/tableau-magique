@@ -87,8 +87,7 @@ svg{display:block}
 html.dans-portail .portail-accueil{display:inline-flex !important;align-items:center}
 #signature{
   position:fixed;right:1rem;bottom:.7rem;z-index:50;display:flex;align-items:center;gap:.7rem;
-  font-size:1rem;font-weight:800;color:#52627c;background:rgba(255,255,255,.8);
-  padding:.25rem .35rem .25rem .8rem;border-radius:2rem;box-shadow:0 .25rem 1rem rgba(30,60,100,.1);
+  font-size:.85rem;font-weight:700;color:#52627c;text-shadow:0 0 .35rem #fff,0 0 .15rem #fff;   /* discrète, sans fond, comme dans les autres outils */
 }
 #signature .rond{width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.6rem;font-weight:900;color:var(--bleu)}
 .gros-bouton{
@@ -310,7 +309,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .limite .max{font-size:1.15rem;font-weight:800;opacity:.7}
 #programme{
   flex:1;overflow:auto;touch-action:none;border-radius:1rem;background:#f4f8fe;padding:.8em;border:.18rem dashed #a9c6e7;
-  font-size:calc(var(--t, 1) * 1rem);
+  font-size:calc(var(--t, 1) * 1rem);scroll-padding-bottom:6em;
 }
 .liste{display:flex;flex-direction:column;align-items:flex-start;min-height:3.4em;--creux:#f4f8fe}
 .liste > .puce,.liste > .conteneur,.liste > .debut{width:max-content}
@@ -366,7 +365,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .fantome::after{display:none}
 .deplace{opacity:.3}
 .fantome-pile{display:flex;flex-direction:column;align-items:flex-start}
-.espace-prog{position:relative;min-width:100%;min-height:100%;width:max-content}
+.espace-prog{position:relative;min-width:100%;min-height:100%;width:max-content;box-sizing:border-box;padding-bottom:12em}   /* de la place sous le dernier bloc : on peut faire remonter tout le programme pour bien voir la fin */
 .espace-prog > .liste{padding-bottom:2em}
 .pile-libre{position:absolute;opacity:.62;filter:saturate(.7)}   /* posée à côté : ne s'exécute pas */
 .pile-libre > .liste{min-height:0}
@@ -496,33 +495,42 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .vide-defis{grid-column:1/-1;text-align:center;font-size:1.8rem;color:var(--doux);padding:3rem;font-weight:800}
 
 #editeur .jeu-corps{gap:1.2rem}
-.ed-panneau{flex:1;min-width:0;display:flex;flex-direction:column;gap:.8rem;overflow:auto;padding-bottom:4rem}
-.ed-ligne{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.ed-ligne > .etiq{font-size:1.4rem;font-weight:900;min-width:7.5rem}
-.outils{display:flex;flex-wrap:wrap;gap:.5rem}
+/* Le panneau de l'atelier tient entièrement à l'écran : réglages du plateau, images à placer, puis réglages des blocs */
+.ed-panneau{flex:1;min-width:0;display:flex;flex-direction:column;gap:.6rem;overflow:auto;padding-bottom:3.6rem}
+.ed-panneau .boite{padding:.7rem 1rem}
+.ed-reglages{display:flex;flex-direction:column;gap:.5rem}
+.ed-ligne{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ed-ligne > .etiq{font-size:1.3rem;font-weight:900;min-width:5.4rem}
+.outils{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
 .outil{
-  width:5.2rem;height:5.2rem;border-radius:1rem;background:#f1f6fc;display:grid;place-items:center;
-  border:.25rem solid transparent;transition:transform .15s,background .15s;
+  position:relative;height:4.4rem;border-radius:.9rem;background:#f1f6fc;display:grid;place-items:center;
+  border:.22rem solid transparent;transition:transform .15s,background .15s;
 }
 .outil:hover,.choix:hover{transform:translateY(-.12rem);background:#e5f0ff}
-.outil svg{width:4.2rem;height:4.2rem}
-.outil.choisi{border-color:var(--bleu);background:#dfeafe;box-shadow:0 0 0 .17rem #fff,0 0 0 .3rem #aacafb}
+.outil svg{width:3.5rem;height:3.5rem}
+.outil .num-lieu{position:absolute;top:-.35rem;right:-.25rem;width:1.8rem;height:1.8rem;border-radius:50%;background:#fff;border:.2rem solid var(--encre);
+  display:grid;place-items:center;font-style:normal;font-weight:900;font-size:1.15rem;color:var(--encre)}
+.outil.choisi{border-color:var(--bleu);background:#dfeafe;box-shadow:0 0 0 .14rem #fff,0 0 0 .26rem #aacafb}
 .outil.manque{animation:manque .5s 3;border-color:var(--rouge)}
 @keyframes manque{50%{background:#ffd4d4}}
 .choix{
-  padding:.6rem 1rem;border-radius:1rem;background:#f1f6fc;font-size:1.3rem;font-weight:900;
-  border:.22rem solid transparent;transition:transform .15s,background .15s;
+  padding:.4rem .8rem;border-radius:.9rem;background:#f1f6fc;font-size:1.15rem;font-weight:900;
+  border:.2rem solid transparent;transition:transform .15s,background .15s;
 }
 .choix.choisi{border-color:var(--bleu);background:#dfeafe;color:#194d9a}
-.pas{display:flex;align-items:center;gap:.4rem}
-.pas b{min-width:2.6rem;text-align:center;font-size:1.7rem}
-.pas button{width:3rem;height:3rem;border-radius:50%;background:#edf4fd;font-size:1.8rem;font-weight:900}
+.pas{display:flex;align-items:center;gap:.25rem}
+.pas b{min-width:1.9rem;text-align:center;font-size:1.5rem}
+.pas button{width:2.4rem;height:2.4rem;border-radius:50%;background:#edf4fd;font-size:1.6rem;font-weight:900}
+#ed-mode,#ed-extras{flex:1;min-width:0}
+.etiq-limite{min-width:0 !important;margin-left:.8rem}
+.ed-solution{white-space:nowrap}
+#editeur .barre h2{white-space:nowrap}
 #ed-nom{
-  font-family:var(--police);font-size:1.5rem;padding:.5rem .8rem;border-radius:.8rem;
+  font-family:var(--police);font-size:1.35rem;padding:.35rem .7rem;border-radius:.8rem;
   border:.18rem solid #b9cee7;flex:1;min-width:10rem;color:var(--encre);
 }
 #ed-nom:focus{outline:.2rem solid #84b7ff;outline-offset:.1rem}
-.pastille-theme{width:3.6rem;height:3.6rem;border-radius:.9rem;border:.25rem solid #fff;box-shadow:0 .15rem .35rem rgba(0,0,0,.16)}
+.pastille-theme{width:3rem;height:3rem;border-radius:.9rem;border:.25rem solid #fff;box-shadow:0 .15rem .35rem rgba(0,0,0,.16)}
 .pastille-theme.choisi{outline:.22rem solid var(--encre);outline-offset:.1rem}
 
 /* ---------- 6. Fenêtres ---------- */
@@ -660,7 +668,8 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .choix-impr{font:inherit;font-weight:800;font-size:1.35rem;border:.2rem solid #c7d6ee;border-radius:1rem;background:#f6f9ff;color:#244b91;padding:.5rem 1rem;cursor:pointer}
 .choix-impr.choisi{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .nb-pages{font-size:1.8rem;min-width:2rem;text-align:center}
-#btn-creer-word{margin-top:1rem;font-size:1.6rem}
+.pied-impr{display:flex;justify-content:flex-end;margin-top:1.2rem}
+#btn-creer-word{font-size:1.6rem}
 </style>
 
 </head>
@@ -757,6 +766,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <span class="separateur"></span>
     <h2 style="font-size:2.2rem">Créer un niveau</h2>
     <span class="espace"></span>
+    <span id="ed-solution" class="ed-solution"></span>
     <button class="gros-bouton" id="ed-tester"></button>
     <button class="gros-bouton" id="ed-enregistrer"></button>
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
@@ -764,16 +774,15 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="jeu-corps">
     <div class="zone-plateau" id="ed-plateau"></div>
     <div class="ed-panneau">
-      <div class="boite"><div class="outils" id="ed-outils"></div></div>
-      <div class="boite" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="boite ed-reglages">
         <div class="ed-ligne"><label class="etiq" for="ed-nom">Nom</label><input id="ed-nom" maxlength="30"></div>
-        <div class="ed-ligne"><span class="etiq">Taille</span><span id="ed-taille" class="ed-ligne"></span></div>
         <div class="ed-ligne"><span class="etiq">Décor</span><span id="ed-themes" class="ed-ligne"></span></div>
+        <div class="ed-ligne"><span class="etiq">Taille</span><span id="ed-taille" class="ed-ligne"></span><span class="etiq etiq-limite">Limite</span><span id="ed-limite"></span></div>
+      </div>
+      <div class="boite"><div class="outils" id="ed-outils"></div></div>
+      <div class="boite ed-reglages">
         <div class="ed-ligne"><span class="etiq">Déplacer</span><span id="ed-mode" class="ed-ligne"></span></div>
         <div class="ed-ligne"><span class="etiq">Blocs</span><span id="ed-extras" class="ed-ligne"></span></div>
-        <div class="ed-ligne"><span class="etiq">Limite</span><span id="ed-limite"></span></div>
-        <div class="ed-ligne"><span class="etiq">Lieux</span><span id="ed-ordre"></span></div>
-        <div class="ed-ligne"><span class="etiq">Solution</span><span id="ed-solution"></span></div>
       </div>
     </div>
   </div>
@@ -883,7 +892,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.02</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.03</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -4156,11 +4165,11 @@ function ouvrirEditeur(index){
     const P = preparer(d);
     const mode = BASES[d.mode] ? d.mode : d.blocs.includes('avancer') ? 'rel' : d.blocs.includes('nord') ? 'card' : 'abs';
     E = {index, nom:d.nom, theme:d.theme, grille:P.grille, rob:P.dep, dir:d.dir, mode,
-      extras:EXTRAS.filter(x => d.blocs.includes(x)), limite:d.limite, outil:'#', ordre:!!d.ordre, sol:d.sol, solSig:signatureDefi(d)};
+      extras:EXTRAS.filter(x => d.blocs.includes(x)), limite:d.limite, outil:'#', ordre:true, sol:d.sol, solSig:signatureDefi(d)};
   } else {
     const g = Array.from({length:6}, () => Array(8).fill('.'));
     g[2][6] = 'F'; g[2][4] = '*';
-    E = {index:null, nom:'', theme:'pres', grille:g, rob:{r:2, c:1}, dir:'E', mode:'abs', extras:[], limite:10, outil:'#', ordre:false};
+    E = {index:null, nom:'', theme:'pres', grille:g, rob:{r:2, c:1}, dir:'E', mode:'abs', extras:[], limite:10, outil:'#', ordre:true};
   }
   $('#ed-retour').innerHTML = ICONES.retour;
   $('#ed-tester').innerHTML = `${ICONES.lecture}<span>Tester</span>`;
@@ -4174,7 +4183,7 @@ function defiDepuisEditeur(){
   // avec les flèches ou les points cardinaux, seuls « Répéter » et « Sauter » s'ajoutent
   const blocs = [...BASES[E.mode], ...E.extras.filter(x => E.mode === 'rel' || EXTRAS_SIMPLES.includes(x))];
   const d = {nom:$('#ed-nom').value.trim() || 'Mon défi', theme:E.theme, map, dir:E.dir, mode:E.mode, blocs, limite:E.limite};
-  // ordre imposé : bibliothèque, mairie, stade, boulangerie (seulement les lieux présents)
+  // les lieux se visitent toujours dans l'ordre des numéros : bibliothèque 1, mairie 2, stade 3, boulangerie 4 (seulement les lieux présents)
   const presents = Object.keys(LIEUX).filter(l => map.join('').includes(l));
   if (E.ordre && presents.length > 1) d.ordre = presents;
   // la solution n'est gardée que si le plateau n'a pas changé depuis la réussite
@@ -4205,7 +4214,7 @@ function dessinerEditeur(){
     if (LIEUX[ch]) s += `<g transform="translate(5 14) scale(.9)">${dessinLieu(0, 0, ch, null)}</g>`;
     return unique(`<svg viewBox="-4 -12 108 112">${s}</svg>`);
   };
-  $('#ed-outils').innerHTML = OUTILS.map(o => `<button class="outil${E.outil===o.ch?' choisi':''}" data-ch="${o.ch}" title="${o.titre}" aria-label="${o.titre}">${vignette(o.ch)}</button>`).join('');
+  $('#ed-outils').innerHTML = OUTILS.map(o => `<button class="outil${E.outil===o.ch?' choisi':''}" data-ch="${o.ch}" title="${o.titre}" aria-label="${o.titre}">${vignette(o.ch)}${LIEUX[o.ch] ? `<i class="num-lieu">${Object.keys(LIEUX).indexOf(o.ch)+1}</i>` : ''}</button>`).join('');
   $$('#ed-outils .outil').forEach(b => b.onclick = () => { E.outil = b.dataset.ch; dessinerEditeur(); });
   // taille
   $('#ed-taille').innerHTML = `<span class="pas"><button data-t="c-" aria-label="Réduire la largeur">−</button><b>${E.grille[0].length}</b><button data-t="c+" aria-label="Augmenter la largeur">+</button></span>
@@ -4230,13 +4239,10 @@ function dessinerEditeur(){
   });
   // limite
   $('#ed-limite').innerHTML = `<span class="pas"><button data-l="-1" aria-label="Diminuer la limite">−</button><b>${E.limite}</b><button data-l="1" aria-label="Augmenter la limite">+</button></span>`;
-  // lieux dans l'ordre
-  $('#ed-ordre').innerHTML = `<button class="choix${E.ordre?' choisi':''}" id="ed-ordre-btn">Dans l'ordre : bibliothèque, mairie, stade, boulangerie</button>`;
-  $('#ed-ordre-btn').onclick = () => { E.ordre = !E.ordre; dessinerEditeur(); };
   const solOk = d.sol && solValide(d);
   $('#ed-solution').innerHTML = solOk
-    ? `<span class="etat-sol ok">Trouvée (${compterBlocs(versProg(d.sol))} blocs)</span>`
-    : `<span class="etat-sol non">À trouver avec « Tester »</span>`;
+    ? `<span class="etat-sol ok">Solution : ${compterBlocs(versProg(d.sol))} blocs</span>`
+    : `<span class="etat-sol non">Solution à trouver</span>`;
   $$('#ed-limite [data-l]').forEach(b => b.onclick = () => { E.limite = Math.max(1, Math.min(40, E.limite + +b.dataset.l)); dessinerEditeur(); });
 }
 function redimensionner(t){
@@ -4575,7 +4581,7 @@ function creerWord(){
     corps += wPara(wRun('Corrigé', {gras:true, taille:18}), {saut:true, apres:120});
     exercices.forEach((ex, i) => corps += exerciceWord(ex, i + 1, true));
   }
-  corps += wPara(wRun('M. Guitton – v2.0', {taille:8, couleur:'808080'}), {droite:true, avant:240});
+  corps += wPara(wRun('M. Guitton' + (window.document.querySelector('.app-version')?.textContent || ''), {taille:8, couleur:'808080'}), {droite:true, avant:240});
   const document = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}
 <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="900" w:right="900" w:bottom="900" w:left="900" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
@@ -4612,7 +4618,7 @@ function ouvrirImpression(){
     <div class="ligne-impr"><span>Quadrillage</span>${choix('taille','petit','6 × 6')}${choix('taille','moyen','8 × 6')}${choix('taille','grand','10 × 8')}</div>
     <div class="ligne-impr"><span>Prénom, date</span>${choix('nom', true, 'Oui')}${choix('nom', false, 'Non')}</div>
     <div class="ligne-impr"><span>Corrigé</span>${choix('corrige', true, 'Oui')}${choix('corrige', false, 'Non')}</div>
-    <button class="gros-bouton" id="btn-creer-word">${ICONES.exporter}<span>Créer le fichier Word</span></button>`;
+    <div class="pied-impr"><button class="gros-bouton" id="btn-creer-word">${ICONES.exporter}<span>Créer le fichier Word</span></button></div>`;
   $('#imprimer').classList.add('visible');
 }
 $('#imprimer').addEventListener('click', e => {
