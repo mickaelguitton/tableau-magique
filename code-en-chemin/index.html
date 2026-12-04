@@ -661,15 +661,16 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 }
 
 /* ---------- 8. Fiches à imprimer ---------- */
-.fen-impr h2{font-size:2.6rem;margin-bottom:1rem}
-.ligne-impr{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
-.ligne-impr > span:first-child{width:12rem;font-size:1.5rem;font-weight:900}
-.ligne-impr .petit{font-size:1.2rem;color:#536581}
-.choix-impr{font:inherit;font-weight:800;font-size:1.35rem;border:.2rem solid #c7d6ee;border-radius:1rem;background:#f6f9ff;color:#244b91;padding:.5rem 1rem;cursor:pointer}
+.fen-impr{padding:1.3rem 1.8rem;max-width:min(62rem,92vw)}
+.fen-impr h2{font-size:2.1rem;margin-bottom:.5rem}
+.ligne-impr{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.45rem 0}
+.ligne-impr > span:first-child{width:9.5rem;font-size:1.25rem;font-weight:900}
+.ligne-impr .petit{font-size:1.05rem;color:#536581}
+.choix-impr{font:inherit;font-weight:800;font-size:1.15rem;border:.18rem solid #c7d6ee;border-radius:.9rem;background:#f6f9ff;color:#244b91;padding:.35rem .8rem;cursor:pointer}
 .choix-impr.choisi{background:var(--bleu);border-color:var(--bleu);color:#fff}
-.nb-pages{font-size:1.8rem;min-width:2rem;text-align:center}
-.pied-impr{display:flex;justify-content:flex-end;margin-top:1.2rem}
-#btn-creer-word{font-size:1.6rem}
+.nb-pages{font-size:1.5rem;min-width:1.8rem;text-align:center}
+.pied-impr{display:flex;justify-content:flex-end;margin-top:.8rem}
+#btn-creer-word{font-size:1.35rem;padding:.55rem 1rem}
 </style>
 
 </head>
@@ -777,7 +778,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
       <div class="boite ed-reglages">
         <div class="ed-ligne"><label class="etiq" for="ed-nom">Nom</label><input id="ed-nom" maxlength="30"></div>
         <div class="ed-ligne"><span class="etiq">Décor</span><span id="ed-themes" class="ed-ligne"></span></div>
-        <div class="ed-ligne"><span class="etiq">Taille</span><span id="ed-taille" class="ed-ligne"></span><span class="etiq etiq-limite">Limite</span><span id="ed-limite"></span></div>
+        <div class="ed-ligne"><span class="etiq">Taille</span><span id="ed-taille" class="ed-ligne"></span><span class="etiq etiq-limite" title="Nombre maximum de blocs que l'élève peut utiliser">Blocs max</span><span id="ed-limite"></span></div>
       </div>
       <div class="boite"><div class="outils" id="ed-outils"></div></div>
       <div class="boite ed-reglages">
@@ -892,7 +893,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.03</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.04</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -4238,7 +4239,7 @@ function dessinerEditeur(){
     dessinerEditeur();
   });
   // limite
-  $('#ed-limite').innerHTML = `<span class="pas"><button data-l="-1" aria-label="Diminuer la limite">−</button><b>${E.limite}</b><button data-l="1" aria-label="Augmenter la limite">+</button></span>`;
+  $('#ed-limite').innerHTML = `<span class="pas"><button data-l="-1" aria-label="Diminuer le nombre maximum de blocs">−</button><b>${E.limite}</b><button data-l="1" aria-label="Augmenter le nombre maximum de blocs">+</button></span>`;
   const solOk = d.sol && solValide(d);
   $('#ed-solution').innerHTML = solOk
     ? `<span class="etat-sol ok">Solution : ${compterBlocs(versProg(d.sol))} blocs</span>`
@@ -4522,7 +4523,9 @@ function grilleWord(ex, corrige){
   return wTableau(lignes, [420, ...Array(ex.cols).fill(L)], L);
 }
 function programmeWord(prog, o={}){
-  const parLigne = 10, n = o.vide || prog.length, lignes = [];
+  // toutes les cases sur une seule ligne si elles y tiennent (16 au plus), sinon des lignes à peu près égales
+  const n = o.vide || prog.length, lignes = [], PAR_LIGNE_MAX = 16;
+  const parLigne = Math.max(1, Math.ceil(n / Math.max(1, Math.ceil(n / PAR_LIGNE_MAX))));
   for (let i = 0; i < n; i += parLigne)
     lignes.push(Array.from({length:Math.min(parLigne, n - i)}, (_, k) => {
       const j = i + k, cell = o.vide ? {} : {texte:SYMB_WORD[prog[j]], symbole:true, gras:true, taille:18};
