@@ -8,14 +8,14 @@
 <meta name="license" content="CC BY-NC-ND 4.0">
 <meta name="description" content="Toile de fond, fonds à projeter au tableau (uni, Seyès, 5 × 5, pointé) et tableaux de numération, de nombres décimaux et de conversion vides pour écrire au feutre. Fiches Word à imprimer. Gratuit.">
 <!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
-<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/fonds-seyes-et-tableaux/">
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/fonds-quadrillages-et-tableaux/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Le tableau magique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Toile de fond : fond Seyès, 5 × 5, pointé et tableaux de numération à projeter – Le tableau magique">
 <meta property="og:description" content="Fonds Seyès, 5 × 5 et pointé, tableaux de numération et de conversion vides, à projeter et à remplir au feutre. Gratuit, sans compte, sans pub. Fiches Word.">
-<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/fonds-seyes-et-tableaux/">
-<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-fonds-seyes-et-tableaux.jpg">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/fonds-quadrillages-et-tableaux/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-fonds-quadrillages-et-tableaux.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -39,9 +39,12 @@ html,body{ margin:0; height:100%; overflow:hidden; font-family:"Segoe UI", Arial
    2. Barre d'outils : toujours deux rangées
    ========================================================= */
 #barre{ position:fixed; top:0; left:0; right:0; z-index:10; display:flex; flex-direction:column; gap:4px;
-  padding:6px 10px; background:var(--barre); color:#fff; font-size:15px; transition:transform .25s; }
+  padding:6px 10px 6px 102px; background:var(--barre); color:#fff; font-size:15px; transition:transform .25s; }
+/* Nom de l'outil : pastille sur les deux rangées de la barre */
+#nom{ position:absolute; left:10px; top:6px; bottom:6px; width:84px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:#fff; color:var(--barre); border-radius:10px; font-weight:800; font-size:21px; line-height:1.08; text-align:center; }
 body.barre-cachee #barre{ transform:translateY(-105%); }
-.rangee{ display:flex; align-items:center; gap:14px; height:36px; position:relative; }
+.rangee{ display:flex; align-items:center; gap:8px; height:36px; position:relative; }
 .groupe{ display:flex; align-items:center; gap:4px; }
 .groupe label{ font-size:14px; opacity:.85; }
 .droite{ margin-left:auto; }
@@ -59,7 +62,7 @@ body.barre-cachee #barre{ transform:translateY(-105%); }
 svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .pastille{ width:26px; height:26px; border-radius:50%; border:2px solid #ffffff66; cursor:pointer; padding:0; }
 .pastille.on{ outline:3px solid #fff; outline-offset:1px; }
-#pastilles{ margin-left:6px; }
+#pastilles{ margin-left:2px; }
 #zoom{ width:110px; accent-color:var(--accent); }
 #nbLignes{ min-width:22px; text-align:center; }
 
@@ -108,6 +111,7 @@ dialog .fermer{ float:right; }
 
 <!-- ===================== Barre d'outils ===================== -->
 <div id="barre">
+  <div id="nom">Toile<br>de fond</div>
   <!-- Rangée 1 : modes et couleur du fond ; à droite, accueil et plein écran -->
   <div class="rangee">
     <div class="groupe" id="modes"></div>

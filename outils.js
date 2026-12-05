@@ -239,7 +239,7 @@ self.OUTILS = [
   },
 
   {
-    dossier: 'fonds-seyes-et-tableaux',
+    dossier: 'fonds-quadrillages-et-tableaux',
     domaine: 'classe',
     version: '1.5',
     nom: 'Toile de fond',
