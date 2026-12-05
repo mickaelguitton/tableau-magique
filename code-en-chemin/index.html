@@ -449,6 +449,9 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .choix-lire.courant svg{color:#fff}
 /* consigne du mode lecture, en deux étapes numérotées */
 .consigne-lire{display:flex;flex-direction:column;gap:.7rem;margin:1.1rem .1rem 0;padding:.9rem .9rem .9rem .8rem;background:#eef3f9;border-radius:1rem;font-size:1rem;font-weight:700;color:#34557b;line-height:1.25;position:relative}
+/* consigne écrite d'un niveau : en bas de la palette, sans le trait de séparation */
+.consigne-niveau{margin:auto .1rem 0 !important;font-size:1.15rem !important}
+.consigne-niveau::before{display:none}
 /* trait de séparation entre les deux modes (des boutons) et la consigne (un simple texte) */
 .consigne-lire::before{content:"";position:absolute;left:-.5rem;right:0;top:-.7rem;border-top:.15rem solid #e3ecf7}
 .consigne-lire p{display:flex;gap:.6rem;align-items:flex-start;margin:0}
@@ -905,7 +908,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.05</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.06</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -3048,13 +3051,24 @@ function majCompteur(){
 
 
 /* --- Palette --- */
+/* Consignes écrites, seulement sur deux niveaux (la place manque ailleurs) : « monde-niveau » (à partir de 0).
+   Le niveau 7 (monde 2, niveau 1) parle de blocs : elle n'a de sens qu'en Défi, où il y a une limite et des étoiles. */
+const CONSIGNES = {
+  '0-0': {texte:'Récupère la gemme et rejoins le drapeau.'},
+  '1-0': {texte:'Utilise le moins de blocs possible.', defiSeulement:true}
+};
+function consigneNiveau(){
+  const c = J.cle && CONSIGNES[J.cle];
+  if (!c || (c.defiSeulement && J.libre) || SAUVE.remplacements[J.cle]) return '';
+  return `<div class="consigne-lire consigne-niveau"><p><span>${c.texte}</span></p></div>`;
+}
 function dessinerPalette(){
   const pal = $('#palette');
   if (J.lire){ palettesLecture(); return; }
   pal.innerHTML = J.lv.blocs.map(t => {
     const B = BLOCS[t];
     return `<button class="bloc ${B.classe}${B.conteneur?'':' piece'}${J.lv.nouveau===t?' nouveau':''}" data-type="${t}">${B.icone}<span>${B.court||B.nom}</span></button>`;
-  }).join('');
+  }).join('') + consigneNiveau();
   pal.querySelectorAll('.bloc').forEach(b => {
     b.onclick = () => { if (!G.ignorerClic) ajouterBloc(b.dataset.type); };
     b.addEventListener('pointerdown', e => debutGlisser(e, {type:'palette', blocType:b.dataset.type}, b));
