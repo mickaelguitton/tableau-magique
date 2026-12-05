@@ -243,7 +243,7 @@ self.OUTILS = [
     domaine: 'classe',
     version: '1.5',
     nom: 'Toile de fond',
-    niveau: 'fonds et tableaux vides · tous niveaux',
+    niveau: 'fonds · quadrillages · tableaux numération et conversion',
     texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '
          + 'Fonds uni, Seyès, 5 × 5 ou pointé, en blanc ou en couleur pastel, avec des carreaux à la taille réelle du cahier agrandie. '
          + 'Tableaux de numération, de nombres décimaux et de conversion (longueurs, masses, contenances). '
