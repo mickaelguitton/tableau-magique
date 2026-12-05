@@ -239,6 +239,20 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'fonds-seyes-et-tableaux',
+    domaine: 'classe',
+    version: '1.5',
+    nom: 'Toile de fond',
+    niveau: 'fonds et tableaux vides · tous niveaux',
+    texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '
+         + 'Fonds uni, Seyès, 5 × 5 ou pointé, en blanc ou en couleur pastel, avec des carreaux à la taille réelle du cahier agrandie. '
+         + 'Tableaux de numération, de nombres décimaux et de conversion (longueurs, masses, contenances). '
+         + 'Fiche Word à imprimer : le tableau en 2 exemplaires sur une page A4.',
+    donnees: ['toile-de-fond'],
+    couleur: '#4A6FA5', ombre: '#C5D3EA'
+  },
+
+  {
     dossier: 'jeu-de-revision',
     domaine: 'classe',
     version: '2.00',

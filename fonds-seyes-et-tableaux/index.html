@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-court="Toile de fond">Toile de fond : fond Seyès, 5 × 5, pointé et tableaux de numération à projeter – Le tableau magique</title>
+<meta name="author" content="Mickaël Guitton">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<meta name="description" content="Toile de fond, fonds à projeter au tableau (uni, Seyès, 5 × 5, pointé) et tableaux de numération, de nombres décimaux et de conversion vides pour écrire au feutre. Fiches Word à imprimer. Gratuit.">
+<!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/fonds-seyes-et-tableaux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le tableau magique">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Toile de fond : fond Seyès, 5 × 5, pointé et tableaux de numération à projeter – Le tableau magique">
+<meta property="og:description" content="Fonds Seyès, 5 × 5 et pointé, tableaux de numération et de conversion vides, à projeter et à remplir au feutre. Gratuit, sans compte, sans pub. Fiches Word.">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/fonds-seyes-et-tableaux/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-fonds-seyes-et-tableaux.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icone-tbi-favicon.png">
+<link rel="apple-touch-icon" href="../icone-tbi-apple.png">
+<script src="../version.js"></script>
+<script src="../outils.js"></script>
+<script src="../portail.js"></script>
+<style>#accueil{display:none}html.dans-portail #accueil{display:inline-flex}</style>
+<style>
+/* =========================================================
+   1. Base
+   ========================================================= */
+:root{ --barre:#2b3140; --bouton:#3e4659; --accent:#2f7de1; --haut:88px; --rouge:#e53935; --trait:#222; }
+*{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html,body{ margin:0; height:100%; overflow:hidden; font-family:"Segoe UI", Arial, Helvetica, sans-serif; }
+#fond{ position:fixed; inset:0; display:block; }
+
+/* =========================================================
+   2. Barre d'outils : toujours deux rangées
+   ========================================================= */
+#barre{ position:fixed; top:0; left:0; right:0; z-index:10; display:flex; flex-direction:column; gap:4px;
+  padding:6px 10px; background:var(--barre); color:#fff; font-size:15px; transition:transform .25s; }
+body.barre-cachee #barre{ transform:translateY(-105%); }
+.rangee{ display:flex; align-items:center; gap:14px; height:36px; position:relative; }
+.groupe{ display:flex; align-items:center; gap:4px; }
+.groupe label{ font-size:14px; opacity:.85; }
+.droite{ margin-left:auto; }
+/* Options du mode choisi, placées sous son bouton */
+#options{ position:absolute; top:0; height:36px; display:flex; align-items:center; gap:14px; padding:0 10px;
+  background:#566a8f; border-radius:8px; white-space:nowrap; }
+
+.btn{ background:var(--bouton); color:#fff; border:0; border-radius:8px; padding:7px 11px; font:inherit; line-height:1.1;
+  cursor:pointer; display:inline-flex; align-items:center; text-decoration:none; white-space:nowrap; }
+.btn:hover{ filter:brightness(1.15); }
+.btn.on, #accueil{ background:var(--accent); }
+#accueil{ font-weight:600; }
+.btn.icone{ padding:6px 8px; }
+.btn.grand{ font-size:18px; padding:12px 20px; }
+svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.pastille{ width:26px; height:26px; border-radius:50%; border:2px solid #ffffff66; cursor:pointer; padding:0; }
+.pastille.on{ outline:3px solid #fff; outline-offset:1px; }
+#pastilles{ margin-left:6px; }
+#zoom{ width:110px; accent-color:var(--accent); }
+#nbLignes{ min-width:22px; text-align:center; }
+
+/* Languette pour faire revenir la barre */
+#poignee{ position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:9; display:none; background:var(--barre); color:#fff;
+  border:0; border-radius:0 0 10px 10px; padding:2px 18px 4px; cursor:pointer; }
+body.barre-cachee #poignee{ display:block; }
+
+/* =========================================================
+   3. Tableaux vides (numération, décimaux, conversions)
+   ========================================================= */
+#zone{ position:fixed; left:0; right:0; bottom:0; top:var(--haut); z-index:2; display:flex; justify-content:center; padding-top:8px; }
+body.barre-cachee #zone{ top:0; }
+#grille{ display:grid; gap:3px; background:var(--trait); border:3px solid var(--trait); border-radius:6px; align-self:flex-start; }
+.case{ background:#fff; display:flex; align-items:center; justify-content:center; position:relative; line-height:1.05; }
+.tete{ font-weight:700; color:#111; padding:0 2px; text-align:center; }
+.debut-classe{ box-shadow:inset 5px 0 0 var(--trait); }
+/* Trait rouge entre les unités et les dixièmes : la place de la virgule */
+.virgule::after{ content:""; position:absolute; top:-3px; bottom:-3px; right:-5px; width:7px; background:var(--rouge); z-index:3; }
+/* Les couleurs des en-têtes sont produites par le script à partir de PALETTE */
+
+/* =========================================================
+   4. Aide, signature, fenêtres
+   ========================================================= */
+#aide{ position:fixed; right:14px; bottom:12px; z-index:12; width:40px; height:40px; border-radius:50%; border:0;
+  background:var(--barre); color:#fff; font-size:22px; font-weight:700; cursor:pointer; }
+#signature{ position:fixed; right:64px; bottom:20px; z-index:12; font-size:13px; color:#555; background:#ffffffb0; padding:1px 6px; border-radius:6px; }
+dialog{ border:0; border-radius:14px; padding:22px 26px; max-width:660px; font-size:16px; line-height:1.45; box-shadow:0 10px 40px #0005; }
+dialog h2{ margin:0 0 10px; }
+dialog h3{ margin:16px 0 6px; font-size:17px; }
+dialog ul{ margin:4px 0; padding-left:20px; }
+dialog input{ font-size:16px; width:90px; padding:4px 6px; }
+dialog .fermer{ float:right; }
+.choix-fiche{ display:flex; gap:12px; margin-top:16px; }
+.petit{ font-size:14px; color:#555; }
+.pied-aide{ display:flex; align-items:center; gap:18px; margin-top:16px; padding-top:12px; border-top:2px solid #e6edf7; }
+.pied-aide .lien-portail{ margin-right:auto; display:flex; align-items:center; gap:8px; color:#2B3A67; font-weight:700; text-decoration:none; }
+.pied-aide .lien-portail img{ width:32px; height:32px; border-radius:22%; }
+.pied-aide .lien-portail b{ color:#7048E8; }
+.pied-aide .lien-portail:hover span{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<canvas id="fond"></canvas>
+
+<!-- ===================== Barre d'outils ===================== -->
+<div id="barre">
+  <!-- Rangée 1 : modes et couleur du fond ; à droite, accueil et plein écran -->
+  <div class="rangee">
+    <div class="groupe" id="modes"></div>
+    <div class="groupe" id="pastilles" title="Couleur du fond"></div>
+    <div class="groupe droite">
+      <a id="accueil" class="btn" href="../">Accueil</a>
+      <button class="btn icone" id="pleinEcran" title="Plein écran">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Rangée 2 : options du mode choisi ; à droite, fiche Word et masquer la barre -->
+  <div class="rangee" id="rangeeOptions">
+    <div id="options">
+      <div class="groupe" data-pour="points">
+        <button class="btn" data-points="carre">Carré</button>
+        <button class="btn" data-points="triangle">Triangle</button>
+      </div>
+      <div class="groupe" data-pour="seyes grands points">
+        <label for="zoom">Taille</label>
+        <input type="range" id="zoom" min="3" max="15" step="1">
+        <span id="zoomVal"></span>
+      </div>
+      <div class="groupe" data-pour="num">
+        <label>Jusqu'aux</label>
+        <button class="btn" data-classes="1">unités</button>
+        <button class="btn" data-classes="2">milliers</button>
+        <button class="btn" data-classes="3">millions</button>
+      </div>
+      <div class="groupe" data-pour="conv">
+        <button class="btn" data-grandeur="longueurs">Longueurs</button>
+        <button class="btn" data-grandeur="masses">Masses</button>
+        <button class="btn" data-grandeur="contenances">Contenances</button>
+        <button class="btn" id="tq" title="Afficher la tonne et le quintal">t et q</button>
+      </div>
+      <div class="groupe" data-pour="num dec conv">
+        <label>Lignes</label>
+        <button class="btn" id="moinsLigne" title="Une ligne de moins">−</button>
+        <span id="nbLignes"></span>
+        <button class="btn" id="plusLigne" title="Une ligne de plus">+</button>
+      </div>
+      <div class="groupe" data-pour="num dec conv">
+        <button class="btn" id="couleurs" title="Couleurs ou noir et blanc">Couleurs</button>
+      </div>
+    </div>
+    <div class="groupe droite" id="coinDroit">
+      <button class="btn" id="fiche" data-pour="num dec conv" title="2 tableaux sur une page A4">Fiche Word</button>
+      <button class="btn icone" id="cacherBarre" title="Masquer la barre">
+        <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<button id="poignee" title="Afficher la barre"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<!-- ===================== Tableau ===================== -->
+<div id="zone" hidden><div id="grille"></div></div>
+
+<!-- ===================== Aide et fenêtres ===================== -->
+<button id="aide" title="À propos de l'outil">?</button>
+<div id="signature">M. Guitton<span class="app-version"> – v1.5</span></div>
+
+<dialog id="fenetreFiche">
+  <button class="btn fermer" data-fermer>Fermer</button>
+  <h2>Fiche Word</h2>
+  <p>Le tableau affiché, en 2 exemplaires sur une page A4.</p>
+  <p class="choix-fiche">
+    <button class="btn grand" data-fiche="couleur">En couleur</button>
+    <button class="btn grand" data-fiche="nb">En noir et blanc</button>
+  </p>
+</dialog>
+
+<dialog id="fenetreAide">
+  <h2>Toile de fond</h2>
+  <p>Des fonds et des tableaux vides à projeter. On écrit dessus au feutre, directement au tableau.</p>
+
+  <h3>Les fonds</h3>
+  <ul>
+    <li>Uni, Seyès (avec marge), 5 × 5 et pointé (carré ou triangle).</li>
+    <li>Fond blanc ou de couleur pastel : jaune, orange, rose, vert, bleu, violet.</li>
+    <li>Les carreaux sont 10 fois plus grands que ceux du cahier : 8 cm pour le Seyès, 5 cm pour le 5 × 5 et le pointé. Le curseur Taille change ce rapport.</li>
+  </ul>
+
+  <h3>Les tableaux</h3>
+  <ul>
+    <li>Numération jusqu'aux unités, aux milliers ou aux millions.</li>
+    <li>Nombres décimaux, de la classe des milliers aux millièmes. Le trait rouge marque la place de la virgule.</li>
+    <li>Conversions de longueurs, de masses (avec ou sans tonne et quintal) et de contenances. L'unité de référence est en rouge.</li>
+    <li>Le tableau occupe toute la hauteur, avec 7 lignes par défaut. Les boutons − et + changent ce nombre.</li>
+    <li>Le bouton Couleurs passe le tableau en noir et blanc.</li>
+  </ul>
+
+  <h3>Fiche Word</h3>
+  <ul>
+    <li>Le tableau affiché, en 2 exemplaires sur une page A4 pour 2 élèves, en couleur ou en noir et blanc.</li>
+  </ul>
+
+  <h3>La barre</h3>
+  <ul>
+    <li>Les options du mode choisi s'affichent juste en dessous de son bouton.</li>
+    <li>La flèche sous le plein écran masque la barre. La languette en haut la fait revenir.</li>
+    <li>Les derniers réglages sont gardés d'une fois sur l'autre.</li>
+  </ul>
+
+  <h3>Taille réelle au tableau</h3>
+  <p>Largeur de l'image projetée, mesurée une fois au mètre :
+    <input type="number" id="largeur" min="30" max="600" step="1"> cm</p>
+  <p class="petit">Avec la bonne largeur, un grand carreau Seyès mesure vraiment 8 cm au tableau.</p>
+  <p class="petit">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
+  <div class="pied-aide">
+    <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
+    <button class="btn" data-fermer>Fermer</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   1. Données
+   ========================================================= */
+const MEMO = 'toile-de-fond';
+const LIGNES_DEFAUT = 7;
+
+const COULEURS = {
+  blanc:'#ffffff', jaune:'#fff5c4', orange:'#ffe3c7', rose:'#ffdbe8',
+  vert:'#dcf3da', bleu:'#d9eafc', violet:'#e9e0fa'
+};
+
+const MODES = [
+  { id:'uni', nom:'Uni' }, { id:'seyes', nom:'Seyès' }, { id:'grands', nom:'5 × 5' }, { id:'points', nom:'Pointé' },
+  { id:'num', nom:'Numération' }, { id:'dec', nom:'Décimaux' }, { id:'conv', nom:'Conversions' }
+];
+const TABLEAUX = ['num', 'dec', 'conv'];
+
+const GRANDEURS = {
+  longueurs:   { unites:['km','hm','dam','m','dm','cm','mm'],            ref:'m' },
+  masses:      { unites:['t','q','','kg','hg','dag','g','dg','cg','mg'], ref:'g' },
+  contenances: { unites:['hL','daL','L','dL','cL','mL'],                 ref:'L' }
+};
+
+/* Couleurs des en-têtes, communes à l'écran et à la fiche Word (sans #) */
+const PALETTE = {
+  num:  { fond:['EFE2FB', 'DFF2E1', 'DDEBFB'], texte:['5E2F96', '1F6A2B', '1C5394'] },
+  dec:  { fond:['DFF2E1', 'DDEBFB', 'FDE9DC'], texte:['1F6A2B', '1C5394', 'A2461B'],
+          rang:['C62828', 'D06A00', '2E7D32', '1F5FA8', '7B3FA8', '7A5546'] },   // u, d, c… en miroir autour des unités
+  ref:  { fond:'FDE3E1', texte:'B3261E' }
+};
+
+/* Colonnes : e = puissance de 10 du rang, groupe = classe */
+const RANGS = ['u', 'd', 'c'];
+const NUMERATION = {
+  cols: [8, 7, 6, 5, 4, 3, 2, 1, 0].map(e => ({ e, label:RANGS[e % 3], groupe:2 - Math.floor(e / 3) })),
+  groupes: ['Classe des millions', 'Classe des milliers', 'Classe des unités']
+};
+const DECIMAUX = {
+  cols: [5, 4, 3, 2, 1, 0, -1, -2, -3].map(e => ({
+    e, groupe: e >= 3 ? 0 : e >= 0 ? 1 : 2,
+    label: e >= 0 ? RANGS[e % 3] : { '-1':'dixièmes', '-2':'centièmes', '-3':'millièmes' }[e]
+  })),
+  groupes: ['Classe des milliers', 'Classe des unités', 'Partie décimale']
+};
+
+/* =========================================================
+   2. Réglages (mémorisés dans le navigateur)
+   ========================================================= */
+const etat = Object.assign({
+  mode:'uni', couleur:'blanc', zoom:10, largeur:180, points:'carre',
+  grandeur:'longueurs', tq:true, classes:3, couleurs:true,
+  nbLignes:{}                       // nombre de lignes choisi pour chaque tableau
+}, (() => { try { return JSON.parse(localStorage.getItem(MEMO)) || {}; } catch (e) { return {}; } })());
+
+function memoriser() { try { localStorage.setItem(MEMO, JSON.stringify(etat)); } catch (e) {} }
+
+const estTableau = () => TABLEAUX.includes(etat.mode);
+const cleTableau = () => etat.mode === 'conv' ? etat.grandeur : etat.mode;
+const nbLignes = () => etat.nbLignes[cleTableau()] ?? LIGNES_DEFAUT;
+
+/* =========================================================
+   3. Structure du tableau affiché (commune à l'écran et au Word)
+   ========================================================= */
+function structure() {
+  const mode = etat.mode;
+  let cols, groupes = null;
+  if (mode === 'num') {
+    cols = NUMERATION.cols.filter(c => c.e < 3 * etat.classes);
+    groupes = NUMERATION.groupes;
+  } else if (mode === 'dec') {
+    ({ cols, groupes } = DECIMAUX);
+  } else {
+    const g = GRANDEURS[etat.grandeur], iRef = g.unites.indexOf(g.ref);
+    cols = g.unites.map((label, i) => ({ e:iRef - i, label, groupe:0 }))
+                   .filter(c => etat.grandeur !== 'masses' || etat.tq || c.e <= 3);
+  }
+
+  // Séparations : trait épais entre deux classes, trait de la virgule après les unités (décimaux)
+  cols = cols.map((c, i) => ({
+    ...c,
+    debutClasse: mode !== 'conv' && i > 0 && c.e >= 0 && c.e % 3 === 2,
+    virgule: mode === 'dec' && c.e === 0,
+    ref: mode === 'conv' && c.e === 0
+  }));
+
+  // Ligne des classes : seulement celles qui ont des colonnes
+  const bandeau = groupes && groupes.map((titre, i) => {
+    const membres = cols.filter(c => c.groupe === i);
+    return membres.length && {
+      titre, groupe:i, span:membres.length,
+      debutClasse: membres[0].debutClasse,
+      virgule: membres.some(c => c.virgule)
+    };
+  }).filter(Boolean);
+
+  return { mode, cols, bandeau };
+}
+
+/* Couleurs d'un en-tête : fond et texte (sans #), ou null en noir et blanc */
+function teinte(mode, groupe, col) {
+  if (mode === 'conv') return col && col.ref ? PALETTE.ref : null;
+  const P = PALETTE[mode];
+  const texte = (mode === 'dec' && col) ? P.rang[Math.abs(col.e)] : P.texte[groupe];
+  return { fond:P.fond[groupe], texte };
+}
+
+/* =========================================================
+   4. Fonds (uni, Seyès, 5 × 5, pointé)
+   ========================================================= */
+const fond = $('fond'), ctx = fond.getContext('2d');
+
+function trait(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+function dessinerFond() {
+  const dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  fond.width = W * dpr; fond.height = H * dpr;
+  fond.style.width = W + 'px'; fond.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = COULEURS[etat.couleur] || '#fff';
+  ctx.fillRect(0, 0, W, H);
+
+  const pxCm = W / etat.largeur;                    // pixels pour 1 cm au tableau
+  const S = 0.5 * etat.zoom * pxCm;                  // carreau 5 mm × zoom (5 × 5 et pointé)
+
+  if (etat.mode === 'seyes') {
+    const G = 0.8 * etat.zoom * pxCm, p = G / 4;     // grand carreau 8 mm × zoom, 4 interlignes
+    const y0 = G / 2, xm = G * 1.5;                  // première grande ligne, marge
+    for (let k = -2; y0 + k * p < H + p; k++) {
+      const grande = ((k % 4) + 4) % 4 === 0;
+      ctx.strokeStyle = grande ? '#7c63c2' : '#b8a9e2';
+      ctx.lineWidth = grande ? Math.max(2, G / 38) : Math.max(1.3, G / 75);
+      trait(0, y0 + k * p, W, y0 + k * p);
+    }
+    ctx.strokeStyle = '#7c63c2';
+    ctx.lineWidth = Math.max(2, G / 38);
+    for (let x = xm % G; x < W; x += G) trait(x, 0, x, H);
+    ctx.strokeStyle = '#e3342f';
+    ctx.lineWidth = Math.max(3, G / 22);
+    trait(xm, 0, xm, H);
+  }
+  else if (etat.mode === 'grands') {
+    ctx.strokeStyle = '#7ea6d8';
+    ctx.lineWidth = Math.max(1.5, S / 45);
+    for (let x = S / 2; x < W; x += S) trait(x, 0, x, H);
+    for (let y = S / 2; y < H; y += S) trait(0, y, W, y);
+  }
+  else if (etat.mode === 'points') {
+    const triangle = etat.points === 'triangle', r = Math.max(3, S / 14);
+    const dy = triangle ? S * Math.sqrt(3) / 2 : S;
+    ctx.fillStyle = '#3a3a3a';
+    for (let j = 0, y = S / 2; y < H; j++, y += dy) {
+      for (let x = S / 2 + (triangle && j % 2 ? S / 2 : 0); x < W; x += S) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+}
+
+/* =========================================================
+   5. Tableau à l'écran
+   ========================================================= */
+const zone = $('zone'), grille = $('grille');
+
+/* Couleurs des en-têtes à l'écran, produites une fois à partir de PALETTE */
+(function feuilleDeCouleurs() {
+  const r = [];
+  PALETTE.num.fond.forEach((f, g) => r.push(`.couleurs.num .tete.g${g}{background:#${f};color:#${PALETTE.num.texte[g]}}`));
+  PALETTE.dec.fond.forEach((f, g) => r.push(`.couleurs.dec .tete.g${g}{background:#${f};color:#${PALETTE.dec.texte[g]}}`));
+  PALETTE.dec.rang.forEach((t, p) => r.push(`.couleurs.dec .libelle.p${p}{color:#${t}}`));
+  r.push(`.couleurs.conv .libelle.ref{background:#${PALETTE.ref.fond};color:#${PALETTE.ref.texte}}`);
+  document.head.insertAdjacentHTML('beforeend', `<style>${r.join('\n')}</style>`);
+})();
+
+const tailleTexte = (txt, w, h) => Math.min(h * 0.55, w * 0.9 / (Math.max(txt.length, 1) * 0.56));
+
+function classesCase(base, c) {
+  return [...base, c.debutClasse && 'debut-classe', c.virgule && 'virgule'].filter(Boolean).join(' ');
+}
+
+function dessinerTableau() {
+  zone.hidden = !estTableau();
+  if (zone.hidden) return;
+  const { mode, cols, bandeau } = structure(), n = cols.length, nb = nbLignes();
+  $('nbLignes').textContent = nb;
+
+  // Dimensions : toute la hauteur, 52 px réservés en bas pour la signature et le bouton ?
+  const W = zone.clientWidth * 0.96, H = zone.clientHeight - 8 - 52;
+  const cw = Math.min(W / n, 300);
+  const nbTetes = bandeau ? 2 : 1;
+  const hT = Math.min(cw * 0.5, H * 0.09);
+  const hL = (H - hT * nbTetes - (nbTetes * 3 + 6)) / nb - 3;      // on retire bordures et espaces de la grille
+
+  let h = '';
+  if (bandeau) bandeau.forEach(b => {
+    h += `<div class="${classesCase(['case', 'tete', 'g' + b.groupe], b)}" style="grid-column:span ${b.span};`
+       + `height:${hT}px;font-size:${tailleTexte(b.titre, cw * b.span, hT)}px">${b.titre}</div>`;
+  });
+
+  const fs = tailleTexte('x'.repeat(Math.max(...cols.map(c => c.label.length))), cw, hT * (mode === 'conv' ? 1.25 : 1));
+  cols.forEach(c => {
+    const base = ['case', 'tete', 'libelle', 'g' + c.groupe, 'p' + Math.abs(c.e), c.ref && 'ref'];
+    h += `<div class="${classesCase(base, c)}" style="height:${hT}px;font-size:${fs}px">${c.label}</div>`;
+  });
+
+  const ligneVide = cols.map(c => `<div class="${classesCase(['case'], c)}" style="height:${hL}px"></div>`).join('');
+  h += ligneVide.repeat(nb);
+
+  grille.className = mode + (etat.couleurs ? ' couleurs' : '');
+  grille.style.gridTemplateColumns = `repeat(${n}, ${cw}px)`;
+  grille.innerHTML = h;
+}
+
+/* =========================================================
+   6. Barre d'outils
+   ========================================================= */
+const barre = $('barre'), options = $('options');
+
+$('modes').innerHTML = MODES.map(m => `<button class="btn" data-mode="${m.id}">${m.nom}</button>`).join('');
+$('pastilles').innerHTML = Object.entries(COULEURS)
+  .map(([nom, c]) => `<button class="pastille" data-couleur="${nom}" title="${nom}" style="background:${c}"></button>`).join('');
+
+/* Boutons à choix unique : data-<réglage>="valeur" */
+const CHOIX = ['mode', 'couleur', 'points', 'grandeur', 'classes'];
+
+function majBarre() {
+  CHOIX.forEach(r => barre.querySelectorAll(`[data-${r}]`)
+    .forEach(b => b.classList.toggle('on', b.dataset[r] === String(etat[r]))));
+  barre.querySelectorAll('[data-pour]').forEach(el => { el.hidden = !el.dataset.pour.split(' ').includes(etat.mode); });
+  $('tq').hidden = etat.mode !== 'conv' || etat.grandeur !== 'masses';
+  $('tq').classList.toggle('on', etat.tq);
+  $('couleurs').classList.toggle('on', etat.couleurs);
+  $('zoom').value = etat.zoom;
+  $('zoomVal').textContent = '×' + etat.zoom;
+  placerOptions();
+  document.documentElement.style.setProperty('--haut', barre.offsetHeight + 'px');
+}
+
+/* Le cadre des options se place sous le bouton du mode, sans recouvrir le coin droit */
+function placerOptions() {
+  options.hidden = etat.mode === 'uni';
+  if (options.hidden) return;
+  const rangee = $('rangeeOptions').getBoundingClientRect();
+  const bouton = barre.querySelector(`[data-mode="${etat.mode}"]`).getBoundingClientRect();
+  const maxi = rangee.width - $('coinDroit').offsetWidth - 14 - options.offsetWidth;
+  options.style.left = Math.max(0, Math.min(bouton.left - rangee.left - 10, maxi)) + 'px';
+}
+
+function toutRedessiner() { majBarre(); dessinerFond(); dessinerTableau(); memoriser(); }
+function changer(modif) { modif(); toutRedessiner(); }
+
+barre.addEventListener('click', ev => {
+  const d = ev.target.closest('button')?.dataset || {};
+  const r = CHOIX.find(k => d[k] !== undefined);
+  if (r) changer(() => { etat[r] = r === 'classes' ? Number(d[r]) : d[r]; });
+});
+
+$('zoom').oninput      = e  => changer(() => { etat.zoom = Number(e.target.value); });
+$('plusLigne').onclick  = () => changer(() => { etat.nbLignes[cleTableau()] = Math.min(20, nbLignes() + 1); });
+$('moinsLigne').onclick = () => changer(() => { etat.nbLignes[cleTableau()] = Math.max(1, nbLignes() - 1); });
+$('couleurs').onclick   = () => changer(() => { etat.couleurs = !etat.couleurs; });
+$('tq').onclick         = () => changer(() => { etat.tq = !etat.tq; });
+
+$('pleinEcran').onclick = () => document.fullscreenElement
+  ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+$('cacherBarre').onclick = () => document.body.classList.add('barre-cachee');
+$('poignee').onclick     = () => document.body.classList.remove('barre-cachee');
+barre.addEventListener('transitionend', dessinerTableau);   // le tableau reprend la place libérée
+
+/* Fenêtres : aide (avec la largeur projetée) et fiche Word */
+document.querySelectorAll('[data-fermer]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
+$('aide').onclick = () => { $('largeur').value = etat.largeur; $('fenetreAide').showModal(); };
+$('largeur').onchange = e => {
+  const v = Number(e.target.value);
+  if (v >= 30 && v <= 600) changer(() => { etat.largeur = v; });
+};
+$('fiche').onclick = () => $('fenetreFiche').showModal();
+document.querySelectorAll('[data-fiche]').forEach(b => {
+  b.onclick = () => { telechargerFiche(b.dataset.fiche === 'couleur'); $('fenetreFiche').close(); };
+});
+
+/* =========================================================
+   7. Fiche Word (.docx) : 2 exemplaires du tableau sur une page A4
+   ========================================================= */
+const CM = 567;                                       // 1 cm en twips, l'unité de Word
+const A4 = { largeur:11906, hauteur:16838 };
+
+/* Taille de texte (pt) qui tient dans la largeur d'une case */
+const taillePt = (txt, largeur, max) => Math.min(max, (largeur / 20) * 0.85 / (Math.max(txt.length, 1) * 0.62));
+
+/* Une case : largeur, texte, couleurs, bordures gauche et droite */
+function caseWord({ w, texte = '', t = null, span = 1, taille = 12, gauche = null, droite = null }) {
+  const bord = (cote, b) => b ? `<w:${cote} w:val="single" w:sz="${b.sz}" w:color="${b.c}"/>` : '';
+  const run = texte && `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:b/>`
+    + `<w:color w:val="${t ? t.texte : '000000'}"/><w:sz w:val="${Math.round(taille * 2)}"/></w:rPr><w:t>${texte}</w:t></w:r>`;
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span > 1 ? `<w:gridSpan w:val="${span}"/>` : ''}`
+    + `<w:tcBorders>${bord('left', gauche)}${bord('right', droite)}</w:tcBorders>`
+    + (t ? `<w:shd w:val="clear" w:color="auto" w:fill="${t.fond}"/>` : '')
+    + `<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/>`
+    + `<w:rPr><w:sz w:val="16"/></w:rPr></w:pPr>${run}</w:p></w:tc>`;
+}
+const ligneWord = (hauteur, cases) =>
+  `<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${hauteur}" w:hRule="exact"/></w:trPr>${cases}</w:tr>`;
+
+/* Un exemplaire du tableau affiché, dans une hauteur donnée */
+function tableauWord(couleur, hauteurMax) {
+  const { mode, cols, bandeau } = structure(), n = cols.length;
+  const cw = Math.min(Math.floor(19 * CM / n), 3 * CM);
+  const epais = { sz:24, c:'222222' }, virgule = { sz:36, c:couleur ? 'E53935' : '000000' };
+  const teinteSi = (g, c) => couleur ? teinte(mode, g, c) : null;
+  // Trait épais à gauche d'une nouvelle classe, trait de la virgule à droite des unités
+  const bords = x => ({ gauche:x.debutClasse ? epais : null, droite:x.virgule ? virgule : null });
+
+  const hTete = Math.round(0.95 * CM);
+  const reste = hauteurMax - (bandeau ? 2 : 1) * hTete;
+  const nb = Math.floor(reste / CM);                  // lignes d'environ 1 cm
+  let lignes = '';
+
+  if (bandeau) lignes += ligneWord(hTete, bandeau.map(b => caseWord({
+    w:cw * b.span, span:b.span, texte:b.titre, taille:taillePt(b.titre, cw * b.span, 13), t:teinteSi(b.groupe), ...bords(b)
+  })).join(''));
+
+  // Les 3 libellés décimaux ont la même taille, celle de « centièmes »
+  lignes += ligneWord(hTete, cols.map(c => caseWord({
+    w:cw, texte:c.label, t:teinteSi(c.groupe, c), ...bords(c),
+    taille:taillePt(mode === 'dec' && c.e < 0 ? 'centièmes' : c.label, cw, mode === 'conv' ? 18 : 16)
+  })).join(''));
+
+  lignes += ligneWord(Math.floor(reste / nb), cols.map(c => caseWord({ w:cw, ...bords(c) })).join('')).repeat(nb);
+
+  const exterieur = 'w:val="single" w:sz="12" w:color="222222"', interieur = 'w:val="single" w:sz="8" w:color="222222"';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${cw * n}" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/>`
+    + `<w:tblBorders><w:top ${exterieur}/><w:left ${exterieur}/><w:bottom ${exterieur}/><w:right ${exterieur}/>`
+    + `<w:insideH ${interieur}/><w:insideV ${interieur}/></w:tblBorders>`
+    + `<w:tblCellMar><w:left w:w="20" w:type="dxa"/><w:right w:w="20" w:type="dxa"/></w:tblCellMar></w:tblPr>`
+    + `<w:tblGrid>${`<w:gridCol w:w="${cw}"/>`.repeat(n)}</w:tblGrid>${lignes}</w:tbl>`;
+}
+
+/* La page : tableau, pointillés pour découper, tableau ; marges de 1 cm, sans en-tête ni pied de page */
+function documentWord(couleur) {
+  const hauteurTableau = Math.floor((A4.hauteur - 2 * CM - 400 - 20 - 250) / 2);   // 400 : pointillés ; 250 : marge de sécurité
+  const tableau = tableauWord(couleur, hauteurTableau);
+  const minuscule = `<w:rPr><w:sz w:val="2"/></w:rPr>`;
+  const pointilles = `<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="1" w:color="999999"/></w:pBdr>`
+    + `<w:spacing w:before="160" w:after="200" w:line="40" w:lineRule="exact"/>${minuscule}</w:pPr></w:p>`;
+  const finale = `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>${minuscule}</w:pPr></w:p>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+    + `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
+    + tableau + pointilles + tableau + finale
+    + `<w:sectPr><w:pgSz w:w="${A4.largeur}" w:h="${A4.hauteur}"/>`
+    + `<w:pgMar w:top="${CM}" w:right="${CM}" w:bottom="${CM}" w:left="${CM}" w:header="0" w:footer="0" w:gutter="0"/>`
+    + `</w:sectPr></w:body></w:document>`;
+}
+
+/* Archive ZIP sans compression : c'est tout ce qu'il faut pour un .docx */
+const TABLE_CRC = Uint32Array.from({ length:256 }, (_, i) => {
+  for (let k = 0; k < 8; k++) i = i & 1 ? 0xEDB88320 ^ (i >>> 1) : i >>> 1;
+  return i >>> 0;
+});
+function crc32(octets) {
+  let c = 0xFFFFFFFF;
+  for (const o of octets) c = TABLE_CRC[(c ^ o) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zip(fichiers) {
+  const enc = new TextEncoder(), locaux = [], central = [];
+  let position = 0;
+  for (const [nom, texte] of Object.entries(fichiers)) {
+    const n = enc.encode(nom), d = enc.encode(texte), crc = crc32(d);
+    const l = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    // En-tête local, puis entrée du répertoire central (mêmes CRC et tailles)
+    [[0, 0x04034b50, 4], [4, 20, 2], [14, crc, 4], [18, d.length, 4], [22, d.length, 4], [26, n.length, 2]]
+      .forEach(([o, v, t]) => t === 4 ? l.setUint32(o, v, true) : l.setUint16(o, v, true));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [16, crc, 4], [20, d.length, 4], [24, d.length, 4], [28, n.length, 2], [42, position, 4]]
+      .forEach(([o, v, t]) => t === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    locaux.push(l, n, d);
+    central.push(c, n);
+    position += 30 + n.length + d.length;
+  }
+  const nb = Object.keys(fichiers).length, taille = central.reduce((s, b) => s + b.byteLength, 0);
+  const fin = new DataView(new ArrayBuffer(22));
+  fin.setUint32(0, 0x06054b50, true); fin.setUint16(8, nb, true); fin.setUint16(10, nb, true);
+  fin.setUint32(12, taille, true); fin.setUint32(16, position, true);
+  return new Blob([...locaux, ...central, fin], { type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+
+function nomFiche(couleur) {
+  const nom = etat.mode === 'num' ? 'Tableau de numération ' + ['unités', 'milliers', 'millions'][etat.classes - 1]
+            : etat.mode === 'dec' ? 'Tableau des nombres décimaux'
+            : 'Tableau de conversion des ' + etat.grandeur;
+  return nom + (couleur ? '' : ' noir et blanc') + '.docx';
+}
+
+function telechargerFiche(couleur) {
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const blob = zip({
+    '[Content_Types].xml': xml + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    '_rels/.rels': xml + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/document.xml': documentWord(couleur)
+  });
+  const a = Object.assign(document.createElement('a'), { href:URL.createObjectURL(blob), download:nomFiche(couleur) });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* =========================================================
+   8. Démarrage
+   ========================================================= */
+let attente = 0;
+function auRedimensionnement() {                    // un seul dessin par image affichée
+  cancelAnimationFrame(attente);
+  attente = requestAnimationFrame(() => { majBarre(); dessinerFond(); dessinerTableau(); });
+}
+addEventListener('resize', auRedimensionnement);
+new ResizeObserver(auRedimensionnement).observe(barre);
+
+toutRedessiner();
+</script>
+</body>
+</html>
