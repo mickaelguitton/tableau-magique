@@ -67,7 +67,7 @@ self.OUTILS = [
   {
     dossier: 'syllabes-en-couleur',
     domaine: 'francais',
-    version: '2.01',
+    version: '2.02',
     nom: 'Syllabes en couleur',
     niveau: 'adapter un texte · dys',
     texte: 'Pour préparer des textes adaptés à la lecture des élèves avec des troubles d’apprentissage / dys. '
