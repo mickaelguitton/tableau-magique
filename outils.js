@@ -241,7 +241,7 @@ self.OUTILS = [
   {
     dossier: 'fonds-quadrillages-et-tableaux',
     domaine: 'classe',
-    version: '1.5',
+    version: '1.6',
     nom: 'Toile de fond',
     niveau: 'fonds · quadrillages · tableaux numération et conversion',
     texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '
