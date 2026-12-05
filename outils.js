@@ -26,7 +26,7 @@ self.OUTILS = [
   {
     dossier: 'nature-des-mots',
     domaine: 'francais',
-    version: '2.00',
+    version: '2.01',
     nom: 'La gym des mots',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de la grammaire gym du blog Charivari à l’école. Les élèves identifient la nature de chaque mot de la phrase '
@@ -67,7 +67,7 @@ self.OUTILS = [
   {
     dossier: 'syllabes-en-couleur',
     domaine: 'francais',
-    version: '2.00',
+    version: '2.01',
     nom: 'Syllabes en couleur',
     niveau: 'adapter un texte · dys',
     texte: 'Pour préparer des textes adaptés à la lecture des élèves avec des troubles d’apprentissage / dys. '
@@ -204,7 +204,7 @@ self.OUTILS = [
   {
     dossier: 'cartes-a-la-carte',
     domaine: 'classe',
-    version: '2.00',
+    version: '2.01',
     nom: 'Cartes à la carte',
     niveau: 'du CP à la 6e',
     texte: 'Cartes de France, d’Europe et du monde à projeter, classées selon les thèmes du programme de géographie. '
