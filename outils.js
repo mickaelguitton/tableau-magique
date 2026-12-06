@@ -81,8 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.00',
-    etat: 'beta',                               // outil en test : pastille « Bêta / en test » (à retirer quand il est terminé)
+    version: '2.01',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
