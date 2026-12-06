@@ -98,10 +98,10 @@ self.OUTILS = [
     version: '1.00',
     nom: 'Lettre à lettre',
     niveau: 'mot à deviner · en équipes',
-    texte: 'Un mot à deviner, lettre après lettre, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '
-         + 'De 1 à 4 équipes jouent à tour de rôle sur la même grille. Le thème du mot sert d’indice et sa définition s’affiche à la fin. '
-         + '500 mots du CP au CM2, avec de petits sons. Mots du niveau, thème au choix ou liste personnelle.',
-    donnees: ['lal-'],
+    texte: 'Un mot à deviner, dans l’esprit de Motus ou de Wordle, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '
+            + 'Seul ou de 1 à 4 équipes qui jouent à tour de rôle sur la même grille. Thème au choix, première lettre donnée ou non, définition du mot à la fin. '
+            + '500 mots du CP au CM2, avec de petits sons.',
+       donnees: ['lal-'],
     couleur: '#7B4FC9', ombre: '#DCD0F4',
     fichiers: ['mots-valides.js']               // liste des mots acceptés, à garder pour le hors ligne
   },

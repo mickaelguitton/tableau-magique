@@ -13,7 +13,7 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 - [Machine à conjuguer](https://mickaelguitton.github.io/tableau-magique/machine-conjugaison/) : une machine à sous de conjugaison pour le rituel du jour, cycles 2 et 3.
 - [La copie guidée](https://mickaelguitton.github.io/tableau-magique/copie-guidee/) : copier un texte à son rythme, cycles 2 et 3.
 - [Syllabes en couleur](https://mickaelguitton.github.io/tableau-magique/syllabes-en-couleur/) : colorier les syllabes d'un texte pour l'adapter, utile pour les élèves dys.
-- [Lettre à lettre](https://mickaelguitton.github.io/tableau-magique/mot-a-deviner/) : un mot à deviner lettre après lettre, en équipes, avec le thème et la définition du mot, du CP au CM2.
+- [Lettre à lettre](https://mickaelguitton.github.io/tableau-magique/mot-a-deviner/) : un mot à deviner dans l’esprit de Motus ou de Wordle, seul ou en équipes, avec thème au choix, première lettre donnée ou non et définition du mot, du CP au CM2.
 
 ## Mathématiques
 
