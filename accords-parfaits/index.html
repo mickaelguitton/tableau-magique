@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.05</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.06</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1995,7 +1995,9 @@ const hasard = a => {
   const t=a[0];
   if(a.length>1 && t && typeof t==='object'){
     const [cle,max] = t.adjs ? ['nom',25] : (t.pos && t.ms ? ['adj',40] : [null,0]);
-    if(cle){ const id=x=>cle==='adj'?x.ms:x, l=a.filter(x=>!TIRAGES_RECENTS[cle].includes(id(x))), x=hasardBrut(l.length?l:a);
+    if(cle){ const id=x=>cle==='adj'?x.ms:(x.ms||x.fs), l=a.filter(x=>!TIRAGES_RECENTS[cle].includes(id(x)));
+      // on tire d'abord un MOT au hasard (un mot présent dans plusieurs scènes, comme « enfant », ne doit pas sortir plus souvent que les autres), puis une de ses fiches
+      const src=l.length?l:a, mots=[...new Set(src.map(id))], m=hasardBrut(mots), x=hasardBrut(src.filter(y=>id(y)===m));
       TIRAGES_RECENTS[cle].push(id(x)); if(TIRAGES_RECENTS[cle].length>max) TIRAGES_RECENTS[cle].shift(); return x; }
   }
   if(a.length>2 && typeof t==='string'){
@@ -2387,7 +2389,8 @@ recolte: fourche râteau pelle brouette panier seau = des agriculteurs|des paysa
 espace: télescope lunette caméra = des scientifiques|des astronautes ; de l'observatoire|de la base|du scientifique
 espace: combinaison casque = des astronautes ; de la base|de l'astronaute|du pilote
 cuisine: cuisinier = ; du restaurant|de la cantine|de l'école|de l'hôtel
-cuisine: boulanger pâtissier = ; de la boulangerie|de la pâtisserie|de la ville|du marché
+cuisine: boulanger = ; du marché|de mon quartier
+cuisine: pâtissier = ; du marché|du restaurant|de mon quartier
 cuisine: marchand = ; du marché|de la place|de la ville|de la halle
 cuisine: papa enfant garçon = ; du voisin|de mon ami
 cuisine: client = ; de la boulangerie|du restaurant|de la ville|de la cantine
@@ -2432,6 +2435,8 @@ nature: toit route rue champ = des voisins ; du hameau|de la ville
 nature: goutte flocon = ;
 nature: vent pluie neige nuage = ; de la vallée|de la montagne
 espace: étoile = des galaxies voisines|de la galaxie|de la Voie lactée ;
+espace: capsule sonde = des bases voisines ; de la base|de l'observatoire
+musee: touriste = ; du groupe|du car
 chateau: roi reine prince princesse = ;
 chateau: trésor couronne bijou coffre épée bouclier lance casque armure = des chevaliers|des rois|des princes|des seigneurs ; du chevalier|du roi|de la reine|du seigneur|du château|du prince
 chateau: gâteau tarte soupe pain galette poulet = des chevaliers|des seigneurs|des invités ; du château|du roi|de la reine|du cuisinier|du banquet
@@ -2499,6 +2504,8 @@ const CDN_LIEU = /\b(bois|forêts?|clairières|îles?|plages?|côtes|mers?|parcs
 // un seul nom au singulier ne peut pas être « dans plusieurs parcs » : pas de lieux au pluriel avec un nom au singulier (« ce léopard des grands parcs »)
 const CDN_PLURIEL_LIEU = /^des (savanes|jungles|forêts|sommets|collines|plaines|clairières|vallées|océans|récifs|falaises|ports|dunes|îles|côtes|Alpes|Pyrénées|Vosges|montagnes|parcs|bois)|(villes|villages|écoles|classes|clubs|équipes|jardins|montagnes|vallées|forêts|fermes|colonies|réserves|royaumes|châteaux) voisin|grands (parcs|cirques)|théâtres voisins/;
 const detSelonCdn = sp => { if(sp.cdn && sp.sujet.kind==='gn' && CDN_LIEU.test(sp.cdn) && (sp.sujet.n==='p' || /^des /.test(sp.cdn))) sp.sujet.det='ind'; };
+const CDN_VILLE = /^(de la ville|du village|du centre-ville|de la région|de Paris|des villes voisines|des villages voisins|des environs|des grandes villes)$/;
+const PERS_VILLE_OK = new Set(['habitant','citadin','policier','maire','facteur','éboueur','fermier','paysan','agriculteur']);
 function cdnPour(sc,nom,n){
   // règle : un sujet au singulier n'a qu'un complément au singulier (« le vélo du voisin ») ;
   // un sujet au pluriel peut avoir les deux (« les vélos du voisin », « les vélos des passants »)
@@ -2517,6 +2524,8 @@ function cdnPour(sc,nom,n){
   if(n==='s') l = nom.t==='p' ? [] : sing;                         // une personne au singulier : pas de complément (« le policier des grandes villes »)
   else l = [...sing, ...plur.filter(c=>!sing.includes(c))];
   l = l.filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c)));
+  // « les voisines de la ville », « les touristes de la région » : pour une personne, la ville ne dit rien (sauf métier ou statut qui s'y rattache)
+  if(nom.t==='p' && !PERS_VILLE_OK.has(cle)) l = l.filter(c=>!CDN_VILLE.test(c));
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
   if(!(nom.groupe && sc.sansPoss.has(nom.groupe))) return l;
