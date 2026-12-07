@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.16</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.17</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -2164,7 +2164,16 @@ function formeDet(type,g,n,motSuivant,adjAvant){
 const DETS = [{id:'def',niv:0,p:4},{id:'ind',niv:0,p:3.5},{id:'pos1',niv:1,p:1.6},{id:'pos2',niv:2,p:1.2},{id:'pos3',niv:2,p:2.2},{id:'dem',niv:2,p:3},{id:'cha',niv:2,p:1.3},{id:'quel',niv:3,p:1.3}];
 const DET_INDEF = new Set(['cha','quel']);   // seulement avec un nom que l'on peut compter (celui qui accepte un possessif)
 // possessifs seulement quand ils ont du sens (famille, animaux domestiques, objets…)
-function choisirDet(niv,objet,poss,defini){
+// les proches se présentent avec un possessif : « ma sœur a rangé son jouet », pas « une sœur a rangé son jouet »
+const PROCHES = new Set(['papa','maman','frère','sœur','cousin','cousine','oncle','tante','papi','mamie','parrain','marraine']);
+const estProche = nom => PROCHES.has(nom.ms) || PROCHES.has(nom.fs);
+function choisirDet(niv,objet,poss,defini,proche,pluriel){
+  if(proche && !pluriel){
+    if(niv<1) return 'def';
+    const l=DETS.filter(d=>d.niv<=niv && /^pos/.test(d.id) && !(objet && (d.id==='pos1'||d.id==='pos2')));
+    if(l.length && chance(0.85)){ const tot=l.reduce((t,d)=>t+d.p,0); let r=Math.random()*tot; for(const d of l){ r-=d.p; if(r<=0) return d.id; } return l[0].id; }
+    return chance(0.5)?'def':'dem';
+  }
   const l=DETS.filter(d=>d.niv<=niv && !(objet && (d.id==='pos1'||d.id==='pos2')) && (poss || !(/^pos/.test(d.id) || DET_INDEF.has(d.id))) && !(defini && (d.id==='ind' || DET_INDEF.has(d.id))));
   const tot=l.reduce((s,d)=>s+d.p,0); let r=Math.random()*tot;
   for(const d of l){ r-=d.p; if(r<=0) return d.id; } return 'def';
@@ -2714,7 +2723,8 @@ function choisirGN(niv,nom,o){
   // nom épicène (l'élève, le touriste…) : le plus souvent au masculin ; « enfant » reste toujours au masculin (jamais « des enfants contentes »)
   const g = o.g || (nom.epicene ? (nom.ms==='enfant' || chance(0.85) ? 'm' : 'f') : hasard(genresPossibles(nom)));
   const gn={kind:'gn',nom, g, n:o.n||(chance(0.5)?'s':'p'),
-    det:choisirDet(niv,o.objet,nom.poss&&!o.sansPoss,o.defini), adjs:o.sansAdj?[]:choisirAdjs(niv,nom,o)};
+    det:null, adjs:o.sansAdj?[]:choisirAdjs(niv,nom,o)};
+  gn.det=choisirDet(niv,o.objet,nom.poss&&!o.sansPoss,o.defini,estProche(nom),gn.n==='p');
   // CP, CE1 : pas de « de » devant un adjectif (« de petits escargots »), on garde le, la, les, un, une, des
   if(niv<2 && gn.det==='ind' && gn.n==='p' && gn.adjs.some(a=>a.pos==='av')) gn.det='def';
   // dès le CE2, « de grands châteaux » plutôt que « les grands châteaux » (plus naturel)
