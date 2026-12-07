@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.03</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.04</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -4446,16 +4446,27 @@ function cacherFlash(){
   $('phrase').classList.add('cache');
   $('consigne').innerHTML='Écris sur l\'ardoise.'; bouton('Correction');
 }
+// ce que l'on propose à l'écran : une phrase, un groupe nominal (« Le genre et le nombre », dictée flash du groupe) ou des sujets à relier (« Les bons liens »)
+function natureQuestion(R){
+  if(R.mode==='genre') return 'groupe';
+  if(R.mode==='fleches') return 'sujets';
+  if(R.mode==='dictee' && !R.doms.sv && !R.doms.pp && !R.doms.ppa && !R.doms.ppc && !R.doms.attr) return 'groupe';
+  return 'phrase';
+}
+const LIBELLES_AUTRE = {phrase:['Autre phrase','Changer de phrase'], groupe:['Autre groupe','Changer de groupe'], sujets:['Autres sujets','Changer de sujets']};
 function question(){
   clearTimeout(FLASH); FLASH=null; $('phrase').classList.remove('cache');
   const R=PARTIE.R;
+  const nature=natureQuestion(R), lib=LIBELLES_AUTRE[nature];
+  $('btnAutre').textContent=lib[0]; $('btnAutre').title=lib[1];
+  $('btnSignal').title = nature==='groupe' ? "Ce groupe n'a pas de sens : le garder de côté pour le faire corriger" : "Cette phrase n'a pas de sens : la garder de côté pour la faire corriger";
   Q=nouvelleQuestion(R);
   POSER=true;
   progression(); majAide(); majArdoise(R.mode);
   $('options').innerHTML=''; $('grilleZone').innerHTML=''; $('arcs').innerHTML='';
   $('jeu').classList.toggle('genre',R.mode==='genre');
   $('jeu').classList.toggle('fleches',R.mode==='fleches');
-  if(!Q){ $('consigne').textContent='Aucune phrase possible avec ces réglages.'; $('phrase').innerHTML=''; return; }
+  if(!Q){ $('consigne').textContent = nature==='groupe' ? 'Aucun groupe possible avec ces réglages.' : nature==='sujets' ? 'Aucun sujet possible avec ces réglages.' : 'Aucune phrase possible avec ces réglages.'; $('phrase').innerHTML=''; return; }
   const c2=cycle2(R.niv);
   switch(R.mode){
     case 'chaine':
