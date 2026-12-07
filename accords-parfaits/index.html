@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.17</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.18</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1730,16 +1730,17 @@ const SCENES_DATA = [
   },
   objets:{
     valises:{n:"|valise sac|", a:"lourd/lourde#2 gros/grosse< petit/petite< neuf/neuve#2 rouge bleu/bleue noir/noire fermé/fermée*#2 oublié/oubliée*#2 perdu/perdue*#1 étiqueté/étiquetée*#4 rempli/remplie*#3 posé/posée*#3"},
-    papiers:{n:"billet| passeport|#2 |carte+d'embarquement#3", a:"valable#4 perdu/perdue*#1 oublié/oubliée*#2 plié/pliée*#2 rangé/rangée*#2 neuf/neuve#2 ancien/ancienne#3"}
+    papiers:{n:"billet| |carte+d'embarquement#3", a:"valable#4 perdu/perdue*#1 oublié/oubliée*#2 plié/pliée*#2 rangé/rangée*#2 neuf/neuve#2 ancien/ancienne#3"},
+    pieces:{n:"passeport|#2", a:"valable#4 perdu/perdue*#1 oublié/oubliée*#2 rangé/rangée*#2 neuf/neuve#2 ancien/ancienne#3"}
   },
   verbes:[
     "porter : passagers ; O=valises ; l=dans le hall|jusqu'à la porte",
     "tirer : passagers ; O=valises ; l=dans le hall|dans l'aéroport",
-    "oublier : passagers ; O=valises,papiers ; l=dans le hall|devant la porte",
-    "chercher : passagers ; O=valises,papiers ; l=dans le hall|près des guichets",
-    "montrer : passagers ; O=papiers ; l=devant la porte|aux guichets",
-    "contrôler : douanier douanière ; O=valises,papiers,@passagers ; l=devant la porte|près des guichets",
-    "vérifier : douanier douanière ; O=papiers ; l=devant la porte|près des guichets",
+    "oublier : passagers ; O=valises,papiers,pieces ; l=dans le hall|devant la porte",
+    "chercher : passagers ; O=valises,papiers,pieces ; l=dans le hall|près des guichets",
+    "montrer : passagers ; O=papiers,pieces ; l=devant la porte|aux guichets",
+    "contrôler : douanier douanière ; O=valises,pieces,@passagers ; l=devant la porte|près des guichets",
+    "vérifier : douanier douanière ; O=pieces,valises ; l=devant la porte|près des guichets",
     "attendre : passagers ; l=dans la salle d'embarquement|dans le hall",
     "arriver : passagers ; l=à l'aéroport|dans le hall",
     "partir : passagers ; l=de l'aéroport|à l'heure",
@@ -2415,7 +2416,8 @@ ville: passant piéton habitant = ; de la ville|du centre-ville|de la rue
 ville: rue place pont avenue = ; de la ville|du centre-ville|de la mairie|de la gare|du marché|de l'église
 ville: lettre colis carte journal = des voisins|de mes amis|des habitants|des clients ; de la poste|de la ville
 ville: voiture camion moto = des voisins|des habitants ; de la ville|du centre-ville|de la mairie|de la poste
-ville: bus tramway vélo = des habitants|des voyageurs ; de la ville|du centre-ville|de la mairie
+ville: bus tramway = ; de la ville|du centre-ville|de Bordeaux|de Lyon
+ville: vélo = des voisins ; du voisin|de la voisine
 ville: ambulance = des voisins ; de l'hôpital|de la ville
 ville: chien = des voisins|de mes amis|des habitants ; de la ville|du centre-ville
 ville: pigeon = ; de la ville
@@ -2442,7 +2444,7 @@ atelier: mur clôture barrière porte fenêtre volet = des voisins|de mes grands
 atelier: vélo voiture moto camion camionnette = des voisins|des mécaniciens|des clients ; du garage|de l'atelier|du voisin|de la mairie|de l'entreprise
 nature: toit route rue champ = des voisins ; du hameau|de la ville
 nature: goutte flocon = ;
-nature: vent pluie neige nuage = ; de la vallée|de la montagne
+nature: vent pluie neige nuage = ;
 espace: étoile = des galaxies voisines|de la galaxie|de la Voie lactée ;
 espace: capsule sonde = des bases voisines ; de la base|de l'observatoire
 musee: touriste = ; du groupe|du car
@@ -2486,7 +2488,7 @@ chateau/serviteurs: ; de la reine|de la princesse|du seigneur|du donjon
 fete/invites: ; de ma sœur|de ma tante|de mon voisin|de ma classe
 marche/marchands: ; de la halle|de la place
 marche/commercants: ; de la halle|de la place
-gare/trains: des touristes|des écoliers|des vacanciers ; de Paris|de Lyon|de Bordeaux|de Nantes|du matin|du soir
+gare/trains: des touristes|des écoliers|des vacanciers ; du matin|du soir
 bibliotheque/lecteurs: ; de la classe|de la médiathèque|du collège
 musee/visiteurs: ; du groupe|de la classe|du collège
 camping/campeurs: ; du club|du groupe|de l'école
@@ -2540,6 +2542,7 @@ function cdnPour(sc,nom,n){
   if(cle!=='invité' && nom.t==='p') l = l.filter(c=>c!=='de la fête');   // « des enfants de la fête » : seuls les invités sont « de la fête »
   if(nom.t==='p' && cle!=='habitant') l = l.filter(c=>!/^de (Bordeaux|Lyon|Paris)$/.test(c));   // « des passagères de Bordeaux » : seuls les habitants sont « de Bordeaux »
   if(/^(moto|vélo|bus|tramway|camionnette)$/.test(cle)) l = l.filter(c=>c!=='de la mairie');   // « une moto de la mairie » : bizarre
+  if(/^(train|wagon)$/.test(cle)) l = l.filter(c=>!/^de (Bordeaux|Lyon|Nantes|Paris)$/.test(c) && !(cle==='wagon' && /^du (matin|soir)$/.test(c)));   // « le train de Bordeaux », « le wagon du matin » : bizarre
   if(cle==='touriste') l = l.filter(c=>/^(de l'hôtel|du groupe|du car|du camping)$/.test(c));   // « touriste du club », « de la compagnie » : bizarre
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
