@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.10</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.11</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -2528,6 +2528,7 @@ function cdnPour(sc,nom,n){
   if(nom.t==='p' && !PERS_VILLE_OK.has(cle)) l = l.filter(c=>!CDN_VILLE.test(c));
   if(cle==='pilote') l = l.filter(c=>c!=="de l'équipage");   // un équipage n'a pas plusieurs pilotes à lui seul
   if(nom.t==='p') l = l.filter(c=>c!=='des pays voisins');   // « des pilotes des pays voisins » : bizarre
+  if(cle!=='invité' && nom.t==='p') l = l.filter(c=>c!=='de la fête');   // « des enfants de la fête » : seuls les invités sont « de la fête »
   if(cle==='touriste') l = l.filter(c=>/^(de Bordeaux|de Lyon|de l'hôtel|du groupe|du car|du camping)$/.test(c));   // « touriste du club », « de la compagnie » : bizarre
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
