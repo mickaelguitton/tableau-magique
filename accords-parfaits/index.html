@@ -2526,6 +2526,7 @@ function cdnPour(sc,nom,n){
   l = l.filter(c=>!(!nom.groupe && CDN_HORS_OBJET.test(c)));
   // « les voisines de la ville », « les touristes de la région » : pour une personne, la ville ne dit rien (sauf métier ou statut qui s'y rattache)
   if(nom.t==='p' && !PERS_VILLE_OK.has(cle)) l = l.filter(c=>!CDN_VILLE.test(c));
+  if(cle==='touriste') l = l.filter(c=>/^(de Bordeaux|de Lyon|de l'hôtel|du groupe|du car|du camping)$/.test(c));   // « touriste du club », « de la compagnie » : bizarre
   const rac = cle.slice(0,5);
   l = l.filter(c=>!c.split(/[\s']+/).some(w=>w.length>=5 && w.slice(0,5)===rac));   // pas « le voisin des fermes voisines »
   if(!(nom.groupe && sc.sansPoss.has(nom.groupe))) return l;
