@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.06</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.07</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1635,7 +1635,7 @@ const SCENES_DATA = [
 /* ----- nouvelles scènes (v1.45) : hôpital, port, aéroport, pompiers, cirque, boulangerie, récoltes, espace ----- */
 { id:'hopital',
   lieux:"dans la salle d'attente|dans le couloir|dans la chambre|dans la salle de soins|devant la porte",
-  cdn:["de l'hôpital|du service|de la clinique","des services voisins"],
+  cdn:["de l'hôpital|de la clinique","des hôpitaux voisins"],
   groupes:{
     soignants:{p:1, n:"infirmier|infirmière médecin=#2", a:"souriant/souriante#2 attentif/attentive#3 calme#2 aimable#2 occupé/occupée*#2 pressé/pressée*#2 fatigué/fatiguée* doux/douce#3 sérieux/sérieuse#3 rassurant/rassurante#4"},
     pharmaciens:{p:1, n:"pharmacien|pharmacienne#3", a:"souriant/souriante#2 attentif/attentive#3 calme#2 aimable#2 occupé/occupée*#2 pressé/pressée*#2 fatigué/fatiguée* sérieux/sérieuse#3 poli/polie#3"},
@@ -2370,9 +2370,9 @@ musee: statue sculpture = des sculpteurs|des artistes ; du musée|du parc|de la 
 musee: salle galerie exposition = ; du musée
 nature: vague = ; de la mer|de l'océan|de la baie
 nature: feuille fleur branche = ; de l'arbre|du jardin|de la forêt
-hopital: pansement compresse bandage sirop pilule crème = des infirmiers|des médecins ; de l'hôpital|de la pharmacie|du service
-hopital: ordonnance dossier fiche = des médecins|des patients ; du médecin|de l'hôpital|du service
-hopital: thermomètre seringue stéthoscope blouse = des infirmiers|des médecins ; de l'hôpital|du service|du médecin
+hopital: pansement compresse bandage sirop pilule crème = des infirmiers|des médecins ; de l'hôpital|de la pharmacie
+hopital: ordonnance dossier fiche = des médecins|des patients ; du médecin|de l'hôpital
+hopital: thermomètre seringue stéthoscope blouse = des infirmiers|des médecins ; de l'hôpital|du médecin
 port: corde filet voile caisse conteneur cagette = des marins|des dockers ; du bateau|du port|du quai
 aeroport: valise sac = des passagers|des voyageurs|des touristes ; du passager|du voyageur|du touriste
 aeroport: billet passeport = des passagers|des voyageurs ; du passager|du voyageur|du touriste
