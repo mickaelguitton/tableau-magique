@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.13</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.14</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -4357,6 +4357,17 @@ function clesDictee(q,sp){
 const nbMots = toks => toks.filter(t=>t.nat!=='ponct' && t.w).reduce((n,t)=>n+t.w.split(/[\s']+/).filter(Boolean).length,0);
 // fabrique une question valable pour le jeu (au moins un mot à travailler)
 let SAC_CLES_DICTEE=[];
+// phrases au sens contradictoire (le verbe agit sur ce que l'adjectif dit déjà fait ou défait)
+const PHRASE_ABSURDE = new RegExp([
+  "\\b(cueill\\S*|arros\\S*|ramass\\S*|trie\\S*|tri[eé]s?|lav\\S*|coup\\S*|cuis\\S*|cu[ie]ts?)\\b[^.?]*\\b(ramass[ée]e?s?|arrach[ée]e?s?|cueilli\\S*|cuit\\S*|coup[ée]e?s?|lav[ée]e?s?)\\b",
+  "\\b(lit|lisent|lu|lue|lus|lues)\\b[^.?]*\\bperdu\\S*",
+  "\\b[ée]cri\\S*\\b[^.?]*\\benvoy[ée]e?s?\\b",
+  "\\boffr\\S*\\b[^.?]*\\bemprunt[ée]e?s?\\b",
+  "\\bdevien\\S* (neuf|neuve|neufs|neuves|vides?)\\b",
+  "\\ballum\\S* [^.?]*\\bfeux? chauds?\\b",
+  "\\bsurveill\\S* [^.?]*\\bfeux\\b",
+  "\\barros\\S* [^.?]*\\bfeux\\b"
+].join('|'),'i');
 function nouvelleQuestion(R){
   const perso = R.source!=='fab' && (R.source==='mes' || chance(0.5));
   // dictée : beaucoup de phrases sont écartées (trop longues, rien à accorder) ; on garde donc le même genre et nombre pendant les essais,
@@ -4386,6 +4397,7 @@ function nouvelleQuestion(R){
     if(R.mode==='dictee' && !R.doms.sv && !R.doms.pp && !R.doms.ppa && !R.doms.ppc && !R.doms.attr){   // seulement le groupe nominal : on dicte un groupe
       const g=faireRecette(Object.assign({},R,{mode:'genre'})); if(R.doms.adj && !g.sujet.adjs.length) continue; R=Object.assign({},R,{recette:g}); }
     const sp=R.recette||recetteVariee(R); delete R.recette; const r=rendre(sp);
+    if(PHRASE_ABSURDE.test(texte(r.toks))) continue;   // contradictions de sens que le générateur ne voit pas (« cueille une cerise ramassée »)
     const q={R,sp,toks:r.toks,chaines:r.chaines,barrees:r.barrees,auxCod:r.auxCod,etape:0};
     if(R.mode==='chaine'){ if(!choisirNoyau(q,sp)) continue; return q; }
     if(R.mode==='dictee'){   // court, et pas de construction en deux temps (« Ces tours, Jules les a faits ») sauf si seul le COD est travaillé
