@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.02</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.03</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1505,7 +1505,7 @@ const SCENES_DATA = [
   objets:{
     tentes:{n:"|tente", a:"petit/petite< grand/grande< rouge vert/verte bleu/bleue jaune solide#2 neuf/neuve#2 mouillé/mouillée*#2 déchiré/déchirée*#3 abîmé/abîmée*#2"},
     sacs:{n:"sac|+à_dos", a:"petit/petite< grand/grande< gros/grosse< joli/jolie<"},
-    materiel:{n:"|lampe |gourde |boussole |couverture", a:"petit/petite< joli/jolie< neuf/neuve#2 rouge bleu/bleue vert/verte perdu/perdue*#2 oublié/oubliée*#2 rangé/rangée*#2 abîmé/abîmée*#2 posé/posée*#3 emporté/emportée*#3"},
+    materiel:{n:"|lampe |gourde |boussole |couverture", a:"petit/petite< joli/jolie< neuf/neuve#2 rouge bleu/bleue vert/verte perdu/perdue*#2 oublié/oubliée*#2 rangé/rangée*#2 abîmé/abîmée*#2 posé/posée*#3"},
     combustible:{n:"|branche |bûche bâton|", a:"sec/sèche petit/petite< gros/grosse< long/longue< cassé/cassée*#2@!bûche ramassé/ramassée*#2 coupé/coupée*#3 tombé/tombée*#3 mouillé/mouillée*#2"},
     feux:{n:"feu>feux|", a:"petit/petite< grand/grande< gros/grosse< joli/jolie< chaud/chaude#2 vif/vive#3"},
     repas:{n:"|soupe |omelette |crêpe |purée", a:"chaud/chaude bon/bonne< délicieux/délicieuse#2 salé/salée*#2 brûlant/brûlante#3"}
@@ -1726,7 +1726,7 @@ const SCENES_DATA = [
   groupes:{
     passagers:{p:1, n:"passager|passagère voyageur|voyageuse#2 touriste=#3 enfant=", a:"joyeux/joyeuse#2 impatient/impatiente#4 fatigué/fatiguée* pressé/pressée*#2 assis/assise*#1 endormi/endormie*#1 perdu/perdue*#2 chargé/chargée*#3 inquiet/inquiète#3 content/contente"},
     equipage:{p:1, n:"pilote=#2 |hôtesse#3 steward|#4 douanier|douanière#4 mécanicien|mécanicienne#3", a:"souriant/souriante#2 attentif/attentive#3 poli/polie#3 calme#2 concentré/concentrée*#3 occupé/occupée*#2 pressé/pressée*#2 aimable#2 sérieux/sérieuse#3 expérimenté/expérimentée#4"},
-    avions:{cdn:["de l'aéroport|de la compagnie|de la ville","des compagnies voisines|des villes voisines"], n:"avion| hélicoptère|#3", a:"gros/grosse< petit/petite< grand/grande< blanc/blanche bleu/bleue rapide#2 énorme#2 neuf/neuve#2 vide#1@avion plein/pleine#1@avion garé/garée*#3 retardé/retardée*#4"}
+    avions:{cdn:["de l'aéroport|de la compagnie|de la ville","des compagnies voisines|des villes voisines"], n:"avion| hélicoptère|#3", a:"gros/grosse< petit/petite< grand/grande< blanc/blanche bleu/bleue rapide#2 énorme#2 neuf/neuve#2 vide#1@avion plein/pleine#1@avion garé/garée*#3@!hélicoptère retardé/retardée*#4"}
   },
   objets:{
     valises:{n:"|valise sac|", a:"lourd/lourde#2 gros/grosse< petit/petite< neuf/neuve#2 rouge bleu/bleue noir/noire fermé/fermée*#2 oublié/oubliée*#2 perdu/perdue*#1 étiqueté/étiquetée*#4 rempli/remplie*#3 posé/posée*#3"},
@@ -2321,7 +2321,7 @@ const VERBES_OBJET_NOUVEAU = new Set(['prêter','emprunter','offrir','apporter',
 const CDN_NOM_TXT = `
 ferme: voisin cousin = ;
 ferme: fermier paysan = ; de la région|de la campagne|du hameau|de la coopérative
-ferme: vache mouton chèvre cochon cheval jument âne ânesse veau agneau taureau coq poule canard cane oie dindon dinde poussin = des éleveurs|des fermiers|de mes grands-parents ; du fermier|de l'éleveur|de la fermière|de la ferme
+ferme: vache mouton chèvre cochon cheval jument âne ânesse veau agneau taureau coq poule canard cane oie dindon dinde poussin = de mes grands-parents ; du fermier|de l'éleveur|de la fermière|de la ferme
 ferme: œuf = des fermiers|de mes grands-parents|des voisins ; du poulailler|de la ferme|de la fermière|de mon grand-père
 ferme: pomme poire prune cerise = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du verger|de la ferme|de mon grand-père|du marché
 ferme: carotte salade poireau citrouille betterave chou = des fermiers|de mes grands-parents|des voisins|des jardiniers ; du potager|de la ferme|de mon grand-père|du marché
@@ -2430,6 +2430,8 @@ atelier: mur clôture barrière porte fenêtre volet = des voisins|de mes grands
 atelier: vélo voiture moto camion camionnette = des voisins|des mécaniciens|des clients ; du garage|de l'atelier|du voisin|de la mairie|de l'entreprise
 nature: toit route rue champ = des voisins ; du hameau|de la ville
 nature: goutte flocon = ;
+nature: vent pluie neige nuage = ; de la vallée|de la montagne
+espace: étoile = des galaxies voisines ; de la galaxie|de la Voie lactée
 chateau: roi reine prince princesse = ;
 chateau: trésor couronne bijou coffre épée bouclier lance casque armure = des chevaliers|des rois|des princes|des seigneurs ; du chevalier|du roi|de la reine|du seigneur|du château|du prince
 chateau: gâteau tarte soupe pain galette poulet = des chevaliers|des seigneurs|des invités ; du château|du roi|de la reine|du cuisinier|du banquet
