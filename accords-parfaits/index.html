@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.15</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.16</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1743,7 +1743,7 @@ const SCENES_DATA = [
     "attendre : passagers ; l=dans la salle d'embarquement|dans le hall",
     "arriver : passagers ; l=à l'aéroport|dans le hall",
     "partir : passagers ; l=de l'aéroport|à l'heure",
-    "monter : passagers équipage ; l=dans l'avion|dans le hall",
+    "monter : passagers équipage ; l=dans l'avion",
     "descendre : passagers équipage ; l=de l'avion|sur la piste",
     "s'installer : passagers ; l=dans l'avion|dans la salle d'embarquement",
     "dormir : passagers ; l=dans l'avion|dans la salle d'embarquement",
@@ -4361,12 +4361,23 @@ let SAC_CLES_DICTEE=[];
 const PHRASE_ABSURDE = new RegExp([
   "\\b(cueill\\S*|arros\\S*|ramass\\S*|trie\\S*|tri[eé]s?|lav\\S*|coup\\S*|cuis\\S*|cu[ie]ts?)\\b[^.?]*\\b(ramass[ée]e?s?|arrach[ée]e?s?|cueilli\\S*|cuit\\S*|coup[ée]e?s?|lav[ée]e?s?)\\b",
   "\\b(lit|lisent|lu|lue|lus|lues)\\b[^.?]*\\bperdu\\S*",
-  "\\b[ée]cri\\S*\\b[^.?]*\\benvoy[ée]e?s?\\b",
+  "(?:^|\\s)[ée]cri\\S*\\b[^.?]*\\benvoy[ée]e?s?\\b",
   "\\boffr\\S*\\b[^.?]*\\bemprunt[ée]e?s?\\b",
   "\\bdevien\\S* (neuf|neuve|neufs|neuves|vides?)\\b",
   "\\ballum\\S* [^.?]*\\bfeux? chauds?\\b",
   "\\bsurveill\\S* [^.?]*\\bfeux\\b",
-  "\\barros\\S* [^.?]*\\bfeux\\b"
+  "\\barros\\S* [^.?]*\\bfeux\\b",
+  "\\bach[eè]t\\S*\\b[^.?]*\\b(pourri|fan[ée]|ab[iî]m[ée])\\S*",
+  "\\bcui(t|s)\\S*\\b[^.?]*\\b(dor[ée]|chaud|croustillant|br[uû]l[ée])\\S*",
+  "\\bcueill\\S*\\b[^.?]*[ée]cras\\S*",
+  "\\bessuy\\S*\\b[^.?]*\\b(rang[ée]|rempl[ie]|cass[ée])\\S*",
+  "\\blav\\S*\\b[^.?]*\\b(propre|cass[ée]|s[ée]ch[ée]|rang[ée])\\S*",
+  "\\bnetto[iy]\\S*\\b[^.?]*\\b(neuf|neuve|silencieu\\S*|exposition)\\S*",
+  "\\bplant\\S*\\b[^.?]*\\b(coup[ée]|arros[ée])\\S*",
+  "\\bpr[ée]par\\S*\\b[^.?]*\\b(cuit|grill[ée]|br[uû]l[ée]|d[ée]cor[ée])\\S*",
+  "\\br[ée]par\\S*\\b[^.?]*\\b(neuf|neuve|solide|propre|plein|retard[ée]|perdu)\\S*",
+  "(?:^|\\s)[ée]cri\\S*\\b[^.?]*\\b(sign[ée]|scell[ée])\\S*",
+  "(?:^|\\s)[ée]pluch\\S*\\b[^.?]*\\bcuit\\S*"
 ].join('|'),'i');
 function nouvelleQuestion(R){
   const perso = R.source!=='fab' && (R.source==='mes' || chance(0.5));
