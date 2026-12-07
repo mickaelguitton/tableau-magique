@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.19</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.20</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1014,7 +1014,7 @@ const SCENES_DATA = [
     proies:{n:"|gazelle zèbre|#1 |antilope#3", a:"jeune<#2 rapide#1 caché/cachée*#2 apeuré/apeurée*#3 effrayé/effrayée*#3 poursuivi/poursuivie*#4"}
   },
   verbes:[
-    "se baigner : grands ; l=dans le bassin|dans la rivière",
+    "se baigner : éléphant éléphante hippopotame ; l=dans le bassin|dans la rivière",   // pas la girafe, le zèbre ni le rhinocéros
     "se cacher : fauves ; l=dans les hautes herbes|derrière les rochers",
     "rugir : lion lionne ; l=dans la savane|près du point d'eau",
     "rugir : tigre tigresse ; l=dans l'enclos|dans la jungle",
@@ -2047,7 +2047,27 @@ function lireAdj(tok){
 }
 // cet adjectif va-t-il avec ce nom ? (sans étiquette : avec tous les noms du groupe)
 const nomCite = (n,x) => n.ms===x || n.fs===x;
-const adjVaAvecNom = (a,n) => (!a.seulement || a.seulement.some(x=>nomCite(n,x))) && !(a.sauf && a.sauf.some(x=>nomCite(n,x)));
+// couples nom + adjectif refusés (« adjectifs : noms »), en plus des @ du lexique : un pigeon n'est pas abandonné, une ambulance n'est pas bleue…
+const ADJ_NOM_REFUS_TXT = `sage: touriste visiteur lecteur
+abandonné: pigeon
+gros: girafe
+silencieux: exposition
+froissé: classeur
+long: grimoire ordonnance
+ancien: ordonnance
+bon: pilule crème
+bleu: ambulance comète
+rouge: comète
+cueilli: carotte
+grillé: poireau
+frais: épluchure
+peint: balle
+agile: chanteur
+isolé: goutte
+déçu ravi enthousiaste: arbitre`;
+const ADJ_NOM_REFUS = new Map(); ADJ_NOM_REFUS_TXT.split('\n').forEach(l=>{ const [as,ns]=l.split(/:\s*/); as.split(' ').forEach(a=>{ if(!ADJ_NOM_REFUS.has(a)) ADJ_NOM_REFUS.set(a,[]); ADJ_NOM_REFUS.get(a).push(...ns.split(' ')); }); });
+const adjVaAvecNom = (a,n) => (!a.seulement || a.seulement.some(x=>nomCite(n,x))) && !(a.sauf && a.sauf.some(x=>nomCite(n,x)))
+  && !(ADJ_NOM_REFUS.get(a.ms)||[]).some(x=>nomCite(n,x));
 // contrôle des données : un nom cité qui n'existe pas dans le groupe est sans doute une faute de frappe
 function verifierNomsCites(lieu,noms,adjs){
   adjs.forEach(a=>[...(a.seulement||[]),...(a.sauf||[])].forEach(x=>{ if(!noms.some(n=>nomCite(n,x))) console.warn('Adjectif '+a.ms+' : nom inconnu « '+x+' » dans '+lieu); }));
@@ -2057,6 +2077,8 @@ const AUX_ETRE = new Set(['naître','repartir','ressortir','remonter','redescend
 const DEBUT_SEUL = new Set(['souvent','bientôt','autrefois','soudain','tout à coup','un matin']);
 // lieux qui peuvent commencer une phrase à sujet inversé
 const LIEU_INVERSION = /^(dans|sur|sous|au|aux|près|derrière|devant|autour|entre|le long)\b/;
+// participes qui disent une action faite par quelqu'un d'autre : bizarres après « semble », « paraît » (« le chanteur semble applaudi »)
+const ADJ_ACTION_SUBIE = new Set(['applaudi','qualifié','garé','lavé','réparé','emballé','décoré','préparé','coupé','cueilli','pêché','empilé','fabriqué','peint','planté','arrosé','arraché','ramassé','emprunté','envoyé','reçu','timbré','signé','lu','gagné','mérité','gravé','exposé','protégé','prescrit','classé','choisi','acheté']);
 const IMMOBILE_TETE = ['endormi','allongé','attaché','enfermé','accroupi','perché','posé','échoué','assis','installé','caché','arrêté','blessé','couché'];   // en tête de phrase, ils contredisent souvent l'action
 const ATTR_ETATS = new Set(['frais','neuf','plein','vide','propre','sale','chaud','sec','mûr','joyeux','content','triste','calme','tranquille',
   'prudent','souriant','courageux','curieux','attentif','bruyant','silencieux','patient','impatient','nerveux','hésitant','bavard','gourmand','fier',
@@ -2704,13 +2726,18 @@ neuf:abîmé cassé déchiré rouillé cabossé ancien troué percé crevé perd
 gelé:chaud fondu brûlant|chaud:froid glacé gelé|doux:froid glacé|froid:brûlant|cassé:réparé|rangé:perdu oublié|réussi:raté refusé
 construit:écroulé|solide:cassé fragile abîmé écroulé|rapide:lent|léger:lourd|agile:lent|vif:lent|assis:allongé accroupi|courageux:peureux apeuré effrayé
 silencieux:bruyant bavard|facile:difficile compliqué|passionnant:ennuyeux|caché:exposé affiché rapide|énorme:gros grand vaste minuscule
-arrêté:rapide lent vif agile bruyant|empilé:vide|percé:rond gonflé|crevé:rond`;
+arrêté:rapide lent vif agile bruyant|empilé:vide|percé:rond gonflé|crevé:rond
+brûlé:délicieux bon croustillant doré|raté:délicieux bon|pourri:juteux délicieux bon sucré|mort:fleuri jeune|usé:solide|séché:mûr juteux tendre`;
+// familles de sens opposés : un adjectif d'une famille ne va avec aucun de l'autre (« calme et effrayé », « joyeux et perdu »)
+const ADJ_FAMILLES_OPPOSEES = `content joyeux ravi souriant satisfait heureux enthousiaste amusé émerveillé rassuré fier / effrayé apeuré inquiet déçu énervé perdu triste nerveux peureux
+calme tranquille serein / effrayé apeuré inquiet énervé agité excité nerveux impatient`;
 const ADJ_REDONDANTS = `apeuré effrayé peureux|fatigué épuisé|content ravi satisfait joyeux|agité énervé excité nerveux dissipé|agressif féroce
 soigneux soigné appliqué organisé|difficile compliqué|cassé abîmé déchiré ébréché fendu cabossé troué percé crevé écroulé
 rempli plein|lavé nettoyé essuyé|mouillé trempé|séché sec|cueilli ramassé|perdu oublié|cuit grillé brûlé flambé|froid glacé gelé frigorifié|chaud brûlant|petit minuscule`;
 const ADJ_INCOMPAT = (() => { const m=new Map(), lie=(a,b)=>{ if(!m.has(a)) m.set(a,new Set()); m.get(a).add(b); if(!m.has(b)) m.set(b,new Set()); m.get(b).add(a); };
   ADJ_CONTRAIRES.split(/[|\n]/).forEach(l=>{ const [a,reste]=l.split(':'); reste.split(' ').forEach(b=>lie(a,b)); });
   ADJ_REDONDANTS.split(/[|\n]/).forEach(l=>{ const f=l.split(' '); f.forEach((a,i)=>f.slice(i+1).forEach(b=>lie(a,b))); });
+  ADJ_FAMILLES_OPPOSEES.split('\n').forEach(l=>{ const [x,y]=l.split(' / ').map(f=>f.split(' ')); x.forEach(a=>y.forEach(b=>{ if(a!==b) lie(a,b); })); });
   return m; })();
 const adjIncompatibles = (x,y) => !!(ADJ_INCOMPAT.get(x) && ADJ_INCOMPAT.get(x).has(y));
 function choisirAdjs(niv,nom,o){
@@ -3156,7 +3183,7 @@ function faireRecetteBrute(R){
     sp.etat=tirage(VERBES_ETAT);
     // attribut : un état qui peut changer (content, calme, sale, plein…), jamais un trait qui définit le nom
     // (« les escargots sont lents », « la girafe est grande » ne disent rien) ; ni couleur, ni taille, ni vitesse
-    const attrOk = a => a.pos==='ap' && ok(a,niv) && (a.pp ? ['sembler','paraître','rester'].includes(sp.etat) && !IMMOBILE_TETE.includes(a.ms) : ATTR_ETATS.has(a.ms))   // « semble fatigué », pas « devient costumé »;
+    const attrOk = a => a.pos==='ap' && ok(a,niv) && (a.pp ? ['sembler','paraître','rester'].includes(sp.etat) && !IMMOBILE_TETE.includes(a.ms) && !(sp.etat!=='rester' && ADJ_ACTION_SUBIE.has(a.ms)) : ATTR_ETATS.has(a.ms) && !(a.ms==='neuf' && ['rester','devenir'].includes(sp.etat)))   // « semble fatigué », pas « devient costumé »;
     const nom=hasard(TOUS_NOMS.filter(n=>ok(n,niv) && n.t!=='o' && n.adjs.some(attrOk)));
     sp.sujet=choisirGN(niv,nom,{sansAdj:chance(0.6)});
     sp.sujet.adjs=sp.sujet.adjs.filter(a=>a.pp || ATTR_ETATS.has(a.ms) || a.pos==='av');   // pas « les ourses agiles restent prudentes »
@@ -4421,6 +4448,8 @@ const PHRASE_ABSURDE = new RegExp([
   "\\ballum\\S* [^.?]*\\bfeux? chauds?\\b",
   "\\bsurveill\\S* [^.?]*\\bfeux\\b",
   "\\barros\\S* [^.?]*\\bfeux\\b",
+  "\\boffr\\S*\\b[^.?]*\\bhistoires?\\b",
+  "\\bdessin\\S*\\b[^.?]*\\bpeintures?\\b",
   "\\bach[eè]t\\S*\\b[^.?]*\\b(pourri|fan[ée]|ab[iî]m[ée])\\S*",
   "\\bcui(t|s)\\S*\\b[^.?]*\\b(dor[ée]|chaud|croustillant|br[uû]l[ée])\\S*",
   "\\bcueill\\S*\\b[^.?]*[ée]cras\\S*",
