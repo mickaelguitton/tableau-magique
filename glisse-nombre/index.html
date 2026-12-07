@@ -28,6 +28,7 @@
   Le glisse-nombre : multiplier et diviser par 10, 100, 1 000 (CE1 au CM2)
   D'après Éduscol, « Fractions et nombres décimaux au cycle 3 », annexe 4 « Le glisse-nombre ».
   Principe : la virgule reste fixe, ce sont les chiffres qui glissent.
+  v2.03 : par défaut, séries de 6 calculs, sans calculs à trous et sans son (réglages déjà enregistrés conservés).
   v1.0 : version du portail « Le tableau magique » (numérotation reprise à 1.0) ; bouton « Recommencer » retiré ;
          phrase « n rangs vers la gauche » sur la même ligne que « × 10 ».
   v3.1 : réglages communs aux deux écrans ; le dé et les boutons suivent le niveau.
@@ -598,7 +599,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.02</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.03</span></div>
 
 <script>
 /* =========================================================
@@ -622,8 +623,8 @@ function regle(niv, op){
   return {ent:true, dec:true, maxHi:3, maxRhi:4};                                  // CM2
 }
 
-let reglages = {decimale:true, temoin:true, lecture:true, son:true, word:{m:'mix', n:10, c:1, nom:true, cor:true},
-  niveau:'CM2', ops:NIVEAUX.CM2.slice(), trous:true, nbCalculs:10};
+let reglages = {decimale:true, temoin:true, lecture:true, son:false, word:{m:'mix', n:10, c:1, nom:true, cor:true},
+  niveau:'CM2', ops:NIVEAUX.CM2.slice(), trous:false, nbCalculs:6};   // par défaut : séries de 6, sans calculs à trous, sans son
 try{ Object.assign(reglages, JSON.parse(localStorage.getItem(CLE)||'{}')); }catch(e){}
 reglages.word = Object.assign({m:'mix', n:10, c:1, nom:true, cor:true}, reglages.word || {});
 if(!NIVEAUX[reglages.niveau]) reglages.niveau = 'CM2';
