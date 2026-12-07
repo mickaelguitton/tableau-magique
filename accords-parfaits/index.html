@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.20</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.21</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -2190,14 +2190,22 @@ const DET_INDEF = new Set(['cha','quel']);   // seulement avec un nom que l'on p
 // les proches se présentent avec un possessif : « ma sœur a rangé son jouet », pas « une sœur a rangé son jouet »
 const PROCHES = new Set(['papa','maman','frère','sœur','cousin','cousine','oncle','tante','papi','mamie','parrain','marraine']);
 const estProche = nom => PROCHES.has(nom.ms) || PROCHES.has(nom.fs);
-function choisirDet(niv,objet,poss,defini,proche,pluriel){
+// noms qui ne se comptent pas : toujours au singulier, jamais « chaque », « plusieurs », « un seul » (pas « des neiges », « de petits sirops »)
+const MASSIFS = new Set(['neige','pluie','soupe','purée','sirop','crème']);
+// personnes qui peuvent prendre un possessif (« mon copain », « ta voisine ») ; pas « ton jardinier », « ton écolier »
+const POSS_PERS_OK = new Set([...PROCHES,'ami','copain','camarade','voisin','enfant','garçon','invité','élève']);
+function choisirDet(niv,objet,poss,defini,proche,pluriel,personne,cle){
+  const compte = poss && !MASSIFS.has(cle);                    // nom que l'on peut compter : chaque, plusieurs, quelques, un seul
+  if(personne && !POSS_PERS_OK.has(cle)) poss=false;
   if(proche && !pluriel){
     if(niv<1) return 'def';
     const l=DETS.filter(d=>d.niv<=niv && /^pos/.test(d.id) && !(objet && (d.id==='pos1'||d.id==='pos2')));
     if(l.length && chance(0.85)){ const tot=l.reduce((t,d)=>t+d.p,0); let r=Math.random()*tot; for(const d of l){ r-=d.p; if(r<=0) return d.id; } return l[0].id; }
     return chance(0.5)?'def':'dem';
   }
-  const l=DETS.filter(d=>d.niv<=niv && !(objet && (d.id==='pos1'||d.id==='pos2')) && (poss || !(/^pos/.test(d.id) || DET_INDEF.has(d.id))) && !(defini && (d.id==='ind' || DET_INDEF.has(d.id))));
+  const l=DETS.filter(d=>d.niv<=niv && !(objet && (d.id==='pos1'||d.id==='pos2')) && (poss || !/^pos/.test(d.id)) && (compte || !DET_INDEF.has(d.id)) && !(defini && (d.id==='ind' || DET_INDEF.has(d.id)))
+    && !(proche && DET_INDEF.has(d.id))                        // pas « plusieurs papas », « quelques oncles »
+    && !(personne && !pluriel && d.id==='quel'));               // pas « une seule mamie range ses râteaux »
   const tot=l.reduce((s,d)=>s+d.p,0); let r=Math.random()*tot;
   for(const d of l){ r-=d.p; if(r<=0) return d.id; } return 'def';
 }
@@ -2566,7 +2574,7 @@ flamant: tropicale
 perroquet perruche: enclos
 baleine: récif|rivage
 requin: rivage`;
-const CDN_REFUS = new Map(); CDN_REFUS_TXT.split('\n').forEach(l=>{ const [noms,re]=l.split(/:\s*/); noms.split(' ').forEach(n=>CDN_REFUS.set(n,new RegExp(re))); });
+const CDN_REFUS = new Map(); CDN_REFUS_TXT.split('\n').forEach(l=>{ const [noms,re]=l.split(/:\s*/); noms.split(' ').forEach(n=>CDN_REFUS.set(n,new RegExp((CDN_REFUS.has(n)?CDN_REFUS.get(n).source+'|':'')+re))); });   // un nom cité deux fois cumule ses refus
 // possesseur : seulement pour les personnes que l'on « a » (« les enfants de mes amis »), pas « les skieurs de mes voisins »
 const CDN_POSSESSEUR = /^(de (mon|ma|mes|nos) (?!classe)|du voisin$|de la voisine$|des voisins$)/;
 const PERS_POSSEDEES = new Set(['enfant','garçon','ami','copain','camarade','invité','cousin','voisin','jardinier']);
@@ -2684,6 +2692,8 @@ function ajusterDeterminants(sp){
 }
 function faireRecette(R){
   let sp=faireRecetteBrute(R);
+  // contradictions de sens vues seulement dans la phrase écrite (« offrent une histoire », « des crèmes ») : on refait la recette
+  for(let k=0;k<20 && sp && sp.verbe && PHRASE_ABSURDE.test(texte(rendre(sp).toks));k++) sp=faireRecetteBrute(R);
   // un état qui dure (une étoile qui brille, un nuage qui flotte) se raconte à l'imparfait, pas au passé composé : « Une étoile brillait hier soir »
   for(let k=0;k<20 && sp && sp.verbe && sp.temps==='pc' && VERBES_IMPARFAIT.has(sp.verbe.inf);k++) sp=faireRecetteBrute(R);
   if(sp && sp.verbe) ajusterDeterminants(sp);
@@ -2793,9 +2803,9 @@ function choisirGN(niv,nom,o){
   o=o||{};
   // nom épicène (l'élève, le touriste…) : le plus souvent au masculin ; « enfant » reste toujours au masculin (jamais « des enfants contentes »)
   const g = o.g || (nom.epicene ? (nom.ms==='enfant' || chance(0.85) ? 'm' : 'f') : hasard(genresPossibles(nom)));
-  const gn={kind:'gn',nom, g, n:o.n||(chance(0.5)?'s':'p'),
+  const gn={kind:'gn',nom, g, n:o.n||(MASSIFS.has(nom.ms||nom.fs)||chance(0.5)?'s':'p'),
     det:null, adjs:o.sansAdj?[]:choisirAdjs(niv,nom,o)};
-  gn.det=choisirDet(niv,o.objet,nom.poss&&!o.sansPoss,o.defini,estProche(nom),gn.n==='p');
+  gn.det=choisirDet(niv,o.objet,nom.poss&&!o.sansPoss,o.defini,estProche(nom),gn.n==='p',nom.t==='p',nom.ms||nom.fs);
   // CP, CE1 : pas de « de » devant un adjectif (« de petits escargots »), on garde le, la, les, un, une, des
   if(niv<2 && gn.det==='ind' && gn.n==='p' && gn.adjs.some(a=>a.pos==='av')) gn.det='def';
   // dès le CE2, « de grands châteaux » plutôt que « les grands châteaux » (plus naturel)
@@ -4449,6 +4459,7 @@ const PHRASE_ABSURDE = new RegExp([
   "\\bsurveill\\S* [^.?]*\\bfeux\\b",
   "\\barros\\S* [^.?]*\\bfeux\\b",
   "\\boffr\\S*\\b[^.?]*\\bhistoires?\\b",
+  "\\b(neiges|pluies|soupes|purées|sirops|crèmes)\\b",
   "\\bdessin\\S*\\b[^.?]*\\bpeintures?\\b",
   "\\bach[eè]t\\S*\\b[^.?]*\\b(pourri|fan[ée]|ab[iî]m[ée])\\S*",
   "\\bcui(t|s)\\S*\\b[^.?]*\\b(dor[ée]|chaud|croustillant|br[uû]l[ée])\\S*",
