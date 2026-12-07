@@ -144,6 +144,9 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .noeud{cursor:pointer}
 .noeud .bulle{transition:transform .2s;transform-box:fill-box;transform-origin:center}
 .noeud:hover .bulle{transform:scale(1.12)}
+.noeud.ferme .bulle{opacity:.6}
+.noeud.ferme:hover .bulle{transform:none}
+.noeud.rappel .bulle{animation:appel .5s 3}
 .robot-carte{animation:sautille 1.6s ease-in-out infinite}
 .halo-etape{animation:halo-etape 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes halo-etape{50%{transform:scale(1.15);opacity:.15}}
@@ -705,7 +708,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
   </header>
   <div class="barre-modes">
-    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles">Découverte</button><button data-mode="mini" title="Blocs limités, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
+    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles, tous les niveaux ouverts">Jeu libre</button><button data-mode="mini" title="Blocs limités, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
     <div class="total-etoiles" id="acc-total"></div>
     <button class="gros-bouton" id="acc-joueur" title="Choisir qui joue"></button>
   </div>
@@ -865,11 +868,11 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
       <li>Le bouton pas à pas (flèche et barre) exécute un bloc à la fois, pour chercher l'erreur.</li>
     </ul>
 
-    <h3>Découverte, Défi ou Lire</h3>
+    <h3>Jeu libre, Défi ou Lire</h3>
     <p>Le mode se choisit sur la carte.</p>
     <ul>
-      <li><b>Découverte</b> : pas de limite de blocs, pas d'étoiles. Pour se lancer, ou pour un programme long sans « Répéter ».</li>
-      <li><b>Défi</b> : le nombre de blocs est limité (indiqué au-dessus du programme) et trois étoiles récompensent le programme le plus court. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois.</li>
+      <li><b>Jeu libre</b> : tous les niveaux sont ouverts, dans l'ordre que l'on veut, sans limite de blocs et sans étoiles. Pour se lancer, ou pour un programme long sans « Répéter ».</li>
+      <li><b>Défi</b> : les niveaux se jouent dans l'ordre, le suivant s'ouvre quand le précédent est réussi (un niveau déjà réussi se rejoue quand on veut). Le nombre de blocs est limité (indiqué au-dessus du programme) et trois étoiles récompensent le programme le plus court. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois.</li>
       <li><b>Lire</b> : pas d'étoiles. Chaque niveau s'ouvre directement sur la lecture d'un programme (voir plus bas).</li>
       <li><b>L'ampoule</b> dévoile une solution bloc par bloc, grisée à côté du programme. Un niveau réussi avec cette aide ne rapporte pas d'étoile.</li>
     </ul>
@@ -908,7 +911,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.07</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.08</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -2269,9 +2272,9 @@ delete SAUVE.vitesse;   // ancien réglage (la vitesse est maintenant fixe)
 // anciens décors : la prairie et la rivière sont devenues « Prés et rivières »
 const themeValide = t => THEMES[t] ? t : 'pres';
 SAUVE.defis.forEach(d => d.theme = themeValide(d.theme));
-const LIBRE = () => SAUVE.mode === 'libre' || SAUVE.mode === 'lire';   // Découverte et Lire : ni limite de blocs ni étoiles
+const LIBRE = () => SAUVE.mode === 'libre' || SAUVE.mode === 'lire';   // Jeu libre et Lire : ni limite de blocs ni étoiles
 
-/* Joueurs : chacun a ses étoiles, ses niveaux réussis et son mode (Découverte ou Défi).
+/* Joueurs : chacun a ses étoiles, ses niveaux réussis et son mode (Jeu libre ou Défi).
    Le son et les niveaux créés restent communs à l'ordinateur.
    On démarre toujours en « Invité » : sa partie vit en mémoire et repart de zéro à chaque ouverture. */
 SAUVE.joueurs = SAUVE.joueurs || {};
@@ -2800,17 +2803,20 @@ function dessinerEtapesCarte(){
   const {pts, loinDuChemin} = preparerCarte();
   let s = '';
   // 7. les étapes
-  const fait = p => SAUVE.etoiles[p.m+'-'+p.n] || SAUVE.faits[p.m+'-'+p.n];
+  // en Défi, seuls comptent les niveaux réussis en Défi (une entrée dans « etoiles », même à 0 étoile) ; ailleurs, tout niveau réussi
+  const fait = p => LIBRE() ? SAUVE.etoiles[p.m+'-'+p.n] || SAUVE.faits[p.m+'-'+p.n] : (p.m+'-'+p.n) in SAUVE.etoiles;
   const cible = pts.find(p => !fait(p)) || pts[pts.length-1];
+  const ferme = p => !LIBRE() && choixRemplacement === null && !fait(p) && p !== cible;   // Défi : on joue dans l'ordre
   pts.forEach(p => {
     const e = LIBRE() ? 0 : SAUVE.etoiles[p.m+'-'+p.n] || 0, ok = !!fait(p), num = numeroNiveau(p.m, p.n);
-    const bord = THEMES[MONDES[p.m].theme].bord, ici = p === cible;
-    s += `<g class="noeud${ici ? ' prochain' : ''}" data-m="${p.m}" data-n="${p.n}" transform="translate(${p.x} ${p.y})" role="button" tabindex="0" aria-label="${MONDES[p.m].nom}, niveau ${num}">
+    const bord = THEMES[MONDES[p.m].theme].bord, ici = p === cible, clos = ferme(p);
+    s += `<g class="noeud${ici ? ' prochain' : ''}${clos ? ' ferme' : ''}" data-m="${p.m}" data-n="${p.n}" transform="translate(${p.x} ${p.y})" role="button" tabindex="0" aria-label="${MONDES[p.m].nom}, niveau ${num}">
       <g class="bulle">${ici ? `<circle class="halo-etape" r="52" fill="#ffd23f" opacity=".5"/>` : ''}<ellipse cy="10" rx="44" ry="40" fill="#000" opacity=".25"/>
       <circle r="42" fill="${ok ? '#ffe27a' : '#fff'}" ${CO(4)}/><circle r="34" fill="none" stroke="${ok ? '#f2b200' : bord}" stroke-width="7"/>
       <path d="M-26 -18Q-12 -34 8 -32" stroke="#fff" stroke-opacity=".8" stroke-width="5" fill="none" stroke-linecap="round"/>
       <text y="${num > 9 ? 12 : 14}" text-anchor="middle" font-size="${num > 9 ? 34 : 40}" font-weight="900" font-family="Nunito,sans-serif" fill="#20304e">${num}</text></g>
       ${LIBRE() ? (ok ? `<g transform="translate(30 30)"><circle r="17" fill="#26a04b" ${CO(3)}/><path d="M-8 0L-2 6L9 -6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>` : '')
+      : clos ? `<g transform="translate(30 30)"><circle r="19" fill="#5b6b86" ${CO(3)}/><rect x="-9" y="-3" width="18" height="14" rx="3" fill="#fff"/><path d="M-5 -3V-8a5 5 0 0 1 10 0V-3" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`
       : `<g transform="translate(0 56)"><rect x="-48" y="-15" width="96" height="30" rx="15" fill="#fff" ${CO(3)}/>
       ${[0,1,2].map(i => `<path transform="translate(${-41+i*28} -12) scale(.5)" d="${ETOILE_D}" fill="${i < e ? '#ffc21a' : '#d5dbe6'}" stroke="${i < e ? '#a86f00' : '#b6bfcd'}" stroke-width="3" stroke-linejoin="round"/>`).join('')}</g>`}
       ${SAUVE.remplacements[p.m+'-'+p.n] ? `<g transform="translate(32 -32)"><circle r="19" fill="#ff8a3d" ${CO(3)}/>
@@ -2872,6 +2878,11 @@ function remplacerNiveau(m, n){
 }
 function choisirNoeud(n){
   SONS.clic();
+  if (n.classList.contains('ferme')){      // Défi : niveau pas encore ouvert, on montre le prochain à jouer
+    const p = $('#carte .noeud.prochain');
+    if (p){ p.classList.remove('rappel'); void p.getBoundingClientRect(); p.classList.add('rappel'); }
+    return;
+  }
   if (choixRemplacement !== null) remplacerNiveau(+n.dataset.m, +n.dataset.n);
   else lancerNiveau(+n.dataset.m, +n.dataset.n);
 }
@@ -2987,7 +2998,7 @@ function ouvrirJeu(lv, titre, sous){
   lv = {...lv, theme:themeValide(lv.theme)};
   if (lv.sol && !solValide(lv)) lv = {...lv, sol:null};   // solution périmée : ni ampoule ni étoiles calculées
   J.libre = LIBRE();
-  if (J.libre) lv = {...lv, limite:99};                    // mode Découverte : pas de limite de blocs
+  if (J.libre) lv = {...lv, limite:99};                    // mode Jeu libre : pas de limite de blocs
   J.lire = null;
   J.lv = lv; J.prog = []; J.libres = []; J.curseur = {p:null, i:0}; J.historique = []; J.pas = null; J.selection = null;
   J.indice = 0; J.aide = false;   // blocs de la solution dévoilés avec l'ampoule ; une aide utilisée = pas d'étoile
