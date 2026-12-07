@@ -719,7 +719,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.01</span></div>
+<div class="signature"><span class="etiquette-test">Phrases en cours d’amélioration</span>M. Guitton<span class="app-version"> – v2.02</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1122,7 +1122,7 @@ const SCENES_DATA = [
     policiers:{cdn:["de la ville|de la gare","des villes voisines|des villages voisins"], p:1, n:"policier|policière#3", a:"attentif/attentive#3 prudent/prudente#3 souriant/souriante#2 fatigué/fatiguée* occupé/occupée*#2 pressé/pressée*#2 concentré/concentrée*#3"},
     citadins:{p:1, n:"passant|passante#3 facteur|factrice#3 piéton|piétonne#4 voisin|voisine habitant|habitante#4", a:"pressé/pressée*#2 prudent/prudente#3 souriant/souriante#2 distrait/distraite*#4 poli/polie#1 fatigué/fatiguée* mouillé/mouillée*#1 occupé/occupée*#2 perdu/perdue*#2@passant@piéton étonné/étonnée*#3 chargé/chargée*#3 essoufflé/essoufflée*#4"},
     musiciens:{p:1, n:"musicien|musicienne#3", a:"talentueux/talentueuse#4 souriant/souriante#2 ravi/ravie*#3 concentré/concentrée*#3 applaudi/applaudie*#3"},
-    vehicules:{cdn:["de la ville|du centre-ville","des voisins|des villes voisines|des villages voisins"], n:"|voiture bus| camion| |moto vélo| tramway|#4 |ambulance#3", a:"rouge bleu/bleue rapide#1 bruyant/bruyante#2 lent/lente#2 gros/grosse< petit/petite< garé/garée*#1 lavé/lavée*#1 abîmé/abîmée*#2 arrêté/arrêtée*#3 chargé/chargée*#3 cabossé/cabossée*#4"},
+    vehicules:{cdn:["de la ville|du centre-ville","des voisins|des villes voisines|des villages voisins"], n:"|voiture bus| camion| |moto vélo| tramway|#4 |ambulance#3", a:"rouge bleu/bleue rapide#1 bruyant/bruyante#2 lent/lente#2@!ambulance gros/grosse< petit/petite< garé/garée*#1 lavé/lavée*#1 abîmé/abîmée*#2 arrêté/arrêtée*#3 chargé/chargée*#3 cabossé/cabossée*#4"},
     animauxville:{cdn:["de la ville|du centre-ville","des villages voisins|des villes voisines"], n:"pigeon| chien|chienne", a:"gris/grise petit/petite< affamé/affamée*#1 endormi/endormie*#1 mouillé/mouillée*#1 perdu/perdue*#2 abandonné/abandonnée*#3"}
   },
   objets:{
@@ -2633,7 +2633,8 @@ frais:pourri cuit séché fané abîmé|mûr:pourri|sec:mouillé trempé|mouill�
 neuf:abîmé cassé déchiré rouillé cabossé ancien troué percé crevé perdu|plein:vide vidé|rempli:vide vidé|chargé:vide|ouvert:fermé|allumé:éteint
 gelé:chaud fondu brûlant|chaud:froid glacé gelé|doux:froid glacé|froid:brûlant|cassé:réparé|rangé:perdu oublié|réussi:raté refusé
 construit:écroulé|solide:cassé fragile abîmé écroulé|rapide:lent|léger:lourd|agile:lent|vif:lent|assis:allongé accroupi|courageux:peureux apeuré effrayé
-silencieux:bruyant bavard|facile:difficile compliqué|passionnant:ennuyeux|caché:exposé affiché rapide|énorme:gros grand vaste minuscule`;
+silencieux:bruyant bavard|facile:difficile compliqué|passionnant:ennuyeux|caché:exposé affiché rapide|énorme:gros grand vaste minuscule
+arrêté:rapide lent vif agile bruyant|empilé:vide|percé:rond gonflé|crevé:rond`;
 const ADJ_REDONDANTS = `apeuré effrayé peureux|fatigué épuisé|content ravi satisfait joyeux|agité énervé excité nerveux dissipé|agressif féroce
 soigneux soigné appliqué organisé|difficile compliqué|cassé abîmé déchiré ébréché fendu cabossé troué percé crevé écroulé
 rempli plein|lavé nettoyé essuyé|mouillé trempé|séché sec|cueilli ramassé|perdu oublié|cuit grillé brûlé flambé|froid glacé gelé frigorifié|chaud brûlant|petit minuscule`;
@@ -2671,6 +2672,23 @@ const motsPleins = x => String(x).toLowerCase().split(/[ ',]/).filter(m=>m.lengt
 const enCommun = (x,y) => { const b=motsPleins(y); return motsPleins(x).some(m=>b.includes(m)); };
 const formesGN = gn => !gn ? '' : gn.kind==='gn' ? [gn.nom.ms,gn.nom.fs,gn.nom.mp,gn.nom.fp,...[].concat(...gn.adjs.map(a=>[a.ms,a.fs]))].filter(Boolean).join(' ')
                        : (gn.parts||[]).map(formesGN).join(' ');
+// Un groupe avec un complément du nom (« les enfants du voisin ») : l'adjectif placé juste devant « de … » se lit comme son complément
+// quand il peut en avoir un (« contents du voisin », « fatigués de mon frère ») ou quand c'est un état passager (« mouillés de la ville »).
+// On ne garde donc que des qualités (rapide, brun, courageux), un seul adjectif après le nom, et on en cherche un autre si besoin.
+const ADJ_AVEC_DE = new Set(['content','ravi','fier','satisfait','heureux','joyeux','inquiet','impatient','curieux','occupé','pressé','chargé','équipé','émerveillé','rassuré','essoufflé','souriant','calme','tranquille','attentif','concentré']);
+const adjOkAvecCdn = a => a.pos==='av' || (!a.pp && !ADJ_AVEC_DE.has(a.ms));
+function epurerAdjCdn(sp,niv){
+  const gn=sp.sujet, avant=gn.adjs.length;
+  let adjs=gn.adjs.filter(adjOkAvecCdn);
+  const aps=adjs.filter(a=>a.pos==='ap');
+  if(aps.length>1) adjs=adjs.filter(a=>a.pos==='av').concat(aps[0]);
+  if(!adjs.length && avant){
+    const dispo=gn.nom.adjs.filter(a=>ok(a,niv) && a.pos==='ap' && adjOkAvecCdn(a) && !(gn.nom.suffixe) && !enCommun(a.ms+' '+a.fs,sp.cdn));
+    if(!dispo.length) return false;
+    adjs=[hasard(dispo)];
+  }
+  gn.adjs=adjs; return true;
+}
 function choisirGN(niv,nom,o){
   o=o||{};
   // nom épicène (l'élève, le touriste…) : le plus souvent au masculin ; « enfant » reste toujours au masculin (jamais « des enfants contentes »)
@@ -3164,6 +3182,7 @@ function faireRecetteBrute(R){
     if(!liste.length) return faireRecette(R);                     // aucun complément qui ait du sens pour ce nom (« le voisin des villages voisins »)
     sp.cdn = hasard(propres.length?propres:liste);
     if(!propres.length) sp.sujet.adjs=sp.sujet.adjs.filter(a=>!enCommun(a.ms+' '+a.fs,sp.cdn));
+    if(!epurerAdjCdn(sp,niv)) return faireRecette(R);              // aucun adjectif qui aille avec un complément du nom : on tire une autre phrase
     sp.piege = sp.cdn.split(' ').pop();
     detSelonCdn(sp);
   }
