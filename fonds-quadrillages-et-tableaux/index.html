@@ -66,6 +66,19 @@ svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.2; 
 #zoom{ width:110px; accent-color:var(--accent); }
 #nbLignes{ min-width:22px; text-align:center; }
 
+/* Écran étroit (téléphone à l'horizontale, petite tablette) : la barre passe à la ligne au lieu de sortir de l'écran ;
+   les options du mode se rangent dans la rangée (plus de cadre placé sous le bouton du mode). */
+@media (max-width:1040px){
+  #barre{ padding-left:78px; font-size:13px; }
+  #nom{ width:62px; font-size:16px; }
+  .rangee{ height:auto; min-height:32px; flex-wrap:wrap; row-gap:4px; gap:6px; }
+  .btn{ padding:5px 8px; }
+  .btn.icone{ padding:4px 6px; }
+  .pastille{ width:22px; height:22px; }
+  #options{ position:static; height:auto; min-height:32px; flex-wrap:wrap; row-gap:4px; gap:8px; white-space:normal; padding:2px 8px; }
+  #zoom{ width:80px; }
+}
+
 /* Languette pour faire revenir la barre */
 #poignee{ position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:9; display:none; background:var(--barre); color:#fff;
   border:0; border-radius:0 0 10px 10px; padding:2px 18px 4px; cursor:pointer; }
@@ -173,7 +186,7 @@ dialog .fermer{ float:right; }
 
 <!-- ===================== Aide et fenêtres ===================== -->
 <button id="aide" title="À propos de l'outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.01</span></div>
 
 <dialog id="fenetreFiche">
   <button class="btn fermer" data-fermer>Fermer</button>
