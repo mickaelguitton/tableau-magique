@@ -331,6 +331,8 @@ svg{user-select:none;-webkit-user-select:none}
   .viz svg,.dviz svg,.defi.rev .dviz svg{max-height:72vh}
   .viz.trio svg{max-height:40vh}
   .dviz>svg{position:static;height:auto}
+  /* le doigt fait défiler la page même sur un dessin à manipuler (les objets à glisser restent bloqués, voir « touchstart ») */
+  .dviz svg.glissable,svg.glissable,#wall{touch-action:pan-y!important}
   .cmprow svg,.defi.rev .dviz .cmprow svg{max-height:34vh}
   .card{width:clamp(150px,24vw,220px);padding:.8rem .7rem}
   .card .big{font-size:2.4rem}
@@ -372,7 +374,7 @@ svg{user-select:none;-webkit-user-select:none}
   <div class="boutons"><button class="btn small" data-act="fclose">Annuler</button><button class="btn green" id="ficheCreer" data-act="fcreate">Créer la fiche Word</button></div>
 </div></div>
 <div id="tip" class="pop" hidden></div>
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.00</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.01</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
@@ -1458,6 +1460,8 @@ function renderMur() {
   const toX = e => { const p = el.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(el.getScreenCTM().inverse()); };
   let drag = false;
   const move = e => { const p = toX(e); S.mur.x = clamp(p.x, x0, x0 + W); const r = $('#ruler'); r.style.display = 'block'; r.setAttribute('transform', `translate(${S.mur.x},0)`); };
+  // téléphone : le doigt posé sur la bande du haut (la règle) ne fait pas défiler la page ; ailleurs, la page défile
+  el.addEventListener('touchstart', e => { const p = toX(e.touches[0]); if (p.y < top || e.target.classList.contains('rail')) e.preventDefault(); }, { passive: false });
   el.addEventListener('pointerdown', e => { const p = toX(e); if (p.y < top || e.target.classList.contains('rail')) { drag = true; el.setPointerCapture(e.pointerId); move(e); } });
   el.addEventListener('pointermove', e => { if (drag) move(e); });
   el.addEventListener('pointerup', () => { drag = false; });
@@ -2256,9 +2260,15 @@ let glisse = null;    // objet en cours de déplacement : { el, sv, p0, bouge, i
 // position du pointeur dans les coordonnées du dessin SVG
 const ptSVG = (sv, e) => { const p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(sv.getScreenCTM().inverse()); };
 
+const peutGlisser = () => S.mode === 'defis' ? !S.defis.revealed : S.mode === 'comparer' || S.mode === 'deci';
+/* Téléphone : la page défile au doigt sur les dessins (voir le CSS « écran bas ») ;
+   seul un doigt posé sur un objet à faire glisser bloque le défilement, pour que l'objet suive le doigt. */
+document.addEventListener('touchstart', e => {
+  if (e.target.closest?.('#stage [data-drag]') && peutGlisser()) e.preventDefault();
+}, { passive: false });
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest('#stage [data-drag]');
-  if (!el || (S.mode === 'defis' ? S.defis.revealed : S.mode !== 'comparer' && S.mode !== 'deci')) return;   // défis à manipuler, signes de Comparer, pièces des quadrillages
+  if (!el || !peutGlisser()) return;   // défis à manipuler, signes de Comparer, pièces des quadrillages
   e.preventDefault();
   const sv = el.ownerSVGElement;
   sv.appendChild(el);                       // passe au-dessus des autres dessins pendant le déplacement
