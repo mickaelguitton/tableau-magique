@@ -52,7 +52,7 @@
   --cell-shadow:#ebe6f5; --dash:#dcd5ec;
   --accent:var(--trio);                      /* couleur du jeu affiché */
   /* Code couleur des calculs, dans la couleur du jeu :
-     'pair'  = les 2 nombres de Duo, ou les 2 nombres multipliés de Trio : couleur du jeu
+     'pair'  = les 2 nombres de Duo, ou les 2 premiers nombres de Trio : couleur du jeu
      'third' = le 3e nombre de Trio (ajouté ou soustrait) : couleur du jeu foncée */
   --font:"Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
 }
@@ -369,7 +369,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.00</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.01</span></span>
     </div>
   </aside>
 </div>
@@ -383,14 +383,15 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
       <div class="row"><span>Grille</span><div class="seg" data-set="duo.size" data-vals="4,5,6" data-labels="4 × 4,5 × 5,6 × 6"></div></div>
       <div class="row"><span>Opérations</span><div class="seg" id="duoOps" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
       <div class="row"><span>Nombres</span><div class="seg" data-set="duo.range" data-vals="5,9" data-labels="1 à 5,1 à 9"></div></div>
-      <div class="row"><span>Solutions par cible</span><div class="seg" data-set="duo.lim" data-vals="4,8,9,0" data-labels="1 à 4,5 à 8,9 et plus,Au hasard"></div></div>
+      <div class="row"><span>Solutions par cible</span><div class="seg" data-set="duo.lim" data-vals="4,8,9" data-labels="1 à 4,5 à 8,9 à 12"></div></div>
       <div class="row" id="rowDuoOne"><span>Multiplier par 1</span><div class="seg" data-set="duo.one" data-vals="1,0" data-labels="autorisé,interdit"></div></div>
     </div>
     <div class="set-part" data-game="trio">
-      <div class="row"><span>Calcul</span><div class="seg" data-set="trio.calc" data-vals="pm,plus,minus,add" data-labels="× puis + ou −,× puis +,× puis −,+ puis + ou −"></div></div>
+      <div class="row"><span>Les deux premiers</span><div class="seg" id="trioFirst" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
+      <div class="row"><span>Puis le troisième</span><div class="seg" id="trioThen" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
       <div class="row"><span>Grille</span><div class="seg" data-set="trio.size" data-vals="5,6,7" data-labels="5 × 5,6 × 6,7 × 7"></div></div>
       <div class="row"><span>Cibles</span><div class="seg" data-set="trio.max" data-vals="30,50,90" data-labels="jusqu'à 30,jusqu'à 50,jusqu'à 90"></div></div>
-      <div class="row"><span>Solutions par cible</span><div class="seg" data-set="trio.lim" data-vals="4,8,9,0" data-labels="1 à 4,5 à 8,9 et plus,Au hasard"></div></div>
+      <div class="row"><span>Solutions par cible</span><div class="seg" data-set="trio.lim" data-vals="4,8,9" data-labels="1 à 4,5 à 8,9 à 12"></div></div>
       <div class="row" id="rowTrioOne"><span>Multiplier par 1</span><div class="seg" data-set="trio.one" data-vals="1,0" data-labels="autorisé,interdit"></div></div>
     </div>
     <div class="modal-foot"><button class="btn primary" data-close>Fermer</button></div>
@@ -406,7 +407,8 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     <div class="row"><span>Nombre de feuilles</span>
       <div class="stepper"><button data-step="-1">−</button><output id="pN"></output><button data-step="1">+</button></div>
     </div>
-    <div class="row" id="printCalcRow"><span>Calcul</span><div class="seg" data-print="calc" data-vals="pm,plus,minus,add" data-labels="× puis + ou −,× puis +,× puis −,+ puis + ou −"></div></div>
+    <div class="row printCalcRow"><span>Les deux premiers</span><div class="seg" id="printFirst" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
+    <div class="row printCalcRow"><span>Puis le troisième</span><div class="seg" id="printThen" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
     <div class="row" id="printOpsRow"><span>Opérations</span><div class="seg" id="printOps" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
     <div class="row"><span>Cibles par fiche</span><div class="seg" data-print="k" data-vals="1,4,6,8" data-labels="1,4,6,8"></div></div>
     <div class="row"><span>Corrigé</span><div class="seg" data-print="corr" data-vals="1,0" data-labels="oui,non"></div></div>
@@ -432,16 +434,16 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     <p>Trouver deux nombres voisins (en ligne, en colonne ou en diagonale) dont la somme, la différence ou le produit donne la cible. Les opérations se choisissent dans les réglages.</p>
 
     <h3 class="trio">Trio</h3>
-    <p>Trouver trois nombres alignés qui se touchent (en ligne, en colonne ou en diagonale). On multiplie les deux premiers (deux nombres voisins), puis on ajoute ou on soustrait le troisième pour obtenir la cible. Exemple pour 37 : (6 × 5) + 7 ou (8 × 5) − 3. Variantes dans les réglages : ajouter seulement, soustraire seulement, ou sans multiplication (4 + 5 − 3).</p>
+    <p>Trouver trois nombres alignés qui se touchent (en ligne, en colonne ou en diagonale). On calcule avec les deux premiers (deux nombres voisins), puis avec le troisième pour obtenir la cible. Par défaut, on multiplie les deux premiers, puis on ajoute ou on soustrait le troisième. Exemple pour 37 : (6 × 5) + 7 ou (8 × 5) − 3. Dans les réglages, on coche les opérations permises pour chacun des deux calculs. Les calculs se font dans l’ordre : les parenthèses le rappellent quand il le faut, par exemple (4 + 3) × 2.</p>
 
     <h3>Au tableau</h3>
-    <p>Cliquer sur les cases proposées par un élève, dans l’ordre du calcul : en Trio, les deux premières cases cliquées sont multipliées. Le calcul se vérifie tout seul. Les cases d’un calcul juste restent colorées 4 secondes, et cliquer de nouveau sur la dernière case l’enlève. Après une réponse fausse, les cases restent rouges : cliquer sur la dernière case pour la changer, sur une autre case ou en dehors de la grille pour recommencer. Le compteur indique combien de solutions existent pour la cible. Chaque solution trouvée est barrée d’un trait de la couleur du jeu, et chaque solution dévoilée d’un trait ambre. Les traits restent jusqu’à la prochaine cible ou grille.</p>
+    <p>Cliquer sur les cases proposées par un élève, dans l’ordre du calcul : en Trio, les deux premières cases cliquées forment le premier calcul. Le calcul se vérifie tout seul. Les cases d’un calcul juste restent colorées 4 secondes, et cliquer de nouveau sur la dernière case l’enlève. Après une réponse fausse, les cases restent rouges : cliquer sur la dernière case pour la changer, sur une autre case ou en dehors de la grille pour recommencer. Le compteur indique combien de solutions existent pour la cible. Chaque solution trouvée est barrée d’un trait de la couleur du jeu, et chaque solution dévoilée d’un trait ambre. Les traits restent jusqu’à la prochaine cible ou grille.</p>
     <p>Pour choisir la cible, cliquer dessus, taper le nombre puis appuyer sur Entrée. Si ce nombre ne peut pas être obtenu sur la grille, la cible devient rouge. Chaque clic sur « Montrer une solution » en dévoile une de plus, « Montrer toutes les solutions » les dévoile toutes d’un coup, et un clic sur une solution de la liste colore ses cases sur la grille.</p>
 
     <h3>Réglages et fiches Word</h3>
     <ul>
-      <li><b>Réglages :</b> taille de la grille, opérations (Duo), type de calcul et plus grande cible (Trio), multiplication par 1 autorisée ou non.</li>
-      <li><b>Solutions par cible :</b> une cible qui a peu de solutions (1 à 4) est plus difficile, une cible qui en a beaucoup (9 et plus) est plus facile, « Au hasard » ne filtre rien. Un choix impossible avec les réglages du moment est grisé.</li>
+      <li><b>Réglages :</b> taille de la grille, opérations (Duo), opérations des deux calculs et plus grande cible (Trio), multiplication par 1 autorisée ou non.</li>
+      <li><b>Solutions par cible :</b> une cible qui a peu de solutions (1 à 4) est plus difficile, une cible qui en a davantage (5 à 8, 9 à 12) est plus facile. Une cible n’a jamais plus de 12 solutions, pour que la classe puisse toutes les trouver. Un choix impossible avec les réglages du moment est grisé.</li>
       <li><b>Fiches Word :</b> des feuilles A4 à imprimer, avec une ou plusieurs cibles par fiche, deux fiches identiques ou différentes par feuille, et le corrigé. Elles suivent les mêmes réglages.</li>
     </ul>
 
@@ -467,13 +469,13 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
    ========================================================= */
 // size : taille de la grille        max : plus grande cible (Trio)
 // ops  : opérations (Duo)           range : nombres de 1 à 5 ou de 1 à 9 (Duo)
-// lim  : tranche du nombre de solutions d'une cible tirée : 4 = de 1 à 4, 8 = de 5 à 8, 9 = 9 et plus, 0 = toutes
+// lim  : tranche du nombre de solutions d'une cible tirée : 4 = de 1 à 4, 8 = de 5 à 8, 9 = de 9 à 12
 // one  : multiplication par 1 autorisée (1) ou interdite (0)
-// calc : calcul de Trio (voir TRIO_CALC)
+// first / then : opérations permises en Trio entre les deux premiers nombres, puis avec le troisième
 const DEFAULTS = {
   mode:'trio',
   duo:{ size:5, ops:['add'], range:9, lim:8, one:1 },
-  trio:{ size:7, max:50, lim:8, one:1, calc:'pm' }
+  trio:{ size:7, max:50, lim:8, one:1, first:['mul'], then:['add','sub'] }
 };
 const STORE_KEY = 'trio-duo-reglages';
 
@@ -491,8 +493,13 @@ function loadSettings(){
     const [mode, key] = seg.dataset.set.split('.'), v = s[mode]?.[key];
     if(seg.dataset.vals.split(',').includes(String(v))) r[mode][key] = v;
   });
-  const ops = Array.isArray(s.duo?.ops) ? OPS.filter(o => s.duo.ops.includes(o)) : [];
+  const liste = v => Array.isArray(v) ? OPS.filter(o => v.includes(o)) : [];
+  const ops = liste(s.duo?.ops);
   if(ops.length) r.duo.ops = ops;
+  // Trio : opérations cochées ; anciens réglages (un seul « calcul » au choix) convertis
+  const ANCIENS = { pm:[['mul'],['add','sub']], plus:[['mul'],['add']], minus:[['mul'],['sub']], add:[['add'],['add','sub']] };
+  const [f, t] = s.trio?.first ? [liste(s.trio.first), liste(s.trio.then)] : ANCIENS[s.trio?.calc] || [[], []];
+  if(f.length && t.length) Object.assign(r.trio, { first:f, then:t });
   return r;
 }
 function saveSettings(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(settings)); }catch(e){} }
@@ -509,22 +516,37 @@ const rc = (i,N) => [Math.floor(i/N), i%N];                         // n° de ca
 const gameName = mode => mode==='trio' ? 'Trio' : 'Duo';
 const tint = (el, mode) => el.style.setProperty('--accent', `var(--${mode})`);   // couleur du jeu : menthe ou lavande
 
-// Calculs de Trio : 1re opération (deux premiers nombres), puis opérations possibles avec le 3e
-const TRIO_CALC = {
-  pm:    { label:'× puis + ou −', first:'×', then:['+','−'], rule:'Multiplie les deux premiers, puis ajoute ou soustrais le troisième' },
-  plus:  { label:'× puis +', first:'×', then:['+'],     rule:'Multiplie les deux premiers, puis ajoute le troisième' },
-  minus: { label:'× puis −', first:'×', then:['−'],     rule:'Multiplie les deux premiers, puis soustrais le troisième' },
-  add:   { label:'+ puis + ou −', first:'+', then:['+','−'], rule:'Ajoute les deux premiers, puis ajoute ou soustrais le troisième' }
-};
-const trioCalc = cfg => TRIO_CALC[cfg.calc] || TRIO_CALC.pm;
-// morceaux d'un calcul de Trio : (a × b) + c, ou a + b − c (sans parenthèses quand il n'y a pas de ×)
-function trioParts(calc, a, b, op, c, cp='pair', ct='third'){
-  const pair = [{v:a,c:cp},{t:calc.first},{v:b,c:cp}];
-  return [...(calc.first==='×' ? [{t:'('},...pair,{t:')'}] : pair), {t:op}, {v:c,c:ct}];
-}
-const trioResult = (calc, a, b, op, c) => (calc.first==='×' ? a*b : a+b) + (op==='+' ? c : -c);
-
+// Calculs de Trio : une opération entre les deux premiers nombres, puis une avec le troisième, dans cet ordre.
+// Soustraction entre les deux premiers : le plus grand moins le plus petit (jamais deux nombres égaux, pour ne pas obtenir 0).
 const SYM = { add:'+', sub:'−', mul:'×' };
+const trioPair = (o, a, b) => o==='mul' ? a*b : o==='add' ? a+b : Math.abs(a-b);
+const trioResult = (f, a, b, t, c) => { const x = trioPair(f, a, b); return t==='mul' ? x*c : t==='add' ? x+c : x-c; };
+// parenthèses quand un seul des deux calculs est une multiplication : (6 × 5) + 7, (4 + 3) × 2 ; sinon aucune : 4 + 3 − 2
+const trioParen = (f, t) => (f==='mul') !== (t==='mul');
+// morceaux d'un calcul de Trio
+function trioParts(f, a, b, t, c, cp='pair', ct='third'){
+  const [x, y] = f==='sub' ? [Math.max(a,b), Math.min(a,b)] : [a, b];
+  const pair = [{v:x,c:cp},{t:SYM[f]},{v:y,c:cp}];
+  return [...(trioParen(f,t) ? [{t:'('},...pair,{t:')'}] : pair), {t:SYM[t]}, {v:c,c:ct}];
+}
+// Consigne des fiches : « Multiplie les deux premiers, puis ajoute ou soustrais le troisième »
+function trioRule(cfg){
+  const PREM = { add:'ajoute les deux premiers', sub:'fais la différence des deux premiers', mul:'multiplie les deux premiers' };
+  const TROIS = { add:'ajoute le troisième', sub:'soustrais le troisième', mul:'multiplie par le troisième' };
+  const ou = l => l.length>1 ? l.slice(0,-1).join(', ') + ' ou ' + l[l.length-1] : l[0];
+  const signes = l => ou(l.map(o => SYM[o]));
+  // plusieurs opérations possibles pour les deux premiers : consigne courte avec les signes
+  if(cfg.first.length>1) return `Calcule avec les deux premiers (${signes(cfg.first)}), puis avec le troisième (${signes(cfg.then)})`;
+  const then = cfg.then.length===1 ? TROIS[cfg.then[0]]
+    : cfg.then.join()==='add,sub' ? 'ajoute ou soustrais le troisième' : `calcule avec le troisième (${signes(cfg.then)})`;
+  const r = PREM[cfg.first[0]] + ', puis ' + then;
+  return r[0].toUpperCase() + r.slice(1);
+}
+// Résumé court : « × puis + ou − »
+const trioLabel = cfg => cfg.first.map(o => SYM[o]).join(', ') + ' puis ' + cfg.then.map(o => SYM[o]).join(', ');
+const trioHasMul = cfg => cfg.first.includes('mul') || cfg.then.includes('mul');
+
+
 // ['add','mul'] + mots -> « leur somme ou leur produit »
 function opsWords(ops, words, last){
   const l = OPS.filter(o => ops.includes(o)).map(o => words[o]);
@@ -533,10 +555,11 @@ function opsWords(ops, words, last){
 
 // Clés des solutions (pour savoir si une sélection est juste et si elle a déjà été trouvée)
 // Duo  : les deux cases (dans n'importe quel ordre), puis l'opération : 2 + 2 et 2 × 2 sont deux solutions
-// Trio : les deux cases multipliées, puis la case ajoutée ou soustraite
+// Trio : les deux premières cases, la troisième, puis les deux opérations : un même trio de cases peut donner la cible de deux façons
 const pairOf  = cells => cells.slice().sort((a,b)=>a-b).join('-') + ':';
 const duoKey  = (cells, op, r) => pairOf(cells) + op + '@' + r;
-const trioKey = (a, b, c, r) => Math.min(a,b) + '-' + Math.max(a,b) + '>' + c + '@' + r;
+const trioCells = (a, b, c) => Math.min(a,b) + '-' + Math.max(a,b) + '>' + c + ':';
+const trioKey = (a, b, c, f, t, r) => trioCells(a, b, c) + f + t + '@' + r;
 
 // Morceaux d'un calcul -> texte : [(, 2, ×, 5, ), +, 2] -> « (2 × 5) + 2 »
 const partsText = parts => parts.map(p => p.v ?? p.t).join(' ').replace(/\( /g,'(').replace(/ \)/g,')');
@@ -582,16 +605,19 @@ function solve(grid, N, mode, cfg){
       const v = cells.map(x => grid[x]);
 
       if(mode==='trio'){
-        // les deux premiers sont VOISINS (multipliés, ou ajoutés en variante), le 3e au bout :
-        // a-b-c donne (a × b) ± c ou (b × c) ± a
-        const calc = trioCalc(cfg);
+        // les deux premiers sont VOISINS, le 3e au bout : a-b-c donne (a ? b) ? c ou (b ? c) ? a
         for(const [p,q,s] of [[0,1,2],[1,2,0]]){
-          if(calc.first==='×' && !cfg.one && (v[p]===1 || v[q]===1)) continue;
-          for(const op of calc.then){
-            const res = trioResult(calc, v[p], v[q], op, v[s]);
-            if(res<1 || res>cfg.max) continue;
-            add(res, trioKey(cells[p], cells[q], cells[s], res), cells,
-              {[cells[p]]:'pair', [cells[q]]:'pair', [cells[s]]:'third'}, trioParts(calc, v[p], v[q], op, v[s]));
+          const [a, b, c] = [v[p], v[q], v[s]];
+          for(const f of cfg.first){
+            if(f==='sub' && a===b) continue;
+            if(f==='mul' && !cfg.one && (a===1 || b===1)) continue;
+            for(const t of cfg.then){
+              if(t==='mul' && !cfg.one && (c===1 || trioPair(f,a,b)===1)) continue;
+              const res = trioResult(f, a, b, t, c);
+              if(res<1 || res>cfg.max) continue;
+              add(res, trioKey(cells[p], cells[q], cells[s], f, t, res), cells,
+                {[cells[p]]:'pair', [cells[q]]:'pair', [cells[s]]:'third'}, trioParts(f, a, b, t, c));
+            }
           }
         }
       }else{
@@ -607,15 +633,18 @@ function solve(grid, N, mode, cfg){
 }
 
 // Tranches du nombre de solutions par cible (clé = valeur du réglage lim)
-const TRANCHES = { 4:[1,4], 8:[5,8], 9:[9,Infinity], 0:[1,Infinity] };
-const inTranche = (n, lim) => { const [a,b] = TRANCHES[lim] ?? TRANCHES[0]; return n>=a && n<=b; };
+const TRANCHES = { 4:[1,4], 8:[5,8], 9:[9,12] };
+const MAX_SOLUTIONS = 12;                                          // jamais plus de solutions pour une cible
+const inTranche = (n, lim) => { const [a,b] = TRANCHES[lim] ?? TRANCHES[8]; return n>=a && n<=b; };
 // Cibles dont le nombre de solutions est dans la tranche choisie (cfg.lim)
 const limitedTargets = (sols, cfg) => [...sols.keys()].filter(t => inTranche(sols.get(t).length, cfg.lim));
-// Cibles qui peuvent être tirées : celles de la tranche ; s'il n'y en a aucune, toutes
+// Cibles qui peuvent être tirées : celles de la tranche ; s'il n'y en a aucune, celles qui ont au plus 12 solutions
 // (le bouton de la tranche est alors grisé dans Réglages, voir tranchesPossibles)
 function targetPool(sols, cfg){
   const ok = limitedTargets(sols, cfg);
-  return ok.length ? ok : [...sols.keys()];
+  if(ok.length) return ok;
+  const pas_trop = [...sols.keys()].filter(t => sols.get(t).length <= MAX_SOLUTIONS);
+  return pas_trop.length ? pas_trop : [...sols.keys()];
 }
 
 // Tranches réellement possibles avec les réglages d'un jeu (hors tranche choisie) : on essaie
@@ -633,7 +662,7 @@ function tranchesPossibles(mode){
 
 // Tire plusieurs grilles et garde celle qui offre le plus de cibles respectant la limite
 function bestGrid(mode, cfg = settings[mode]){
-  const enough = mode==='duo' ? 8 : trioCalc(cfg).first==='+' ? 12 : Math.min(cfg.max*0.6, 30);   // sans ×, cibles ≤ 27
+  const enough = mode==='duo' ? 8 : !trioHasMul(cfg) ? 12 : Math.min(cfg.max*0.6, 30);   // sans ×, cibles ≤ 27
   let best = null;
   for(let t=0;t<150 && !(best && best.score>=enough) && (t<40 || !best.score);t++){   // au-delà de 40 essais, seulement si aucune cible ne convient
     const grid = makeGrid(mode, cfg), sols = solve(grid, cfg.size, mode, cfg);
@@ -753,7 +782,7 @@ function evaluate(){
   // solutions correspondant à la sélection : en Trio, une seule (les deux premiers cliqués sont multipliés) ;
   // en Duo, toutes les opérations possibles avec ces deux cases (rare : 2 + 2 et 2 × 2 pour 4)
   const matches = S.mode==='trio'
-    ? solutions().filter(s => s.key===trioKey(S.sel[0], S.sel[1], S.sel[2], S.target))
+    ? solutions().filter(s => s.key.startsWith(trioCells(S.sel[0], S.sel[1], S.sel[2])))
     : solutions().filter(s => s.key.startsWith(pairOf(S.sel)));
   if(matches.length){
     const fresh = matches.filter(s => !S.found.has(s.key));
@@ -775,9 +804,9 @@ function evaluate(){
 // Calcul que donnent les nombres choisis (réponse fausse) : en Trio, les deux premiers multipliés ;
 // parmi les opérations possibles, celle dont le résultat est le plus proche de la cible
 function wrongCalc(v){
-  const n = x => ({v:x, c:'bad'}), calc = trioCalc(settings.trio);
+  const n = x => ({v:x, c:'bad'}), cfg = settings.trio;
   const options = S.mode==='trio'
-    ? calc.then.map(op => ({ r:trioResult(calc, v[0], v[1], op, v[2]), parts:trioParts(calc, v[0], v[1], op, v[2], 'bad', 'bad') }))
+    ? cfg.first.flatMap(f => cfg.then.map(t => ({ r:trioResult(f, v[0], v[1], t, v[2]), parts:trioParts(f, v[0], v[1], t, v[2], 'bad', 'bad') })))
     : settings.duo.ops.map(o => {
         const [a,b] = o==='sub' ? [Math.max(...v), Math.min(...v)] : v;
         return { r: o==='add' ? a+b : o==='sub' ? a-b : a*b, parts:[n(a),{t:SYM[o]},n(b)] };
@@ -909,7 +938,7 @@ function fitWidth(el, max, min=14){
 // (modèle à cases ou calcul complet), pour que rien ne bouge d'un calcul à l'autre
 let eqKey = '';
 function sizeEq(){
-  const eq = $('eq'), key = [S.mode, eq.clientWidth, innerHeight, settings.duo.ops, settings.trio.calc].join('|');
+  const eq = $('eq'), key = [S.mode, eq.clientWidth, innerHeight, settings.duo.ops, settings.trio.first, settings.trio.then].join('|');
   if(key===eqKey) return;
   eqKey = key;
   const widest = S.mode==='trio' ? '(9 × 9) − 9' : '9 × 9';   // (un calcul faux, plus long, est réduit à part)
@@ -923,9 +952,14 @@ function equationModel(cases){
   const need = S.mode==='trio' ? 3 : 2;
   const c = cases.concat(Array(need-cases.length).fill('<span class="box"></span>'));
   if(S.mode==='trio'){
-    const calc = trioCalc(settings.trio), then = calc.then.length>1 ? '±' : calc.then[0];
-    const pair = c[0] + opSpan(calc.first) + c[1];
-    return (calc.first==='×' ? opSpan('(') + pair + opSpan(')') : pair) + opSpan(then) + c[2];
+    // un seul signe possible : on l'écrit (+ et − ensemble : ±) ; plusieurs : « ? », et pas de signe pendant la sélection
+    const { first, then } = settings.trio;
+    const sign = l => l.length===1 ? SYM[l[0]] : l.join()==='add,sub' ? '±' : '?';
+    const [s1, s2] = [sign(first), sign(then)];
+    if((s1==='?' || s2==='?') && cases.length) return c.join('');
+    const paren = first.some(f => then.some(t => trioParen(f, t)));
+    const pair = c[0] + opSpan(s1) + c[1];
+    return (paren ? opSpan('(') + pair + opSpan(')') : pair) + opSpan(s2) + c[2];
   }
   const signs = OPS.filter(o => settings.duo.ops.includes(o)).map(o => SYM[o]);
   // plusieurs opérations : pendant la sélection, pas de signe entre les cases
@@ -1029,10 +1063,10 @@ function buildSeg(seg, isOn, choose){
 }
 // Groupe à choix unique, relié à obj[key]
 const bindSeg = (seg, obj, key, after) => buildSeg(seg, v => String(obj[key])===v, v => { obj[key] = v; after?.(); });
-// Groupe d'opérations à choix multiple, relié à obj.ops : au moins une, toujours dans l'ordre de OPS
-const bindOps = (seg, obj, after) => buildSeg(seg, v => obj.ops.includes(v), o => {
-  if(obj.ops.includes(o) && obj.ops.length===1) return;
-  obj.ops = obj.ops.includes(o) ? obj.ops.filter(x => x!==o) : OPS.filter(x => x===o || obj.ops.includes(x));
+// Groupe d'opérations à choix multiple, relié à obj[key] (obj.ops par défaut) : au moins une, toujours dans l'ordre de OPS
+const bindOps = (seg, obj, after, key='ops') => buildSeg(seg, v => obj[key].includes(v), o => {
+  if(obj[key].includes(o) && obj[key].length===1) return;
+  obj[key] = obj[key].includes(o) ? obj[key].filter(x => x!==o) : OPS.filter(x => x===o || obj[key].includes(x));
   after?.();
 });
 
@@ -1044,9 +1078,12 @@ document.querySelectorAll('[data-set]').forEach(seg => {
 
 // Opérations de Duo ; « Multiplier par 1 » grisé quand il n'y a pas de multiplication
 bindOps($('duoOps'), settings.duo, () => { saveSettings(); if(S.mode==='duo') newBoard(); });
+// Opérations de Trio : entre les deux premiers, puis avec le troisième
+for(const [id, key] of [['trioFirst','first'], ['trioThen','then']])
+  bindOps($(id), settings.trio, () => { saveSettings(); if(S.mode==='trio') newBoard(); }, key);
 refreshers.push(() => {
   $('rowDuoOne').classList.toggle('off', !settings.duo.ops.includes('mul'));
-  $('rowTrioOne').classList.toggle('off', settings.trio.calc==='add');
+  $('rowTrioOne').classList.toggle('off', !trioHasMul(settings.trio));
 });
 
 // Jeu dont on affiche les réglages (comme dans la fenêtre Fiches Word)
@@ -1062,14 +1099,16 @@ refreshers.push(() => {
 
 // ----- Fiches Word
 // Toujours 2 fiches par feuille A4 : layout 'same' (2 fiches identiques) ou 'diff' (2 fiches différentes)
-// k : nombre de cibles par fiche (1, 4, 6 ou 8) ; ops / calc : opérations des fiches Duo / calcul des fiches Trio
+// k : nombre de cibles par fiche (1, 4, 6 ou 8) ; ops : opérations des fiches Duo ; first / then : celles des fiches Trio
 // (au départ, ceux du jeu ; les changer ici ne modifie pas les réglages du jeu)
-const P = { mode:'trio', layout:'same', n:2, k:8, corr:1, ops:['add'], calc:'pm' };
+const P = { mode:'trio', layout:'same', n:2, k:8, corr:1, ops:['add'], first:['mul'], then:['add','sub'] };
 document.querySelectorAll('[data-print]').forEach(seg => bindSeg(seg, P, seg.dataset.print));
 bindOps($('printOps'), P);
-refreshers.push(() => { $('printOpsRow').hidden = P.mode!=='duo'; $('printCalcRow').hidden = P.mode!=='trio'; });
+bindOps($('printFirst'), P, null, 'first');
+bindOps($('printThen'), P, null, 'then');
+refreshers.push(() => { $('printOpsRow').hidden = P.mode!=='duo'; document.querySelectorAll('.printCalcRow').forEach(r => r.hidden = P.mode!=='trio'); });
 // réglages utilisés pour les fiches : ceux du jeu, avec les opérations (Duo) ou le calcul (Trio) choisis ici
-const printCfg = () => P.mode==='duo' ? { ...settings.duo, ops:P.ops } : { ...settings.trio, calc:P.calc };
+const printCfg = () => P.mode==='duo' ? { ...settings.duo, ops:P.ops } : { ...settings.trio, first:P.first, then:P.then };
 document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
   P.n = Math.max(1, Math.min(30, P.n + +b.dataset.step));
   refreshAll();
@@ -1078,8 +1117,8 @@ refreshers.push(printNote);
 
 function printNote(){
   const c = printCfg();
-  const extra = (P.mode==='trio' ? `calcul ${trioCalc(c).label}, cibles jusqu'à ${c.max}` : `nombres de 1 à ${c.range}`)
-    + ({ 4:', cibles à 1 à 4 solutions', 8:', cibles à 5 à 8 solutions', 9:', cibles à 9 solutions ou plus' }[c.lim] ?? '');
+  const extra = (P.mode==='trio' ? `calcul ${trioLabel(c)}, cibles jusqu'à ${c.max}` : `nombres de 1 à ${c.range}`)
+    + ({ 4:', cibles à 1 à 4 solutions', 8:', cibles à 5 à 8 solutions', 9:', cibles à 9 à 12 solutions' }[c.lim] ?? '');
   const n = P.layout==='diff' ? 2*P.n : P.n, pl = x => x>1 ? 's' : '';
   $('pN').textContent = P.n;
   tint($('printModal'), P.mode);
@@ -1135,7 +1174,7 @@ function wTable(rows, widths, { grid=false, align='left' } = {}){
 // ----- Contenu d'une fiche
 function ruleText(f){
   const end = f.targets.length===1 ? ' Écris tous les calculs que tu trouves.' : '';
-  if(f.mode==='trio') return `Trouve trois nombres alignés qui se touchent. ${trioCalc(f).rule} pour obtenir la cible.` + end;
+  if(f.mode==='trio') return `Trouve trois nombres alignés qui se touchent. ${trioRule(f)} pour obtenir la cible.` + end;
   const w = opsWords(f.ops, {add:'leur somme', sub:'leur différence', mul:'leur produit'}, ' ou ');
   return `Trouve deux nombres voisins : ${w} doit donner la cible.` + end;
 }
@@ -1205,7 +1244,7 @@ function makeFiche(mode, num){
     const rich = pool.filter(t => b.sols.get(t).length >= 3);
     if(rich.length) pool = rich;
   }
-  return { mode, num, ops:cfg.ops, calc:cfg.calc, grid:b.grid, N:b.N, sols:b.sols, targets:pool.slice(0, P.k) };
+  return { mode, num, ops:cfg.ops, first:cfg.first, then:cfg.then, grid:b.grid, N:b.N, sols:b.sols, targets:pool.slice(0, P.k) };
 }
 
 // Corrigé : petite grille et solutions de chaque fiche
@@ -1308,7 +1347,7 @@ $('btnHint').addEventListener('click', showHint);
 $('btnAll').addEventListener('click', showAll);
 $('btnSettings').addEventListener('click', () => { SG.game = S.mode; refreshAll(); openOv('ovSettings'); });   // ouverte sur le jeu affiché
 $('btnPrint').addEventListener('click', () => {
-  Object.assign(P, { mode:S.mode, ops:[...settings.duo.ops], calc:settings.trio.calc });
+  Object.assign(P, { mode:S.mode, ops:[...settings.duo.ops], first:[...settings.trio.first], then:[...settings.trio.then] });
   refreshAll(); openOv('ovPrint');
 });
 $('btnDoPrint').addEventListener('click', () => {
