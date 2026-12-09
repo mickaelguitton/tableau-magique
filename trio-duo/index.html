@@ -369,7 +369,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.02</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.03</span></span>
     </div>
   </aside>
 </div>
@@ -437,7 +437,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     <p>Trouver trois nombres alignés qui se touchent (en ligne, en colonne ou en diagonale). On calcule avec les deux premiers (deux nombres voisins), puis avec le troisième pour obtenir la cible. Par défaut, on multiplie les deux premiers, puis on ajoute ou on soustrait le troisième. Exemple pour 37 : (6 × 5) + 7 ou (8 × 5) − 3. Dans les réglages, on coche les opérations permises pour chacun des deux calculs. Les calculs se font dans l’ordre : les parenthèses le rappellent quand il le faut, par exemple (4 + 3) × 2. Deux calculs différents avec les mêmes cases, comme 2 + 8 + 3 et (2 × 8) − 3, comptent comme deux solutions. Le même calcul lu dans les deux sens, comme 2 + 8 + 3 et 3 + 8 + 2, ne compte qu’une fois.</p>
 
     <h3>Au tableau</h3>
-    <p>Cliquer sur les cases proposées par un élève, dans l’ordre du calcul : en Trio, les deux premières cases cliquées forment le premier calcul. Le calcul se vérifie tout seul. Les cases d’un calcul juste restent colorées 4 secondes, et cliquer de nouveau sur la dernière case l’enlève. Après une réponse fausse, les cases restent rouges : cliquer sur la dernière case pour la changer, sur une autre case ou en dehors de la grille pour recommencer. Le compteur indique combien de solutions existent pour la cible. Chaque solution trouvée est barrée d’un trait de la couleur du jeu, et chaque solution dévoilée d’un trait ambre. Les traits restent jusqu’à la prochaine cible ou grille.</p>
+    <p>Cliquer sur les cases proposées par un élève, dans l’ordre du calcul : en Trio, les deux premières cases cliquées forment le premier calcul. Le calcul se vérifie tout seul. Les cases d’un calcul juste restent colorées 2 secondes, et cliquer de nouveau sur la dernière case l’enlève. Après une réponse fausse, les cases restent rouges 3 secondes : pendant ce temps, cliquer sur la dernière case pour la changer, sur une autre case ou en dehors de la grille pour recommencer. Le calcul faux reste écrit sous la cible jusqu’au clic suivant. Le compteur indique combien de solutions existent pour la cible. Chaque solution trouvée est barrée d’un trait de la couleur du jeu, et chaque solution dévoilée d’un trait ambre. Les traits restent jusqu’à la prochaine cible ou grille.</p>
     <p>Pour choisir la cible, cliquer dessus, taper le nombre puis appuyer sur Entrée. Si ce nombre ne peut pas être obtenu sur la grille, la cible devient rouge. Chaque clic sur « Montrer une solution » en dévoile une de plus, « Montrer toutes les solutions » les dévoile toutes d’un coup, et un clic sur une solution de la liste colore ses cases sur la grille.</p>
 
     <h3>Réglages et fiches Word</h3>
@@ -796,12 +796,13 @@ function evaluate(){
     showOnGrid(sol.roles, sol.parts, 'ok');
     if(!fresh.length) matches.forEach(s => flashSlot(s.key));      // déjà trouvée : sa case clignote
   }else{
-    // réponse fausse : les cases restent en rouge jusqu'au clic suivant ; sous la cible, le calcul
-    // que donnent ces nombres, avec son résultat en rouge (sans phrase d'explication)
+    // réponse fausse : les cases restent en rouge 3 s (ou jusqu'au clic suivant) ; sous la cible, le calcul
+    // que donnent ces nombres, avec son résultat en rouge (sans phrase d'explication), reste écrit jusqu'au clic suivant
     clearTimeout(flashTimer);
-    Object.assign(S, { wrong:true, flash:Object.fromEntries(S.sel.map(x => [x,'wrong'])),
-                       eq:{ parts:wrongCalc(S.sel.map(x => S.grid[x])), state:'wrong' } });
+    const flash = Object.fromEntries(S.sel.map(x => [x,'wrong']));
+    Object.assign(S, { wrong:true, flash, eq:{ parts:wrongCalc(S.sel.map(x => S.grid[x])), state:'wrong' } });
     render();
+    flashTimer = setTimeout(() => { if(S.flash===flash){ Object.assign(S, { sel:[], flash:null, wrong:false }); render(); } }, WRONG_MS);
   }
 }
 
@@ -820,8 +821,8 @@ function wrongCalc(v){
 }
 
 // Colore les cases d'une solution et écrit son calcul sous la cible.
-// Les couleurs s'effacent au bout de 4 s, le calcul reste écrit. Minuteur annulé à chaque nouvelle cible (setTarget).
-const FLASH_MS = 4000;
+// Les couleurs s'effacent au bout de 2 s (3 s pour une erreur), le calcul reste écrit. Minuteur annulé à chaque nouvelle cible (setTarget).
+const FLASH_MS = 2000, WRONG_MS = 3000;
 let flashTimer = null;
 function showOnGrid(flash, parts, state){
   Object.assign(S, { sel:[], flash, wrong:false, eq:parts ? { parts, state } : null });
