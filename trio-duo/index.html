@@ -560,6 +560,10 @@ const pairOf  = cells => cells.slice().sort((a,b)=>a-b).join('-') + ':';
 const duoKey  = (cells, op, r) => pairOf(cells) + op + '@' + r;
 const trioCells = (a, b, c) => Math.min(a,b) + '-' + Math.max(a,b) + '>' + c + ':';
 const trioKey = (a, b, c, f, t, r) => trioCells(a, b, c) + f + t + '@' + r;
+// Deux additions ou deux multiplications : le calcul est le même dans les deux sens (2 + 8 + 3 = 8 + 3 + 2),
+// une seule solution pour ces trois cases, quel que soit l'ordre des clics
+const trioSame = (f, t) => f===t && f!=='sub';
+const trioAll  = (cells, f) => 'tout:' + cells.slice().sort((x,y)=>x-y).join('-') + ':' + f;
 
 // Morceaux d'un calcul -> texte : [(, 2, ×, 5, ), +, 2] -> « (2 × 5) + 2 »
 const partsText = parts => parts.map(p => p.v ?? p.t).join(' ').replace(/\( /g,'(').replace(/ \)/g,')');
@@ -615,7 +619,7 @@ function solve(grid, N, mode, cfg){
               if(t==='mul' && !cfg.one && (c===1 || trioPair(f,a,b)===1)) continue;
               const res = trioResult(f, a, b, t, c);
               if(res<1 || res>cfg.max) continue;
-              add(res, trioKey(cells[p], cells[q], cells[s], f, t, res), cells,
+              add(res, trioSame(f,t) ? trioAll(cells, f) + '@' + res : trioKey(cells[p], cells[q], cells[s], f, t, res), cells,
                 {[cells[p]]:'pair', [cells[q]]:'pair', [cells[s]]:'third'}, trioParts(f, a, b, t, c));
             }
           }
@@ -782,7 +786,7 @@ function evaluate(){
   // solutions correspondant à la sélection : en Trio, une seule (les deux premiers cliqués sont multipliés) ;
   // en Duo, toutes les opérations possibles avec ces deux cases (rare : 2 + 2 et 2 × 2 pour 4)
   const matches = S.mode==='trio'
-    ? solutions().filter(s => s.key.startsWith(trioCells(S.sel[0], S.sel[1], S.sel[2])))
+    ? solutions().filter(s => s.key.startsWith(trioCells(S.sel[0], S.sel[1], S.sel[2])) || s.key.startsWith(trioAll(S.sel, '')))
     : solutions().filter(s => s.key.startsWith(pairOf(S.sel)));
   if(matches.length){
     const fresh = matches.filter(s => !S.found.has(s.key));
