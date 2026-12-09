@@ -120,12 +120,12 @@ self.OUTILS = [
   {
     dossier: 'trio-duo',
     domaine: 'maths',
-    version: '2.01',
+    version: '2.02',
     nom: 'Duo Trio',
     niveau: 'calcul mental · du CE2 au CM2',
     texte: 'Un jeu de calcul mental à projeter au tableau, sur une grille de nombres. En Duo, on cherche deux nombres voisins '
-         + 'dont la somme, la différence ou le produit donne la cible. En Trio, on multiplie deux nombres voisins puis on ajoute '
-         + 'ou on retranche un troisième, aligné avec eux. Les élèves proposent des cases, le calcul se vérifie tout seul, '
+         + 'dont la somme, la différence ou le produit donne la cible. En Trio, on calcule avec deux nombres voisins puis avec '
+         + 'un troisième, aligné avec eux (par défaut : on multiplie, puis on ajoute ou on retranche). Les élèves proposent des cases, le calcul se vérifie tout seul, '
          + 'et on peut dévoiler une ou toutes les solutions. Réglages simples (taille de la grille, opérations, cibles) '
          + 'et fiches Word à imprimer avec corrigé.',
     donnees: ['trio-duo-reglages'],
@@ -140,7 +140,7 @@ self.OUTILS = [
     niveau: 'calcul mental · du CE1 au CM2',
     texte: 'Un glisse-nombre interactif à projeter au tableau : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier '
          + 'ou diviser par 10, 100 ou 1 000. Niveaux CE1 à CM2, entiers et décimaux, séries de calculs chronométrées '
-         + 'avec correction avec le glisse-nombre au tableau. À imprimer : glisse-nombre à fabriquer, tableaux de numération et fiches Word avec corrigé.',
+         + 'avec correction avec le glisse-nombre au tableau, et un bouton Correction qui fait glisser la bande toute seule jusqu\'à la réponse. À imprimer : glisse-nombre à fabriquer, tableaux de numération et fiches Word avec corrigé.',
     donnees: ['glisse-nombre-v1', 'gn-chrono'],
     couleur: '#0F7A5F', ombre: '#BDE9D9'
   },
