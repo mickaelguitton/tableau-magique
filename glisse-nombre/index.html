@@ -175,7 +175,7 @@ body.vue-serie #barreGlisse{display:none}
 #bNouveaux{background:var(--bande);border-color:var(--ink);color:var(--ink)}
 #bPasAPas{background:var(--corail);border-color:var(--ink);color:var(--ink);box-shadow:0 5px 0 var(--ink)}      /* bouton essentiel */
 #vSerie .barre .grp{align-items:center}
-#bCorriger{background:var(--bande);border-color:var(--ink);color:var(--ink);font-weight:700}
+#bCorriger{background:var(--bande);border-color:var(--ink);color:var(--ink);font-weight:700;font-size:17px;height:36px;padding:0 12px;border-radius:10px}
 #bCorriger:disabled{background:#fff;color:var(--gris);border-color:var(--trait)}
 #bReponses{background:var(--bande);border-color:var(--ink);color:var(--ink)}
 #bReponses.verif{background:var(--ink);color:#fff}
@@ -391,6 +391,7 @@ html.dans-portail .portail-accueil{display:grid !important}
   header .btn.ico,#vSerie .btn.ico{width:36px;height:36px;border-width:2px}
   header .btn.ico svg,#vSerie .btn.ico svg{width:20px;height:20px}
   header .btn.nombre{font-size:18px;min-width:64px;padding:0 8px;border-width:2px}
+  header #bCorriger{font-size:13px;height:28px;padding:0 7px;border-width:2px}
   header .seg{border-width:2px}
   header .seg button{height:32px;font-size:15px;min-width:32px;padding:0 6px}
   header .seg button+button{border-left-width:2px}
@@ -607,7 +608,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.05</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.06</span></div>
 
 <script>
 /* =========================================================
