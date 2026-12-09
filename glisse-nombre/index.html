@@ -175,6 +175,8 @@ body.vue-serie #barreGlisse{display:none}
 #bNouveaux{background:var(--bande);border-color:var(--ink);color:var(--ink)}
 #bPasAPas{background:var(--corail);border-color:var(--ink);color:var(--ink);box-shadow:0 5px 0 var(--ink)}      /* bouton essentiel */
 #vSerie .barre .grp{align-items:center}
+#bCorriger{background:var(--bande);border-color:var(--ink);color:var(--ink);font-weight:700}
+#bCorriger:disabled{background:#fff;color:var(--gris);border-color:var(--trait)}
 #bReponses{background:var(--bande);border-color:var(--ink);color:var(--ink)}
 #bReponses.verif{background:var(--ink);color:#fff}
 .secouer{animation:secoue .4s}
@@ -432,6 +434,8 @@ html.dans-portail .portail-accueil{display:grid !important}
     </div>
     <span class="sep"></span>
     <div class="grp">
+      <!-- Correction animée : la bande avance d'un rang à la fois jusqu'à la bonne place, puis les zéros s'écrivent -->
+      <button class="btn" id="bCorriger" title="Montrer la bonne place de la bande">Corriger</button>
     </div>
    </div>
   </div>
@@ -578,6 +582,7 @@ html.dans-portail .portail-accueil{display:grid !important}
     <ul>
       <li><b>Faire glisser la bande</b> au doigt, au stylet ou avec les flèches du clavier. Sous le tableau, une flèche « × 10 » ou « : 10 » apparaît pour chaque rang, avec le nombre de rangs parcourus.</li>
       <li><b>Un calcul :</b> choisir × ou :, puis 10, 100 ou 1 000. La réponse s'écrit dès que la bande est à la bonne place.</li>
+      <li><b>Corriger :</b> une fois le calcul choisi, la bande glisse toute seule d'un rang à la fois jusqu'à la bonne place, puis les zéros nécessaires s'écrivent et la réponse apparaît.</li>
       <li><b>Le nombre :</b> le taper sur le clavier (bouton du nombre) ou le tirer au dé, selon le niveau.</li>
       <li><b>Les couleurs des rangs</b> se répondent autour des unités : dizaines et dixièmes en bleu, centaines et centièmes en corail, unités et millièmes en vert.</li>
       <li><b>Les zéros orange</b> sont ceux qu'il faut écrire pour que le nombre soit juste (3 150 ou 0,035).</li>
@@ -602,7 +607,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.04</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.05</span></div>
 
 <script>
 /* =========================================================
@@ -997,7 +1002,7 @@ async function montrer(){
   }
   afficherZeros(); await dormir(350);
   etat.revele = true; etat.occupe = false;
-  etat.bande.classList.add('bon'); sonBon(); apresMouvement(false);
+  etat.bande.classList.add('bon'); sonBon(); apresMouvement(false); majBoutons();
 }
 
 /* =========================================================
@@ -1052,6 +1057,8 @@ function majBoutons(){
   [['#cDecimale',reglages.decimale],['#cTemoin',reglages.temoin]].forEach(([id,v]) => {
     $(id).classList.toggle('on', v); $(id).textContent = v ? 'Oui' : 'Non'; });
   const lim = bornes(etat.depart);
+  // Corriger : seulement quand un calcul est choisi et que la bande n'est pas encore à la bonne place
+  $('#bCorriger').disabled = !etat.defi || etat.revele || etat.occupe;
   const nav = etat.idxSerie!==null;
   $('#scene').classList.toggle('nav', nav);
   if(nav){
@@ -1357,6 +1364,7 @@ $('#bSon').onclick = () => { reglages.son = !reglages.son; sauver(); majReglages
 // Une seule fenêtre de réglages : ce qu'on coche vaut pour le glisse-nombre et pour la série
 $('#bAffichage').onclick = () => { majReglagesSerie(); majBoutons(); $('#fAffichage').classList.add('on'); };
 // Corriger avec le glisse-nombre : on part du calcul 1 sur le glisse-nombre, puis ›
+$('#bCorriger').onclick = montrer;
 $('#bPasAPas').onclick = () => { if(!etat.serie.length) return; allerVue('glisse'); chargerDefi(etat.serie[0], 0); };
 $('#affFermer').onclick = () => $('#fAffichage').classList.remove('on');
 /* =========================================================
