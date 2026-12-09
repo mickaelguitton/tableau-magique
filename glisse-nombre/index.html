@@ -232,6 +232,9 @@ body.vue-serie #barreGlisse{display:none}
 .bande.glisse{cursor:grabbing;box-shadow:0 10px 20px rgba(0,0,0,.2)}
 .bande.bon{border-color:var(--ok);box-shadow:0 0 0 8px rgba(22,163,74,.3)}
 .bande .chiffre{position:absolute;top:0}
+/* Traits des colonnes redessinés par-dessus la bande : elle ne cache pas les colonnes */
+.trait-col{z-index:5;pointer-events:none;background:#b3d0c7}
+.trait-col.finclasse{background:var(--ink)}
 
 .egalite{font-weight:700;text-align:center;font-size:calc(var(--cw)*.55);white-space:nowrap;font-variant-numeric:tabular-nums;min-height:1.2em;line-height:1.2}
 .egalite .q{display:inline-block;min-width:1.3em;color:var(--pale);border-bottom:6px dotted var(--pale);line-height:1}
@@ -599,7 +602,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.03</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.04</span></div>
 
 <script>
 /* =========================================================
@@ -822,6 +825,13 @@ function construire(){
   dep.d.forEach((c,i) => { const e = el('chiffre', pad + i*cw - 5, -5, cw, h, c, bande);
     Object.assign(e.style,{fontSize:g.taille+'px',lineHeight:h+'px'}); });
   etat.bande = bande;
+  // traits des colonnes par-dessus la bande, à la hauteur de la bande (la ligne de la virgule y est déjà)
+  for(let c=0;c<n-1;c++){
+    const r = nEnt()-1-c;
+    if(nDec() && c===nEnt()-1) continue;
+    const fin = r>0 && r%3===0, w = fin ? 4 : 3;
+    el('trait-col' + (fin ? ' finclasse' : ''), (c+1)*cw - w, g.yRang + g.marge, w, h);
+  }
   bande.style.transform = `translateX(${-etat.decal*cw}px)`;
   brancherGlisser(bande);
 

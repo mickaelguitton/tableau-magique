@@ -135,7 +135,7 @@ self.OUTILS = [
   {
     dossier: 'glisse-nombre',
     domaine: 'maths',
-    version: '2.03',
+    version: '2.04',
     nom: 'Le glisse-nombre',
     niveau: 'calcul mental · du CE1 au CM2',
     texte: 'Un glisse-nombre interactif à projeter au tableau : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier '
