@@ -149,7 +149,7 @@ self.OUTILS = [
     dossier: 'baton-de-calcul',
     domaine: 'maths',
     version: '1.00',
-    nom: 'Bâton multipliX',
+    nom: 'Bâton MultipliX',
     niveau: 'tables de multiplication · du CE1 au CM2',
     texte: 'Un bâton de calcul gradué à projeter pour apprendre les tables de multiplication. Pas à pas : la table se construit '
          + 'résultat par résultat, en s’appuyant sur ×10, la moitié et les doubles. Mémoriser : les résultats disparaissent un à un. '
