@@ -146,6 +146,19 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'baton-de-calcul',
+    domaine: 'maths',
+    version: '1.00',
+    nom: 'Bâton multipliX',
+    niveau: 'tables de multiplication · du CE1 au CM2',
+    texte: 'Un bâton de calcul gradué à projeter pour apprendre les tables de multiplication. Pas à pas : la table se construit '
+         + 'résultat par résultat, en s’appuyant sur ×10, la moitié et les doubles. Mémoriser : les résultats disparaissent un à un. '
+         + 'Réviser : cases cachées au hasard et défis chronométrés. Résultats dans les cases ou façon droite graduée, toutes les tables, même décimales.',
+    donnees: ['baton-des-tables-reglages'],
+    couleur: '#1D70A2', ombre: '#CFE2EC'
+  },
+
+  {
     dossier: 'geometrie',
     domaine: 'maths',
     version: '3.00',

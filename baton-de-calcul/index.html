@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-court="Bâton multipliX">Bâton multipliX : bâton de calcul et bâton de nombres pour les tables de multiplication – Le tableau magique</title>
+<meta name="author" content="Mickaël Guitton">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<meta name="description" content="Bâton multipliX : un bâton de calcul (bâton de nombres, number stick) à projeter au tableau pour construire, mémoriser et réviser les tables de multiplication. Pas à pas, cases cachées, défis chronométrés, du CE1 au CM2. Gratuit, sans compte, sans pub.">
+<meta name="keywords" content="bâton de calcul, bâton de nombres, bâton des tables de multiplication, bâton multiplix, number stick, counting stick, tables de multiplication, apprendre les tables, réviser les tables, calcul mental, TBI, CE1 CE2 CM1 CM2">
+<!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/baton-de-calcul/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le tableau magique">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Bâton multipliX : bâton de calcul pour les tables de multiplication – Le tableau magique">
+<meta property="og:description" content="Un bâton de calcul (bâton de nombres) à projeter pour construire, mémoriser et réviser les tables de multiplication, du CE1 au CM2. Gratuit, sans compte, sans pub.">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/baton-de-calcul/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-baton-de-calcul.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icone-tbi-favicon.png">
+<link rel="apple-touch-icon" href="../icone-tbi-apple.png">
+<script src="../version.js"></script>
+<script src="../outils.js"></script>
+<script src="../portail.js"></script>
+<!-- Bouton Accueil : visible seulement avec le portail (invisible, mais garde sa place, si le fichier est ouvert seul) -->
+<style>.portail-accueil{visibility:hidden}html.dans-portail .portail-accueil{visibility:visible}</style>
+<!-- Bâton multipliX : M. Guitton, mis au point avec l'aide de Claude AI -->
+<style>
+  /* =========================================================
+     Palette par défaut (Océan) : remplacée par le thème choisi
+     ========================================================= */
+  :root {
+    --fond: #e8f3f8; --surface: #ffffff; --encre: #0b3c5d; --doux: #5b7a90; --bord: #cfe2ec;
+    --segA: #1d70a2; --segB: #f4a259; --texteA: #ffffff; --texteB: #0b3c5d;
+    --repere: #0b3c5d; --texteRepere: #ffffff;
+    --cache: #bfdcee; --info: #1d70a2; --accent: #e8743b; --gauche: #1d70a2; --droite: #e8743b; --texteBouton: #ffffff;
+    --bois: #ffffff;
+    --police: "Trebuchet MS", "Segoe UI", sans-serif;
+    --rayon: 16px;
+    --n: 11;   /* nombre de cases du bâton (borne + 1) */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--fond); color: var(--encre); font-family: var(--police);
+    display: flex; flex-direction: column; user-select: none; overflow: hidden;
+    transition: background 0.3s;
+  }
+  button, input { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .masque { visibility: hidden; }
+
+  /* =========================================================
+     Haut de page : Accueil, titre, Réglages et plein écran,
+     puis une ligne de commandes pour le maître.
+     Tous les boutons du maître (haut et bas) ont la même hauteur.
+     ========================================================= */
+  :root { --h: clamp(30px, 2.4vw, 42px); --fs: clamp(12px, 1.1vw, 18px); }
+  .haut {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 1.2vh 2vw 0.4vh;
+  }
+  .haut .gauche { justify-self: start; }
+  .haut .droite-haut { justify-self: end; display: flex; align-items: center; gap: 0.5vw; }
+
+  /* Titre souligné par un petit bâton gradué aux couleurs du thème */
+  h1 { position: relative; font-size: clamp(28px, 3.6vw, 60px); letter-spacing: 0.02em; padding-bottom: 0.3em; }
+  /* « Bâton » prend la couleur du bouton Accueil, le X celle de Réglages (selon la palette) */
+  h1 .titre-g { color: var(--gauche); }
+  h1 .titre-x { color: var(--accent); }
+  h1::after {
+    /* Le trait déborde du titre pour s'aligner sur la ligne de commandes en dessous (voir alignerTrait) */
+    content: ""; position: absolute; left: calc(-1 * var(--trait-g, 0px)); right: calc(-1 * var(--trait-d, 0px));
+    bottom: 0; height: 0.2em; border-radius: 1em;
+    background: repeating-linear-gradient(90deg, var(--segA) 0 10%, var(--segB) 10% 20%);
+  }
+
+  /* Boutons pleins : Accueil d'une couleur, Réglages et plein écran de l'autre */
+  .btn-plein {
+    height: var(--h); display: inline-flex; align-items: center; justify-content: center;
+    font-size: var(--fs); font-weight: bold; padding: 0 1vw; border-radius: 12px;
+    text-decoration: none; color: #fff;
+  }
+  .btn-plein.gauche-c { background: var(--gauche); }
+  .btn-plein.droite-c { background: var(--droite); }
+  .btn-plein.carre { width: var(--h); padding: 0; }
+  .btn-plein svg { width: 60%; height: 60%; }
+
+  .barre { display: flex; align-items: center; justify-content: center; gap: 1vw; padding: 0.6vh 2vw; flex-wrap: wrap; }
+  .libelle { font-size: var(--fs); font-weight: bold; color: var(--doux); }
+
+  /* Choix de la table : une case à défiler (flèches, molette) où l'on peut aussi taper */
+  .selecteur { display: flex; align-items: center; gap: 0.4vw; }
+  .selecteur .table {
+    height: var(--h); display: flex; align-items: stretch; background: var(--surface);
+    border: 2px solid var(--bord); border-radius: 12px; overflow: hidden;
+  }
+  .selecteur button { width: calc(var(--h) * 0.8); font-size: var(--fs); font-weight: bold; color: var(--doux); }
+  .selecteur button:hover { background: var(--fond); }
+  #autre {
+    width: calc(var(--h) * 1.6); font-size: var(--fs); font-weight: bold; text-align: center;
+    border: none; background: var(--encre); color: var(--fond); outline: none;
+  }
+
+  .segmente {
+    height: var(--h); display: flex; align-items: stretch; background: var(--surface);
+    border: 2px solid var(--bord); border-radius: 12px; padding: 2px;
+  }
+  .segmente button { font-size: var(--fs); font-weight: bold; padding: 0 0.9vw; border-radius: 9px; color: var(--doux); }
+  .segmente button.choisi { background: var(--encre); color: var(--fond); }
+
+
+  /* =========================================================
+     Bandeau et minuterie du défi
+     ========================================================= */
+  #bandeau {
+    text-align: center; font-weight: bold; color: var(--accent);
+    font-size: clamp(28px, 3.6vw, 60px); line-height: 1.2; min-height: 1.2em; padding: 0 2vw;   /* au plus la taille du titre */
+  }
+  #bandeau span { display: inline-block; }
+  #bandeau span.petit { font-size: 0.6em; color: var(--info); }
+  #bandeau span.nouveau { animation: entree 0.35s ease-out; }
+  @keyframes entree { from { opacity: 0; transform: translateY(-0.4em); } }
+
+  #minuterie { position: absolute; left: 30vw; top: calc(100% + 0.6vh); width: 40vw; height: 1.2vh; border-radius: 1vh; background: var(--bord); overflow: hidden; }
+  #minuterie div { height: 100%; width: 100%; background: var(--accent); border-radius: 1vh; }
+
+  /* Flèche du pas à pas sous le bâton */
+  #saut { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 4; overflow: visible; }
+  #saut path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
+  #saut polygon { fill: var(--accent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+  /* Quand la flèche passe au-dessus des résultats, le bâton descend pour lui laisser la place */
+  body.fleche-haut main { padding-top: 9vh; }
+  #saut.cache { display: none; }
+  #saut.nouveau { animation: entree 0.35s ease-out; }
+
+
+  /* =========================================================
+     Le bâton
+     ========================================================= */
+  /* Le bâton reste au milieu : même hauteur libre au-dessus (aide) et en dessous */
+  .aide, .espace { flex: 1; }
+  .aide { display: flex; flex-direction: column; justify-content: center; }
+  .aide-contenu { position: relative; }
+  main { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  /* Reflet commun aux cases et aux segments : effet bâton arrondi */
+  .reflet { background-image: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%, rgba(0,0,0,0.12)); }
+
+  /* --- Affichage 1 : résultats dans les cases --- */
+  .rangee { display: grid; grid-template-columns: repeat(var(--n), 1fr); width: 96vw; gap: 0.4vw; }
+  .baton-cases {
+    background: var(--bois); padding: 0.6vw; border-radius: 3vw;
+    box-shadow: inset 0 -0.5vh 0 rgba(0,0,0,0.12), 0 1.2vh 2.4vh rgba(0,0,0,0.18);
+  }
+  .case {
+    height: min(28vh, max(9vw, calc(160vw / var(--n))));
+    border-radius: 1vw; display: flex; align-items: center; justify-content: center;
+    font-size: min(14vh, calc(64vw / var(--n))); font-weight: bold; cursor: pointer;
+    padding: 0 0.3vw; overflow: hidden; white-space: nowrap;
+    background-color: var(--segA); color: var(--texteA);
+  }
+  .baton-cases .case:first-child { border-radius: 2.4vw 1vw 1vw 2.4vw; }
+  .baton-cases .case:last-child  { border-radius: 1vw 2.4vw 2.4vw 1vw; }
+  .case.b { background-color: var(--segB); color: var(--texteB); }
+  .case.repere { background-color: var(--repere); color: var(--texteRepere); }
+  .case.c { background-color: var(--cache); }
+  .case.q { background-color: var(--surface); background-image: none; color: var(--accent); box-shadow: inset 0 0 0 0.35vw var(--accent); }
+  .rang {
+    text-align: center; font-weight: bold; color: var(--doux); white-space: nowrap; overflow: hidden;
+    font-size: min(clamp(18px, 3.2vw, 54px), calc(36vw / var(--n))); padding-top: 1vh;
+  }
+
+  /* --- Affichage 2 : façon droite graduée --- */
+  .droite { position: relative; --largeur: min(94vw, calc(86vw + (var(--n) - 11) * 0.8vw)); width: var(--largeur); --l: calc(var(--largeur) / var(--n) * 0.93); }
+  .ligne-etiquettes, .ligne-rangs { position: relative; width: 100%; }
+  .ligne-etiquettes { height: calc(min(17vh, var(--l) * 1.15) + 4vh); }
+  .ligne-rangs { height: clamp(40px, 7vw, 96px); }
+  .baton-droit { position: relative; width: 100%; height: min(9vh, 5.5vw); display: flex; }
+  .segment { flex: 1; background-color: var(--segA); }
+  .segment.b { background-color: var(--segB); }
+  .segment:first-child { border-radius: 4vh 0 0 4vh; }
+  .segment.dernier { border-radius: 0 4vh 4vh 0; }
+  .baton-droit { filter: drop-shadow(0 0.6vh 0.8vh rgba(0,0,0,0.2)); }
+  .graduation {
+    position: absolute; top: -1.6vh; bottom: -1.6vh; width: 0.4vw;
+    background: var(--encre); transform: translateX(-50%); border-radius: 0.3vw;
+  }
+  .etiq {
+    position: absolute; transform: translateX(-50%);
+    width: var(--l); height: min(17vh, calc(var(--l) * 1.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: min(11.5vh, calc(var(--l) * 0.66)); font-weight: bold; cursor: pointer;
+    padding: 0 0.3vw; overflow: hidden; white-space: nowrap;
+    background: var(--surface); border: 0.3vw solid var(--encre); border-radius: 1vw;
+  }
+  .ligne-etiquettes.dessus .etiq { bottom: 3vh; }
+  .ligne-etiquettes.dessous .etiq { top: 3vh; }
+  .etiq.repere { background: var(--repere); border-color: var(--repere); color: var(--texteRepere); }
+  .etiq.c { background: var(--cache); border-color: var(--cache); }
+  .etiq.q { background: var(--surface); border: 0.35vw dashed var(--accent); color: var(--accent); }
+  .rang-droite {
+    position: absolute; transform: translateX(-50%); top: 2.5vh; width: calc(var(--largeur) / var(--n));
+    text-align: center; white-space: nowrap; overflow: hidden;
+    font-weight: bold; font-size: min(clamp(18px, 3vw, 50px), calc(33vw / var(--n))); color: var(--doux);
+  }
+  .ligne-rangs.dessus .rang-droite { top: auto; bottom: 2.5vh; }
+
+  /* Repères non colorés (réglage) */
+  body.sans-reperes .case.repere { background-color: var(--segA); color: var(--texteA); }
+  body.sans-reperes .case.repere.b { background-color: var(--segB); color: var(--texteB); }
+  body.sans-reperes .etiq.repere { background: var(--surface); border-color: var(--encre); color: var(--encre); }
+  body.sans-reperes .case.repere.c, body.sans-reperes .etiq.repere.c { background-color: var(--cache); border-color: var(--cache); }
+
+  /* Mises en évidence et animations */
+  /* La case active passe au premier plan : sinon la case voisine, dessinée après, recouvre son cadre */
+  .active { outline: 0.5vw solid var(--accent); outline-offset: 0.3vw; animation: pulse 1.1s infinite; position: relative; z-index: 2; }
+  .etiq.active { position: absolute; }
+  @keyframes pulse { 50% { outline-color: transparent; } }
+  .rang.cible, .rang-droite.cible { color: var(--accent); }
+  .retourne { animation: retourne 0.45s ease-out; }
+  .etiq.retourne { animation: retourneEtiq 0.45s ease-out; }
+  @keyframes retourne { 0% { transform: rotateY(90deg); } 70% { transform: rotateY(-8deg) scale(1.06); } 100% { transform: none; } }
+  @keyframes retourneEtiq { 0% { transform: translateX(-50%) rotateY(90deg); } 70% { transform: translateX(-50%) scale(1.06); } 100% { transform: translateX(-50%); } }
+  .vague { animation: vague 0.6s ease-in-out both; }
+  .etiq.vague { animation: vagueEtiq 0.6s ease-in-out both; }
+  @keyframes vague { 40% { transform: translateY(-14%) scale(1.07); filter: brightness(1.15); } }
+  @keyframes vagueEtiq { 0%, 100% { transform: translateX(-50%); } 40% { transform: translateX(-50%) translateY(-14%) scale(1.07); } }
+
+  /* Enregistrement d'un ordre personnalisé */
+  body.enregistre .case, body.enregistre .etiq { color: var(--accent); }
+
+  /* =========================================================
+     Barre du bas
+     ========================================================= */
+  /* (marge du bas = hauteur de la signature + « ? », pour que les boutons ne passent jamais dessous) */
+  footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.8vh 0.7vw; padding: 1vh 2vw calc(clamp(26px, 2vw, 34px) + 1.4vh); }
+  .btn {
+    height: var(--h); display: inline-flex; align-items: center; justify-content: center;
+    font-size: var(--fs); font-weight: bold; padding: 0 1vw; border-radius: 12px;
+    background: var(--surface); border: 2px solid var(--bord);
+  }
+  .btn.principal { background: var(--accent); border-color: var(--accent); color: var(--texteBouton); }
+  /* Trois familles de boutons :
+     - avancer : bouton principal plein (Suivant, Défi) et boutons « étape » bordés de la couleur d'accent ;
+     - agir sur les cases : boutons blancs simples (Repères, Tout montrer) ;
+     - affichage : interrupteurs sans cadre, avec une pastille allumée ou éteinte (Aide, Rangs). */
+  .btn.etape { border-color: var(--accent); color: var(--accent); }
+  .btn.option { background: transparent; border-color: transparent; color: var(--encre); gap: 0.45em; }
+  /* Pastille de l'interrupteur : un vrai élément (et non un ::before), qui ne rétrécit jamais */
+  .btn.option .pastille-option {
+    flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--accent); box-sizing: border-box;
+  }
+  .btn.option.off { color: var(--doux); }
+  .btn.option.off .pastille-option { background: transparent; border-color: var(--doux); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .separateur { width: 2px; height: 3vh; background: var(--bord); margin: 0 0.6vw; }
+  .groupe-mode { display: contents; }
+  .compteur { display: flex; align-items: center; gap: 0.6vw; }
+  #nbHasard { font-size: var(--fs); font-weight: bold; min-width: 2ch; text-align: center; }
+
+  /* =========================================================
+     Signature, À propos et panneau Réglages
+     ========================================================= */
+  .coin { position: fixed; right: 1vw; bottom: 0.8vh; display: flex; align-items: center; gap: 0.6vw; }
+  #signature { font-size: clamp(11px, 0.9vw, 15px); font-weight: bold; color: var(--droite); }
+  #btnAPropos {
+    width: clamp(26px, 2vw, 34px); height: clamp(26px, 2vw, 34px); border-radius: 50%;
+    background: var(--droite);
+    font-weight: bold; font-size: clamp(13px, 1.1vw, 18px); color: #fff;
+  }
+  .fenetre {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10;
+    display: none; place-items: center;
+  }
+  .fenetre.ouverte { display: grid; }
+  .carte {
+    background: var(--surface); color: var(--encre); border-radius: 20px; padding: 3vh 3vw;
+    max-width: min(900px, 94vw); max-height: 92vh; overflow: auto;
+    font-size: clamp(15px, 1.4vw, 22px); line-height: 1.5;
+  }
+  .carte h2 { margin-bottom: 1.5vh; }
+  .carte h3 { margin-top: 1.6vh; color: var(--accent); font-size: 1.05em; }
+  #fenetreReglages h2 { color: var(--accent); }   /* même couleur que le bouton Fermer */
+  .choix .detail { flex-basis: 100%; font-size: 0.85em; color: var(--doux); margin-top: 0.4vh; }
+  .carte p + p { margin-top: 1vh; }
+  .carte .btn { font-size: clamp(14px, 1.3vw, 20px); height: auto; padding: 1vh 1.4vw; }
+  .carte .fermer { margin-top: 2vh; }
+  .carte .licence { margin-top: 2vh; font-size: 0.8em; color: var(--doux); }
+  /* Bas de l'À propos : lien vers le portail à gauche, Fermer à droite */
+  .pied-apropos { display: flex; align-items: center; justify-content: space-between; gap: 2vw; flex-wrap: wrap; }
+  .lien-portail { display: flex; align-items: center; gap: 0.5em; margin-top: 2vh; color: var(--encre); font-weight: bold; font-size: 0.85em; text-decoration: none; }
+  .lien-portail img { width: 1.6em; height: 1.6em; border-radius: 22%; }
+  .lien-portail b { color: #7048E8; }
+  .lien-portail:hover span { text-decoration: underline; }
+  .reglage { display: grid; grid-template-columns: 13em 1fr; gap: 1vw; align-items: center; padding: 1vh 0; border-bottom: 1px solid var(--bord); }
+  .reglage:last-of-type { border-bottom: none; }
+  .reglage .nom { font-weight: bold; }
+  .choix { display: flex; flex-wrap: wrap; gap: 0.5vw; }
+  .choix button {
+    font-size: clamp(14px, 1.2vw, 20px); font-weight: bold; padding: 0.6vh 1vw;
+    border-radius: 12px; background: var(--fond); border: 2px solid var(--bord);
+  }
+  .choix button.choisi { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+  .pastille { display: inline-flex; height: 1em; vertical-align: middle; margin-right: 0.4em; border-radius: 0.5em; overflow: hidden; }
+  .pastille i { width: 0.8em; display: block; }
+
+  /* =========================================================
+     Petits écrans (smartphone, petite tablette en portrait)
+     ========================================================= */
+  @media (max-width: 760px) {
+    :root { --h: 32px; --fs: 13px; }
+    /* Titre sur sa propre ligne, Accueil et Réglages au-dessus de part et d'autre */
+    .haut { grid-template-columns: 1fr 1fr; grid-template-areas: "g d" "t t"; row-gap: 6px; padding: 8px 10px 2px; }
+    .haut > a { grid-area: g; }
+    .haut .droite-haut { grid-area: d; gap: 6px; }
+    h1 { grid-area: t; justify-self: center; font-size: clamp(24px, 8vw, 40px); }
+    .barre { gap: 6px; padding: 6px 8px; }
+    .selecteur { gap: 4px; }
+    .segmente button { padding: 0 8px; }
+    footer { gap: 6px; padding: 8px 8px 36px; }      /* place pour la signature en dessous */
+    .btn, .btn-plein { padding: 0 10px; }
+    .separateur { display: none; }
+  }
+  /* Écrans peu hauts (smartphone en paysage) : on resserre le haut et le bas */
+  @media (max-height: 480px) {
+    :root { --h: 28px; --fs: 12px; }
+    .haut { padding: 4px 12px 0; }
+    h1 { font-size: clamp(20px, 6vh, 32px); }
+    .barre { padding: 3px 12px; }
+    #bandeau { font-size: clamp(20px, 7vh, 34px); }
+    footer { padding: 4px 12px 34px; }
+    body.fleche-haut main { padding-top: 6vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Haut : Accueil, titre, Réglages et plein écran -->
+<div class="haut">
+  <a class="btn-plein gauche-c gauche portail-accueil" href="../">Accueil</a>
+  <h1><span class="titre-g">Bâton</span> multipli<span class="titre-x">X</span></h1>
+  <div class="droite-haut">
+    <button class="btn-plein droite-c" id="btnReglages">Réglages</button>
+    <button class="btn-plein droite-c carre" id="btnPleinEcran" title="Plein écran" aria-label="Plein écran">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path id="iconePE" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Commandes du maître -->
+<div class="barre">
+  <div class="selecteur">
+    <span class="libelle">Table de</span>
+    <div class="table">
+      <button id="tableMoins" aria-label="Table précédente">‹</button>
+      <input id="autre" type="text" inputmode="decimal" maxlength="6" aria-label="Table">
+      <button id="tablePlus" aria-label="Table suivante">›</button>
+    </div>
+  </div>
+  <div class="segmente" id="modes">
+    <button data-mode="construire">Pas à pas</button>
+    <button data-mode="memoriser">Mémoriser</button>
+    <button data-mode="reviser">Réviser</button>
+  </div>
+</div>
+
+<!-- L'aide est centrée dans l'espace entre les commandes et le bâton -->
+<div class="aide">
+  <div class="aide-contenu">
+    <div id="bandeau"><span></span></div>
+    <div id="minuterie" class="masque"><div></div></div>
+  </div>
+</div>
+
+<main id="zone"></main>
+<!-- Flèche du pas à pas : relie la case de départ à la nouvelle case, sous le bâton -->
+<svg id="saut" aria-hidden="true">
+  <path id="sautChemin" d=""/>
+  <polygon id="sautPointe" points=""/>
+</svg>
+<div class="espace"></div>
+
+<footer>
+  <!-- 1. Avancer dans l'activité (bouton principal à droite du groupe) -->
+  <div class="groupe-mode" data-pour="construire memoriser">
+    <button class="btn etape" id="btnRecommencer">Recommencer</button>
+    <span class="separateur"></span>
+    <button class="btn etape" id="btnPrecedent">Précédent</button>
+    <button class="btn principal" id="btnSuivant">Suivant</button>
+  </div>
+  <div class="groupe-mode" data-pour="reviser">
+    <div class="compteur">
+      <button class="btn" id="btnMoins">−</button>
+      <span id="nbHasard">3</span>
+      <button class="btn" id="btnPlus">+</button>
+    </div>
+    <button class="btn etape" id="btnHasard">Cacher au hasard</button>
+    <span class="separateur"></span>
+    <button class="btn principal" id="btnDefi">Défi</button>
+    <button class="btn etape" id="btnReponse">Réponse</button>
+  </div>
+  <div class="groupe-mode" data-pour="enregistre">
+    <button class="btn" id="btnAnnulerOrdre">Annuler</button>
+  </div>
+
+  <!-- 2. Agir sur les cases -->
+  <span class="separateur"></span>
+  <button class="btn" id="btnReperes">Repères</button>
+  <button class="btn" id="btnMontrerCacher">Tout montrer</button>
+
+  <!-- 3. Affichage (l'aide n'existe qu'en Pas à pas et Mémoriser) -->
+  <span class="separateur"></span>
+  <div class="groupe-mode" data-pour="construire memoriser">
+    <button class="btn option" id="optAide"><span class="pastille-option"></span>Aide</button>
+  </div>
+  <button class="btn option" id="optRangs"><span class="pastille-option"></span>Rangs</button>
+</footer>
+
+<div class="coin">
+  <span id="signature">M. Guitton<span class="app-version"> – v1.00</span></span>
+  <button id="btnAPropos" title="À propos" aria-label="À propos">?</button>
+</div>
+
+<!-- Fenêtre À propos -->
+<div class="fenetre" id="fenetreAPropos">
+  <div class="carte">
+    <h2>Bâton multipliX</h2>
+    <p>Un bâton de calcul gradué pour construire, mémoriser et réviser les tables de multiplication, sur le principe du « number stick ».</p>
+
+    <h3>Pas à pas</h3>
+    <p>La table se construit résultat par résultat, dans un ordre qui s'appuie sur les relations entre les résultats : ×0, ×10, ×5 (la moitié de ×10), ×1, puis les doubles ×2, ×4, ×8, ensuite ×3, ×6, ×9 et enfin ×7. À chaque étape, l'aide écrit le calcul et une flèche relie le résultat de départ au nouveau résultat. Quand l'aide est masquée, la flèche disparaît aussi. Suivant et Précédent font avancer ou reculer d'une étape.</p>
+
+    <h3>Mémoriser</h3>
+    <p>On part de la table complète, que la classe récite. Les résultats sont ensuite retirés un par un (×2, ×4, ×3, ×6, ×5, ×9, ×8, ×7). À chaque retrait, la classe retrouve le résultat caché à partir de ceux qui restent. À la fin, seuls ×0, ×1 et ×10 restent visibles. L'aide est masquée au départ : le bouton Aide affiche l'indice si un élève bloque.</p>
+
+    <h3>Réviser</h3>
+    <p>« Cacher au hasard » cache le nombre de résultats choisi avec − et +. « Défi » pose une question tirée au hasard : trouver un résultat ou trouver le facteur, avec ou sans chrono (à choisir dans les réglages). Réponse montre la solution.</p>
+
+    <h3>Interroger la classe</h3>
+    <p>Dans tous les modes, un clic sur une case fait apparaître un « ? » : la classe cherche le résultat. Un nouveau clic montre la réponse. Un clic droit, ou un appui long sur écran tactile, cache la case sans « ? ».</p>
+
+    <h3>Autres boutons</h3>
+    <p>Repères montre d'un coup ×0, ×1, ×5 et ×10 (et ×2 si on le choisit dans les réglages). Tout montrer et Tout cacher agissent sur tout le bâton. Rangs affiche ou masque les libellés sous le bâton. Les réglages permettent de choisir les couleurs, l'affichage des résultats (dans les cases, au-dessus ou en dessous du bâton), la longueur du bâton, les libellés, les repères, l'ordre du pas à pas (classique ou personnalisé) et le défi. Ils sont gardés d'une séance à l'autre.</p>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
+    <div class="pied-apropos">
+      <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
+      <button class="btn fermer">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre Réglages -->
+<div class="fenetre" id="fenetreReglages">
+  <div class="carte">
+    <h2>Réglages</h2>
+    <div class="reglage"><span class="nom">Couleurs</span><div class="choix" id="choixTheme"></div></div>
+    <div class="reglage"><span class="nom">Résultats</span><div class="choix" id="choixAffichage"></div></div>
+    <div class="reglage"><span class="nom">Le bâton va jusqu'à</span><div class="choix" id="choixBorne"></div></div>
+    <div class="reglage"><span class="nom">Sous le bâton</span><div class="choix" id="choixLibelles"></div></div>
+    <div class="reglage"><span class="nom">0, 5, 10 en couleur</span><div class="choix" id="choixReperes"></div></div>
+    <div class="reglage"><span class="nom">Bouton Repères</span><div class="choix" id="choixReperesListe"></div></div>
+    <div class="reglage"><span class="nom">Ordre du pas à pas</span><div class="choix" id="choixOrdre"></div></div>
+    <div class="reglage"><span class="nom">Défi : chrono</span><div class="choix" id="choixDuree"></div></div>
+    <div class="reglage"><span class="nom">Défi : trouver</span><div class="choix" id="choixSens"></div></div>
+    <button class="btn" id="btnReinitialiser">Réinitialiser les réglages</button>
+    <button class="btn principal fermer">Fermer</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Thèmes de couleurs
+   ========================================================= */
+const THEMES = {
+  ocean:   { nom: "Océan", v: { fond:"#e8f3f8", surface:"#ffffff", encre:"#0b3c5d", doux:"#5b7a90", bord:"#cfe2ec", segA:"#1d70a2", segB:"#f4a259", texteA:"#ffffff", texteB:"#0b3c5d", repere:"#0b3c5d", texteRepere:"#ffffff", cache:"#bfdcee", info:"#1d70a2", accent:"#e8743b", gauche:"#1d70a2", droite:"#e8743b", texteBouton:"#ffffff", bois:"#ffffff" } },
+  montessori: { nom: "Rouge et bleu", v: { fond:"#fbf7ef", surface:"#ffffff", encre:"#1d2433", doux:"#6b6b6b", bord:"#e5dfd3", segA:"#c8312b", segB:"#1d4e89", texteA:"#ffffff", texteB:"#ffffff", repere:"#f2a900", texteRepere:"#1d2433", cache:"#c7d3e6", info:"#1d4e89", accent:"#c8312b", gauche:"#1d4e89", droite:"#c8312b", texteBouton:"#ffffff", bois:"#e5dfd3" } },
+  pastel:  { nom: "Pastel", v: { fond:"#fbeff5", surface:"#ffffff", encre:"#3a1f5c", doux:"#6e5a8a", bord:"#e6cfe0", segA:"#8e6be8", segB:"#ffd65c", texteA:"#ffffff", texteB:"#3a1f5c", repere:"#d6336c", texteRepere:"#ffffff", cache:"#d8ccf7", info:"#6b3fd4", accent:"#d6336c", gauche:"#6b3fd4", droite:"#d6336c", texteBouton:"#ffffff", bois:"#3a1f5c" } }
+};
+
+/* =========================================================
+   Réglages mémorisés et état de la séance
+   ========================================================= */
+const REGLAGES_DEFAUT = {
+  theme: "ocean", borne: 10, reperesAvec2: false, libelles: "rang", reperes: true,
+  ordre: "classique", ordrePerso: null, duree: 5, sens: "resultat",
+  affichage: "cases", aide: true, rangs: true, table: 6, nbHasard: 3
+};
+const CLE = "baton-des-tables-reglages";
+let reglages = chargerReglages();
+if (!THEMES[reglages.theme]) reglages.theme = "ocean";
+if (![0, 3, 5, 10].includes(reglages.duree)) reglages.duree = 5;    // anciennes durées (15 s, 20 s)
+
+function chargerReglages() {
+  try { return Object.assign({}, REGLAGES_DEFAUT, JSON.parse(localStorage.getItem(CLE) || "{}")); }
+  catch (e) { return Object.assign({}, REGLAGES_DEFAUT); }
+}
+function sauver() {
+  try { localStorage.setItem(CLE, JSON.stringify(reglages)); } catch (e) {}
+}
+
+const etat = {
+  mode: "construire",          // construire, memoriser, reviser (le défi se lance depuis Réviser)
+  vue: [],                     // par case : "v" visible, "c" caché, "q" question
+  etape: 0,
+  historique: [],              // pas à pas : { k, avant } pour revenir en arrière
+  active: null,                // case mise en évidence
+  anime: null,                 // case à retourner au prochain affichage
+  vague: false,                // écran de fin du pas à pas
+  defi: null,                  // { k, sens, revele }
+  enregistrement: null,        // ordre personnalisé en cours de saisie
+  aideMemo: false,             // aide en Mémoriser : masquée à chaque entrée dans le mode
+  bandeauPrecedent: ""
+};
+const AFFICHAGES = ["cases", "dessus", "dessous"];
+const NOMS_AFFICHAGE = { cases: "Dans les cases", dessus: "Au-dessus", dessous: "En dessous" };
+
+function borne() { return reglages.borne; }
+function rangs() { return Array.from({ length: borne() + 1 }, (_, k) => k); }
+function estRepere(k) { return k % 5 === 0; }
+
+/* =========================================================
+   Ordres du pas à pas et de la mémorisation
+   ========================================================= */
+const ORDRE_BASE = [0, 10, 5, 1, 2, 4, 8, 3, 6, 9, 7];
+const ORDRE_SUITE = [20, 15, 11, 12, 14, 16, 18, 13, 17, 19];
+const MEMO_BASE = [2, 4, 3, 6, 5, 9, 8, 7];
+const MEMO_SUITE = [12, 20, 15, 11, 14, 16, 18, 13, 17, 19];
+
+// L'ordre personnalisé n'est utilisé que s'il correspond à la longueur du bâton
+function ordrePersoActif() {
+  const perso = reglages.ordrePerso;
+  return reglages.ordre === "perso" && Array.isArray(perso) && perso.length === borne() + 1;
+}
+function ordreConstruction() {
+  if (ordrePersoActif()) return reglages.ordrePerso;
+  return ORDRE_BASE.concat(ORDRE_SUITE.filter(k => k <= borne()));
+}
+function ordreMemorisation() {
+  return MEMO_BASE.concat(MEMO_SUITE.filter(k => k <= borne()));
+}
+function ordreDuMode() {
+  return etat.mode === "construire" ? ordreConstruction() : ordreMemorisation();
+}
+
+/* =========================================================
+   Nombres et phrases du bandeau
+   ========================================================= */
+// Écrit un nombre à la française (virgule, espace des milliers) sans erreur d'arrondi
+function f(x) {
+  return (Math.round(x * 1e6) / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 3 });
+}
+function n() { return reglages.table; }
+function p(k) { return k * reglages.table; }
+
+function phraseConstruction(k) {
+  if (ordrePersoActif()) return f(k) + " fois " + f(n());
+  switch (k) {
+    case 0:  return "On part de 0";
+    case 10: return Number.isInteger(n()) ? f(n()) + " dizaines" : "10 fois " + f(n());
+    case 1:  return "Une fois " + f(n());
+    case 2:  return "Le double de " + f(n());
+    case 4:  return "Le double de " + f(p(2));
+    case 8:  return "Le double de " + f(p(4));
+    case 3:  return f(p(2)) + " + " + f(n());
+    case 6:  return "Le double de " + f(p(3));
+    case 7:  return f(p(6)) + " + " + f(n());
+    case 5:  return "La moitié de " + f(p(10));
+    case 9:  return f(p(10)) + " − " + f(n());
+    case 11: return f(p(10)) + " + " + f(n());
+    case 12: return "Le double de " + f(p(6));
+    case 13: return f(p(12)) + " + " + f(n());
+    case 14: return "Le double de " + f(p(7));
+    case 15: return f(p(10)) + " + " + f(p(5));
+    case 16: return "Le double de " + f(p(8));
+    case 17: return f(p(16)) + " + " + f(n());
+    case 18: return "Le double de " + f(p(9));
+    case 19: return f(p(20)) + " − " + f(n());
+    case 20: return "Le double de " + f(p(10));
+  }
+}
+function phraseMemorisation(k) {
+  switch (k) {
+    case 2:  return "Le double de " + f(n());
+    case 4:  return "Le double du double";
+    case 3:  return "Le triple de " + f(n());
+    case 6:  return "Le double du triple";
+    case 5:  return "La moitié de " + f(p(10));
+    case 9:  return f(p(10)) + " − " + f(n());
+    case 8:  return "Le double de 4 fois";
+    case 7:  return "6 fois, plus " + f(n());
+    case 11: return "10 fois, plus " + f(n());
+    case 12: return "Le double de 6 fois";
+    case 13: return "12 fois, plus " + f(n());
+    case 14: return "Le double de 7 fois";
+    case 15: return "10 fois, plus 5 fois";
+    case 16: return "Le double de 8 fois";
+    case 17: return "16 fois, plus " + f(n());
+    case 18: return "Le double de 9 fois";
+    case 19: return "20 fois, moins " + f(n());
+    case 20: return "Le double de 10 fois";
+  }
+}
+function phraseDe(k) {
+  return etat.mode === "construire" ? phraseConstruction(k) : phraseMemorisation(k);
+}
+
+// Libellé sous le bâton : ×3, 3 × 7 ou 7 × 3
+function libelle(k) {
+  if (reglages.libelles === "op1") return f(k) + " × " + f(n());
+  if (reglages.libelles === "op2") return f(n()) + " × " + f(k);
+  return "×" + f(k);
+}
+
+/* =========================================================
+   Dessin du bâton
+   ========================================================= */
+function classesCase(k) {
+  let c = (k % 2 === 1 ? "b" : "") + " reflet";
+  if (estRepere(k)) c += " repere";
+  if (etat.vue[k] === "c") c += " c";
+  if (etat.vue[k] === "q") c += " q";
+  if (etat.active === k) c += " active";
+  if (etat.anime === k) c += " retourne";
+  if (etat.vague) c += " vague";
+  return c;
+}
+function texteCase(k) {
+  if (etat.enregistrement) {
+    const i = etat.enregistrement.indexOf(k);
+    return i >= 0 ? String(i + 1) : "";
+  }
+  if (etat.vue[k] === "c") return "";
+  if (etat.vue[k] === "q") return "?";
+  return f(p(k));
+}
+// Texte dans un <span> pour pouvoir mesurer sa largeur
+const rangsAAjuster = [];
+function ecrire(el, texte) {
+  const span = document.createElement("span");
+  span.textContent = texte;
+  el.appendChild(span);
+}
+function ecrireRang(el, texte) {
+  ecrire(el, texte);
+  rangsAAjuster.push(el);
+}
+// Ajuste les tailles de texte en une seule mesure :
+// - tous les résultats du bâton prennent la même taille, calculée sur le plus long
+//   résultat possible de la table (même s'il est encore caché), pour que la taille
+//   ne change pas d'une étape à l'autre ;
+// - tous les libellés sous le bâton prennent aussi une même taille, celle du plus long.
+function ajusterTailles() {
+  const resultats = [...document.querySelectorAll("#zone .case, #zone .etiq")];
+  if (resultats.length) {
+    const plusLong = rangs().map(k => f(p(k))).reduce((a, b) => b.length > a.length ? b : a, "");
+    const temoin = document.createElement("span");
+    temoin.textContent = plusLong;
+    temoin.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+    resultats[0].appendChild(temoin);
+    const largeur = temoin.offsetWidth, place = resultats[0].clientWidth * 0.86;
+    temoin.remove();
+    if (largeur > place && place > 0) {
+      const taille = parseFloat(getComputedStyle(resultats[0]).fontSize) * place / largeur;
+      resultats.forEach(el => el.style.fontSize = Math.max(10, taille) + "px");
+    }
+  }
+  const libelles = rangsAAjuster.splice(0).map(el => ({ el, largeur: el.firstChild.offsetWidth, place: el.clientWidth * 0.85 }));
+  const facteur = Math.min(1, ...libelles.filter(r => r.largeur > 0 && r.place > 0).map(r => r.place / r.largeur));
+  if (facteur < 1) {
+    const taille = parseFloat(getComputedStyle(libelles[0].el).fontSize) * facteur;
+    libelles.forEach(r => r.el.style.fontSize = Math.max(10, taille) + "px");
+  }
+}
+function delaiVague(el, k) { if (etat.vague) el.style.animationDelay = (k * 0.07) + "s"; }
+
+// Défi « facteur » : une fois la réponse donnée, le rang trouvé ressort en couleur
+function classeRang(k) {
+  const d = etat.defi;
+  return d && d.k === k && d.sens === "facteur" && d.revele ? " cible" : "";
+}
+// Défi « facteur » : tant que la réponse n'est pas donnée, seuls 0, 10 et la borne
+// gardent leur rang, pour qu'on ne puisse pas trouver le facteur en comptant les cases
+function rangVisible(k) {
+  const d = etat.defi;
+  if (d && d.sens === "facteur" && !d.revele) return k === 0 || k === 10 || k === borne();
+  return reglages.rangs || classeRang(k) !== "";
+}
+
+// Affichage 1 : les résultats sont écrits dans les cases
+function dessinerCases(zone) {
+  const baton = document.createElement("div");
+  baton.className = "rangee baton-cases";
+  const ligneRangs = document.createElement("div");
+  ligneRangs.className = "rangee";
+
+  rangs().forEach(k => {
+    const c = document.createElement("div");
+    c.className = "case " + classesCase(k);
+    c.dataset.k = k;
+    delaiVague(c, k);
+    brancherCase(c, k);
+    baton.appendChild(c);
+    ecrire(c, texteCase(k));
+
+    const r = document.createElement("div");
+    r.className = "rang" + classeRang(k) + (rangVisible(k) ? "" : " masque");
+    ligneRangs.appendChild(r);
+    ecrireRang(r, libelle(k));
+  });
+  zone.append(baton, ligneRangs);
+}
+
+// Affichage 2 : façon droite graduée, résultats au-dessus ou en dessous
+function dessinerDroite(zone, cote) {
+  const droite = document.createElement("div");
+  droite.className = "droite";
+  const etiquettes = document.createElement("div");
+  etiquettes.className = "ligne-etiquettes " + cote;
+  const ligneRangs = document.createElement("div");
+  ligneRangs.className = "ligne-rangs " + (cote === "dessus" ? "dessous" : "dessus");
+
+  const baton = document.createElement("div");
+  baton.className = "baton-droit";
+  for (let s = 0; s < borne(); s++) {
+    const seg = document.createElement("div");
+    seg.className = "segment reflet" + (s % 2 === 1 ? " b" : "") + (s === borne() - 1 ? " dernier" : "");
+    baton.appendChild(seg);
+  }
+
+  rangs().forEach(k => {
+    const x = (k * 100 / borne()) + "%";
+    const g = document.createElement("div");
+    g.className = "graduation"; g.style.left = x;
+    baton.appendChild(g);
+
+    const e = document.createElement("div");
+    e.className = "etiq " + classesCase(k).replace(/\b(b|reflet)\b/g, "");
+    e.style.left = x; e.dataset.k = k;
+    delaiVague(e, k);
+    brancherCase(e, k);
+    etiquettes.appendChild(e);
+    ecrire(e, texteCase(k));
+
+    const r = document.createElement("div");
+    r.className = "rang-droite" + classeRang(k) + (rangVisible(k) ? "" : " masque");
+    r.style.left = x;
+    ligneRangs.appendChild(r);
+    ecrireRang(r, libelle(k));
+  });
+
+  if (cote === "dessus") droite.append(etiquettes, baton, ligneRangs);
+  else droite.append(ligneRangs, baton, etiquettes);
+  zone.appendChild(droite);
+}
+
+// Clic : poser un « ? » ou montrer. Clic droit ou appui long : cacher sans « ? »
+// L'écran est redessiné pendant l'appui long : le clic qui suit le relâchement
+// arrive donc sur une nouvelle case. Ce drapeau commun permet de l'ignorer.
+let ignorerClic = false;
+function brancherCase(el, k) {
+  let minuteur = null, tactile = false;
+  el.addEventListener("pointerdown", e => {
+    ignorerClic = false;
+    tactile = e.pointerType !== "mouse";
+    if (tactile) minuteur = setTimeout(() => { ignorerClic = true; cacherCase(k); }, 550);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => el.addEventListener(ev, () => clearTimeout(minuteur)));
+  el.addEventListener("click", () => { if (ignorerClic) ignorerClic = false; else clicCase(k); });
+  el.addEventListener("contextmenu", e => { e.preventDefault(); if (!tactile) cacherCase(k); });
+}
+
+/* =========================================================
+   Mise à jour de l'écran
+   ========================================================= */
+// Aligne le trait sous le titre sur la ligne « Table de … Réviser »
+function alignerTrait() {
+  const h1 = document.querySelector("h1");
+  const elements = [...document.querySelectorAll(".barre > *")].map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
+  if (!elements.length) return;
+  const gauche = Math.min(...elements.map(r => r.left)), droite = Math.max(...elements.map(r => r.right));
+  const titre = h1.getBoundingClientRect();
+  h1.style.setProperty("--trait-g", Math.max(0, titre.left - gauche) + "px");
+  h1.style.setProperty("--trait-d", Math.max(0, droite - titre.right) + "px");
+}
+
+function afficher() {
+  document.documentElement.style.setProperty("--n", borne() + 1);
+  document.body.classList.toggle("sans-reperes", !reglages.reperes);
+  document.body.classList.toggle("enregistre", !!etat.enregistrement);
+  document.body.classList.toggle("fleche-haut", sautPossible() && sautEnHaut());
+
+  // Table choisie
+  const champ = document.getElementById("autre");
+  if (document.activeElement !== champ) champ.value = f(n());
+
+  // Mode et affichage
+  document.querySelectorAll("[data-mode]").forEach(b =>
+    b.classList.toggle("choisi", b.dataset.mode === etat.mode));
+
+  // Bâton
+  const zone = document.getElementById("zone");
+  zone.innerHTML = "";
+  if (reglages.affichage === "cases") dessinerCases(zone);
+  else dessinerDroite(zone, reglages.affichage);
+  etat.anime = null;
+  requestAnimationFrame(() => { ajusterTailles(); centrerAide(); alignerTrait(); });
+
+  // Barre du bas
+  const groupe = etat.enregistrement ? "enregistre" : etat.mode;
+  document.querySelectorAll(".groupe-mode").forEach(g =>
+    g.style.display = g.dataset.pour.split(" ").includes(groupe) ? "" : "none");
+  document.getElementById("btnPrecedent").disabled = etat.etape === 0;
+  document.getElementById("btnSuivant").disabled = etat.etape >= ordreDuMode().length;
+  // « Réponse » n'apparaît que pendant un défi
+  document.getElementById("btnReponse").style.display = etat.defi ? "" : "none";
+  document.getElementById("btnReponse").disabled = !etat.defi || etat.defi.revele;
+  document.getElementById("nbHasard").textContent = reglages.nbHasard;
+  document.getElementById("btnMontrerCacher").textContent =
+    etat.vue.some(v => v !== "v") ? "Tout montrer" : "Tout cacher";
+  document.getElementById("bandeau").classList.toggle("masque", !aideActive() && !etat.defi);
+  document.getElementById("optAide").classList.toggle("off", !aideActive());
+  document.getElementById("optRangs").classList.toggle("off", !reglages.rangs);
+
+}
+
+// petit = true pour un texte d'information (ex. « Table de 7 ») et non une aide de calcul
+/* =========================================================
+   Flèche du pas à pas : d'où vient le nouveau résultat
+   ========================================================= */
+// Case de départ pour chaque étape de l'ordre classique (le calcul est écrit dans l'aide)
+const DEPART = { 5: 10, 2: 1, 4: 2, 8: 4, 3: 2, 6: 3, 9: 10, 7: 6, 11: 10, 12: 6, 13: 12, 14: 7, 15: 10, 16: 8, 17: 16, 18: 9, 19: 20, 20: 10 };
+
+// La flèche se dessine-t-elle ? (Pas à pas, aide affichée, ordre classique)
+function sautPossible() {
+  return etat.mode === "construire" && aideActive() && !ordrePersoActif() && !etat.enregistrement;
+}
+// La flèche passe du côté des résultats : au-dessus, sauf quand ils sont écrits sous le bâton
+function sautEnHaut() { return reglages.affichage !== "dessous"; }
+
+let dernierSaut = "";
+function dessinerSaut() {
+  const svg = document.getElementById("saut");
+  const k = etat.active;
+  const de = k !== null ? DEPART[k] : undefined;
+  const visible = sautPossible() && de !== undefined && de <= borne() && !etat.vague;
+  svg.classList.toggle("cache", !visible);
+  if (!visible) { dernierSaut = ""; return; }
+
+  const depart = document.querySelector('[data-k="' + de + '"]');
+  const arrivee = document.querySelector('[data-k="' + k + '"]');
+  if (!depart || !arrivee) return;
+  const a = depart.getBoundingClientRect(), b = arrivee.getBoundingClientRect();
+  const x1 = a.left + a.width / 2, x2 = b.left + b.width / 2, ecart = Math.abs(x2 - x1);
+  const haut = sautEnHaut();
+
+  // Point d'accroche : juste au-dessus (ou au-dessous) des deux résultats
+  // (dans les cases, on part du bord du bâton pour ne pas mordre sur son cadre)
+  const cadre = reglages.affichage === "cases" ? document.querySelector(".baton-cases").getBoundingClientRect() : null;
+  const y = haut ? (cadre ? cadre.top : Math.min(a.top, b.top)) - 8 : Math.max(a.bottom, b.bottom) + 8;
+  // Place disponible jusqu'à l'aide (en haut) ou jusqu'aux boutons (en bas)
+  const limite = haut
+    ? y - document.getElementById("bandeau").getBoundingClientRect().bottom - 6
+    : document.querySelector("footer").getBoundingClientRect().top - 10 - y;
+  const creux = Math.max(12, Math.min(limite, window.innerHeight * 0.06, 20 + ecart * 0.08));
+
+  // Un seul arc ; la pointe est dessinée dans l'exact prolongement de la fin du trait
+  const sens = haut ? -1 : 1;
+  const xm = (x1 + x2) / 2, yc = y + sens * 2 * creux;       // point de contrôle de la courbe
+  document.getElementById("sautChemin").setAttribute("d", `M${x1},${y} Q${xm},${yc} ${x2},${y}`);
+  const dx = x2 - xm, dy = y - yc, nrm = Math.hypot(dx, dy);
+  const ux = dx / nrm, uy = dy / nrm;                         // direction d'arrivée
+  const L = 22, demi = 11;
+  const bx = x2 - ux * L, by = y - uy * L;
+  document.getElementById("sautPointe").setAttribute("points",
+    `${x2},${y} ${bx - uy * demi},${by + ux * demi} ${bx + uy * demi},${by - ux * demi}`);
+
+  // Petite animation seulement quand l'étape change
+  const cle = k + "-" + reglages.affichage;
+  if (cle !== dernierSaut) { svg.classList.remove("nouveau"); void svg.offsetWidth; svg.classList.add("nouveau"); }
+  dernierSaut = cle;
+}
+
+// Centre le texte de l'aide entre la ligne de boutons et ce qui est le plus haut
+// sous elle : la flèche (quand elle passe au-dessus) ou le bâton
+function centrerAide() {
+  const contenu = document.querySelector(".aide-contenu");
+  contenu.style.transform = "";              // position naturelle avant de mesurer
+  dessinerSaut();
+  const haut = document.querySelector(".barre").getBoundingClientRect().bottom;
+  let bas = Infinity;
+  // (seuls les éléments visibles du bâton comptent : cadre, cases, étiquettes, graduations, libellés)
+  document.querySelectorAll("#zone .baton-cases, #zone .etiq, #zone .graduation, #zone .rang, #zone .rang-droite").forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && !el.closest(".masque") && !el.classList.contains("masque")) bas = Math.min(bas, r.top);
+  });
+  if (!document.getElementById("saut").classList.contains("cache"))
+    bas = Math.min(bas, document.getElementById("saut").querySelector("path").getBoundingClientRect().top);
+  // (on mesure le bloc de l'aide et non le texte, qui peut être en pleine animation d'entrée)
+  const texte = document.getElementById("bandeau").getBoundingClientRect();
+  if (!isFinite(bas) || texte.height === 0) return;
+  const decalage = (haut + bas) / 2 - (texte.top + texte.bottom) / 2;
+  contenu.style.transform = "translateY(" + Math.round(decalage) + "px)";
+}
+
+function ecrireBandeau(texte, petit) {
+  const span = document.querySelector("#bandeau span");
+  span.textContent = texte;
+  span.classList.toggle("petit", !!petit);
+  if (texte && texte !== etat.bandeauPrecedent) {
+    span.classList.remove("nouveau"); void span.offsetWidth; span.classList.add("nouveau");
+  }
+  etat.bandeauPrecedent = texte;
+}
+
+function majAdresse() {
+  history.replaceState(null, "", "?n=" + n() + "&affichage=" + reglages.affichage);
+}
+
+/* =========================================================
+   Actions : tables, modes, affichage
+   ========================================================= */
+function choisirTable(x) { reglages.table = x; sauver(); majAdresse(); recommencer(); }
+function choisirMode(m) {
+  etat.mode = m;
+  if (m === "memoriser") etat.aideMemo = false;   // en Mémoriser, l'aide repart toujours masquée
+  recommencer();
+}
+
+// Aide affichée ? En Mémoriser, choix valable pour cette fois seulement (jamais mémorisé)
+function aideActive() {
+  return etat.mode === "memoriser" ? etat.aideMemo : reglages.aide;
+}
+function basculerAide() {
+  if (etat.mode === "memoriser") etat.aideMemo = !etat.aideMemo;
+  else { reglages.aide = !reglages.aide; sauver(); }
+  afficher();
+}
+
+const BANDEAU_DEPART = { construire: () => "Table de " + f(n()), memoriser: () => "", reviser: () => "" };
+
+function recommencer() {
+  clearTimeout(minuteurFin);
+  etat.etape = 0; etat.historique = []; etat.active = null; etat.vague = false;
+  etat.enregistrement = null;
+  arreterDefi(); etat.defi = null;
+  reglages.nbHasard = Math.min(reglages.nbHasard, borne());
+  const depart = etat.mode === "construire" ? "c" : "v";
+  etat.vue = rangs().map(() => depart);
+  ecrireBandeau(BANDEAU_DEPART[etat.mode](), true);
+  afficher();
+}
+
+/* =========================================================
+   Pas à pas et mémorisation
+   ========================================================= */
+let minuteurFin = null;
+function suivant() {
+  const ordre = ordreDuMode();
+  if (etat.etape >= ordre.length) return;
+  const k = ordre[etat.etape];
+  etat.historique.push({ k, avant: etat.vue[k] });
+  etat.vue[k] = etat.mode === "construire" ? "v" : "c";
+  etat.active = k; etat.anime = k; etat.etape++;
+  ecrireBandeau(phraseDe(k));
+  afficher();
+  // Fin du pas à pas : toute la table s'allume case par case
+  if (etat.mode === "construire" && etat.etape === ordre.length) {
+    minuteurFin = setTimeout(() => {
+      etat.active = null; etat.vague = true;
+      ecrireBandeau("Table de " + f(n()), true);
+      afficher();
+      etat.vague = false;            // l'animation est déjà posée sur les cases
+    }, 900);
+  }
+}
+function precedent() {
+  const dernier = etat.historique.pop();
+  if (!dernier) return;
+  clearTimeout(minuteurFin);
+  etat.vue[dernier.k] = dernier.avant;
+  etat.etape--; etat.vague = false;
+  const avant = etat.historique[etat.historique.length - 1];
+  etat.active = avant ? avant.k : null;
+  if (avant) ecrireBandeau(phraseDe(avant.k)); else ecrireBandeau(BANDEAU_DEPART[etat.mode](), true);
+  afficher();
+}
+
+/* =========================================================
+   Clics sur les cases
+   ========================================================= */
+// Clic : une case (vide ou visible) devient d'abord « ? » pour interroger la classe,
+// puis le clic suivant montre la réponse
+function clicCase(k) {
+  if (etat.enregistrement) return enregistrerClic(k);
+  if (etat.defi && etat.defi.k === k && !etat.defi.revele) return revelerDefi();
+  etat.vue[k] = etat.vue[k] === "q" ? "v" : "q";
+  etat.active = null; etat.anime = k;
+  afficher();
+}
+// Clic droit ou appui long : cacher la case sans « ? » (ou la remontrer)
+function cacherCase(k) {
+  if (etat.enregistrement) return;
+  etat.vue[k] = etat.vue[k] === "v" ? "c" : "v";
+  etat.active = null; etat.anime = k;
+  afficher();
+}
+// Montre d'un coup les repères ×0, ×1, ×5 et ×10, avec ×2 si on l'a choisi
+// (sauf la case cherchée pendant un défi)
+function reperesChoisis() { return reglages.reperesAvec2 ? [0, 1, 2, 5, 10] : [0, 1, 5, 10]; }
+function montrerReperes() {
+  const REPERES = reperesChoisis();
+  const cible = etat.defi && !etat.defi.revele ? etat.defi.k : null;
+  REPERES.filter(k => k <= borne() && k !== cible).forEach(k => {
+    if (etat.vue[k] !== "v") { etat.vue[k] = "v"; etat.anime = k; }
+  });
+  etat.active = null;
+  afficher();
+  // Toutes les cases montrées se retournent ensemble
+  REPERES.forEach(k => {
+    const el = document.querySelector('[data-k="' + k + '"]');
+    if (el && k !== cible) { el.classList.remove("retourne"); void el.offsetWidth; el.classList.add("retourne"); }
+  });
+}
+// Tout montrer / Tout cacher agit sur le bâton.
+// Pendant un défi : « Tout montrer » donne aussi la réponse (comme le bouton Réponse) ;
+// « Tout cacher » laisse le défi en cours, la case cherchée gardant son état.
+function montrerOuCacher() {
+  const toutMontrer = etat.vue.some(v => v !== "v");
+  const d = etat.defi && !etat.defi.revele ? etat.defi : null;
+  if (toutMontrer) {
+    etat.vue = etat.vue.map(() => "v");
+    etat.active = null;
+    if (d) return revelerDefi();         // affiche « 7 × 6 = 42 » et arrête le chrono
+  } else {
+    etat.vue = etat.vue.map((v, i) => (d && i === d.k) ? v : "c");
+    etat.active = d ? etat.active : null;
+  }
+  afficher();
+}
+
+/* =========================================================
+   Révision et défi
+   ========================================================= */
+function cacherAuHasard() {
+  arreterDefi(); etat.defi = null;      // un tirage au hasard termine le défi en cours
+  ecrireBandeau("");
+  const melange = rangs().slice(1).sort(() => Math.random() - 0.5);
+  etat.vue = rangs().map(() => "v");
+  melange.slice(0, reglages.nbHasard).forEach(k => etat.vue[k] = "c");
+  etat.active = null;
+  afficher();
+}
+
+let minuteurDefi = null;
+function arreterDefi() {
+  clearTimeout(minuteurDefi);
+  const barre = document.querySelector("#minuterie div");
+  barre.style.transition = "none"; barre.style.width = "100%";
+  document.getElementById("minuterie").classList.add("masque");
+}
+function nouveauDefi() {
+  arreterDefi();
+  // Une case au hasard (hors 0 et différente de la précédente)
+  const possibles = rangs().slice(1).filter(k => !etat.defi || k !== etat.defi.k);
+  const k = possibles[Math.floor(Math.random() * possibles.length)];
+  const sens = reglages.sens === "deux" ? (Math.random() < 0.5 ? "resultat" : "facteur") : reglages.sens;
+  etat.defi = { k, sens, revele: false };
+
+  // Seuls 0, 10 et la borne restent visibles comme points d'appui
+  etat.vue = rangs().map(i => (i === 0 || i === 10 || i === borne()) ? "v" : "c");
+  if (sens === "resultat") {
+    // La case est désignée par un « ? » : il faut trouver le résultat
+    etat.vue[k] = "q"; etat.active = k; etat.anime = k;
+    ecrireBandeau(f(k) + " × " + f(n()) + " = ?");
+  } else {
+    // Seul le résultat est donné, sans montrer sa place sur le bâton
+    // (même si la case cherchée est ×10 ou la dernière, qui servent d'appui d'habitude)
+    etat.vue[k] = "c"; etat.active = null;
+    ecrireBandeau(f(p(k)) + " = ? × " + f(n()));
+  }
+  afficher();
+
+  // Compte à rebours éventuel, puis réponse
+  if (!reglages.duree) return;      // « Sans chrono » : on révèle avec Réponse ou Espace
+  const bloc = document.getElementById("minuterie"), barre = bloc.firstChild;
+  bloc.classList.remove("masque");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    barre.style.transition = "width " + reglages.duree + "s linear";
+    barre.style.width = "0%";
+  }));
+  minuteurDefi = setTimeout(revelerDefi, reglages.duree * 1000);
+}
+function revelerDefi() {
+  const d = etat.defi;
+  if (!d || d.revele) return;
+  arreterDefi();
+  d.revele = true;
+  etat.vue[d.k] = "v"; etat.anime = d.k; etat.active = d.k;
+  ecrireBandeau(f(d.k) + " × " + f(n()) + " = " + f(p(d.k)));
+  afficher();
+}
+
+/* =========================================================
+   Ordre personnalisé du pas à pas
+   ========================================================= */
+function commencerEnregistrement() {
+  fermerFenetres();
+  etat.mode = "construire"; recommencer();
+  etat.enregistrement = [];
+  ecrireBandeau("Clique les cases dans l'ordre voulu", true);
+  afficher();
+}
+function enregistrerClic(k) {
+  if (etat.enregistrement.includes(k)) return;
+  etat.enregistrement.push(k);
+  etat.anime = k;
+  if (etat.enregistrement.length === borne() + 1) {
+    reglages.ordrePerso = etat.enregistrement.slice();
+    reglages.ordre = "perso"; sauver();
+    recommencer();
+    ecrireBandeau("Ordre enregistré", true);
+    return;
+  }
+  afficher();
+}
+function annulerEnregistrement() { recommencer(); }
+
+/* =========================================================
+   Panneau Réglages
+   ========================================================= */
+function appliquerTheme() {
+  const t = THEMES[reglages.theme] || THEMES.ocean;
+  Object.entries(t.v).forEach(([cle, val]) => document.documentElement.style.setProperty("--" + cle, val));
+}
+
+// Crée une rangée de boutons de choix pour un réglage
+function rangeeChoix(id, options, cle, apres) {
+  const zone = document.getElementById(id);
+  zone.innerHTML = "";
+  options.forEach(([valeur, contenu]) => {
+    const b = document.createElement("button");
+    b.innerHTML = contenu;
+    b.classList.toggle("choisi", reglages[cle] === valeur);
+    b.onclick = () => { reglages[cle] = valeur; sauver(); if (apres) apres(); remplirReglages(); };
+    zone.appendChild(b);
+  });
+}
+function remplirReglages() {
+  rangeeChoix("choixTheme", Object.entries(THEMES).map(([id, t]) =>
+    [id, `<span class="pastille"><i style="background:${t.v.segA}"></i><i style="background:${t.v.segB}"></i><i style="background:${t.v.repere}"></i></span>${t.nom}`]),
+    "theme", () => { appliquerTheme(); afficher(); });
+  rangeeChoix("choixAffichage", AFFICHAGES.map(a => [a, NOMS_AFFICHAGE[a]]), "affichage", () => { majAdresse(); afficher(); });
+  rangeeChoix("choixBorne", [[10, "× 10"], [12, "× 12"], [15, "× 15"], [20, "× 20"]], "borne", recommencer);
+  rangeeChoix("choixLibelles", [["rang", "×3"], ["op1", "3 × " + f(n())], ["op2", f(n()) + " × 3"]], "libelles", afficher);
+  rangeeChoix("choixReperes", [[true, "Oui"], [false, "Non"]], "reperes", afficher);
+  rangeeChoix("choixReperesListe", [[false, "×0, ×1, ×5, ×10"], [true, "×0, ×1, ×2, ×5, ×10"]], "reperesAvec2");
+  rangeeChoix("choixOrdre", [["classique", "Classique"], ["perso", "Mon ordre"]], "ordre", () => {
+    if (reglages.ordre === "perso" && !ordrePersoActif()) {
+      reglages.ordre = "classique"; commencerEnregistrement();
+    } else recommencer();
+  });
+  // Bouton pour (re)définir son ordre
+  const zoneOrdre = document.getElementById("choixOrdre");
+  const def = document.createElement("button");
+  def.textContent = "Définir mon ordre";
+  def.onclick = commencerEnregistrement;
+  zoneOrdre.appendChild(def);
+  // L'ordre utilisé, écrit en clair sous les choix
+  const detail = document.createElement("div");
+  detail.className = "detail";
+  detail.textContent = (ordrePersoActif() ? "Mon ordre : " : "Ordre classique : ") +
+    ordreConstruction().map(k => "×" + k).join(", ");
+  zoneOrdre.appendChild(detail);
+
+  rangeeChoix("choixDuree", [[0, "Sans chrono"], [3, "3 s"], [5, "5 s"], [10, "10 s"]], "duree");
+  rangeeChoix("choixSens", [["resultat", "Le résultat"], ["facteur", "Le facteur"], ["deux", "Les deux"]], "sens");
+}
+function ouvrir(id) { document.getElementById(id).classList.add("ouverte"); }
+function fermerFenetres() { document.querySelectorAll(".fenetre").forEach(fen => fen.classList.remove("ouverte")); }
+
+/* =========================================================
+   Plein écran
+   ========================================================= */
+function basculerPleinEcran() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+document.addEventListener("fullscreenchange", () => {
+  document.getElementById("iconePE").setAttribute("d", document.fullscreenElement
+    ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
+    : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5");
+  setTimeout(afficher, 150);
+});
+
+/* =========================================================
+   Branchements
+   ========================================================= */
+// Lit une table tapée (virgule ou point), de 0 à 10 000
+function lireNombre(texte) {
+  const x = parseFloat(String(texte).replace(",", ".").replace(/\s/g, ""));
+  return x >= 0 && x <= 10000 ? Math.round(x * 1000) / 1000 : null;
+}
+
+// Tables proposées par les flèches (on peut aussi taper n'importe quelle autre table)
+const LISTE_TABLES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 20, 25, 50];
+function tableVoisine(sens) {
+  const t = n();
+  const suivante = sens > 0
+    ? LISTE_TABLES.find(x => x > t)
+    : [...LISTE_TABLES].reverse().find(x => x < t);
+  // Au bout de la liste, on repart de l'autre côté
+  choisirTable(suivante !== undefined ? suivante : (sens > 0 ? LISTE_TABLES[0] : LISTE_TABLES[LISTE_TABLES.length - 1]));
+}
+
+const champAutre = document.getElementById("autre");
+function validerAutre() {
+  const x = lireNombre(champAutre.value);
+  if (x !== null && x !== n()) choisirTable(x); else afficher();
+}
+champAutre.addEventListener("keydown", e => {
+  e.stopPropagation();
+  if (e.key === "Enter") { validerAutre(); champAutre.blur(); }
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); tableVoisine(e.key === "ArrowUp" ? 1 : -1); champAutre.select(); }
+});
+champAutre.addEventListener("change", validerAutre);
+champAutre.addEventListener("focus", () => champAutre.select());
+// Molette sur la case : table suivante ou précédente
+document.querySelector(".selecteur .table").addEventListener("wheel", e => {
+  e.preventDefault(); tableVoisine(e.deltaY < 0 ? 1 : -1);
+}, { passive: false });
+document.getElementById("tablePlus").onclick = () => tableVoisine(1);
+document.getElementById("tableMoins").onclick = () => tableVoisine(-1);
+
+const clic = (id, fn) => document.getElementById(id).onclick = fn;
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => choisirMode(b.dataset.mode));
+clic("btnSuivant", suivant);
+clic("btnPrecedent", precedent);
+clic("btnRecommencer", recommencer);
+clic("btnMontrerCacher", montrerOuCacher);
+clic("btnReperes", montrerReperes);
+clic("btnHasard", cacherAuHasard);
+clic("btnMoins", () => { reglages.nbHasard = Math.max(1, reglages.nbHasard - 1); sauver(); afficher(); });
+clic("btnPlus", () => { reglages.nbHasard = Math.min(borne(), reglages.nbHasard + 1); sauver(); afficher(); });
+clic("btnDefi", nouveauDefi);
+clic("btnReponse", revelerDefi);
+clic("btnAnnulerOrdre", annulerEnregistrement);
+clic("optAide", basculerAide);
+clic("optRangs", () => { reglages.rangs = !reglages.rangs; sauver(); afficher(); });
+clic("btnPleinEcran", basculerPleinEcran);
+clic("btnAPropos", () => ouvrir("fenetreAPropos"));
+clic("btnReglages", () => { remplirReglages(); ouvrir("fenetreReglages"); });
+clic("btnReinitialiser", () => {
+  const table = reglages.table;
+  reglages = Object.assign({}, REGLAGES_DEFAUT, { table });
+  sauver(); appliquerTheme(); remplirReglages(); recommencer();
+});
+document.querySelectorAll(".fermer").forEach(b => b.onclick = fermerFenetres);
+document.querySelectorAll(".fenetre").forEach(fen => fen.onclick = e => { if (e.target === fen) fermerFenetres(); });
+let minuteurTaille = null;
+window.addEventListener("resize", () => { clearTimeout(minuteurTaille); minuteurTaille = setTimeout(afficher, 120); });
+
+// Clavier
+let tampon = "", minuteurTampon = null;
+function viserCase(k) { if (k <= borne()) clicCase(k); }
+document.addEventListener("keydown", e => {
+  if (document.querySelector(".fenetre.ouverte")) { if (e.key === "Escape") fermerFenetres(); return; }
+  // Pendant la saisie d'un ordre, seuls les clics comptent (Échap pour annuler)
+  if (etat.enregistrement) { if (e.key === "Escape") annulerEnregistrement(); return; }
+  const touche = e.key.toLowerCase();
+
+  if (e.key === " " || e.key === "ArrowRight") {
+    e.preventDefault();
+    // En Réviser : pendant un défi, Espace donne la réponse puis lance le défi suivant
+    if (etat.mode === "reviser") {
+      if (!etat.defi) cacherAuHasard();
+      else if (!etat.defi.revele) revelerDefi();
+      else nouveauDefi();
+    }
+    else suivant();
+  }
+  else if (e.key === "ArrowLeft") precedent();
+  else if (touche === "m") montrerOuCacher();
+  else if (touche === "r") recommencer();
+  else if (touche === "p") basculerPleinEcran();
+  // Chiffres : un ou deux chiffres pour viser une case (ex. 1 puis 2 pour ×12)
+  else if (/^[0-9]$/.test(e.key)) {
+    tampon += e.key;
+    clearTimeout(minuteurTampon);
+    if (Number(tampon) * 10 > borne()) { viserCase(Number(tampon)); tampon = ""; }
+    else minuteurTampon = setTimeout(() => { viserCase(Number(tampon)); tampon = ""; }, 500);
+  }
+});
+
+/* =========================================================
+   Démarrage : réglages mémorisés, puis adresse (?n=7&affichage=dessus)
+   ========================================================= */
+const params = new URLSearchParams(location.search);
+const nAdresse = lireNombre(params.get("n") || "");
+if (nAdresse !== null) reglages.table = nAdresse;
+if (AFFICHAGES.includes(params.get("affichage"))) reglages.affichage = params.get("affichage");
+appliquerTheme();
+recommencer();
+</script>
+</body>
+</html>
