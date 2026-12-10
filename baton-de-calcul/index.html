@@ -120,7 +120,7 @@
     text-align: center; font-weight: bold; color: var(--accent);
     font-size: clamp(28px, 3.6vw, 60px); line-height: 1.2; min-height: 1.2em; padding: 0 2vw;   /* au plus la taille du titre */
   }
-  #bandeau span { display: inline-block; }
+  #bandeau span { display: inline-block; vertical-align: middle; }   /* texte en petit centré, comme le grand */
   #bandeau span.petit { font-size: 0.6em; color: var(--info); }
   #bandeau span.nouveau { animation: entree 0.35s ease-out; }
   @keyframes entree { from { opacity: 0; transform: translateY(-0.4em); } }
@@ -268,11 +268,15 @@
      ========================================================= */
   .coin { position: fixed; right: 1vw; bottom: 0.8vh; display: flex; align-items: center; gap: 0.6vw; }
   #signature { font-size: clamp(11px, 0.9vw, 15px); font-weight: bold; color: var(--droite); }
+  /* Bouton « ? » : le même rond que dans les autres outils du portail, au-dessus de la signature */
   #btnAPropos {
-    width: clamp(26px, 2vw, 34px); height: clamp(26px, 2vw, 34px); border-radius: 50%;
-    background: var(--droite);
-    font-weight: bold; font-size: clamp(13px, 1.1vw, 18px); color: #fff;
+    position: fixed; right: 12px; bottom: 46px; z-index: 5;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--droite); border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    font-weight: bold; font-size: 26px; line-height: 1; color: #fff;
   }
+  #btnAPropos:hover { filter: brightness(1.1); }
+  @media (max-width: 1100px) { #btnAPropos { width: 38px; height: 38px; right: 6px; bottom: 42px; font-size: 22px; } }
   .fenetre {
     position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10;
     display: none; place-items: center;
@@ -424,7 +428,7 @@
 </footer>
 
 <div class="coin">
-  <span id="signature">M. Guitton<span class="app-version"> – v1.00</span></span>
+  <span id="signature">M. Guitton<span class="app-version"> – v1.01</span></span>
   <button id="btnAPropos" title="À propos" aria-label="À propos">?</button>
 </div>
 
@@ -900,8 +904,11 @@ function centrerAide() {
     const r = el.getBoundingClientRect();
     if (r.height > 0 && !el.closest(".masque") && !el.classList.contains("masque")) bas = Math.min(bas, r.top);
   });
-  if (!document.getElementById("saut").classList.contains("cache"))
-    bas = Math.min(bas, document.getElementById("saut").querySelector("path").getBoundingClientRect().top);
+  // Quand la flèche passe au-dessus, une place fixe lui est réservée en haut du bâton (body.fleche-haut) :
+  // l'aide se centre au-dessus de cette place, et non sur la flèche, dont la hauteur change à chaque étape.
+  // Ainsi l'aide reste toujours au même endroit.
+  if (document.body.classList.contains("fleche-haut"))
+    bas = Math.min(bas, document.getElementById("zone").getBoundingClientRect().top);
   // (on mesure le bloc de l'aide et non le texte, qui peut être en pleine animation d'entrée)
   const texte = document.getElementById("bandeau").getBoundingClientRect();
   if (!isFinite(bas) || texte.height === 0) return;
