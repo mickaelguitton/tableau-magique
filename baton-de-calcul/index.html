@@ -133,7 +133,7 @@
   #saut path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
   #saut polygon { fill: var(--accent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
   /* Quand la flèche passe au-dessus des résultats, le bâton descend pour lui laisser la place */
-  body.fleche-haut main { padding-top: 9vh; }
+  body.fleche-haut main { padding-top: 15vh; }
   #saut.cache { display: none; }
   #saut.nouveau { animation: entree 0.35s ease-out; }
 
@@ -237,7 +237,7 @@
      Barre du bas
      ========================================================= */
   /* (marge du bas = hauteur de la signature + « ? », pour que les boutons ne passent jamais dessous) */
-  footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.8vh 0.7vw; padding: 1vh 2vw calc(clamp(26px, 2vw, 34px) + 1.4vh); }
+  footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.8vh 0.7vw; padding: 1vh 2vw calc(46px + 1.4vh); }
   .btn {
     height: var(--h); display: inline-flex; align-items: center; justify-content: center;
     font-size: var(--fs); font-weight: bold; padding: 0 1vw; border-radius: 12px;
@@ -268,15 +268,14 @@
      ========================================================= */
   .coin { position: fixed; right: 1vw; bottom: 0.8vh; display: flex; align-items: center; gap: 0.6vw; }
   #signature { font-size: clamp(11px, 0.9vw, 15px); font-weight: bold; color: var(--droite); }
-  /* Bouton « ? » : le même rond que dans les autres outils du portail, au-dessus de la signature */
+  /* Bouton « ? » : le même rond que dans les autres outils du portail, à droite de la signature */
   #btnAPropos {
-    position: fixed; right: 12px; bottom: 46px; z-index: 5;
-    width: 46px; height: 46px; border-radius: 50%;
+    flex: none; width: 46px; height: 46px; border-radius: 50%;
     background: var(--droite); border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
     font-weight: bold; font-size: 26px; line-height: 1; color: #fff;
   }
   #btnAPropos:hover { filter: brightness(1.1); }
-  @media (max-width: 1100px) { #btnAPropos { width: 38px; height: 38px; right: 6px; bottom: 42px; font-size: 22px; } }
+  @media (max-width: 1100px) { #btnAPropos { width: 38px; height: 38px; font-size: 22px; } }
   .fenetre {
     position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10;
     display: none; place-items: center;
@@ -326,7 +325,7 @@
     .barre { gap: 6px; padding: 6px 8px; }
     .selecteur { gap: 4px; }
     .segmente button { padding: 0 8px; }
-    footer { gap: 6px; padding: 8px 8px 36px; }      /* place pour la signature en dessous */
+    footer { gap: 6px; padding: 8px 8px 46px; }      /* place pour la signature en dessous */
     .btn, .btn-plein { padding: 0 10px; }
     .separateur { display: none; }
   }
@@ -337,7 +336,7 @@
     h1 { font-size: clamp(20px, 6vh, 32px); }
     .barre { padding: 3px 12px; }
     #bandeau { font-size: clamp(20px, 7vh, 34px); }
-    footer { padding: 4px 12px 34px; }
+    footer { padding: 4px 12px 44px; }
     body.fleche-haut main { padding-top: 6vh; }
   }
 </style>
@@ -907,12 +906,17 @@ function centrerAide() {
   // Quand la flèche passe au-dessus, une place fixe lui est réservée en haut du bâton (body.fleche-haut) :
   // l'aide se centre au-dessus de cette place, et non sur la flèche, dont la hauteur change à chaque étape.
   // Ainsi l'aide reste toujours au même endroit.
-  if (document.body.classList.contains("fleche-haut"))
-    bas = Math.min(bas, document.getElementById("zone").getBoundingClientRect().top);
+  // (hauteur réservée = celle de la plus haute flèche possible : 6 % de l'écran, voir dessinerSaut)
+  if (document.body.classList.contains("fleche-haut")) {
+    const cadre = document.querySelector("#zone .baton-cases, #zone .etiq");
+    if (cadre) bas = Math.min(bas, cadre.getBoundingClientRect().top - 8 - window.innerHeight * 0.06);
+  }
   // (on mesure le bloc de l'aide et non le texte, qui peut être en pleine animation d'entrée)
   const texte = document.getElementById("bandeau").getBoundingClientRect();
   if (!isFinite(bas) || texte.height === 0) return;
-  const decalage = (haut + bas) / 2 - (texte.top + texte.bottom) / 2;
+  let decalage = (haut + bas) / 2 - (texte.top + texte.bottom) / 2;
+  // jamais collée aux boutons du haut (petits écrans)
+  decalage = Math.max(decalage, haut + 4 - texte.top);
   contenu.style.transform = "translateY(" + Math.round(decalage) + "px)";
 }
 
