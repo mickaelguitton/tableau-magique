@@ -280,13 +280,13 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-revision',
     domaine: 'classe',
-    version: '2.00',
+    version: '2.01',
     nom: 'À la poursuite des diamants',
     niveau: 'jeu de révision · tous niveaux',
     texte: 'Jeu de révision en équipes. Trois ou quatre équipages de pirates tournent autour de l’île : une bonne réponse '
          + 'fait avancer d’une case, une mauvaise fait reculer. En dépassant un rival, on s’empare de ses diamants. '
-         + 'Le premier équipage à tous les réunir gagne. L’enseignant prépare les questions, sur le thème de son choix, '
-         + 'et peut les faire afficher au tableau avec leur réponse.',
+         + 'Le premier équipage à tous les réunir gagne. L’enseignant prépare les questions, sur le thème de son choix : '
+         + 'il les pose à l’oral ou les fait afficher au tableau avec leur réponse, et c’est lui qui valide.',
     donnees: ['poursuite-des-diamants'],
     couleur: '#B8860B', ombre: '#F2D98C'
   }

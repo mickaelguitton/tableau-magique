@@ -178,6 +178,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 #qdepart:hover,#qrepbtn:hover{background:#e0b840}
 #qrep{margin-top:6px;font-size:20px;font-weight:700;color:#0d6b2a}
 /* fenêtre de saisie des questions (même style que celle des règles) */
+#qcorps .qdeux{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fbf3dc;border-left:4px solid #c8a030}
 #qmodal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,7,2,.72);align-items:center;justify-content:center;padding:14px}
 #qmodal.open{display:flex}
 #qbox{width:100%;max-width:720px;max-height:92vh;display:flex;flex-direction:column;background:#ecdcae;color:#3d1a00;border:4px solid #7a5000;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);font-family:Georgia,serif}
@@ -265,7 +266,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
   <div id="confetti-layer"></div>
 
   <div id="credits">
-    <span id="signature">M. Guitton<span class="app-version"> – v2.00</span></span>
+    <span id="signature">M. Guitton<span class="app-version"> – v2.01</span></span>
     Inspiré du jeu « la course au trésor » sur monecole.fr
     · Illustrations générées avec Canva (IA)
     · Sons : <a href="https://pixabay.com" target="_blank" rel="noopener noreferrer">Pixabay</a>
@@ -275,6 +276,9 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
     <div id="qbox">
       <div id="qhead"><h2 id="qtitre">❓ Questions</h2><button id="qx" onclick="fermerQuestions()" aria-label="Fermer">✕</button></div>
       <div id="qcorps">
+        <p class="qdeux"><b>Deux façons de jouer.</b> Soit tu poses toi-même, à l'oral, les questions que tu as préparées : il n'y a rien à remplir ici.
+           Soit tu les enregistres ci-dessous, et l'application affiche au tableau la question de la case du bateau qui joue.
+           Dans les deux cas, c'est toi qui juges la réponse : tu fais avancer le bateau si elle est juste, reculer si elle est fausse.</p>
         <label><input type="checkbox" id="qafficher" onchange="majQuestionsSaisie()"> Afficher les questions au tableau</label>
         <p>Colle ta liste : <b>une question par ligne</b>, dans l'ordre des cases (la 1<sup>re</sup> ligne est la question de la case 1).
            Les numéros en début de ligne (« 1. », « 2) »…) sont acceptés. Pour pouvoir afficher la réponse,
@@ -295,7 +299,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
       <div id="rulesbody">
         <h3>Le principe</h3>
         <p>Trois ou quatre équipages de pirates (bleu, rose, vert et rouge) tournent autour d’une île, case après case, dans le sens des aiguilles d’une montre. Chaque équipage possède un diamant au départ. Pour gagner, il faut réunir tous les diamants (autant que d’équipages), en les prenant à ses rivaux.</p>
-        <p>L’enseignant prépare les questions à l’avance, sur le thème à réviser. Il en faut autant que de cases, numérotées dans l’ordre : 16, 20, 24 ou 28 (15, 18, 21, 24 ou 27 avec trois équipages). Il peut les lire lui-même ou les faire afficher au tableau par l’application, avec leur réponse (voir « Afficher les questions »).</p>
+        <p>L’enseignant prépare les questions à l’avance, sur le thème à réviser. Il en faut autant que de cases, numérotées dans l’ordre : 16, 20, 24 ou 28 (15, 18, 21, 24 ou 27 avec trois équipages). Il peut les poser lui-même à l’oral, ou les enregistrer dans l’application qui les affiche au tableau, avec leur réponse (voir « Afficher les questions »). Dans les deux cas, c’est l’enseignant qui valide ou non la réponse.</p>
 
         <h3>Déroulement d’un tour</h3>
         <ul>
@@ -1288,8 +1292,9 @@ function closeRules(){
     <h3>Les questions</h3>
     <ul>
       <li>L’enseignant prépare la liste, sur le thème de son choix : tables, conjugaison, vocabulaire, histoire, anglais…</li>
-      <li>Une question par case, collée depuis Word ou un document, avec sa réponse après « R : ».</li>
-      <li>Les questions peuvent s’afficher au tableau, et leur réponse d’un clic.</li>
+      <li>Il peut poser lui-même les questions à l’oral, sans rien saisir dans l’application.</li>
+      <li>Il peut aussi les enregistrer dans l’application (bouton « Questions ») : une question par case, collée depuis Word ou un document, avec sa réponse après « R : ». La question s’affiche alors au tableau, et sa réponse d’un clic.</li>
+      <li>Dans les deux cas, c’est l’enseignant qui valide ou non la réponse : il fait avancer ou reculer le bateau.</li>
     </ul>
 
     <h3>Les réglages</h3>
