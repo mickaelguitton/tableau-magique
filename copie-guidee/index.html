@@ -310,6 +310,10 @@ body.fullscreen-mode #statusLine, body.fullscreen-mode #controlsBar{ display:non
 body.fullscreen-mode #bottomBar::before{ content:''; position:absolute; left:0; right:0; top:-28px; height:28px; }
 body.fullscreen-mode #bottomBar:hover #statusLine{ display:flex; }
 body.fullscreen-mode #bottomBar:hover #controlsBar{ display:flex; }
+/* en arrivant sur la projection, la barre est ouverte (un nouvel utilisateur la voit) ; elle se replie au Démarrer */
+body.fullscreen-mode.barre-ouverte #statusLine, body.fullscreen-mode.barre-ouverte #controlsBar{ display:flex; }
+/* le rond « ? » du portail remonte quand la barre est ouverte, pour ne pas passer dessous */
+body.fullscreen-mode.barre-ouverte .bouton-aide, body.fullscreen-mode #bottomBar:hover ~ .bouton-aide{ bottom:86px !important; }
 
 /* bouton discret « retour à l'écran enseignant » (coin haut droit de la projection) */
 #exitBtn{ display:none; }
@@ -485,7 +489,7 @@ body.edit-mode #text{ margin-top:96px; }
     </aside>
   </div>
 
-  <footer id="appCredit">M. Guitton<span class="app-version"> – v1.0</span><br><span class="credit-src">Inspiré de l'outil Copilote de Mathilde Lollier</span></footer>
+  <footer id="appCredit">M. Guitton<span class="app-version"> – v1.50</span><br><span class="credit-src">Inspiré de l'outil Copilote de Mathilde Lollier</span></footer>
 
 </div>
 
@@ -1584,6 +1588,7 @@ function tick(){
 function goNext(){ if(index >= units.length - 1){ finish(); return; } jumpTo(index + 1); }
 
 function startWork(){
+  document.body.classList.remove('barre-ouverte');
   if(started || !units.length) return;
   started = true; paused = false; finished = false; posSet = true;
   startBtn.disabled = true;
@@ -1615,6 +1620,7 @@ function stepPrev(){
 }
 
 function togglePause(){
+  document.body.classList.remove('barre-ouverte');
   if(!started || finished) return;
   paused = !paused;
   if(paused){
@@ -1924,6 +1930,7 @@ function setFullscreen(on){
   if(!on && editMode) setEditMode(false);
   if(!on) pauserSiEnCours();
   document.body.classList.toggle('fullscreen-mode', on);
+  document.body.classList.toggle('barre-ouverte', on);       // barre du bas visible à l'arrivée, repliée au Démarrer
   majBoutonPE(on);
   if(on){
     window.scrollTo(0, 0);
