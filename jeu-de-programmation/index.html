@@ -654,7 +654,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 /* Écran en hauteur (téléphone, tablette debout) : la carte garde une bonne taille et défile de gauche à droite */
 @media(max-width:900px) and (orientation:portrait){
   #carte{display:block;overflow-x:auto;overflow-y:hidden;padding:.6rem .6rem 1rem;-webkit-overflow-scrolling:touch}
-  #carte svg{height:min(68vh,60rem);width:auto;aspect-ratio:16/9;max-width:none;display:block}
+  #carte svg{height:min(68vh,60rem);width:auto;aspect-ratio:2/1;max-width:none;display:block}
 }
 /* Téléphone à l'horizontale (peu de hauteur) : on garde la disposition de l'ordinateur, plateau à gauche, programme à droite */
 @media(max-height:520px) and (orientation:landscape){
@@ -1120,19 +1120,26 @@ const MONDES = [
     {"map": ["............###.", "............###.", "............###.", "..#.*.#.*.#.....", "................", "....#...#.......", "....#...#.......", ".R....*....F....", ".............OO.", ".............OO."], "dir": "E", "limite": 14, "sol": [["rep", 2, [["avancerpas", 20], "tg90", ["avancerpas", 40], "td90", ["avancerpas", 20], "td90", ["avancerpas", 40], "tg90"]], ["avancerpas", 20]], "blocs": B_ESPACE, "sansGrille": true}
   ]},
   {nom:"L'usine", theme:'usine', niveaux:[
-    // un « Répéter » dans un « Répéter » : on répète un motif qui contient lui-même une répétition
-    {map:['.#####.','#R...*#','.####.#','....#.#','.####.#','#F...*#','.#####.'], dir:'E', blocs:B_USINE, limite:20, nouveau:'rep', imbrique:true,
+    // un « Répéter » dans un « Répéter » : on répète un motif qui contient lui-même une répétition.
+    // Sol ouvert : ce sont les gemmes et les machines qui dessinent le motif à suivre.
+    // 43 · le tour de l’atelier (découverte)
+    {map:['.........','.#.......','..R...*..','...###...','...###...','...###...','..F...*..','.......#.','.........'], dir:'E', blocs:B_USINE, limite:20, nouveau:'rep', imbrique:true,
      sol:[['rep',3,[['rep',4,['avancer']],'td90']]]},
-    {map:['.......#.','......#F#','......#.#','....###.#','...#...*#','...#.###.','.###.#...','#R..*#...','.####....'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',3,['avancer']],'tg90',['rep',3,['avancer']],'td90']]]},
-    {map:['.######.','#R...T*#','.#####.#','.....#.#','.....#.#','.#####O#','#FT...*#','.######.'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',3,[['rep',3,['avancer']],'sauter','td90']]]},
-    {map:['.###.###...','#..*#*..#..','#.#.#.#.#..','#.#.#.#.##.','#R#...#..F#','.#.###.###.'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
+    // 44 · le tour des machines, l’une après l’autre
+    {map:['.........','.R.....F.','..#..#...','.*.**.*..','.......#.','.........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],['rep',3,['avancer']]]]]},
+    // 45 · les créneaux
+    {map:['...........','..*.#..*...','..#.#.#....','..#.#.#....','.R.......F.','........#..','...........'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
      sol:[['rep',2,[['rep',3,['avancer']],'td90',['rep',2,['avancer']],'td90',['rep',3,['avancer']],'tg90',['rep',2,['avancer']],'tg90']]]},
-    {map:['.#######.','#FO..T.*#','.######O#','......#.#','......#.#','......#T#','.######.#','#R.T..O*#','.#######.'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',3,[['rep',2,['avancer','sauter']],'tg90']]]},
-    {map:['.........#.','........#F#','........#.#','.....####.#','....#...O*#','....#.####.','.####.#....','#R..T*#....','.#####.....'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',2,['avancer']],'sauter','tg90',['rep',3,['avancer']],'td90']]]}
+    // 46 · la rampe : un escalier puis un palier, deux fois
+    {map:['...........','.#.....*.F.','......*.#..','...*...#...','..*.#......','.R.#.......','.........#.','...........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',2,['avancer','tg90','avancer','td90']],'avancer','avancer']]]},
+    // 47 · le carré à sauter
+    {map:['........','.R...T*.','........','...##...','...##...','......O.','.FT...*.','........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',3,[['rep',3,['avancer']],'sauter','td90']]]},
+    // 48 · la grande tournée : le tour d’une machine, la trappe, et on recommence
+    {map:['...........','.R..O...OF.','..#...#....','.*.*.*.*...','...........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],'avancer','avancer','sauter']]]}
   ]}
 ];
 /* Numéro d'un niveau sur la carte (1 à 42) */
@@ -1518,23 +1525,22 @@ function dessinSol(T, r, c){
       break;
     }
     case 'tole': {
-      // tôle striée, rivets ; parfois une bande jaune et noire, une grille d'aération, une flèche peinte, une tache d'huile, un boulon
+      // tôle striée, rivets ; parfois une bande jaune et noire, une grille d'aération, une tache d'huile, un boulon
+      // (pas de flèche peinte : on la prendrait pour une indication de chemin)
       let st = '';
       for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++){ const px = x + 24 + j*26, py = y + 24 + i*24;
         st += `<path d="M${px-5} ${py+3}l10 -6"/><path d="M${px+8} ${py+12}l-6 -10"/>`; }
       s += `<g stroke="#8b95a6" stroke-width="3" stroke-linecap="round" opacity=".55">${st}</g>`;
       s += `<g fill="#6f7888" ${CT(1.5)}><circle cx="${x+14}" cy="${y+14}" r="3.5"/><circle cx="${x+86}" cy="${y+14}" r="3.5"/><circle cx="${x+14}" cy="${y+84}" r="3.5"/><circle cx="${x+86}" cy="${y+84}" r="3.5"/></g>`;
       const v = h(1);
-      if (v < .16) s += `<rect x="${x+12}" y="${y+70}" width="76" height="12" rx="3" fill="#ffc21a"/>
+      if (v < .09) s += `<rect x="${x+12}" y="${y+70}" width="76" height="12" rx="3" fill="#ffc21a"/>
         <g stroke="${TRAIT_C}" stroke-width="4">${[0,1,2,3].map(k => `<path d="M${x+18+k*18} ${y+82}l9 -12"/>`).join('')}</g>
         <rect x="${x+12}" y="${y+70}" width="76" height="12" rx="3" fill="none" ${CT(2.5)}/>`;
-      else if (v < .26) s += `<rect x="${x+30}" y="${y+32}" width="40" height="32" rx="5" fill="#5d6675" ${CT(2.5)}/>
+      else if (v < .15) s += `<rect x="${x+30}" y="${y+32}" width="40" height="32" rx="5" fill="#5d6675" ${CT(2.5)}/>
         <g stroke="#a7b1bf" stroke-width="3">${[0,1,2,3].map(k => `<path d="M${x+35} ${y+38+k*7}H${x+65}"/>`).join('')}</g>`;
-      else if (v < .34){ const fx = x + 50, fy = y + 50;
-        s += `<path d="M${fx-18} ${fy+6}H${fx+2}V${fy+16}L${fx+20} ${fy}L${fx+2} ${fy-16}V${fy-6}H${fx-18}Z" fill="#ffffff" opacity=".7"/>`; }
-      else if (v < .46){ const fx = x + 30 + h(2)*40, fy = y + 46 + h(3)*30;
+      else if (v < .25){ const fx = x + 30 + h(2)*40, fy = y + 46 + h(3)*30;
         s += `<ellipse cx="${fx}" cy="${fy}" rx="${13+h(4)*6}" ry="7" fill="#2b3550" opacity=".22"/><ellipse cx="${fx+12}" cy="${fy+6}" rx="5" ry="3" fill="#2b3550" opacity=".18"/>`; }
-      else if (v < .52){ const fx = x + 28 + h(5)*44, fy = y + 40 + h(6)*36;
+      else if (v < .31){ const fx = x + 28 + h(5)*44, fy = y + 40 + h(6)*36;
         s += `<g ${CT(2)}><path d="M${fx-7} ${fy}l3.5 -6h7l3.5 6l-3.5 6h-7Z" fill="#c9d0da"/><circle cx="${fx}" cy="${fy}" r="2.5" fill="#7d8696"/></g>`; }
       break;
     }
@@ -2351,8 +2357,13 @@ function decorFond(theme){
           <path d="M1620 120H1140Q1100 120 1100 160V880" stroke="${O}" stroke-width="44"/><path d="M1620 120H1140Q1100 120 1100 160V880" stroke="#8fa0b8" stroke-width="32"/>
           <path d="M-20 300H260" stroke="${O}" stroke-width="30"/><path d="M-20 300H260" stroke="#c9a04a" stroke-width="20"/></g>
           <g fill="#c8553d" ${C(4)}><circle cx="500" cy="660" r="22"/><circle cx="1100" cy="640" r="22"/></g><g stroke="${O}" stroke-width="5"><path d="M484 660H516M500 644V676M1084 640H1116M1100 624V656"/></g>`;
-        const lampe = (lx, k) => `<path d="M${lx} 0V${60}" stroke="${O}" stroke-width="4"/><path d="M${lx-34} 90Q${lx} 50 ${lx+34} 90Z" fill="#3e4552" ${C(4)}/><path d="M${lx-30} 92L${lx-80} 260H${lx+80}L${lx+30} 92Z" fill="#fff2a8" opacity=".25"/><circle cx="${lx}" cy="92" r="10" fill="#fff2a8"/>`;
-        s += haut(lampe(600, 0) + lampe(800, 2) + lampe(1000, 1));
+        // des néons au plafond : grands et lumineux, pour rester visibles même quand la bande au-dessus du plateau est fine
+        const neon = (lx, k) => `<path d="M${lx-90} 0V34M${lx+90} 0V34" stroke="${O}" stroke-width="5"/>
+          <ellipse cx="${lx}" cy="64" rx="190" ry="44" fill="#fff6b8" opacity=".35" class="lueur" style="animation-duration:${5+k}s"/>
+          <rect x="${lx-130}" y="34" width="260" height="26" rx="8" fill="#4a5262" ${C(5)}/>
+          <rect x="${lx-118}" y="56" width="236" height="22" rx="11" fill="#fffbe0" ${C(4)}/>
+          <rect x="${lx-104}" y="61" width="150" height="6" rx="3" fill="#fff" opacity=".9"/>`;
+        s += haut(neon(560, 0) + neon(1040, 1));
         s += roue(220, 520, 60, 0) + roue(320, 620, 38, 1) + roue(1340, 560, 56, 1) + roue(1440, 450, 34, 0);
         s += `<g transform="translate(240 380)"><rect x="-40" y="-50" width="80" height="100" rx="8" fill="#e0e4ea" ${C(4)}/><path d="M0 -36l30 52h-60Z" fill="#ffc21a" ${C(4)}/><path d="M0 -14V4" stroke="${O}" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="12" r="3.5" fill="${O}"/></g>`;
         s += `<g transform="translate(1400 300)"><rect x="-16" y="0" width="32" height="20" fill="#5d6675" ${C(4)}/><path d="M-20 0Q-20 -40 0 -40Q20 -40 20 0Z" fill="#ff8a1a" ${C(4)} class="gyro"/></g>`;
@@ -2605,31 +2616,33 @@ $$('.voile').forEach(v => new MutationObserver(() => {
    ========================================================= */
 const ETOILE_D = 'M24 4L30 17L44 18L33 28L37 43L24 35L11 43L15 28L4 18L18 17Z';
 /* ---------------------------------------------------------
-   La carte d'aventure : un grand paysage illustré (1600 × 900)
+   La carte d'aventure : un grand paysage illustré (LARGEUR_CARTE × 900, la huitième région à droite)
    Sept régions aux frontières sinueuses, un chemin qui serpente
    et change d'aspect dans chaque monde, des décors placés au hasard
    (toujours le même hasard) sans jamais gêner le chemin.
    --------------------------------------------------------- */
-// position des 48 étapes, dessinée à la main pour un parcours varié (resserrée pour la huitième région)
+// position des 48 étapes, dessinée à la main pour un parcours varié
+// la carte s'élargit vers la droite pour la huitième région (l'usine), les sept premières gardent leur place
+const LARGEUR_CARTE = 1850;
 const ETAPES = [
-  [70,830],[150,748],[103,652],[54,548],[131,468],[98,328],            // prés et rivières : on monte le long de la rivière
-  [256,232],[348,262],[360,378],[278,452],[289,586],[357,702],          // désert : grandes courbes entre les dunes
-  [460,818],[556,806],[565,690],[478,626],[490,500],[560,388],          // forêt : on contourne l'étang
-  [676,222],[772,272],[700,364],[775,454],[691,560],[760,690],          // montagne : les lacets
-  [863,812],[962,832],[984,712],[892,640],[889,506],[959,372],     // grotte
-  [1064,226],[1172,242],[1169,376],[1073,442],[1096,592],[1178,712],    // ville
-  [1274,816],[1365,772],[1314,660],[1270,540],[1358,440],[1309,300],    // espace : on monte vers les étoiles
-  [1452,214],[1548,262],[1462,370],[1552,470],[1460,580],[1540,712]          // usine : on redescend entre les machines
+  [80,830],[172,748],[118,652],[62,548],[150,468],[112,328],            // prés et rivières : on monte le long de la rivière
+  [292,232],[398,262],[412,378],[318,452],[330,586],[408,702],          // désert : grandes courbes entre les dunes
+  [526,818],[636,806],[646,690],[546,626],[560,500],[640,388],          // forêt : on contourne l'étang
+  [772,222],[882,272],[800,364],[886,454],[790,560],[868,690],          // montagne : les lacets
+  [986,812],[1100,832],[1124,712],[1020,640],[1016,506],[1096,372],     // grotte
+  [1216,226],[1340,242],[1336,376],[1226,442],[1252,592],[1346,712],    // ville
+  [1456,816],[1560,772],[1502,660],[1452,540],[1552,440],[1496,300],    // espace : on monte vers les étoiles
+  [1680,214],[1778,262],[1690,370],[1782,470],[1688,580],[1770,712]          // usine : on redescend entre les machines
 ];
 function positionsCarte(){
   let k = 0;
   return MONDES.flatMap((m, mi) => m.niveaux.map((_, ni) => { const [x, y] = ETAPES[k++]; return {x, y, m:mi, n:ni}; }));
 }
 // frontières entre les mondes (de haut en bas), ondulées
-const FRONTIERES_X = [[203,196,219,215,198],[404,411,416,411,404],[618,625,626,623,616],[817,822,821,817,814],[1017,1020,1022,1024,1026],[1220,1223,1227,1225,1222],[1402,1398,1404,1408,1400]];
+const FRONTIERES_X = [[232,224,250,246,226],[462,470,476,470,462],[706,714,716,712,704],[934,940,938,934,930],[1162,1166,1168,1170,1172],[1394,1398,1402,1400,1396],[1622,1616,1626,1630,1620]];
 function frontiere(i){
   if (i < 0) return Array.from({length:91}, (_, k) => [-60, k*10]);
-  if (i >= FRONTIERES_X.length) return Array.from({length:91}, (_, k) => [1660, k*10]);
+  if (i >= FRONTIERES_X.length) return Array.from({length:91}, (_, k) => [LARGEUR_CARTE + 60, k*10]);
   const X = FRONTIERES_X[i];
   return Array.from({length:91}, (_, k) => {
     const y = k*10, t = y/900*(X.length-1), j = Math.min(X.length-2, Math.floor(t)), f = t - j;
@@ -2868,7 +2881,7 @@ function preparerCarte(){
 function dessinerFondCarte(){
   const {pts, chemin, loinDuChemin} = preparerCarte();
   const cheminD = 'M' + chemin.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
-  let s = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="clipCarte"><rect width="1600" height="900" rx="40"/></clipPath>`;
+  let s = `<svg viewBox="0 0 ${LARGEUR_CARTE} 900" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="clipCarte"><rect width="${LARGEUR_CARTE}" height="900" rx="40"/></clipPath>`;
   MONDES.forEach((m, mi) => {
     const R = REGIONS[m.theme];
     s += `<clipPath id="reg${mi}"><path d="M${enPoly(regionMonde(mi))}Z"/></clipPath>
@@ -2878,7 +2891,7 @@ function dessinerFondCarte(){
   const devant = [];   // décors à dessiner après le chemin, triés de haut en bas
   MONDES.forEach((m, mi) => {
     const R = REGIONS[m.theme], poly = regionMonde(mi);
-    const xs = poly.map(p => p[0]), x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(1600, Math.max(...xs));
+    const xs = poly.map(p => p[0]), x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(LARGEUR_CARTE, Math.max(...xs));
     // 1. le fond : dégradé, grandes taches de couleur, horizon, motifs
     let r = `<rect x="${x0-40}" y="0" width="${x1-x0+80}" height="900" fill="url(#fond${mi})"/>`;
     for (let k = 0; k < 7; k++)
@@ -2942,7 +2955,7 @@ function dessinerFondCarte(){
   devant.sort((a, b) => a[0] - b[0]).forEach(d => s += d[1]);
   // 6. les panneaux des mondes
   MONDES.forEach((m, mi) => {
-    const g = frontiere(mi-1)[7][0], d = frontiere(mi)[7][0], cx = (Math.max(g, 0) + Math.min(d, 1600)) / 2, l = Math.min(d, 1600) - Math.max(g, 0) - 22;
+    const g = frontiere(mi-1)[7][0], d = frontiere(mi)[7][0], cx = (Math.max(g, 0) + Math.min(d, LARGEUR_CARTE)) / 2, l = Math.min(d, LARGEUR_CARTE) - Math.max(g, 0) - 22;
     const T = THEMES[m.theme], taille = Math.min(31, Math.floor(l * 1.72 / m.nom.length));
     s += `<g class="panneau-monde" data-m="${mi}" role="button" tabindex="0" aria-label="${m.nom} : nouveautés" style="cursor:pointer" transform="translate(${cx} 74)"><rect x="${-l/2}" y="-44" width="${l}" height="96" rx="22" fill="#000" opacity=".2" transform="translate(0 6)"/>
       <rect x="${-l/2}" y="-44" width="${l}" height="96" rx="22" fill="#fff" ${CO(4)}/>
