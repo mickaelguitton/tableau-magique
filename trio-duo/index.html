@@ -380,7 +380,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.04</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.05</span></span>
     </div>
   </aside>
 </div>
@@ -1382,6 +1382,9 @@ $('btnFull').addEventListener('click', () => {
 window.addEventListener('resize', render);
 
 setMode(settings.mode==='duo' ? 'duo' : 'trio');
+// La police Fredoka (intégrée au fichier) n'est prête qu'un instant après le premier affichage :
+// le calcul sous la cible et les cases des solutions, mesurés avec la police provisoire, sont alors recalculés
+document.fonts?.ready.then(() => { eqKey = ''; slotsSig = ''; render(); });
 </script>
 </body>
 </html>
