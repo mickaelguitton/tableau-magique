@@ -156,9 +156,9 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .t-pres{background:linear-gradient(145deg,#a5e575,#54b95d)}
 .t-desert{background:linear-gradient(145deg,#ffe2a0,#e0a04a)}
 .t-foret{background:linear-gradient(145deg,#69ba74,#278359)}
-.t-montagne{background:linear-gradient(145deg,#e4eef6,#8da6ba)}
+.t-montagne{background:linear-gradient(145deg,#ffffff,#8fc8f0)}
 .t-grotte{background:linear-gradient(145deg,#9072d3,#493273)}
-.t-ville{background:linear-gradient(145deg,#cfd6e2,#7d8698)}
+.t-ville{background:linear-gradient(145deg,#fae8d4,#efb98c)}
 .t-espace{background:linear-gradient(145deg,#2f5aa8,#0a1433)}
 .t-usine{background:linear-gradient(145deg,#c9d0da 0 50%,#b8604a 50%)}
 
@@ -855,9 +855,9 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <ul>
       <li><b>Prés et rivières</b> (1 à 6) : les flèches haut, bas, gauche, droite.</li>
       <li><b>Le désert</b> (7 à 12) : « Répéter ». Jusqu'à l'usine, on ne place pas de « Répéter » dans un autre « Répéter ».</li>
-      <li><b>La forêt</b> (13 à 18) : avancer et pivoter, en se mettant à la place du robot.</li>
+      <li><b>La grotte</b> (13 à 18) : avancer et pivoter, en se mettant à la place du robot.</li>
       <li><b>La montagne</b> (19 à 24) : sauter ; « pivoter » devient « tourner de 90° ».</li>
-      <li><b>La grotte</b> (25 à 30) : reculer et le demi-tour.</li>
+      <li><b>La forêt</b> (25 à 30) : reculer et le demi-tour.</li>
       <li><b>La ville</b> (31 à 36) : les points cardinaux et les lieux à visiter dans l'ordre des numéros, puis « Avancer de … pas » sur le quadrillage (1 case = 10 pas). Le nord est en haut, comme sur la rose des vents.</li>
       <li><b>L'espace</b> (37 à 42, niveau 6e) : le robot devient un vaisseau, sans quadrillage ; on mesure les pas avec les graduations des bords.</li>
       <li><b>L'usine</b> (43 à 48, niveau 6e) : un « Répéter » dans un autre « Répéter », pour répéter un motif qui contient lui-même une répétition (jamais plus de deux « Répéter » l'un dans l'autre). Les machines bordent le chemin : sans « Répéter » dans un « Répéter », pas de trois étoiles.</li>
@@ -1055,7 +1055,7 @@ const MONDES = [
     {map:['R.*######','#O.##O###','##*.*####','###O.#O##','####*.*##','##O###.O#','######F##'], dir:'E', blocs:[...ABS,'rep'], limite:6,
      sol:[['rep',3,['droite','droite','bas','bas']]]}
   ]},
-  {nom:'La forêt', theme:'foret', niveaux:[
+  {nom:'La grotte', theme:'grotte', niveaux:[   // décor échangé avec la forêt (déc. 2026) pour mieux alterner les couleurs de la carte
     {map:['#..#..##','.R..*...','......#.','.#..F...','##.....#'], dir:'E', blocs:B_FORET, limite:7, nouveau:'td',
      sol:[['rep',3,['avancer']],'td','avancer','avancer']},
     {map:['#......#','.R..##..','...*##..','.#...F..','##.....#'], dir:'E', blocs:B_FORET, limite:8, nouveau:'tg',
@@ -1083,7 +1083,7 @@ const MONDES = [
     {map:['..#....#.','.R.O..T..','#######.#','.F.*.T...','...#...#.'], dir:'E', blocs:B_MONTAGNE, limite:16,
      sol:[['rep',2,['avancer','sauter']],'td90',['rep',2,['avancer']],'td90','avancer','sauter',['rep',3,['avancer']]]}
   ]},
-  {nom:'La grotte', theme:'grotte', niveaux:[
+  {nom:'La forêt', theme:'foret', niveaux:[   // décor échangé avec la grotte (déc. 2026)
     {map:['.#..#..','.*.R.F.','..#..#.'], dir:'E', blocs:B_GROTTE, limite:7, nouveau:'reculer',
      sol:[['rep',2,['reculer']],['rep',4,['avancer']]]},
     {map:['..#..#..','#*.R.OF.','...#...#'], dir:'E', blocs:B_GROTTE, limite:8,
@@ -1412,13 +1412,13 @@ const THEMES = {
   foret:   {tuile:['#8fd66a','#62b04a'], joint:'#3f7f35', falaise:['#8a5a36','#62391f'], strate:'#4a2914', frange:'#3f9a45',
             eau:['#6ccbf2','#2a85c9'], trou:'terrier', bas:'tronc', obstacle:'arbre', deco:'champi', carte:'#5aa957', bord:'#1f6b3a'},
   montagne:{tuile:['#ffffff','#d7e6f2'], joint:'#9fb6c9', falaise:['#9aa8b8','#6b7a8c'], strate:'#55627a', frange:'#ffffff',
-            eau:['#a8e8ff','#4aa8e0'], trou:'precipice', bas:'congere', obstacle:'falaise', deco:'neige', carte:'#cfdde8', bord:'#5f7590'},
+            eau:['#a8e8ff','#4aa8e0'], trou:'precipice', bas:'congere', obstacle:'falaise', deco:'neige', carte:'#dff0fb', bord:'#3fa0d8'},
   grotte:  {tuile:['#a28ad0','#7a62ad'], joint:'#4a3878', falaise:['#5e4a8a','#3c2c63'], strate:'#2a1d4a', frange:null,
             eau:['#6fb4ff','#3a5fd0'], trou:'puits', bas:'stalagmite', obstacle:'cristal', deco:'fissure', carte:'#3d2d63', bord:'#8c6ad8', sombre:true},
-  ville:   {tuile:['#c9ced8','#aab1be'], joint:'#6d7484', falaise:['#a89a86','#7f7262'], strate:'#5c5246', frange:null,
-            eau:['#7fd6ff','#3b95dc'], trou:'egout', bas:'barriere', obstacle:'maison', deco:'rue', carte:'#e6dccb', bord:'#c0573a'},
+  ville:   {tuile:['#fae8d4','#f0d3b4'], joint:'#c89c74', falaise:['#a89a86','#7f7262'], strate:'#5c5246', frange:null,
+            eau:['#7fd6ff','#3b95dc'], trou:'egout', bas:'barriere', obstacle:'maison', deco:'rue', carte:'#f9e6d0', bord:'#e0603a'},
   espace:  {tuile:['#7584b8','#55628f'], joint:'#262d55', falaise:['#3f4878','#252b52'], strate:'#161b38', frange:null,
-            eau:['#7fb2ff','#2f5fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#1f3366', bord:'#7fb2ff'},
+            eau:['#7fb2ff','#2f5fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#1f3366', bord:'#3d63c9'},
   usine:   {tuile:['#c9d0da','#a7b1bf'], joint:'#5d6675', falaise:['#7d8696','#5a6272'], strate:'#3e4552', frange:null,
             eau:['#9be86b','#3fae4a'], trou:'trappe', bas:'caisse', obstacle:'machine', deco:'tole', carte:'#b9c0cc', bord:'#e0a020'}
 };
@@ -2323,7 +2323,7 @@ function decorFond(theme){
         + `<g class="nuage" style="animation-duration:60s;animation-delay:-20s"><g transform="translate(0 90)"><path d="M-150 -14H-40V14H-150Z" fill="#fff" ${C(4)}/><path d="M-40 0H-18" stroke="${O}" stroke-width="3"/>
           <path d="M-18 -10H40Q58 -10 58 0Q58 10 40 10H-18Z" fill="#e94b4b" ${C(4)}/><path d="M0 -10L-8 -30H6L18 -10M0 10L-8 28H6L18 10" fill="#c43030" ${C(3)}/></g></g>`);
       for (let k = 0; k < 11; k++){
-        const x = k*150 + h(k,1)*30, w = 110 + h(k,3)*30, l = 260 + h(k,2)*240, coul = ['#9fb6d8','#b8a9d9','#a8c9c2','#c9b8a6'][k%4];
+        const x = k*150 + h(k,1)*30, w = 110 + h(k,3)*30, l = 260 + h(k,2)*240, coul = ['#7fb2ff','#ff9f7f','#ffd36b','#8fd6a8','#c9a0ff'][k%5];
         s += `<rect x="${x}" y="${720-l}" width="${w}" height="${l+60}" rx="8" fill="${coul}" ${C()}/>`;
         for (let j = 0; j < Math.floor(l/70); j++) for (let i = 0; i < 3; i++)
           s += `<rect x="${x+16+i*((w-32)/3)}" y="${740-l+j*70}" width="${(w-32)/3-10}" height="34" rx="4" fill="${h(k*7+j,i) < .4 ? '#fff3a8' : '#e6f2ff'}" stroke="${O}" stroke-width="3"/>`;
@@ -2626,7 +2626,7 @@ const LARGEUR_CARTE = 1850;
 const ETAPES = [
   [80,830],[172,748],[118,652],[62,548],[150,468],[112,328],            // prés et rivières : on monte le long de la rivière
   [292,232],[398,262],[412,378],[318,452],[330,586],[408,702],          // désert : grandes courbes entre les dunes
-  [526,818],[636,806],[646,690],[546,626],[560,500],[640,388],          // forêt : on contourne l'étang
+  [526,818],[636,806],[646,690],[546,626],[560,500],[640,388],          // monde 3 (décor grotte) : on contourne l'étang
   [772,222],[882,272],[800,364],[886,454],[790,560],[868,690],          // montagne : les lacets
   [986,812],[1100,832],[1124,712],[1020,640],[1016,506],[1096,372],     // grotte
   [1216,226],[1340,242],[1336,376],[1226,442],[1252,592],[1346,712],    // ville
@@ -2784,9 +2784,9 @@ const REGIONS = {
   pres:     {fond:['#b4ec84','#7cc95a'], taches:'#9adb6e', texture:'touffe', decors:[['etang',1,.9],['arbre',9,.9],['buisson',8,.9],['rocher',4,.7],['sapin',3,.8],['fleurs',20,1]]},
   desert:   {fond:['#ffe6a8','#f2c06a'], taches:'#f7d58e', texture:'ride',   decors:[['palmier',2,.9],['cactus',10,.85],['boule',7,.9],['rocher',5,.75],['os',6,1]]},
   foret:    {fond:['#7fcf68','#3f9a48'], taches:'#5fb455', texture:'touffe', decors:[['etang',1,1.15],['sapin',12,.95],['arbre',8,.85],['buisson',5,.9],['champi',14,1]]},
-  montagne: {fond:['#dfeaf5','#b9cde0'], taches:'#eef5fb', texture:'neige',  decors:[['sapin',13,.85,10],['rocher',7,.75,3],['bonhomme',2,.9]]},
+  montagne: {fond:['#ffffff','#f1f7fc'], taches:'#ffffff', texture:'neige',  decors:[['sapin',13,.85,10],['rocher',7,.75,3],['bonhomme',2,.9]]},
   grotte:   {fond:['#5a4390','#2f2257'], taches:'#46337a', texture:'caillou',decors:[['flaque',3,1],['cristal',10,.85],['stalagmite',9,.9],['rocher',4,.7,2],['lumignon',12,1]]},
-  ville:    {fond:['#e8e2d6','#cfc6b6'], taches:'#ded6c6', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
+  ville:    {fond:['#f8dcc0','#efc29c'], taches:'#f3cfac', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
   espace:   {fond:['#1f3a7a','#0a1433'], taches:'#233f86', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
   // usine : le même rouge brique que le mur des niveaux
   usine:    {fond:['#b8604a','#b8604a'], taches:'#ad5842', texture:'brique', decors:[['atelier',2,.8],['machine',8,.62],['tapis',5,.6],['lampeAtelier',5,.75],['engrenage',10,.7],['caisses',12,.7],['futs',12,.7],['tuyau',6,.7]]}
@@ -2861,7 +2861,7 @@ const STYLES_CHEMIN = {
   pres:     [[O,54],['#c98f55',47],['#efcf96',35],['#d9b277',3,'3 22']],
   desert:   [[O,54],['#d9a35c',47],['#fff1cf',35],['#e0bf86',5,'1 20']],
   foret:    [[O,54],['#6f4a2c',47],['#c49563',35],['#a8794c',4,'2 16']],
-  montagne: [[O,54],['#9fb6c9',47],['#ffffff',35],['#cfe0ee',4,'10 14']],
+  montagne: [[O,54],['#8fc8f0',47],['#ffffff',35],['#bfe2fa',4,'10 14']],
   grotte:   [[O,54],['#2a1d4a',47],['#8f7bbf',35],['#6a55a8',31,'24 7']],
   ville:    [[O,54],['#eeeef2',47],['#5e6575',33],['#ffffff',4,'16 14']],
   espace:   [['#7fb2ff',66,'',.35],[O,50],['#24407f',42],['#fff6b0',6,'1 20']],
