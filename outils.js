@@ -133,6 +133,19 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'le-compte-est-bon',
+    domaine: 'maths',
+    version: '1.00',
+    nom: 'Ciblo',
+    niveau: 'le compte est bon · du CP à la 6e',
+    texte: 'Le compte est bon à projeter : atteindre la cible en combinant des jetons avec les opérations permises. '
+         + '30 niveaux, du CP à la 6e, chaque tirage a au moins une solution. On calcule au tableau en touchant les jetons, '
+         + 'la solution se montre calcul par calcul. 1 à 3 défis de niveaux différents pour différencier, minuteur et fiches Word avec correction.',
+    donnees: ['ciblo.reglages'],
+    couleur: '#1F6F80', ombre: '#D3EEF2'
+  },
+
+  {
     dossier: 'glisse-nombre',
     domaine: 'maths',
     version: '2.06',

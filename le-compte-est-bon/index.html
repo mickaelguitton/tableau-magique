@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<!--
+  Ciblo · Le compte est bon
+  M. Guitton – v1.0 – licence CC BY-NC-ND 4.0
+  Mis au point avec l'aide de Claude AI.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-court="Ciblo">Ciblo : le compte est bon à projeter en classe, jeu de calcul mental du CP à la 6e – Le tableau magique</title>
+<meta name="author" content="Mickaël Guitton">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<meta name="description" content="Ciblo : le compte est bon à projeter au tableau, du CP à la 6e. Atteindre la cible avec des jetons et les quatre opérations, 30 niveaux, 1 à 3 défis pour différencier, calcul au tableau, solution et fiches Word avec correction. Gratuit, sans compte, sans pub.">
+<meta name="keywords" content="le compte est bon, compte est bon en ligne, jeu de calcul mental, calcul mental, cible, jetons, opérations, défi mathématique, TBI, CP CE1 CE2 CM1 CM2 6e, fiches à imprimer">
+<!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/le-compte-est-bon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le tableau magique">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ciblo : le compte est bon à projeter en classe – Le tableau magique">
+<meta property="og:description" content="Le compte est bon au tableau, du CP à la 6e : 30 niveaux, 1 à 3 défis pour différencier, solution pas à pas et fiches Word. Gratuit, sans compte, sans pub.">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/le-compte-est-bon/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-le-compte-est-bon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icone-tbi-favicon.png">
+<link rel="apple-touch-icon" href="../icone-tbi-apple.png">
+<script src="../version.js"></script>
+<script src="../outils.js"></script>
+<script src="../portail.js"></script>
+<!-- Bouton Accueil : visible seulement avec le portail (invisible, mais garde sa place, si le fichier est ouvert seul) -->
+<style>.portail-accueil{visibility:hidden}html.dans-portail .portail-accueil{visibility:visible}</style>
+<style>
+/* =====================================================================
+   BASE ET COULEURS
+   ===================================================================== */
+:root{
+  --u:min(1vh, 0.5625vw);   /* tout est calculé pour un écran 16:9 ; sur un écran plus carré, tout réduit en proportion */
+  /* Couleurs générales : celles de la palette Océan, remplacées par appliquerPalette() */
+  --fond:#F4FAFB; --texte:#21404A;
+  --principale:#6CC0D0; --principale-tx:#0E3D47; --clair:#D3EEF2; --fonce:#1F6F80; --bord:#BFE3EA; --anneau-pale:#DCEEF2;
+  --vert:#7CCB8A; --vert-tx:#0B3D1A; --rouge:#F2A6A6; --rouge-tx:#6E1414;
+}
+/* Téléphones et tablettes : la hauteur visible (sans la barre d'adresse du navigateur) */
+@supports (height:1dvh){:root{--u:min(1dvh, 0.5625vw)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--fond);color:var(--texte);font-family:"Segoe UI",Arial,Helvetica,sans-serif;overflow:hidden;user-select:none;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer;border:none}
+
+/* =====================================================================
+   LOGO « Ciblo » (le o est une cible)
+   ===================================================================== */
+.logo{display:inline-flex;align-items:center;font-weight:700;color:var(--fonce);line-height:1}
+.logo .o{display:inline-block;width:.78em;height:.78em;border-radius:50%;margin-left:.04em;position:relative;top:.06em;background:var(--principale);
+  box-shadow:inset 0 0 0 .08em var(--principale),inset 0 0 0 .15em var(--fond),inset 0 0 0 .23em var(--principale),inset 0 0 0 .3em var(--fond)}
+
+/* =====================================================================
+   BARRE DU HAUT
+   ===================================================================== */
+.barre{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(var(--u)*0.8) calc(var(--u)*2.4) calc(var(--u)*0.4);flex:0 0 auto;position:relative;z-index:2}
+.barre .droite{display:flex;justify-content:flex-end;align-items:center;gap:calc(var(--u)*1.6)}
+.titre{display:flex;flex-direction:column;align-items:center}
+.barre .logo{font-size:calc(var(--u)*9)}
+.sous-titre{font-size:calc(var(--u)*3);font-weight:600;color:var(--fonce);margin-top:calc(var(--u)*0.3)}
+.btn-doux{background:var(--clair);color:var(--fonce);font-size:calc(var(--u)*2.6);padding:calc(var(--u)*0.9) calc(var(--u)*2.4);border-radius:999px;text-decoration:none;font-weight:600;justify-self:start}
+.btn-doux:hover{filter:brightness(0.96)}
+.picto{background:none;color:var(--texte);padding:0;display:flex}
+.picto svg{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}
+
+/* Signature et bouton « ? » : mêmes tailles et même place que dans les autres outils du portail
+   (rond de 44 px en bas à droite, signature de 15 px juste à sa gauche) */
+.signature{position:fixed;right:68px;bottom:22px;font-size:15px;color:var(--fonce);z-index:5}
+.rond-aide{position:fixed;right:14px;bottom:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--fonce);background:var(--fonce);color:#fff;font-size:26px;font-weight:800;z-index:5;padding:0;line-height:1}
+.rond-aide:hover{filter:brightness(1.1)}
+
+/* Niveau sur l'écran (un seul défi) : discret, en bas à gauche, en face de la signature */
+.niveau-ecran{position:fixed;left:14px;bottom:12px;z-index:5;display:flex;align-items:center;gap:calc(var(--u)*0.5);
+  height:calc(var(--u)*5);padding:0 calc(var(--u)*0.5);background:var(--clair);color:var(--fonce);border-radius:999px;
+  font-size:calc(var(--u)*2.6);font-weight:600}             /* même hauteur et même texte que les boutons du bas */
+.niveau-ecran[hidden]{display:none}
+.niveau-ecran .val{padding:0 calc(var(--u)*0.6);white-space:nowrap}
+.niveau-ecran button{width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:var(--fond);color:var(--fonce);
+  font-size:calc(var(--u)*3);font-weight:700;padding:0 0 calc(var(--u)*0.2);display:flex;align-items:center;justify-content:center}
+.niveau-ecran button:disabled{opacity:.35;cursor:default}
+
+/* =====================================================================
+   PETITS ÉCRANS (téléphone en paysage) : signature et « ? » plus petits,
+   boutons du haut un peu plus grands pour le doigt
+   ===================================================================== */
+@media (max-height:500px){
+  .signature{font-size:11px;right:46px;bottom:12px}
+  .rond-aide{width:32px;height:32px;font-size:19px;border-width:2px;right:8px;bottom:6px}
+  .niveau-ecran{left:8px;bottom:6px;font-size:max(calc(var(--u)*2.6), 13px);height:max(calc(var(--u)*5), 28px);padding:0 2px;gap:3px}
+  .niveau-ecran button{width:max(calc(var(--u)*4), 24px);height:max(calc(var(--u)*4), 24px);font-size:max(calc(var(--u)*3), 16px)}
+  .barre .btn-doux{font-size:max(calc(var(--u)*2.6), 13px);padding:5px 12px}
+  .picto svg{width:24px;height:24px}
+  .bas button{font-size:max(calc(var(--u)*2.6), 13px)}
+  .relance{--e:max(calc(var(--u)*6), 30px)}
+  .relance.multi{--e:max(calc(var(--u)*7.4), 36px)}
+  .bas.separes{height:calc(max(calc(var(--u)*6), 30px) + var(--u)*2.8)}
+}
+/* Téléphone tenu en portrait : on demande de le tourner (comme dans le portail) */
+#tourne{display:none}
+@media (orientation:portrait) and (max-width:599px) and (pointer:coarse){
+  #tourne{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px;
+    text-align:center;background:var(--fond);color:var(--fonce);font-size:24px;font-weight:700}
+  #tourne svg{width:110px;height:110px;animation:tourne 2.4s ease-in-out infinite}
+  #tourne small{display:block;margin-top:8px;font-size:17px;font-weight:500;color:var(--texte)}
+}
+@keyframes tourne{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#tourne svg{animation:none;transform:rotate(-90deg)}}
+
+/* =====================================================================
+   DISPOSITION DES DÉFIS
+   ===================================================================== */
+#defis{flex:1;display:grid;gap:calc(var(--u)*1.6);padding:0 calc(var(--u)*2.4);min-height:0}
+#defis.m1{grid-template-columns:1fr}
+#defis.m2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#defis.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.defi{background:var(--f);border-radius:calc(var(--u)*2.4);display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*1.6) calc(var(--u)*1.2);gap:calc(var(--u)*var(--ecart));position:relative;isolation:isolate}
+.m1 .defi{background:transparent}
+
+/* Tailles selon le nombre de défis (lisibles du fond de la classe) */
+.m1{--cible:23;--cible-p:9.2;--pl:11.4;--pl-p:5.3;--op:8;--op-p:5.2;--calc-p:3.7;--calc-r:2;--ecart:1.2;--gap:1.4}
+.m2{--cible:22;--cible-p:8.6;--pl:11.4;--pl-p:5.1;--op:7.4;--op-p:4.6;--calc-p:3.2;--calc-r:2;--ecart:1.1;--gap:1}
+.m3{--cible:16;--cible-p:6.4;--pl:8.2;--pl-p:3.6;--op:6;--op-p:3.8;--calc-p:2.8;--calc-r:3;--ecart:1;--gap:0.6}
+
+/* 2 et 3 défis : chaque défi dans un cercle (placé par placerCercles()).
+   3 défis : le cercle du milieu passe devant, avec un liseré de la couleur du fond. */
+#defis.cercles{display:block;position:relative;padding:0}
+#defis.cercles .defi{position:absolute;border-radius:50%;overflow:hidden;justify-content:center;padding:0}
+#defis.cercles .defi .actions{margin-top:0}
+#defis.cercles .calc{column-gap:calc(var(--u)*2.2)}
+#defis.cercles .actions button{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*0.6) calc(var(--u)*1.8)}
+/* Tailles dans les cercles : tout doit tenir à l'intérieur du rond */
+.m2.cercles{--cible:16;--cible-p:6.6;--pl:9.2;--pl-p:4.2;--op:6.6;--op-p:4.2;--calc-p:2.9;--calc-r:3;--ecart:0.8;--gap:0.8}
+.m3.cercles{--cible:14.5;--cible-p:5.8;--pl:7.6;--pl-p:3.4;--op:5.6;--op-p:3.6;--calc-p:2.45;--calc-r:3;--ecart:0.6;--gap:0.5}
+#defis.m3.cercles .defi[data-i="1"]{z-index:2;box-shadow:0 0 0 calc(var(--u)*0.9) var(--fond)}
+
+/* Grands anneaux pâles derrière la cible.
+   Un seul défi : sur le fond de la page. Plusieurs défis : dans chaque colonne, à la couleur du défi. */
+.cible::before,.cible::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;border:calc(var(--u)*0.35) solid color-mix(in srgb, var(--principale) 40%, var(--fond));transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.m1 .cible::before{width:calc(var(--u)*62);height:calc(var(--u)*62)}
+.m1 .cible::after{width:calc(var(--u)*100);height:calc(var(--u)*100)}
+.m2 .defi,.m3 .defi{overflow:hidden}
+.m2 .cible::before,.m2 .cible::after,.m3 .cible::before,.m3 .cible::after{border-color:color-mix(in srgb, var(--c) 50%, var(--f))}
+/* Les jetons, les opérations et les calculs passent toujours devant les grands cercles */
+.plaques,.ops,.calc,.actions{position:relative;z-index:1}
+.m2 .cible::before{width:calc(var(--u)*50);height:calc(var(--u)*50)}
+.m2 .cible::after{width:calc(var(--u)*80);height:calc(var(--u)*80)}
+.m3 .cible::before{width:calc(var(--u)*38);height:calc(var(--u)*38)}
+.m3 .cible::after{width:calc(var(--u)*62);height:calc(var(--u)*62)}
+/* pendant la roulette, la cible tourne : les anneaux restent des cercles, rien ne se voit */
+
+/* =====================================================================
+   CIBLE EN ANNEAUX
+   ===================================================================== */
+.cible{position:relative;flex:0 0 auto;width:calc(var(--u)*var(--cible));height:calc(var(--u)*var(--cible));border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*var(--cible-p));font-weight:700;
+  background:var(--c);color:var(--ct);--a:var(--c);transition:background .3s}
+.m1 .cible{box-shadow:inset 0 0 0 calc(var(--u)*1) var(--a),inset 0 0 0 calc(var(--u)*1.8) var(--fd),inset 0 0 0 calc(var(--u)*2.8) var(--a),inset 0 0 0 calc(var(--u)*3.6) var(--fd)}
+.m2 .cible,.m3 .cible{box-shadow:inset 0 0 0 calc(var(--u)*0.8) var(--a),inset 0 0 0 calc(var(--u)*1.4) var(--fd)}
+.gagne .cible{background:var(--vert);color:var(--vert-tx);--a:var(--vert)}
+
+/* Minuteur : anneau autour de la cible qui se vide (pathLength = 100) */
+.chrono{position:absolute;inset:calc(var(--u)*-1.6);width:calc(100% + var(--u)*3.2);height:calc(100% + var(--u)*3.2);pointer-events:none;transform:rotate(-90deg)}
+.chrono circle{fill:none;stroke-width:3.2}
+.chrono .fond{stroke:var(--b)}
+.chrono .reste{stroke:var(--bt);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+
+/* =====================================================================
+   JETONS (plaques du tirage et résultats)
+   ===================================================================== */
+.plaques{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*var(--gap))}
+.rangee{display:flex;flex-wrap:wrap;gap:calc(var(--u)*var(--gap));justify-content:center}
+.resultats{min-height:calc(var(--u)*var(--pl))}
+.jeton{--e:calc(var(--u)*var(--pl));width:var(--e);height:var(--e);border-radius:50%;background:#fff;color:var(--texte);
+  font-size:calc(var(--u)*var(--pl-p));font-weight:700;display:flex;align-items:center;justify-content:center;padding:0;
+  box-shadow:inset 0 0 0 calc(var(--e)*0.04) var(--bj),inset 0 0 0 calc(var(--e)*0.09) #fff,inset 0 0 0 calc(var(--e)*0.12) var(--bj);transition:background .15s}
+/* Nombres à 3 ou 4 chiffres : un peu plus petits pour rester dans le jeton */
+.jeton.l3{font-size:calc(var(--u)*var(--pl-p)*0.8)}
+.jeton.l4{font-size:calc(var(--u)*var(--pl-p)*0.64)}
+.jeton.res{background:var(--f);box-shadow:inset 0 0 0 calc(var(--e)*0.04) var(--c),inset 0 0 0 calc(var(--e)*0.09) var(--f),inset 0 0 0 calc(var(--e)*0.12) var(--c)}
+.jeton.used{background:var(--us);color:var(--ut);box-shadow:inset 0 0 0 calc(var(--e)*0.04) var(--us);cursor:default}
+.jeton.sel{background:var(--c);color:var(--ct);box-shadow:inset 0 0 0 calc(var(--e)*0.09) var(--c),inset 0 0 0 calc(var(--e)*0.12) var(--fd)}
+.jeton.ok{background:var(--vert);color:var(--vert-tx);box-shadow:inset 0 0 0 calc(var(--e)*0.09) var(--vert),inset 0 0 0 calc(var(--e)*0.12) #fff}
+.jeton.rouge{background:var(--rouge);color:var(--rouge-tx);box-shadow:none}
+
+/* =====================================================================
+   BARRE DES OPÉRATIONS
+   ===================================================================== */
+.ops{display:inline-flex;border-radius:calc(var(--u)*var(--op)*0.5);background:var(--b);overflow:hidden;flex:0 0 auto}
+.op{width:calc(var(--u)*var(--op)*1.35);height:calc(var(--u)*var(--op));background:transparent;color:var(--bt);font-size:calc(var(--u)*var(--op-p));font-weight:700;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding-bottom:calc(var(--u)*0.3);border-right:calc(var(--u)*0.3) solid var(--fd)}
+.op:last-child{border-right:none}
+.op.sel{background:var(--c);color:var(--ct)}
+
+/* =====================================================================
+   CALCULS ÉCRITS (hauteur réservée pour que rien ne bouge)
+   ===================================================================== */
+/* Calculs : lus ligne par ligne, de gauche à droite, et numérotés ; --calc-c colonnes, au plus --calc-r lignes */
+.calc{display:grid;grid-template-columns:repeat(var(--calc-c,2),auto);grid-auto-rows:calc(var(--u)*var(--calc-p)*1.4);grid-auto-flow:row;min-height:calc(var(--calc-r)*var(--u)*var(--calc-p)*1.4);align-content:start;column-gap:calc(var(--u)*6);justify-content:center;font-size:calc(var(--u)*var(--calc-p));font-weight:600;white-space:nowrap}
+.calc > div{display:flex;align-items:center;gap:calc(var(--u)*var(--calc-p)*0.35)}
+.puce{--p:calc(var(--u)*var(--calc-p)*0.9);width:var(--p);height:var(--p);border-radius:50%;background:var(--c);color:var(--ct);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--p)*0.62);font-weight:800;font-style:normal;line-height:1}
+.calc .gagnant{color:var(--vert-tx)}
+.calc .gagnant .puce{background:var(--vert);color:var(--vert-tx)}
+.calc.sol{color:var(--bt);font-style:italic}
+
+/* Boutons d'un défi et du bas */
+.actions{display:flex;gap:calc(var(--u)*1.2);margin-top:auto}
+.actions button{background:var(--b);color:var(--bt);font-size:calc(var(--u)*2.3);padding:calc(var(--u)*0.8) calc(var(--u)*2.2);border-radius:999px;font-weight:600}
+.bas{display:flex;justify-content:center;gap:calc(var(--u)*1.8);padding:calc(var(--u)*1) 0 calc(var(--u)*1.8);flex:0 0 auto;position:relative;z-index:4}
+.bas button{font-size:calc(var(--u)*2.6)}
+.bas{align-items:center}
+/* Petite cible de relance (anneaux : c1 extérieur, c2 milieu, c3 centre) */
+.relance{--e:calc(var(--u)*6);width:var(--e);height:var(--e);border-radius:50%;padding:0;flex:0 0 auto;background:var(--c3);
+  box-shadow:inset 0 0 0 calc(var(--e)*0.12) var(--c1),inset 0 0 0 calc(var(--e)*0.2) var(--fond),inset 0 0 0 calc(var(--e)*0.32) var(--c2),inset 0 0 0 calc(var(--e)*0.4) var(--fond)}
+.relance:hover{filter:brightness(1.05)}
+.relance.multi{--e:calc(var(--u)*7.4)}
+.bas.separes{position:relative;height:calc(var(--u)*6 + var(--u)*2.8);display:block}
+.bas.separes .relance{position:absolute;top:calc(var(--u)*1);translate:-50% 0}
+
+/* =====================================================================
+   FENÊTRES (réglages, fiches, aide)
+   ===================================================================== */
+/* Contour du bouton actif, seulement quand on se sert du clavier (rien à la souris ni au doigt) */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--fonce);outline-offset:3px}
+.voile{position:fixed;inset:0;background:rgba(74,59,51,.35);display:none;align-items:center;justify-content:center;z-index:10}
+.voile.ouvert{display:flex}
+#fiches{z-index:20}
+.fenetre{background:#fff;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*3) calc(var(--u)*4);max-width:min(94vw,calc(var(--u)*130));max-height:92vh;overflow:auto;position:relative;font-size:calc(var(--u)*2.3);line-height:1.5}
+.fenetre h2{margin:0 0 calc(var(--u)*1.8);font-size:calc(var(--u)*3.8);color:var(--fonce)}
+.fenetre h3{margin:calc(var(--u)*2) 0 calc(var(--u)*0.6);font-size:calc(var(--u)*2.6);color:var(--fonce)}
+.fenetre ul{margin:0 0 calc(var(--u)*1);padding-left:1.3em}
+.fenetre li{margin:calc(var(--u)*0.4) 0}
+.fenetre b{color:var(--texte)}
+.fenetre .chapeau{font-weight:600}
+.lien-portail{display:inline-flex;align-items:center;gap:.5em;margin-top:calc(var(--u)*1.4);color:var(--texte);font-weight:700;font-size:calc(var(--u)*2.1);text-decoration:none}
+.lien-portail img{width:1.6em;height:1.6em;border-radius:22%}
+.lien-portail b{color:#7048E8}
+.lien-portail:hover span{text-decoration:underline}
+.fenetre .licence{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*2);color:#666}
+.fenetre p{margin:0 0 calc(var(--u)*1)}
+.fenetre table{border-collapse:collapse;font-size:calc(var(--u)*2.1);margin-bottom:calc(var(--u)*1.2)}
+.fenetre td,.fenetre th{padding:calc(var(--u)*0.4) calc(var(--u)*1.4);border-bottom:1px solid var(--bord);text-align:left}
+.fermer{position:absolute;top:calc(var(--u)*1.6);right:calc(var(--u)*1.8);background:var(--clair);color:var(--fonce);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;font-size:calc(var(--u)*2.6);font-weight:700}
+
+.ligne{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*1.6)}
+.ligne .nom{font-size:calc(var(--u)*2.7);width:calc(var(--u)*25);font-weight:600;flex:0 0 auto}
+.choix{font-size:calc(var(--u)*2.7);min-width:calc(var(--u)*8);padding:calc(var(--u)*0.8) calc(var(--u)*1.8);border-radius:999px;background:#fff;border:calc(var(--u)*0.3) solid var(--bord);color:var(--texte);font-weight:600}
+.choix.on{background:var(--principale);border-color:var(--principale);color:var(--principale-tx)}
+.groupe{display:flex;gap:calc(var(--u)*0.8)}
+/* Choix du niveau dans les fenêtres */
+/* Fiches : un cadre par niveau (niveau et nombre de feuilles) */
+.groupe-fiche{background:var(--fond);border:calc(var(--u)*0.3) solid var(--bord);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2);margin-bottom:calc(var(--u)*1.4)}
+.groupe-fiche .ligne{margin-bottom:calc(var(--u)*1)}
+.groupe-fiche .ligne:last-child{margin-bottom:0}
+.groupe-fiche .retirer{margin-left:auto}
+#etatFiches{text-align:center;color:var(--fonce);font-weight:600;margin-top:calc(var(--u)*1.2)}
+.niveau{display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.pm{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-radius:50%;background:var(--clair);color:var(--fonce);font-size:calc(var(--u)*3.4);font-weight:700;display:flex;align-items:center;justify-content:center;padding-bottom:calc(var(--u)*0.3)}
+.niveau .val{min-width:calc(var(--u)*6);text-align:center;font-size:calc(var(--u)*3.8);font-weight:700;color:var(--principale-tx)}
+.niveau .classe{font-size:calc(var(--u)*2.3);font-weight:600;padding:calc(var(--u)*0.4) calc(var(--u)*1.6);border-radius:999px;border:calc(var(--u)*0.3) solid var(--bord);color:var(--fonce);margin-left:calc(var(--u)*1)}
+.pastilles{display:inline-flex;gap:calc(var(--u)*0.4);margin-right:calc(var(--u)*1);vertical-align:middle}
+.pastilles i{display:inline-block;width:calc(var(--u)*1.8);height:calc(var(--u)*1.8);border-radius:50%;border:calc(var(--u)*0.2) solid #fff}
+.boutons-fenetre{display:flex;justify-content:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*2.4)}
+.valider{font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1) calc(var(--u)*4)}
+#etatFiches{min-height:calc(var(--u)*3.2);margin-top:calc(var(--u)*1);font-weight:600;color:var(--fonce);text-align:center}
+.fenetre .logo{font-size:calc(var(--u)*5)}
+.fenetre .logo .o{box-shadow:inset 0 0 0 .08em var(--principale),inset 0 0 0 .15em #fff,inset 0 0 0 .23em var(--principale),inset 0 0 0 .3em #fff}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRE DU HAUT ============ -->
+<div class="barre">
+  <a class="btn-doux portail-accueil" href="../">Accueil</a>
+  <div class="titre"><div class="logo">Cibl<span class="o"></span></div><div class="sous-titre">Le compte est bon</div></div>
+  <div class="droite">
+    <button class="btn-doux" id="ouvrirFiches">Fiches Word</button>
+    <button class="btn-doux" id="ouvrirReglages">Réglages</button>
+    <button class="picto" id="pleinEcran" aria-label="Plein écran" title="Plein écran"></button>
+  </div>
+</div>
+
+<!-- ============ JEU ============ -->
+<div id="defis"></div>
+<div class="bas" id="bas"></div>
+
+<div class="niveau-ecran" id="niveauEcran" hidden>
+  <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
+</div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
+<button class="rond-aide" id="ouvrirAide" title="À propos de l'outil" aria-label="À propos de l'outil">?</button>
+
+<!-- ============ FENÊTRE DES RÉGLAGES ============ -->
+<div class="voile" id="reglages">
+  <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titreReglages">
+    <button class="fermer" aria-label="Fermer">×</button>
+    <h2 id="titreReglages">Réglages</h2>
+    <div class="ligne"><span class="nom">Nombre de défis</span><span class="groupe" id="rNb"></span></div>
+    <div class="ligne" data-ligne="0"><span class="nom">Défi 1</span><span class="niveau" data-defi="0"></span></div>
+    <div class="ligne" data-ligne="1"><span class="nom">Défi 2</span><span class="niveau" data-defi="1"></span></div>
+    <div class="ligne" data-ligne="2"><span class="nom">Défi 3</span><span class="niveau" data-defi="2"></span></div>
+    <div class="ligne" id="ligneTirages"><span class="nom">Nouveaux tirages</span><span class="groupe" id="rTirages"></span></div>
+    <div class="ligne"><span class="nom">Minuteur</span><span class="groupe" id="rMinuteur"></span></div>
+    <div class="ligne"><span class="nom">Couleurs</span><span class="groupe" id="rPalette"></span></div>
+    <div class="boutons-fenetre"><button class="choix on valider" id="valider">Valider</button></div>
+  </div>
+</div>
+
+<!-- ============ FENÊTRE DES FICHES ============ -->
+<div class="voile" id="fiches">
+  <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titreFiches">
+    <button class="fermer" aria-label="Fermer">×</button>
+    <h2 id="titreFiches">Fiches Word</h2>
+    <div id="fGroupes"></div>
+    <div class="ligne"><button class="btn-doux" id="fAjouter">+ Ajouter un niveau</button></div>
+    <div class="ligne"><span class="nom">Défis par feuille</span><span class="groupe" id="fParFeuille"></span></div>
+    <div class="ligne"><span class="nom">Correction</span><span class="groupe" id="fCorr"></span></div>
+    <div class="boutons-fenetre"><button class="choix on" id="creerFiches">Créer le fichier Word</button></div>
+    <div id="etatFiches"></div>
+  </div>
+</div>
+
+<!-- ============ FENÊTRE « À PROPOS » ============ -->
+<div class="voile" id="aide">
+  <div class="fenetre" role="dialog" aria-modal="true" aria-label="À propos de Ciblo">
+    <button class="fermer" aria-label="Fermer">×</button>
+    <h2><span class="logo">Cibl<span class="o"></span></span></h2>
+    <p class="chapeau">Le compte est bon à projeter au tableau, du CP à la 6e : on combine des nombres pour atteindre une cible.</p>
+
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Ciblo affiche au TBI ou au vidéoprojecteur une cible et des jetons tirés au hasard, tous différents. Les élèves cherchent sur l'ardoise comment atteindre la cible avec les opérations permises. Chaque jeton ne sert qu'une fois. Chaque tirage a toujours au moins une solution exacte. Du niveau 1 au niveau 15, la cible n'a qu'une seule solution (deux calculs qui ne diffèrent que par l'ordre comptent pour une seule). À partir du niveau 16, il peut y avoir plusieurs façons de l'atteindre, mais jamais plus de 4 en un minimum de calculs ni plus de 10 en tout, pour que la correction reste rapide. C'est un outil gratuit, sans compte et sans publicité.</p>
+
+    <h3>Au tableau</h3>
+    <p>Cliquer sur un jeton, sur une opération, puis sur un deuxième jeton. Le résultat s'affiche sous les jetons et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
+    <p>Une soustraction doit donner un nombre plus grand que zéro et une division doit tomber juste : sinon, le jeton passe en rouge. Quand le compte est bon, la cible passe au vert.</p>
+    <ul>
+      <li><b>Annuler :</b> efface le dernier calcul.</li>
+      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic (« Calcul suivant »), puis « Masquer ».</li>
+      <li><b>Niveau en bas à gauche :</b> avec un seul défi, les boutons − et + changent le niveau et lancent aussitôt un nouveau tirage. Avec plusieurs défis, le niveau de chacun se choisit dans les réglages.</li>
+      <li><b>Petite cible en bas :</b> nouveau tirage. Tous les jetons et la cible tournent, puis s'arrêtent en même temps. Avec plusieurs défis, la cible aux couleurs des défis les relance tous, ou bien, si on choisit « Défi par défi » dans les réglages, une petite cible sous chaque cercle relance seulement ce défi.</li>
+      <li><b>En haut à droite :</b> plein écran. La touche Échap ferme les fenêtres.</li>
+    </ul>
+
+    <h3>Réglages</h3>
+    <ul>
+      <li><b>Nombre de défis :</b> 1, 2 ou 3 défis côte à côte, chacun avec son niveau et sa couleur, pour différencier.</li>
+      <li><b>Niveau :</b> de 1 à 30, cinq niveaux par classe du CP à la 6e, avec les boutons − et +. Chaque défi a son propre niveau.</li>
+      <li><b>Minuteur :</b> sans, 2, 3, 4 ou 5 minutes. Un anneau autour de chaque cible se vide pendant la recherche, puis un son doux annonce la fin. Il s'arrête quand le défi est trouvé. En « Défi par défi », relancer un défi ne remet à zéro que son propre minuteur.</li>
+      <li><b>Couleurs :</b> trois palettes au choix, Océan, Pastel et Bonbon.</li>
+    </ul>
+    <p>L'appli garde les derniers réglages.</p>
+    <table id="tableNiveaux"></table>
+    <p>Dans un même tirage, les jetons sont tous différents. La colonne « Calculs » indique combien de calculs demande la solution la plus courte : par exemple, « 2 ou 3 » veut dire qu'on peut toujours atteindre la cible en 2 ou 3 calculs.</p>
+
+    <h3>Fiches Word</h3>
+    <p>Le bouton « Fiches Word », en haut de l'écran, crée des feuilles A4 de 4, 6 ou 8 défis, avec une correction regroupée à la fin si on le souhaite. Pour différencier, on peut réunir jusqu'à 3 niveaux dans le même fichier, chacun avec son nombre de feuilles. Les fiches n'indiquent que le numéro du niveau, jamais la classe : un élève qui travaille sur un niveau plus facile ne le voit pas.</p>
+
+    <h3>En classe</h3>
+    <ul>
+      <li>En rituel de calcul mental, sur ardoise ou à l'oral.</li>
+      <li>En différenciation, avec 2 ou 3 défis de niveaux différents au tableau.</li>
+      <li>Sur papier, avec les fiches Word et leur correction.</li>
+    </ul>
+
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
+    <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   1. RÉGLAGES DES NIVEAUX
+   ===================================================================== */
+/* 30 niveaux, 5 par classe du CP à la 6e. Petits jetons de 1 à 10, grands nombres 25, 50, 75 et 100.
+   desc : la valeur des jetons, écrite dans la fenêtre « ? »
+   minOps / maxOps : nombre de calculs de la solution la plus courte · unique : une seule solution
+   division : part des tirages dont la solution passe par une division */
+const P = (n, max = 10) => () => petits(n, 1, max);                          // n petits jetons
+const avec = (n, grandsPossibles) => () => [...petits(n, 1, 10), auHasard(grandsPossibles)];
+const unGrand = n => () => [...petits(n, 1, 10), ...grands(1)];
+const OPS1 = ["+"], OPS2 = ["+", "-"], OPS3 = ["+", "-", "*"], OPS4 = ["+", "-", "*", "/"];
+const NIVEAUX = [null,
+  /* CP */
+  /*  1 */ { ops: OPS1, cible: [5, 13],    minOps: 1, maxOps: 2, unique: true, tirer: P(4, 7),            desc: "4 jetons de 1 à 7" },
+  /*  2 */ { ops: OPS1, cible: [8, 18],    minOps: 1, maxOps: 2, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /*  3 */ { ops: OPS1, cible: [12, 24],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /*  4 */ { ops: OPS1, cible: [15, 30],   minOps: 2, maxOps: 3, unique: true, tirer: P(5),               desc: "5 jetons de 1 à 10" },
+  /*  5 */ { ops: OPS1, cible: [20, 35],   minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 jetons de 1 à 10" },
+  /* CE1 */
+  /*  6 */ { ops: OPS2, cible: [10, 25],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /*  7 */ { ops: OPS2, cible: [15, 35],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /*  8 */ { ops: OPS2, cible: [20, 45],   minOps: 2, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 jetons de 1 à 10, et 25" },
+  /*  9 */ { ops: OPS2, cible: [30, 55],   minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 jetons de 1 à 10, et 25" },
+  /* 10 */ { ops: OPS2, cible: [40, 70],   minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25, 50]),  desc: "3 jetons de 1 à 10, et 25 ou 50" },
+  /* CE2 */
+  /* 11 */ { ops: OPS3, cible: [20, 50],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /* 12 */ { ops: OPS3, cible: [30, 60],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /* 13 */ { ops: OPS3, cible: [50, 100],  minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 jetons de 1 à 10, et 25" },
+  /* 14 */ { ops: OPS3, cible: [40, 90],   minOps: 3, maxOps: 3, unique: true, tirer: P(4),               desc: "4 jetons de 1 à 10" },
+  /* 15 */ { ops: OPS3, cible: [60, 120],  minOps: 3, maxOps: 3, unique: true, tirer: avec(4, [25, 50]),  desc: "4 jetons de 1 à 10, et 25 ou 50" },
+  /* CM1 */
+  /* 16 */ { ops: OPS4, cible: [30, 80],   minOps: 2, maxOps: 3, division: 0.3, tirer: P(4),              desc: "4 jetons de 1 à 10" },
+  /* 17 */ { ops: OPS4, cible: [50, 100],  minOps: 3, maxOps: 3, division: 0.3, tirer: P(5),              desc: "5 jetons de 1 à 10" },
+  /* 18 */ { ops: OPS4, cible: [60, 150],  minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25]),     desc: "4 jetons de 1 à 10, et 25" },
+  /* 19 */ { ops: OPS4, cible: [100, 200], minOps: 3, maxOps: 3, division: 0.3, tirer: P(5),              desc: "5 jetons de 1 à 10" },
+  /* 20 */ { ops: OPS4, cible: [80, 180],  minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25, 50]), desc: "4 jetons de 1 à 10, et 25 ou 50" },
+  /* CM2 */
+  /* 21 */ { ops: OPS4, cible: [100, 220], minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25, 50]), desc: "4 jetons de 1 à 10, et 25 ou 50" },
+  /* 22 */ { ops: OPS4, cible: [150, 300], minOps: 3, maxOps: 3, division: 0.3, tirer: unGrand(4),        desc: "4 jetons de 1 à 10, et 1 grand nombre" },
+  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 3, division: 0.3, tirer: unGrand(4),        desc: "4 jetons de 1 à 10, et 1 grand nombre" },
+  /* 24 */ { ops: OPS4, cible: [200, 420], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 jetons de 1 à 10, et 1 grand nombre" },
+  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 jetons de 1 à 10, et 1 grand nombre" },
+  /* 6e */
+  /* 26 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 jetons de 1 à 10, et 1 grand nombre" },
+  /* 27 */ { ops: OPS4, cible: [350, 750], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 jetons de 1 à 10, et 1 grand nombre" },
+  /* 28 */ { ops: OPS4, cible: [400, 850], minOps: 4, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 jetons de 1 à 10, et 1 grand nombre" },
+  /* 29 */ { ops: OPS4, cible: [400, 999], minOps: 4, maxOps: 5, division: 0.3,
+             tirer: () => { const g = Math.random() < 0.5 ? 1 : 2; return [...grands(g), ...petits(6 - g, 1, 10)]; },
+             desc: "4 ou 5 jetons de 1 à 10, et 1 ou 2 grands nombres" },
+  /* 30 */ { ops: OPS4, cible: [600, 999], minOps: 4, maxOps: 5, division: 0.3, tirer: () => [...grands(2), ...petits(4, 1, 10)], desc: "4 jetons de 1 à 10, et 2 grands nombres" }
+];
+const NB_NIVEAUX = 30;
+const classeDuNiveau = n => ["CP", "CE1", "CE2", "CM1", "CM2", "6e"][Math.ceil(n / 5) - 1];
+/* « 2 », « 2 ou 3 », « 3 à 5 » */
+const texteCalculs = N => N.minOps === N.maxOps ? String(N.minOps) : N.maxOps - N.minOps === 1 ? `${N.minOps} ou ${N.maxOps}` : `${N.minOps} à ${N.maxOps}`;
+const AFFICHE = { "+": "+", "-": "−", "*": "×", "/": ":" };
+
+/* =====================================================================
+   PALETTES DE COULEURS (au choix dans les réglages, Océan par défaut)
+   racine : couleurs générales de l'appli
+   defis  : une couleur par défi quand il y en a 2 ou 3.
+     f : fond du défi · c / ct : couleur pleine et son texte
+     b / bt : boutons · bj : anneau des jetons · us / ut : jeton utilisé
+   Le vert reste réservé au « compte est bon ».
+   ===================================================================== */
+const PALETTES = {
+  ocean: { nom: "Océan",
+    racine: { fond: "#F4FAFB", texte: "#21404A", principale: "#6CC0D0", principaleTx: "#0E3D47", clair: "#D3EEF2", fonce: "#1F6F80", bord: "#BFE3EA", anneauPale: "#DCEEF2" },
+    defis: [
+      { f: "#DDF1F5", c: "#6CC0D0", ct: "#0E3D47", b: "#C2E6EE", bt: "#1F5E6B", bj: "#BFE3EA", us: "#E3EEF0", ut: "#9DB5BB" },
+      { f: "#FDE5DD", c: "#F2A08A", ct: "#5A2010", b: "#F9D3C6", bt: "#7A3420", bj: "#F5CFC2", us: "#F1E6E2", ut: "#C0AAA2" },
+      { f: "#F6EEDC", c: "#E2C48D", ct: "#4E3A12", b: "#EEDDB8", bt: "#6A5020", bj: "#EAD9B5", us: "#EEE9DF", ut: "#BDB29C" } ] },
+  pastel: { nom: "Pastel",
+    racine: { fond: "#FFF8F2", texte: "#4A3B33", principale: "#F4A98A", principaleTx: "#5A2A15", clair: "#FBE3D6", fonce: "#7A3D22", bord: "#F3D3C2", anneauPale: "#F6E4DA" },
+    defis: [
+      { f: "#FDEBE1", c: "#F4A98A", ct: "#5A2A15", b: "#F9D6C4", bt: "#7A3D22", bj: "#F3D3C2", us: "#F1E7E0", ut: "#C4B6AC" },
+      { f: "#E3F4EC", c: "#8FD3B6", ct: "#0F4A35", b: "#C9EAD9", bt: "#0F4A35", bj: "#C9EAD9", us: "#E6EFEA", ut: "#A9BDB2" },
+      { f: "#ECEAFB", c: "#B7AEEB", ct: "#2E2670", b: "#DAD5F6", bt: "#2E2670", bj: "#DAD5F6", us: "#E9E7F3", ut: "#B3AECB" } ] },
+  bonbon: { nom: "Bonbon",
+    racine: { fond: "#FFF7FA", texte: "#45303A", principale: "#F28FB0", principaleTx: "#5E1533", clair: "#FBDCE7", fonce: "#A33462", bord: "#F6C9D8", anneauPale: "#F8E3EB" },
+    defis: [
+      { f: "#FDE6EE", c: "#F28FB0", ct: "#5E1533", b: "#F9D0DE", bt: "#8A2A50", bj: "#F6C9D8", us: "#F3E6EB", ut: "#C9AAB6" },
+      { f: "#DDF5F4", c: "#6FD3CF", ct: "#0E4744", b: "#C3ECEA", bt: "#145E5A", bj: "#BDE8E6", us: "#E2F0EF", ut: "#9FBFBD" },
+      { f: "#FDF5D6", c: "#F2D46B", ct: "#5A4600", b: "#F7E7A8", bt: "#6E5600", bj: "#F2E2A0", us: "#F0EDE0", ut: "#BDB59A" } ] }
+};
+const ORDRE_PALETTES = ["ocean", "pastel", "bonbon"];
+let paletteActive = PALETTES.ocean;
+
+/* Applique une palette : couleurs générales (variables CSS) et couleurs des défis */
+function appliquerPalette(cle) {
+  paletteActive = PALETTES[cle] || PALETTES.ocean;
+  const r = paletteActive.racine, st = document.documentElement.style;
+  const variables = { "--fond": r.fond, "--texte": r.texte, "--principale": r.principale, "--principale-tx": r.principaleTx,
+                      "--clair": r.clair, "--fonce": r.fonce, "--bord": r.bord, "--anneau-pale": r.anneauPale };
+  for (const [nom, valeur] of Object.entries(variables)) st.setProperty(nom, valeur);
+}
+
+/* =====================================================================
+   2. OUTILS DE TIRAGE
+   ===================================================================== */
+const auHasard = t => t[Math.floor(Math.random() * t.length)];
+const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+/* n petits nombres tous différents */
+function petits(n, min, max) {
+  const r = [];
+  while (r.length < n) {
+    const v = entre(min, max);
+    if (!r.includes(v)) r.push(v);
+  }
+  return r;
+}
+/* Tirage d'un niveau sans deux jetons identiques
+   (le « grand » nombre ajouté ne doit pas répéter un petit, par exemple 10) */
+function tirerSansDoublon(N) {
+  let t;
+  do { t = N.tirer(); } while (new Set(t).size !== t.length);
+  return melanger(t);
+}
+/* n grands nombres tous différents */
+function grands(n) { return melanger([25, 50, 75, 100]).slice(0, n); }
+function melanger(t) {
+  const a = t.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* Calcul tel qu'un élève le fait (premier nombre, puis second). null si interdit. */
+function calculer(a, op, b) {
+  if (op === "+") return a + b;
+  if (op === "-") return a > b ? a - b : null;
+  if (op === "*") return a * b;
+  if (op === "/") return b !== 0 && a % b === 0 ? a / b : null;
+  return null;
+}
+
+/* =====================================================================
+   3. RÉSOLUTION : tous les nombres atteignables, avec le chemin le plus court
+   ===================================================================== */
+function resoudre(nombres, ops) {
+  const meilleur = new Map();   // valeur -> liste des étapes [a, op, b, r]
+  const vus = new Map();        // état (nombres triés) -> nombre d'étapes
+  const LIMITE = 100000;
+
+  function explorer(liste, chemin) {
+    for (let i = 0; i < liste.length; i++) {
+      for (let j = i + 1; j < liste.length; j++) {
+        const a = Math.max(liste[i], liste[j]), b = Math.min(liste[i], liste[j]);
+        for (const op of ops) {
+          if ((op === "*" || op === "/") && b === 1) continue;   // ×1 et :1 n'apportent rien
+          if (op === "/" && a === b) continue;                    // 3 : 3 = 1 n'est pas parlant pour les élèves
+          const r = calculer(a, op, b);
+          if (r === null || r > LIMITE) continue;
+          const etapes = chemin.concat([[a, op, b, r]]);
+          const deja = meilleur.get(r);
+          if (!deja || deja.length > etapes.length) meilleur.set(r, etapes);
+          if (liste.length > 2) {
+            const reste = liste.filter((_, k) => k !== i && k !== j);
+            reste.push(r);
+            const cle = reste.slice().sort((x, y) => x - y).join(",");
+            const d = vus.get(cle);
+            if (d === undefined || d > etapes.length) { vus.set(cle, etapes.length); explorer(reste, etapes); }
+          }
+        }
+      }
+    }
+  }
+  explorer(nombres, []);
+  return meilleur;
+}
+
+/* =====================================================================
+   COMPTAGE DES SOLUTIONS (une seule aux niveaux 1 à 15, peu au-delà)
+   Deux calculs qui ne diffèrent que par l'ordre comptent pour une seule solution :
+   2 + 3 + 4 = 4 + 3 + 2, et (5 + 7) − 2 = (5 − 2) + 7.
+   Pour cela, chaque calcul est écrit sous une forme « rangée » :
+   une suite d'additions et de soustractions devient la liste triée des nombres ajoutés
+   et des nombres retirés ; de même pour les multiplications et les divisions.
+   Résultat : pour chaque nombre atteignable, l'ensemble de ses solutions différentes.
+   ===================================================================== */
+/* plafond (facultatif) : au-delà de ce nombre de formes pour une même valeur, on arrête de compter
+   (il suffit de savoir qu'il y en a « trop »), ce qui rend le calcul bien plus rapide avec 6 jetons */
+function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000) {
+  const n = nombres.length, parMasque = new Map();   // groupe de jetons -> (valeur -> (forme -> forme))
+  const feuille = v => ({ t: "n", v, cle: String(v) });
+  const termes = (e, t) => e.t === t ? [e.p, e.m] : [[e], []];   // e vu comme somme (ou produit) : [plus, moins]
+  function assembler(t, p, m) {
+    const cle = t + "(" + p.map(x => x.cle).sort().join(",") + "|" + m.map(x => x.cle).sort().join(",") + ")";
+    return { t, p, m, cle };
+  }
+  function combiner(a, b, op) {               // a op b, avec a ≥ b comme le fait l'élève
+    if (op === "+" || op === "-") {
+      const [ap, am] = termes(a, "s"), [bp, bm] = termes(b, "s");
+      return op === "+" ? assembler("s", [...ap, ...bp], [...am, ...bm]) : assembler("s", [...ap, ...bm], [...am, ...bp]);
+    }
+    const [ap, am] = termes(a, "p"), [bp, bm] = termes(b, "p");
+    return op === "*" ? assembler("p", [...ap, ...bp], [...am, ...bm]) : assembler("p", [...ap, ...bm], [...am, ...bp]);
+  }
+  for (let i = 0; i < n; i++) parMasque.set(1 << i, new Map([[nombres[i], new Map([[String(nombres[i]), feuille(nombres[i])]])]]));
+  for (let masque = 1; masque < (1 << n); masque++) {
+    if (parMasque.has(masque)) continue;
+    const res = new Map();
+    /* on coupe le groupe en deux parties non vides, chaque coupure une seule fois */
+    for (let a = (masque - 1) & masque; a > 0; a = (a - 1) & masque) {
+      const b = masque ^ a;
+      if (a < b) continue;
+      for (const [va, fa] of parMasque.get(a)) for (const [vb, fb] of parMasque.get(b)) {
+        const [grand, gf, petit, pf] = va >= vb ? [va, fa, vb, fb] : [vb, fb, va, fa];
+        for (const op of ops) {
+          if ((op === "*" || op === "/") && petit === 1) continue;
+          if (op === "/" && grand === petit) continue;
+          const r = calculer(grand, op, petit);
+          if (r === null || r > valeurMax) continue;
+          if (!res.has(r)) res.set(r, new Map());
+          const formes = res.get(r);
+          for (const x of gf.values()) for (const y of pf.values()) {
+            if (formes.size > plafond) break;
+            const f = combiner(x, y, op);
+            formes.set(f.cle, f);
+          }
+        }
+      }
+    }
+    parMasque.set(masque, res);
+  }
+  /* Regroupe tous les groupes de jetons : valeur -> nombre de solutions différentes */
+  const total = new Map();
+  for (const [masque, res] of parMasque) {
+    if ((masque & (masque - 1)) === 0) continue;   // un jeton seul n'est pas une solution
+    for (const [v, formes] of res) {
+      if (!total.has(v)) total.set(v, new Set());
+      for (const cle of formes.keys()) total.get(v).add(cle);
+    }
+  }
+  return total;
+}
+
+/* Nombre de solutions permis pour une cible (formes déjà sans doublon d'ordre) :
+   - niveaux 1 à 15 : une seule solution ;
+   - niveaux 16 à 30 : au plus LIMITE.courtes solutions en un minimum de calculs et LIMITE.toutes en tout,
+     pour que les propositions des élèves restent rapides à corriger */
+const LIMITE = { courtes: 4, toutes: 10 };
+function peuDeSolutions(N, formes) {
+  if (N.unique) return formes.size === 1;
+  if (formes.size > LIMITE.toutes) return false;
+  const calculs = [...formes].map(cle => cle.match(/\d+/g).length - 1);   // nombre de jetons utilisés − 1
+  const mini = Math.min(...calculs);
+  return calculs.filter(c => c === mini).length <= LIMITE.courtes;
+}
+
+/* Toutes les règles du niveau sont toujours respectées : nombre de calculs, nombre de solutions,
+   « pas la somme de tout ». Si un tirage de jetons ne donne aucune cible qui convient, on en tire un autre.
+   Les mesures montrent qu'un tirage valable arrive en quelques essais à tous les niveaux : la limite
+   ESSAIS_MAX ne sert qu'à signaler un niveau mal réglé pendant la mise au point. */
+const ESSAIS_MAX = 5000;
+let essaisDernierDefi = 0;                     // pour les tests
+function creerDefi(niv) {
+  const N = NIVEAUX[niv], ops = N.ops;
+  const seulementPlus = ops.length === 1 && ops[0] === "+";
+  for (let essai = 1; essai <= ESSAIS_MAX; essai++) {
+    const plaques = tirerSansDoublon(N);
+    const sol = resoudre(plaques, ops), somme = plaques.reduce((x, y) => x + y, 0);
+    let candidats = [];
+    for (const [v, etapes] of sol) {
+      if (v >= N.cible[0] && v <= N.cible[1] && !plaques.includes(v) && etapes.length >= N.minOps && etapes.length <= N.maxOps
+          && !(seulementPlus && v === somme)) candidats.push(v);     // pas « on additionne tout »
+    }
+    /* Le décompte des solutions est long : on ne le fait que s'il reste des cibles possibles */
+    if (candidats.length) {
+      const toutes = N.unique ? toutesLesSolutions(plaques, ops)
+                              : toutesLesSolutions(plaques, ops, LIMITE.toutes, 2000);   // calculs d'élève : pas au-delà de 2000
+      candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, toutes.get(v)));
+    }
+    if (candidats.length) {
+      /* À partir du CM1, une fois sur trois environ, on choisit une cible dont la solution la plus courte
+         passe par une division, pour que cette opération serve vraiment */
+      const avecDivision = candidats.filter(v => sol.get(v).some(e => e[1] === "/"));
+      const cible = auHasard(N.division && avecDivision.length && Math.random() < N.division ? avecDivision : candidats);
+      essaisDernierDefi = essai;
+      return { niv, ops, plaques, cible, solution: sol.get(cible) };
+    }
+  }
+  throw new Error(`Niveau ${niv} : aucun tirage ne respecte les règles du niveau (réglages à revoir)`);
+}
+
+/* =====================================================================
+   4. RÉGLAGES MÉMORISÉS
+   ===================================================================== */
+const CLE = "ciblo.reglages";
+const DEFAUT = { nb: 1, niv: [21, 16, 11], minuteur: 0, palette: "ocean", tirages: "ensemble",
+                fiche: { groupes: [{ niv: 21, feuilles: 1 }], parFeuille: 6, corr: true } };   // groupes : 1 à 3 niveaux
+const copie = o => JSON.parse(JSON.stringify(o));
+/* Lecture des réglages mémorisés : chaque valeur est vérifiée une par une, et toute valeur absente
+   ou incorrecte reprend sa valeur par défaut (les réglages d'anciennes versions restent ainsi utilisables) */
+const ANCIENS = { CP: 3, CE1: 8, CE2: 13, CM1: 18, CM2: 22 };          // anciens réglages par classe
+function niveauValide(n, defaut) { n = ANCIENS[n] || n; return Number.isInteger(n) && n >= 1 && n <= NB_NIVEAUX ? n : defaut; }
+const FEUILLES = [1, 2, 3, 5, 10];                                   // choix du nombre de feuilles
+const parmi = (v, liste, defaut) => liste.includes(v) ? v : defaut;
+function lireReglages() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+  if (!s || typeof s !== "object") return copie(DEFAUT);
+  const f = s.fiche && typeof s.fiche === "object" ? s.fiche : {};
+  const niv = Array.isArray(s.niv) ? s.niv : [];
+  return {
+    nb:       parmi(s.nb, [1, 2, 3], DEFAUT.nb),
+    niv:      DEFAUT.niv.map((d, i) => niveauValide(niv[i], d)),
+    minuteur: parmi(s.minuteur, [0, 2, 3, 4, 5], DEFAUT.minuteur),
+    palette:  PALETTES[s.palette] ? s.palette : DEFAUT.palette,
+    tirages:  parmi(s.tirages, ["ensemble", "separes"], DEFAUT.tirages),
+    fiche: {
+      /* anciens réglages : un seul niveau (f.niv, f.feuilles) devient un seul groupe */
+      groupes:    (Array.isArray(f.groupes) ? f.groupes : [{ niv: f.niv, feuilles: f.feuilles }]).slice(0, 3)
+                    .filter(g => g && typeof g === "object")
+                    .map(g => ({ niv: niveauValide(g.niv, 21), feuilles: parmi(g.feuilles, FEUILLES, 1) })),
+      parFeuille: parmi(f.parFeuille, [4, 6, 8], DEFAUT.fiche.parFeuille),
+      corr:       typeof f.corr === "boolean" ? f.corr : DEFAUT.fiche.corr,
+    },
+  };
+}
+let reglages = lireReglages();
+if (!reglages.fiche.groupes.length) reglages.fiche.groupes = copie(DEFAUT.fiche.groupes);
+appliquerPalette(reglages.palette);
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(reglages)); } catch (e) {} }
+
+/* =====================================================================
+   5. PETITS OUTILS D'AFFICHAGE
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+function boutonsChoix(valeurs, actif, etiquette = v => v) {
+  return valeurs.map(v => `<button class="choix${actif(v) ? " on" : ""}" data-v="${v}">${etiquette(v)}</button>`).join("");
+}
+/* Choix du niveau : boutons − et +, le numéro, et la classe correspondante pour se repérer */
+function choixNiveau(n) {
+  return `<button class="pm" data-v="-1" aria-label="Niveau plus facile">−</button><span class="val">${n}</span>`
+       + `<button class="pm" data-v="1" aria-label="Niveau plus difficile">+</button><span class="classe">${classeDuNiveau(n)}</span>`;
+}
+const borner = n => Math.max(1, Math.min(NB_NIVEAUX, n));
+function surBouton(el, fn) { el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) fn(b.dataset.v, b); }); }
+
+/* =====================================================================
+   6. FENÊTRE DES RÉGLAGES (on modifie un brouillon, appliqué par « Valider »)
+   ===================================================================== */
+let brouillon = null;
+function ouvrirReglages() { brouillon = copie(reglages); afficherReglages(); ouvrir("#reglages"); }
+function afficherReglages() {
+  const r = brouillon;
+  $("#rNb").innerHTML = boutonsChoix([1, 2, 3], v => v === r.nb);
+  document.querySelectorAll("#reglages [data-ligne]").forEach(el => {
+    const d = +el.dataset.ligne;
+    el.style.display = d < r.nb ? "flex" : "none";
+    el.querySelector(".nom").textContent = r.nb === 1 ? "Niveau" : "Défi " + (d + 1);
+    el.querySelector(".niveau").innerHTML = choixNiveau(r.niv[d]);
+  });
+  $("#ligneTirages").style.display = r.nb > 1 ? "flex" : "none";
+  $("#rTirages").innerHTML = boutonsChoix(["ensemble", "separes"], v => v === r.tirages, v => v === "ensemble" ? "Tous ensemble" : "Défi par défi");
+  $("#rMinuteur").innerHTML = boutonsChoix([0, 2, 3, 4, 5], v => v === r.minuteur, v => v === 0 ? "Sans" : v + " min");
+  /* Chaque palette : trois pastilles de ses couleurs, puis son nom */
+  $("#rPalette").innerHTML = ORDRE_PALETTES.map(cle => {
+    const p = PALETTES[cle];
+    const pastilles = p.defis.map(d => `<i style="background:${d.c}"></i>`).join("");
+    return `<button class="choix${cle === r.palette ? " on" : ""}" data-v="${cle}"><span class="pastilles">${pastilles}</span>${p.nom}</button>`;
+  }).join("");
+}
+surBouton($("#rNb"), v => { brouillon.nb = +v; afficherReglages(); });
+document.querySelectorAll("#reglages [data-ligne]").forEach(el => {
+  const d = +el.dataset.ligne;
+  surBouton(el.querySelector(".niveau"), v => { brouillon.niv[d] = borner(brouillon.niv[d] + +v); afficherReglages(); });
+});
+surBouton($("#rTirages"), v => { brouillon.tirages = v; afficherReglages(); });
+surBouton($("#rMinuteur"), v => { brouillon.minuteur = +v; afficherReglages(); });
+/* La palette s'affiche tout de suite pour qu'on la voie ; la croix la remet comme avant */
+surBouton($("#rPalette"), v => { brouillon.palette = v; appliquerPalette(v); dessinerJeu(); afficherReglages(); });
+$("#valider").addEventListener("click", () => {
+  brouillon.fiche = reglages.fiche;           // les fiches ont leurs propres réglages
+  reglages = brouillon; sauver();
+  fermer("#reglages"); nouveauxTirages();
+});
+$("#ouvrirReglages").addEventListener("click", ouvrirReglages);
+
+/* =====================================================================
+   7. JEU
+   ===================================================================== */
+let defis = [];
+
+/* Tirages préparés à l'avance, un par un, pendant que l'écran est calme :
+   la relance et le changement de niveau sont ainsi immédiats, même aux niveaux les plus longs à calculer */
+const reserve = new Map();                                  // niveau -> défis prêts
+let remplissage = null;
+function prendreDefi(niv) {
+  const prets = reserve.get(niv);
+  const d = prets && prets.length ? prets.shift() : creerDefi(niv);
+  remplirReserve();
+  return d;
+}
+function niveauxAPreparer() {
+  const voulus = new Map();                                 // niveau -> nombre de défis à avoir d'avance
+  for (let i = 0; i < reglages.nb; i++) voulus.set(reglages.niv[i], (voulus.get(reglages.niv[i]) || 0) + 1);
+  if (reglages.nb === 1)                                    // niveaux voisins, pour les boutons − et +
+    for (const n of [reglages.niv[0] - 1, reglages.niv[0] + 1]) if (n >= 1 && n <= NB_NIVEAUX && !voulus.has(n)) voulus.set(n, 1);
+  return voulus;
+}
+function remplirReserve() {
+  clearTimeout(remplissage);
+  remplissage = setTimeout(function etape() {
+    if (animEnCours) { remplissage = setTimeout(etape, 300); return; }   // ne jamais ralentir la roulette
+    for (const [niv, nb] of niveauxAPreparer()) {
+      if (!reserve.has(niv)) reserve.set(niv, []);
+      if (reserve.get(niv).length < nb) { reserve.get(niv).push(creerDefi(niv)); remplissage = setTimeout(etape, 50); return; }
+    }
+  }, 400);
+}
+
+/* État d'un défi en cours de jeu */
+function preparer(niv) {
+  const d = prendreDefi(niv);
+  d.cases = d.plaques.map(v => ({ v, utilisee: false, resultat: false }));
+  d.etapes = [];        // [indexA, op, indexB, résultat]
+  d.sel = null; d.op = null; d.rouge = null;
+  d.voirSol = 0; d.etat = "";      // "", "gagne", "perdu"
+  return d;
+}
+function nouveauxTirages() {
+  defis = [];
+  for (let i = 0; i < reglages.nb; i++) defis.push(preparer(reglages.niv[i]));
+  majNiveauEcran();
+  dessinerJeu();
+  animerTirage();
+}
+
+/* =====================================================================
+   ANIMATION DU TIRAGE
+   « Roulette » : les jetons et la cible tournent très vite sur eux-mêmes
+   pendant que les nombres défilent, puis freinent jusqu'à l'arrêt.
+   Tous les jetons et toutes les cibles s'arrêtent en même temps.
+   ===================================================================== */
+/* Relance d'un seul défi (mode « défi par défi ») : les autres ne bougent pas */
+function nouveauDefi(i) {
+  defis[i] = preparer(reglages.niv[i]);
+  dessinerJeu();
+  animerTirage([i]);
+}
+
+/* Niveau sur l'écran (un seul défi) : le numéro change tout de suite,
+   le nouveau tirage part une demi-seconde après le dernier clic (on peut cliquer plusieurs fois) */
+let attenteNiveau = null;
+function majNiveauEcran() {
+  const bloc = $("#niveauEcran"), n = reglages.niv[0];
+  bloc.hidden = reglages.nb !== 1;
+  bloc.querySelector(".val").textContent = "Niveau " + n;
+  bloc.querySelector('[data-v="-1"]').disabled = n <= 1;
+  bloc.querySelector('[data-v="1"]').disabled = n >= NB_NIVEAUX;
+}
+surBouton($("#niveauEcran"), v => {
+  reglages.niv[0] = borner(reglages.niv[0] + +v); sauver(); majNiveauEcran();
+  clearTimeout(attenteNiveau);
+  attenteNiveau = setTimeout(function lancer() {
+    if (animEnCours) { attenteNiveau = setTimeout(lancer, 200); return; }
+    nouveauxTirages();
+  }, 500);
+});
+
+/* Une seule roulette à la fois : chaque nouvelle roulette prend un nouveau numéro,
+   et une roulette dont le numéro n'est plus le dernier s'arrête sans rien toucher
+   (cas où l'on valide les réglages pendant qu'elle tourne, par exemple) */
+let animEnCours = false, numeroAnim = 0;
+/* Réglage de l'ordinateur « réduire les animations » : on saute la roulette et la pulsation */
+const mouvementsReduits = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const DUREE_ANIM = 1800;                                   // ms, la même pour tous : arrêt simultané
+const NOMBRES_DEFILES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 25, 50, 75, 100];
+function animerTirage(seulement) {
+  const numero = ++numeroAnim;
+  if (mouvementsReduits()) { animEnCours = false; demarrerChrono(seulement); return; }
+  /* Chaque élément animé : jeton du tirage ou cible, sa vraie valeur, ses nombres de passage, son nombre de tours */
+  const elements = [];
+  document.querySelectorAll("#defis .defi").forEach((sec, di) => {
+    if (seulement && !seulement.includes(di)) return;
+    const [cmin, cmax] = NIVEAUX[defis[di].niv].cible;
+    sec.querySelectorAll(".rangee:not(.resultats) .jeton").forEach(el =>
+      elements.push({ el, vraie: el.textContent, hasard: () => auHasard(NOMBRES_DEFILES) }));
+    const cible = sec.querySelector(".cible"), nombre = cible.querySelector(".nombre");
+    elements.push({ el: cible, texte: nombre, vraie: nombre.textContent, hasard: () => entre(cmin, cmax) });
+  });
+  elements.forEach(x => { x.tours = 5 + Math.floor(Math.random() * 2); });   // 5 ou 6 tours complets
+  animEnCours = true;
+  const t0 = performance.now();
+  let dernier = 0;
+  function image(t) {
+    if (numero !== numeroAnim) return;                   // remplacée par une roulette plus récente
+    const e = Math.min(t - t0, DUREE_ANIM), x = e / DUREE_ANIM;
+    const changer = t - dernier > 45 + x * 120;            // les nombres défilent de plus en plus lentement
+    if (changer) dernier = t;
+    for (const a of elements) {
+      if (changer) (a.texte || a.el).textContent = a.hasard();
+      /* Départ très rapide puis freinage (courbe 1 - (1 - x)³), fin sur un nombre entier de tours */
+      a.el.style.transform = `rotate(${a.tours * 360 * (1 - Math.pow(1 - x, 3))}deg)`;
+    }
+    if (e < DUREE_ANIM) { requestAnimationFrame(image); return; }
+    for (const a of elements) { (a.texte || a.el).textContent = a.vraie; a.el.style.transform = ""; }
+    animEnCours = false;
+    demarrerChrono(seulement);
+  }
+  requestAnimationFrame(image);
+}
+
+/* Couleurs du défi i : avec 3 défis, la couleur principale de la palette va au cercle du milieu */
+const couleurDefi = i => paletteActive.defis[defis.length === 1 ? 0 : defis.length === 3 ? [1, 0, 2][i] : i];
+
+/* Nombre de colonnes des calculs : assez pour ne pas dépasser le nombre de lignes prévu
+   (2 lignes avec un seul défi, 3 dans les cercles) */
+function colonnesCalc(d) {
+  const n = d.voirSol ? d.voirSol : d.etapes.length, lignesMax = defis.length === 1 ? 2 : 3;
+  return Math.max(1, Math.ceil(n / lignesMax));
+}
+
+/* Une ligne de calcul numérotée : « ① 6 + 1 = 7 » */
+const ligneCalcul = (n, a, op, b, r, gagnant = false) =>
+  `<div${gagnant ? ' class="gagnant"' : ""}><span class="puce">${n + 1}</span>${a} ${AFFICHE[op]} ${b} = ${r}</div>`;
+
+/* Texte du bouton de solution : on la découvre calcul par calcul */
+const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.solution.length ? "Calcul suivant" : "Masquer";
+
+function htmlDefi(d, i) {
+  const seul = defis.length === 1;
+  const k0 = couleurDefi(i);
+  const fd = seul ? paletteActive.racine.fond : k0.f;   // couleur autour des anneaux
+  const style = `--f:${k0.f};--c:${k0.c};--ct:${k0.ct};--b:${k0.b};--bt:${k0.bt};--bj:${k0.bj};--us:${k0.us};--ut:${k0.ut};--fd:${fd}`;
+
+  /* Rangée du haut : plaques du tirage (grisées une fois utilisées).
+     Rangée du bas : seulement les résultats pas encore utilisés. */
+  const jeton = (c, k) => {
+    const cl = ["jeton", c.utilisee && "used", c.resultat && "res", d.sel === k && "sel", d.rouge === k && "rouge",
+                d.etat === "gagne" && c.resultat && !c.utilisee && c.v === d.cible && "ok",
+                c.v >= 1000 ? "l4" : c.v >= 100 && "l3"].filter(Boolean).join(" ");
+    return `<button class="${cl}" data-act="plaque" data-k="${k}">${c.v}</button>`;
+  };
+  const haut = d.cases.map((c, k) => c.resultat ? "" : jeton(c, k)).join("");
+  const bas = d.cases.map((c, k) => c.resultat && !c.utilisee ? jeton(c, k) : "").join("");
+
+  const ops = d.ops.map(o => `<button class="op${d.op === o ? " sel" : ""}" data-act="op" data-o="${o}" aria-label="${AFFICHE[o]}">${AFFICHE[o]}</button>`).join("");
+
+  let lignes, classeCalc = "calc";
+  if (d.voirSol) {
+    classeCalc += " sol";
+    lignes = d.solution.slice(0, d.voirSol).map((e, n) => ligneCalcul(n, e[0], e[1], e[2], e[3])).join("");
+  } else {
+    lignes = d.etapes.map((e, n) => {
+      const gagnant = d.etat === "gagne" && n === d.etapes.length - 1;
+      return ligneCalcul(n, d.cases[e[0]].v, e[1], d.cases[e[2]].v, e[3], gagnant);
+    }).join("");
+  }
+  const actions = seul ? "" : `<div class="actions"><button data-act="annuler">Annuler</button><button data-act="sol">${texteSolution(d)}</button></div>`;
+  return `<section class="defi ${d.etat}" data-i="${i}" style="${style}">
+    <div class="cible"><span class="nombre">${d.cible}</span>${reglages.minuteur ? svgChrono(d) : ""}</div>
+    <div class="plaques"><div class="rangee">${haut}</div><div class="rangee resultats">${bas}</div></div>
+    <div class="ops">${ops}</div>
+    <div class="${classeCalc}" style="--calc-c:${colonnesCalc(d)}">${lignes}</div>
+    ${actions}</section>`;
+}
+
+/* =====================================================================
+   MINUTEUR (optionnel) : un par défi. Il démarre à la fin de la roulette
+   de son défi et s'arrête quand ce défi est trouvé. Relancer un seul défi
+   ne remet que son minuteur à zéro. À la fin, un son doux, sans rouge.
+   ===================================================================== */
+/* Chaque défi garde : d.chrono = { debut, duree } pendant le décompte, d.chronoX = part écoulée (0 à 1) */
+const svgChrono = d => `<svg class="chrono" viewBox="0 0 100 100" aria-hidden="true"><circle class="fond" cx="50" cy="50" r="48"/><circle class="reste" cx="50" cy="50" r="48" pathLength="100" style="stroke-dashoffset:${100 * (d.chronoX || 0)}"/></svg>`;
+let boucleActive = false;
+function demarrerChrono(seulement) {
+  if (!reglages.minuteur) return;
+  defis.forEach((d, i) => {
+    if (seulement && !seulement.includes(i)) return;
+    d.chronoX = 0;
+    d.chrono = { debut: performance.now(), duree: reglages.minuteur * 60000 };
+  });
+  if (!boucleActive) { boucleActive = true; requestAnimationFrame(boucleChrono); }
+}
+function boucleChrono(t) {
+  const anneaux = document.querySelectorAll("#defis .defi");
+  let fini = false, encore = false;
+  defis.forEach((d, i) => {
+    if (!d.chrono) return;
+    if (d.etat === "gagne") { d.chrono = null; return; }        // défi trouvé : son temps s'arrête
+    const x = d.chronoX = Math.min((t - d.chrono.debut) / d.chrono.duree, 1);
+    const reste = anneaux[i] && anneaux[i].querySelector(".chrono .reste");
+    if (reste) reste.style.strokeDashoffset = 100 * x;
+    if (x >= 1) { d.chrono = null; fini = true; } else encore = true;
+  });
+  if (fini) sonFin();                                          // un seul son si plusieurs finissent ensemble
+  if (encore) requestAnimationFrame(boucleChrono); else boucleActive = false;
+}
+/* Son de fin : deux notes douces (l'ordinateur doit avoir reçu au moins un clic dans la page) */
+let audio = null;
+document.addEventListener("click", () => {
+  try { if (!audio) audio = new AudioContext(); if (audio.state === "suspended") audio.resume(); } catch (e) {}
+}, { capture: true });
+function sonFin() {
+  if (!audio) return;
+  [[660, 0], [880, 0.35]].forEach(([f, d]) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d;
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.04); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.3);
+  });
+}
+
+/* =====================================================================
+   PLACEMENT DES CERCLES (2 ou 3 défis)
+   2 défis : deux disques entiers côte à côte.
+   3 défis : trois cercles ; les cercles 1 et 3 touchent les bords de l'écran,
+   le cercle du milieu passe devant eux. Le contenu des défis 1 et 3 est centré
+   dans son cercle, et décalé vers l'extérieur seulement de ce qu'il faut pour
+   ne pas passer sous le cercle du milieu.
+   ===================================================================== */
+function placerCercles() {
+  const z = $("#defis"), n = defis.length, sections = z.querySelectorAll(".defi");
+  if (n === 1) return;
+  const W = z.clientWidth, H = z.clientHeight, u = W / 177.8;
+  const R = n === 2 ? Math.min(H / 2, W / 4 - u) : Math.min(H / 2, W * 0.2);
+  const centres = n === 2 ? [W / 2 - R - 2 * u, W / 2 + R + 2 * u] : [R, W / 2, W - R];   // 2 défis : cercles rapprochés
+  /* Mode « défi par défi » : chaque petite cible sous le centre de son cercle */
+  $("#bas").querySelectorAll(".relance").forEach((b, i) => { if ($("#bas").classList.contains("separes")) b.style.left = centres[i] + "px"; });
+  sections.forEach((sec, i) => {
+    Object.assign(sec.style, { left: centres[i] - R + "px", top: (H - 2 * R) / 2 + "px", width: 2 * R + "px", height: 2 * R + "px", paddingLeft: "0", paddingRight: "0" });
+  });
+  if (n === 3) [0, 2].forEach(i => ajusterContenu(sections[i], centres[i], W / 2, (H - 2 * R) / 2 + R, R, 1.6 * u));
+}
+/* Défis 1 et 3 : chaque élément (cible, jetons, opérations, calculs, boutons) est rapproché
+   le plus possible du centre de son cercle, sans sortir du cercle ni passer sous celui du milieu.
+   cx, cy : centre du cercle du défi · mx : centre du cercle du milieu · R : rayon · marge : en pixels */
+function ajusterContenu(sec, cx, mx, cy, R, marge) {
+  const z = $("#defis").getBoundingClientRect();
+  const enfants = [...sec.children];
+  enfants.forEach(e => { e.style.translate = ""; e.style.removeProperty("--calc-p"); });
+  enfants.forEach(e => {
+    const rond = e.classList.contains("cible");
+    /* Plus petit décalage horizontal qui garde l'élément dans son cercle sans passer sous celui du milieu */
+    function chercher() {
+      const b = e.getBoundingClientRect();
+      /* Points à contrôler : les coins (ou, pour la cible ronde, ses quatre bords) */
+      const points = dx => {
+        const g = b.left - z.left + dx, d = b.right - z.left + dx, h = b.top - z.top, bas = b.bottom - z.top;
+        return rond ? [[(g + d) / 2, h], [(g + d) / 2, bas], [g, (h + bas) / 2], [d, (h + bas) / 2]]
+                    : [[g, h], [d, h], [g, bas], [d, bas]];
+      };
+      const tient = dx => points(dx).every(([x, y]) =>
+        Math.hypot(x - cx, y - cy) <= R - marge && Math.hypot(x - mx, y - cy) >= R + marge);
+      const ideal = cx - (b.left + b.right) / 2 + z.left;     // décalage qui centrerait l'élément dans son cercle
+      const essais = [];
+      for (let dx = -R; dx <= R; dx += 2) essais.push(dx);
+      essais.sort((p, q) => Math.abs(p - ideal) - Math.abs(q - ideal));
+      return essais.find(tient);
+    }
+    let dx = chercher();
+    /* Calculs trop larges (grands nombres) : on les écrit un peu plus petit, jusqu'à 70 %, pour qu'ils tiennent */
+    if (dx === undefined && e.classList.contains("calc")) {
+      const p = parseFloat(getComputedStyle(e).getPropertyValue("--calc-p"));
+      for (let k = 0.95; dx === undefined && k >= 0.7; k -= 0.05) { e.style.setProperty("--calc-p", p * k); dx = chercher(); }
+    }
+    if (dx) e.style.translate = dx + "px 0";
+  });
+}
+
+/* Les cercles se replacent dès que la place disponible change
+   (fenêtre redimensionnée, plein écran, ou titre affiché un peu après le reste à l'ouverture) */
+new ResizeObserver(() => { if (defis.length > 1) placerCercles(); }).observe($("#defis"));
+
+function dessinerJeu() {
+  const z = $("#defis");
+  z.className = "m" + defis.length + (defis.length > 1 ? " cercles" : "");
+  z.innerHTML = defis.map(htmlDefi).join("");
+  /* Relance : une petite cible (un défi), une cible aux trois couleurs (tous ensemble),
+     ou une petite cible sous chaque cercle (défi par défi) */
+  const bas = $("#bas");
+  bas.classList.toggle("separes", defis.length > 1 && reglages.tirages === "separes");
+  if (defis.length === 1) {
+    bas.innerHTML = `<button class="btn-doux" data-act="annuler" data-i="0">Annuler</button>
+       <button class="btn-doux" data-act="sol" data-i="0">${texteSolution(defis[0])}</button>
+       ${relance(couleurDefi(0).c, couleurDefi(0).c, couleurDefi(0).c, "", "Nouveau tirage")}`;
+  } else if (reglages.tirages === "ensemble") {
+    const d = paletteActive.defis;          // extérieur : couleur principale de la palette
+    bas.innerHTML = relance(d[0].c, d[1].c, d[2].c, "", "Nouveaux tirages", "multi");
+  } else {
+    bas.innerHTML = defis.map((_, i) => relance(couleurDefi(i).c, couleurDefi(i).c, couleurDefi(i).c, i, "Nouveau tirage du défi " + (i + 1))).join("");
+  }
+  placerCercles();
+  feterReussites();
+}
+
+/* Défi tout juste réussi : la cible verte fait une petite pulsation, une seule fois (sans son) */
+function feterReussites() {
+  const calme = mouvementsReduits();
+  document.querySelectorAll("#defis .defi").forEach((sec, i) => {
+    const d = defis[i]; if (!d || !d.bravo) return;
+    d.bravo = false;
+    if (calme) return;
+    sec.querySelector(".cible").animate(
+      [{ scale: 1, boxShadow: "0 0 0 0 rgba(124,203,138,.6)" },
+       { scale: 1.12, boxShadow: "0 0 0 calc(var(--u)*2) rgba(124,203,138,.35)", offset: .35 },
+       { scale: 1, boxShadow: "0 0 0 calc(var(--u)*4) rgba(124,203,138,0)" }],
+      { duration: 700, easing: "ease-out" });
+  });
+}
+
+/* Petite cible de relance : c1 anneau extérieur, c2 anneau du milieu, c3 centre */
+function relance(c1, c2, c3, i, texte, classe = "") {
+  return `<button class="relance ${classe}" data-act="nouveau" data-i="${i}" title="${texte}" aria-label="${texte}" style="--c1:${c1};--c2:${c2};--c3:${c3}"></button>`;
+}
+
+/* Clics dans les défis : plaque, opération, annuler, solution */
+function surClic(e) {
+  if (animEnCours) return;                       // on attend la fin de l'animation
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "nouveau") {
+    const i = b.dataset.i;
+    if (i === "") nouveauxTirages(); else nouveauDefi(+i);
+    /* la petite cible tourne avec la roulette */
+    const nouvelle = $(`#bas .relance[data-i="${i}"]`);
+    if (nouvelle && !mouvementsReduits()) nouvelle.animate([{ rotate: "0deg" }, { rotate: "720deg" }], { duration: DUREE_ANIM, easing: "cubic-bezier(.2,.7,.3,1)" });
+    return;
+  }
+  const sec = b.closest(".defi");
+  const d = defis[sec ? +sec.dataset.i : +b.dataset.i];
+
+  /* « Une solution » : chaque clic montre le calcul suivant, le dernier clic masque tout */
+  if (act === "sol") { d.voirSol = d.voirSol < d.solution.length ? d.voirSol + 1 : 0; dessinerJeu(); return; }
+  if (act === "annuler") { annuler(d); dessinerJeu(); return; }
+  if (d.etat === "gagne" || d.voirSol) return;
+
+  if (act === "plaque") {
+    const k = +b.dataset.k, c = d.cases[k];
+    if (c.utilisee) return;
+    if (d.sel === null || d.op === null) {
+      d.sel = d.sel === k ? null : k;          // choisir ou changer la première plaque
+    } else if (k !== d.sel) {
+      const r = calculer(d.cases[d.sel].v, d.op, c.v);
+      if (r === null) {                          // calcul impossible : la plaque passe en rouge
+        d.rouge = k; d.op = null;
+        dessinerJeu();
+        setTimeout(() => { if (d.rouge === k && d.etat !== "perdu") { d.rouge = null; dessinerJeu(); } }, 700);
+        return;
+      }
+      d.cases[d.sel].utilisee = true; c.utilisee = true;
+      d.cases.push({ v: r, utilisee: false, resultat: true });
+      d.etapes.push([d.sel, d.op, k, r]);
+      d.sel = null; d.op = null;
+      verifier(d);
+    }
+  } else if (act === "op") {
+    if (d.sel === null) return;
+    d.op = d.op === b.dataset.o ? null : b.dataset.o;
+  }
+  dessinerJeu();
+}
+function verifier(d) {
+  const libres = d.cases.map((c, k) => ({ c, k })).filter(x => !x.c.utilisee);
+  if (d.cases[d.cases.length - 1].v === d.cible) { d.etat = "gagne"; d.bravo = true; }
+  else if (libres.length === 1) { d.etat = "perdu"; d.rouge = libres[0].k; }
+}
+function annuler(d) {
+  d.voirSol = 0;
+  const e = d.etapes.pop(); if (!e) { d.sel = null; d.op = null; return; }
+  d.cases.pop();
+  d.cases[e[0]].utilisee = false; d.cases[e[2]].utilisee = false;
+  d.sel = null; d.op = null; d.rouge = null; d.etat = "";
+}
+$("#defis").addEventListener("click", surClic);
+$("#bas").addEventListener("click", surClic);
+
+/* =====================================================================
+   8. PLEIN ÉCRAN ET FENÊTRES
+   ===================================================================== */
+/* Le picto montre ce que fait le bouton : entrer en plein écran (coins vers l'extérieur)
+   ou en sortir (coins vers l'intérieur) */
+function majPleinEcran() {
+  const dedans = !!document.fullscreenElement, b = $("#pleinEcran");
+  const trace = dedans ? "M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5" : "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5";
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${trace}"/></svg>`;
+  b.title = b.ariaLabel = dedans ? "Quitter le plein écran" : "Plein écran";
+}
+majPleinEcran();
+document.addEventListener("fullscreenchange", majPleinEcran);
+$("#pleinEcran").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+/* Fenêtres : à l'ouverture, le clavier va dans la fenêtre et y reste (Tab tourne à l'intérieur) ;
+   à la fermeture (croix, clic à côté ou touche Échap), il revient au bouton qui l'avait ouverte */
+let avantFenetre = null;
+const focusables = v => [...v.querySelectorAll("button, a[href], input, select, [tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled && x.offsetParent);
+function ouvrir(id) {
+  avantFenetre = document.activeElement;
+  $(id).classList.add("ouvert");
+  const f = focusables($(id)); if (f.length) f[0].focus({ preventScroll: true });
+}
+function fermer(id) {
+  $(id).classList.remove("ouvert");
+  if (avantFenetre && document.contains(avantFenetre)) avantFenetre.focus({ preventScroll: true });
+  avantFenetre = null;
+}
+function fermerSansValider(v) {                  // croix, clic à côté, Échap : les réglages ne sont pas appliqués
+  fermer("#" + v.id);
+  if (v.id === "reglages" && brouillon && brouillon.palette !== reglages.palette) { appliquerPalette(reglages.palette); dessinerJeu(); }
+}
+document.querySelectorAll(".voile").forEach(v => v.addEventListener("click", e => {
+  if (e.target === v || e.target.classList.contains("fermer")) fermerSansValider(v);
+}));
+document.addEventListener("keydown", e => {
+  const v = document.querySelector(".voile.ouvert"); if (!v) return;
+  if (e.key === "Escape") { e.preventDefault(); fermerSansValider(v); return; }
+  if (e.key === "Tab") {
+    const f = focusables(v); if (!f.length) return;
+    const premier = f[0], dernier = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+    else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+  }
+});
+$("#ouvrirAide").addEventListener("click", () => ouvrir("#aide"));
+$("#ouvrirFiches").addEventListener("click", () => { afficherFiches(); ouvrir("#fiches"); });
+
+/* =====================================================================
+   9. FICHES WORD (fichier .docx créé dans le navigateur, sans internet)
+   ===================================================================== */
+function resumeFiches(f) {
+  const g = f.groupes, total = g.reduce((t, x) => t + x.feuilles, 0);
+  const pl = n => n > 1 ? "s" : "";
+  if (g.length === 1) return `${total} feuille${pl(total)} au niveau ${g[0].niv}`;
+  return `${total} feuille${pl(total)} : ` + g.map(x => `${x.feuilles} au niveau ${x.niv}`).join(", ").replace(/, ([^,]*)$/, " et $1");
+}
+function afficherFiches() {
+  const f = reglages.fiche;
+  $("#fGroupes").innerHTML = f.groupes.map((g, i) => `<div class="groupe-fiche" data-g="${i}">
+      <div class="ligne"><span class="nom">Niveau</span><span class="niveau">${choixNiveau(g.niv)}</span>
+        ${f.groupes.length > 1 ? `<button class="pm retirer" data-v="retirer" aria-label="Retirer ce niveau" title="Retirer ce niveau">×</button>` : ""}</div>
+      <div class="ligne"><span class="nom">Feuilles</span><span class="groupe">${boutonsChoix(FEUILLES, v => v === g.feuilles).replace(/data-v="/g, 'data-f="')}</span></div>
+    </div>`).join("");
+  $("#fAjouter").hidden = f.groupes.length >= 3;
+  $("#fParFeuille").innerHTML = boutonsChoix([4, 6, 8], v => v === f.parFeuille);
+  $("#fCorr").innerHTML = boutonsChoix(["Oui", "Non"], v => (v === "Oui") === f.corr);
+  $("#etatFiches").textContent = resumeFiches(f);
+}
+const majFiche = fn => v => { fn(reglages.fiche, v); sauver(); afficherFiches(); };
+/* Cadres des niveaux : − et +, nombre de feuilles, retirer */
+$("#fGroupes").addEventListener("click", e => {
+  const b = e.target.closest("button"), cadre = e.target.closest(".groupe-fiche"); if (!b || !cadre) return;
+  const f = reglages.fiche, g = f.groupes[+cadre.dataset.g];
+  if (b.dataset.f) g.feuilles = +b.dataset.f;
+  else if (b.dataset.v === "retirer") f.groupes.splice(+cadre.dataset.g, 1);
+  else g.niv = borner(g.niv + +b.dataset.v);
+  sauver(); afficherFiches();
+});
+$("#fAjouter").addEventListener("click", () => {
+  const g = reglages.fiche.groupes, dernier = g[g.length - 1];
+  if (g.length < 3) g.push({ niv: borner(dernier.niv + 1), feuilles: dernier.feuilles });
+  sauver(); afficherFiches();
+});
+surBouton($("#fParFeuille"), majFiche((f, v) => { f.parFeuille = +v; }));
+surBouton($("#fCorr"), majFiche((f, v) => { f.corr = v === "Oui"; }));
+
+$("#creerFiches").addEventListener("click", () => {
+  const f = copie(reglages.fiche);
+  /* Liste des feuilles à remplir : chacune a son niveau */
+  const feuilles = f.groupes.flatMap(g => Array.from({ length: g.feuilles }, () => ({ niv: g.niv, defis: [] })));
+  const total = feuilles.length * f.parFeuille;
+  let faits = 0;
+  $("#etatFiches").textContent = "Préparation des défis…";
+  /* On prépare les défis petit à petit pour ne pas bloquer l'écran */
+  function suite() {
+    try {
+      for (let n = 0; n < 2 && faits < total; n++, faits++) {
+        const fe = feuilles[Math.floor(faits / f.parFeuille)];
+        fe.defis.push(creerDefi(fe.niv));
+      }
+      if (faits < total) { $("#etatFiches").textContent = `Préparation des défis… ${faits} / ${total}`; setTimeout(suite, 0); return; }
+      const fichier = creerDocx(feuilles, f);
+      if (!(fichier instanceof Blob) || fichier.size === 0) throw new Error("fichier vide");
+      const niveaux = [...new Set(f.groupes.map(g => g.niv))];
+      telecharger(fichier, niveaux.length === 1 ? `ciblo-niveau-${niveaux[0]}.docx` : `ciblo-niveaux-${niveaux.join("-")}.docx`);
+      $("#etatFiches").textContent = "Le fichier Word est prêt.";
+    } catch (e) {
+      console.error(e);
+      $("#etatFiches").textContent = "Le fichier Word n'a pas pu être créé. Réessayez.";
+    }
+  }
+  setTimeout(suite, 30);
+});
+
+/* --- Morceaux de WordprocessingML --- */
+const echap = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function run(t, o = {}) {
+  return `<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b ? "<w:b/>" : ""}${o.color ? `<w:color w:val="${o.color}"/>` : ""}<w:sz w:val="${o.sz || 24}"/></w:rPr><w:t xml:space="preserve">${echap(t)}</w:t></w:r>`;
+}
+function para(runs, o = {}) {
+  /* Ligne d'écriture : tabulation avec points de suite (des bordures voisines se fondraient en une seule) */
+  const tab = o.ligne ? `<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${o.ligne}"/></w:tabs>` : "";
+  return `<w:p><w:pPr>${tab}<w:spacing w:before="${o.av || 0}" w:after="${o.ap || 0}"/>${o.centre ? '<w:jc w:val="center"/>' : ""}</w:pPr>${runs}</w:p>`;
+}
+const sautPage = `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+/* Sur les fiches, seul le numéro du niveau apparaît, jamais la classe :
+   un élève qui travaille sur un niveau plus facile ne le voit pas. */
+const numeroNiveau = niv => "Niveau " + niv;
+const titreFiche = suite => para(run("Ciblo", { b: true, sz: 40, color: "7A3D22" }) + run("    Le compte est bon    " + suite, { sz: 24, color: "7A3D22" }), { ap: 80 });
+
+/* Tableau des plaques d'un défi */
+function tablePlaques(plaques) {
+  const l = 720;
+  const cellules = plaques.map(v => `<w:tc><w:tcPr><w:tcW w:w="${l}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${para(run(v, { b: true, sz: 28 }), { centre: true })}</w:tc>`).join("");
+  const bord = `w:val="single" w:sz="8" w:color="F4A98A"`;
+  return `<w:tbl><w:tblPr><w:jc w:val="center"/><w:tblW w:w="${l * plaques.length}" w:type="dxa"/>
+    <w:tblBorders><w:top ${bord}/><w:left ${bord}/><w:bottom ${bord}/><w:right ${bord}/><w:insideH ${bord}/><w:insideV ${bord}/></w:tblBorders>
+    <w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="30" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${plaques.map(() => `<w:gridCol w:w="${l}"/>`).join("")}</w:tblGrid>
+    <w:tr><w:trPr><w:trHeight w:val="560" w:hRule="exact"/></w:trPr>${cellules}</w:tr></w:tbl>`;
+}
+
+/* Une case de défi dans la grille de la feuille */
+function caseDefi(d, num, nbLignes, largeur) {
+  let x = para(run("Défi " + num, { sz: 18, color: "7A3D22" }), { ap: 40 });
+  x += para(run("Cible : ", { sz: 26 }) + run(d.cible, { b: true, sz: 44, color: "993C1D" }), { centre: true, ap: 120 });
+  x += tablePlaques(d.plaques);
+  const ligne = `<w:r><w:rPr><w:color w:val="999999"/><w:sz w:val="24"/></w:rPr><w:tab/></w:r>`;
+  for (let i = 0; i < nbLignes; i++) x += para(ligne, { ligne: largeur - 360, av: 260 });
+  x += para(run(" ", { sz: 10 }));
+  return `<w:tc><w:tcPr><w:tcW w:w="${largeur}" w:type="dxa"/></w:tcPr>${x}</w:tc>`;
+}
+
+/* feuilles : [{ niv, defis }] (une entrée par feuille, chacune avec son niveau) */
+function creerDocx(feuilles, f) {
+  const largeur = 5100;
+  const hauteur = { 4: 6500, 6: 4350, 8: 3250 }[f.parFeuille];
+  const nbLignes = { 4: 6, 6: 4, 8: 2 }[f.parFeuille];
+  const bord = `w:val="single" w:sz="8" w:color="F3D3C2"`;
+  let corps = "";
+
+  feuilles.forEach((fe, p) => {
+    if (p > 0) corps += sautPage;
+    corps += titreFiche(numeroNiveau(fe.niv));
+    corps += para(run("Prénom : ..................................................    Date : ..............................", { sz: 22 }), { ap: 200 });
+    let lignes = "";
+    for (let r = 0; r < f.parFeuille / 2; r++) {
+      let cellules = "";
+      for (let c = 0; c < 2; c++) cellules += caseDefi(fe.defis[r * 2 + c], r * 2 + c + 1, nbLignes, largeur);
+      lignes += `<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${hauteur}" w:hRule="atLeast"/></w:trPr>${cellules}</w:tr>`;
+    }
+    corps += `<w:tbl><w:tblPr><w:tblW w:w="${largeur * 2}" w:type="dxa"/><w:jc w:val="center"/>
+      <w:tblBorders><w:top ${bord}/><w:left ${bord}/><w:bottom ${bord}/><w:right ${bord}/><w:insideH ${bord}/><w:insideV ${bord}/></w:tblBorders>
+      <w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="100" w:type="dxa"/><w:left w:w="160" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr>
+      <w:tblGrid><w:gridCol w:w="${largeur}"/><w:gridCol w:w="${largeur}"/></w:tblGrid>${lignes}</w:tbl>`;
+  });
+
+  if (f.corr) {
+    const unNiveau = new Set(feuilles.map(fe => fe.niv)).size === 1;
+    corps += sautPage + titreFiche(unNiveau ? "Correction    " + numeroNiveau(feuilles[0].niv) : "Correction");
+    for (let p = 0; p < feuilles.length; p++) {
+      const fe = feuilles[p];
+      if (feuilles.length > 1) corps += para(run("Feuille " + (p + 1) + (unNiveau ? "" : "    " + numeroNiveau(fe.niv)), { b: true, sz: 24 }), { av: 160, ap: 80 });
+      for (let k = 0; k < f.parFeuille; k++) {
+        const d = fe.defis[k];
+        const calc = d.solution.map(e => `${e[0]} ${AFFICHE[e[1]]} ${e[2]} = ${e[3]}`).join("    ");
+        corps += para(run(`Défi ${k + 1}  (cible ${d.cible})    `, { b: true, sz: 22 }) + run(calc, { sz: 22 }), { ap: 80 });
+      }
+    }
+  }
+
+  const document_xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${corps}
+<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="850" w:bottom="680" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  return zip([["[Content_Types].xml", types], ["_rels/.rels", rels], ["word/document.xml", document_xml]]);
+}
+
+/* --- Petit fichier ZIP sans compression (un .docx est un ZIP) --- */
+const TABLE_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(o) { let c = 0xFFFFFFFF; for (let i = 0; i < o.length; i++) c = TABLE_CRC[(c ^ o[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(fichiers) {
+  const enc = new TextEncoder(), morceaux = [], central = [];
+  let pos = 0;
+  for (const [nom, texte] of fichiers) {
+    const n = enc.encode(nom), d = enc.encode(texte), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true);
+    h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true); h.setUint16(28, 0, true);
+    morceaux.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true);
+    c.setUint16(28, n.length, true); c.setUint32(42, pos, true);
+    central.push(new Uint8Array(c.buffer), n);
+    pos += 30 + n.length + d.length;
+  }
+  const tailleCentral = central.reduce((s, x) => s + x.length, 0);
+  const f = new DataView(new ArrayBuffer(22));
+  f.setUint32(0, 0x06054b50, true); f.setUint16(8, fichiers.length, true); f.setUint16(10, fichiers.length, true);
+  f.setUint32(12, tailleCentral, true); f.setUint32(16, pos, true);
+  return new Blob([...morceaux, ...central, new Uint8Array(f.buffer)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+function telecharger(blob, nom) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nom;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* Tableau des niveaux de la fenêtre « ? », écrit à partir des réglages des niveaux */
+$("#tableNiveaux").innerHTML = "<tr><th>Niveau</th><th>Classe</th><th>Jetons</th><th>Cible</th><th>Opérations</th><th>Calculs</th></tr>"
+  + NIVEAUX.slice(1).map((N, i) => `<tr><td>${i + 1}</td><td>${classeDuNiveau(i + 1)}</td><td>${N.desc}</td>`
+    + `<td>${N.cible[0]} à ${N.cible[1]}</td><td>${N.ops.map(o => AFFICHE[o]).join(" ")}</td><td>${texteCalculs(N)}</td></tr>`).join("");
+
+/* Message « Tourne ton téléphone », seulement si le portail n'a pas déjà mis le sien */
+window.addEventListener("load", () => {
+  if (document.getElementById("tourne-telephone")) return;
+  const d = document.createElement("div");
+  d.id = "tourne"; d.setAttribute("role", "alert");
+  d.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="#fff" stroke="currentColor" stroke-width="4"/>`
+    + `<circle cx="32" cy="52" r="2.5" fill="currentColor"/></svg><div>Tourne ton téléphone<small>Ciblo s'utilise en mode paysage.</small></div>`;
+  document.body.appendChild(d);
+});
+
+/* Démarrage : directement un tirage avec les derniers réglages */
+nouveauxTirages();
+</script>
+</body>
+</html>
