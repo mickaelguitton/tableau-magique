@@ -886,7 +886,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     </ul>
 
     <h3>Joueurs et enregistrement</h3>
-    <p>Le bouton avec le prénom, sur la carte, ouvre « Qui joue ? » : chaque élève ajoute son prénom et retrouve ses étoiles. La partie « Invité » repart de zéro à chaque ouverture. Remettre à zéro ou supprimer un joueur se fait dans cette fenêtre (deux appuis pour confirmer). Tout reste dans ce navigateur, sur cet ordinateur. Le jeu fonctionne sans connexion.</p>
+    <p>Le bouton avec le prénom, sur la carte, ouvre « Qui joue ? » : chaque élève ajoute son prénom et retrouve ses étoiles. La partie « Invité » repart de zéro à chaque ouverture : un élève qui a commencé en Invité peut ajouter son prénom en cours de partie, sa progression est alors gardée. Remettre à zéro ou supprimer un joueur se fait dans cette fenêtre (deux appuis pour confirmer). Tout reste dans ce navigateur, sur cet ordinateur. Le jeu fonctionne sans connexion.</p>
 
     <h3>Pour l'enseignant</h3>
     <ul>
@@ -911,7 +911,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.09</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.10</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -2964,8 +2964,15 @@ function afficherJoueurs(ajout=false){
     e.preventDefault();
     const nom = $('#joueur-nom').value.trim().replace(/\s+/g, ' ');
     if (!nom || nom === 'Invité') { $('#joueur-nom').focus(); return; }
-    if (!SAUVE.joueurs[nom]) SAUVE.joueurs[nom] = {etoiles:{}, faits:{}, mode:SAUVE.mode};
-    SONS.clic(); changerJoueur(nom); $('#joueurs').classList.remove('visible'); afficherAccueil();
+    const depuisInvite = !JOUEUR && !SAUVE.joueurs[nom];
+    // un nouveau prénom créé pendant une partie « Invité » reprend cette partie (niveaux réussis, étoiles),
+    // puis l'Invité repart de zéro ; un prénom déjà existant garde sa propre partie
+    if (!SAUVE.joueurs[nom]) SAUVE.joueurs[nom] = depuisInvite
+      ? {etoiles:{...SAUVE.etoiles}, faits:{...SAUVE.faits}, mode:SAUVE.mode}
+      : {etoiles:{}, faits:{}, mode:SAUVE.mode};
+    SONS.clic(); changerJoueur(nom);
+    if (depuisInvite) INVITE = {etoiles:{}, faits:{}, mode:SAUVE.mode};
+    $('#joueurs').classList.remove('visible'); afficherAccueil();
   };
   // deux appuis pour confirmer (le bouton devient rouge au premier)
   const confirmer = (b, action) => b.onclick = () => {
