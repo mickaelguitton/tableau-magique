@@ -26,7 +26,7 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 - [Ciblo](https://mickaelguitton.github.io/tableau-magique/le-compte-est-bon/) : le compte est bon à projeter, du CP à la 6e, avec 1 à 3 défis, solution pas à pas et fiches Word.
 - [Le glisse-nombre](https://mickaelguitton.github.io/tableau-magique/glisse-nombre/) : multiplier et diviser par 10, 100, 1 000, du CE1 au CM2. Glisse-nombre à fabriquer, tableaux de numération, fiches Word avec corrigé.
 - [Bâton MultipliX](https://mickaelguitton.github.io/tableau-magique/baton-de-calcul/) : un bâton de calcul (bâton de nombres) pour construire, mémoriser et réviser les tables de multiplication, du CE1 au CM2.
-- [Code en chemin](https://mickaelguitton.github.io/tableau-magique/jeu-de-programmation/) : jeu de programmation par blocs (7 mondes, 42 niveaux), cycle 3. Création de niveaux et fiches Word.
+- [Code en chemin](https://mickaelguitton.github.io/tableau-magique/jeu-de-programmation/) : jeu de programmation par blocs (8 mondes, 48 niveaux), cycle 3. Création de niveaux et fiches Word.
 
 ## Vie de la classe
 

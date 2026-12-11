@@ -6,14 +6,14 @@
 <title data-court="Code en chemin">Code en chemin : jeu de programmation par blocs pour la classe, cycle 3 – Le tableau magique</title>
 <meta name="author" content="Mickaël Guitton">
 <meta name="license" content="CC BY-NC-ND 4.0">
-<meta name="description" content="Code en chemin, jeu de programmation gratuit à projeter en classe : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) à travers 7 mondes et 42 niveaux. Défis, lecture de programmes, création de niveaux et fiches Word.">
+<meta name="description" content="Code en chemin, jeu de programmation gratuit à projeter en classe : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) à travers 8 mondes et 48 niveaux. Défis, lecture de programmes, création de niveaux et fiches Word.">
 <!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
 <link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/jeu-de-programmation/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Le tableau magique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Code en chemin : jeu de programmation par blocs pour la classe, cycle 3 – Le tableau magique">
-<meta property="og:description" content="Un robot à guider avec des blocs à travers 7 mondes et 42 niveaux. Gratuit, sans compte, sans pub. Défis, création de niveaux, fiches Word.">
+<meta property="og:description" content="Un robot à guider avec des blocs à travers 8 mondes et 48 niveaux. Gratuit, sans compte, sans pub. Défis, création de niveaux, fiches Word.">
 <meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/jeu-de-programmation/">
 <meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-jeu-de-programmation.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -850,16 +850,17 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
       <li>Mesurer des distances en pas, avec ou sans quadrillage.</li>
     </ul>
 
-    <h3>Les sept mondes</h3>
-    <p>42 niveaux. Chaque monde apporte une nouveauté dès son premier niveau, puis la difficulté monte. Sur la carte, le rond « i » d'un monde rappelle sa nouveauté.</p>
+    <h3>Les huit mondes</h3>
+    <p>48 niveaux. Chaque monde apporte une nouveauté dès son premier niveau, puis la difficulté monte. Sur la carte, le rond « i » d'un monde rappelle sa nouveauté.</p>
     <ul>
       <li><b>Prés et rivières</b> (1 à 6) : les flèches haut, bas, gauche, droite.</li>
-      <li><b>Le désert</b> (7 à 12) : « Répéter ». On ne place pas de « Répéter » dans un autre « Répéter ».</li>
+      <li><b>Le désert</b> (7 à 12) : « Répéter ». Jusqu'à l'usine, on ne place pas de « Répéter » dans un autre « Répéter ».</li>
       <li><b>La forêt</b> (13 à 18) : avancer et pivoter, en se mettant à la place du robot.</li>
       <li><b>La montagne</b> (19 à 24) : sauter ; « pivoter » devient « tourner de 90° ».</li>
       <li><b>La grotte</b> (25 à 30) : reculer et le demi-tour.</li>
       <li><b>La ville</b> (31 à 36) : les points cardinaux et les lieux à visiter dans l'ordre des numéros, puis « Avancer de … pas » sur le quadrillage (1 case = 10 pas). Le nord est en haut, comme sur la rose des vents.</li>
       <li><b>L'espace</b> (37 à 42, niveau 6e) : le robot devient un vaisseau, sans quadrillage ; on mesure les pas avec les graduations des bords.</li>
+      <li><b>L'usine</b> (43 à 48, niveau 6e) : un « Répéter » dans un autre « Répéter », pour répéter un motif qui contient lui-même une répétition (jamais plus de deux « Répéter » l'un dans l'autre). Les machines bordent le chemin : sans « Répéter » dans un « Répéter », pas de trois étoiles.</li>
     </ul>
     <p>Les obstacles hauts se contournent. Les obstacles bas, les trous et l'eau se sautent (à partir de la montagne), mais on ne saute jamais au-dessus d'une case libre.</p>
 
@@ -915,7 +916,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.12</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.00</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -1003,7 +1004,7 @@ const LIEUX = {
 };
 
 /* =========================================================
-   3. LES MONDES ET LEURS NIVEAUX (7 mondes, niveaux numérotés de 1 à 42)
+   3. LES MONDES ET LEURS NIVEAUX (8 mondes, niveaux numérotés de 1 à 48)
    Légende des cartes : . sol   # obstacle haut (à contourner)
    T obstacle bas (on peut le sauter)   ~ eau   O trou (on peut les sauter)
    * gemme   F drapeau   R départ du robot (dir = orientation)
@@ -2610,7 +2611,7 @@ $$('.voile').forEach(v => new MutationObserver(() => {
 }).observe(v, {attributes:true, attributeFilter:['class']}));
 
 /* =========================================================
-   8. ACCUEIL : carte d'aventure à travers les sept mondes
+   8. ACCUEIL : carte d'aventure à travers les huit mondes
    ========================================================= */
 const ETOILE_D = 'M24 4L30 17L44 18L33 28L37 43L24 35L11 43L15 28L4 18L18 17Z';
 /* ---------------------------------------------------------
