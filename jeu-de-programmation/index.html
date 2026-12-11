@@ -688,6 +688,9 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .nb-pages{font-size:1.5rem;min-width:1.8rem;text-align:center}
 .pied-impr{display:flex;justify-content:flex-end;margin-top:.8rem}
 #btn-creer-word{font-size:1.35rem;padding:.55rem 1rem}
+.fumee{animation:fumee 7s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fumee{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(60px,-170px) scale(1.6);opacity:0}}
+.gyro{animation:lueur 1s steps(2) infinite}
 </style>
 
 </head>
@@ -1010,7 +1013,8 @@ const LIEUX = {
    1 flèches   2 répéter   3 avancer et pivoter   4 sauter (et « tourner de 90° » à la place de « pivoter »)
    5 reculer et demi-tour   6 points cardinaux et lieux dans l'ordre, puis avancer de … pas sur le quadrillage
    7 sans quadrillage : avancer de … pas (6e)
-   Programme : pas de « Répéter » dans un « Répéter », rien au-delà de la 6e.
+   8 l'usine : un « Répéter » dans un « Répéter » (6e)
+   Programme : pas de « Répéter » dans un « Répéter », sauf dans l'usine (niveaux marqués « imbrique »), et jamais plus de deux.
    ========================================================= */
 const B_FORET = [...REL, 'rep'];
 const REL90 = ['avancer', 'tg90', 'td90'];                 // à partir de la montagne : « tourner de 90° »
@@ -1019,6 +1023,7 @@ const B_GROTTE = [...REL90, 'reculer', 'demitour', 'sauter', 'rep'];
 const B_VILLE = [...CARD, 'sauter', 'rep'];
 const B_VILLE_PAS = ['avancerpas', 'tg90', 'td90', 'sauter', 'rep'];   // ville, niveaux 34 à 36 : 1 case = 10 pas
 const B_ESPACE = ['avancerpas', 'tg90', 'td90', 'rep'];   // sans quadrillage : on mesure en pas
+const B_USINE = [...REL90, 'sauter', 'rep'];             // l'usine : un « Répéter » peut aller dans un autre
 const MONDES = [
   {nom:'Prés et rivières', theme:'pres', niveaux:[
     {map:['#.#.#...','.#......','.R..*.F.','........','...#.#..'], dir:'E', blocs:ABS, limite:7, nouveau:'droite',
@@ -1113,6 +1118,21 @@ const MONDES = [
     {"map": ["................", "..R.........*...", "................", ".....####.......", ".....####.OO....", ".....####.OO....", ".....####.......", "..F.........*...", "................", "................"], "dir": "E", "limite": 9, "sol": [["avancerpas", 100], "td90", ["avancerpas", 60], "td90", ["avancerpas", 100]], "blocs": B_ESPACE, "sansGrille": true},
     {"map": ["........###.....", ".R..*...###.....", "........###.....", ".......*........", ".###............", ".###......*.....", ".###........###.", "..........F.###.", "....##......###.", "....##.........."], "dir": "E", "limite": 9, "sol": [["rep", 3, [["avancerpas", 30], "td90", ["avancerpas", 20], "tg90"]]], "blocs": B_ESPACE, "sansGrille": true},
     {"map": ["............###.", "............###.", "............###.", "..#.*.#.*.#.....", "................", "....#...#.......", "....#...#.......", ".R....*....F....", ".............OO.", ".............OO."], "dir": "E", "limite": 14, "sol": [["rep", 2, [["avancerpas", 20], "tg90", ["avancerpas", 40], "td90", ["avancerpas", 20], "td90", ["avancerpas", 40], "tg90"]], ["avancerpas", 20]], "blocs": B_ESPACE, "sansGrille": true}
+  ]},
+  {nom:"L'usine", theme:'usine', niveaux:[
+    // un « Répéter » dans un « Répéter » : on répète un motif qui contient lui-même une répétition
+    {map:['.#####.','#R...*#','.####.#','....#.#','.####.#','#F...*#','.#####.'], dir:'E', blocs:B_USINE, limite:20, nouveau:'rep', imbrique:true,
+     sol:[['rep',3,[['rep',4,['avancer']],'td90']]]},
+    {map:['.......#.','......#F#','......#.#','....###.#','...#...*#','...#.###.','.###.#...','#R..*#...','.####....'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',3,['avancer']],'tg90',['rep',3,['avancer']],'td90']]]},
+    {map:['.######.','#R...T*#','.#####.#','.....#.#','.....#.#','.#####O#','#FT...*#','.######.'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',3,[['rep',3,['avancer']],'sauter','td90']]]},
+    {map:['.###.###...','#..*#*..#..','#.#.#.#.#..','#.#.#.#.##.','#R#...#..F#','.#.###.###.'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',3,['avancer']],'td90',['rep',2,['avancer']],'td90',['rep',3,['avancer']],'tg90',['rep',2,['avancer']],'tg90']]]},
+    {map:['.#######.','#FO..T.*#','.######O#','......#.#','......#.#','......#T#','.######.#','#R.T..O*#','.#######.'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',3,[['rep',2,['avancer','sauter']],'tg90']]]},
+    {map:['.........#.','........#F#','........#.#','.....####.#','....#...O*#','....#.####.','.####.#....','#R..T*#....','.#####.....'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',2,['avancer']],'sauter','tg90',['rep',3,['avancer']],'td90']]]}
   ]}
 ];
 /* Numéro d'un niveau sur la carte (1 à 42) */
@@ -1388,9 +1408,11 @@ const THEMES = {
   ville:   {tuile:['#c9ced8','#aab1be'], joint:'#6d7484', falaise:['#a89a86','#7f7262'], strate:'#5c5246', frange:null,
             eau:['#7fd6ff','#3b95dc'], trou:'egout', bas:'barriere', obstacle:'maison', deco:'rue', carte:'#e6dccb', bord:'#c0573a'},
   espace:  {tuile:['#7584b8','#55628f'], joint:'#262d55', falaise:['#3f4878','#252b52'], strate:'#161b38', frange:null,
-            eau:['#c08cff','#6a3fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#262b5c', bord:'#8f9cff'}
+            eau:['#c08cff','#6a3fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#262b5c', bord:'#8f9cff'},
+  usine:   {tuile:['#c9d0da','#a7b1bf'], joint:'#5d6675', falaise:['#7d8696','#5a6272'], strate:'#3e4552', frange:null,
+            eau:['#9be86b','#3fae4a'], trou:'trappe', bas:'caisse', obstacle:'machine', deco:'tole', carte:'#b9c0cc', bord:'#e0a020'}
 };
-const NOMS_THEMES = {pres:'Prés', desert:'Désert', foret:'Forêt', montagne:'Montagne', grotte:'Grotte', ville:'Ville', espace:'Espace'};
+const NOMS_THEMES = {pres:'Prés', desert:'Désert', foret:'Forêt', montagne:'Montagne', grotte:'Grotte', ville:'Ville', espace:'Espace', usine:'Usine'};
 
 /* Petit hasard reproductible pour les décors */
 const hasard = (r, c, k=0) => { const x = Math.sin(r*127.1 + c*311.7 + k*74.7) * 43758.5453; return x - Math.floor(x); };
@@ -1495,6 +1517,27 @@ function dessinSol(T, r, c){
       else if (h(6) < .5) s += `<g ${CT(2)}><ellipse cx="${x+30+h(7)*40}" cy="${y+30+h(8)*50}" rx="6" ry="4.5" fill="#8f7bbf"/></g>`;
       break;
     }
+    case 'tole': {
+      // tôle striée, rivets ; parfois une bande jaune et noire, une grille d'aération, une flèche peinte, une tache d'huile, un boulon
+      let st = '';
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++){ const px = x + 24 + j*26, py = y + 24 + i*24;
+        st += `<path d="M${px-5} ${py+3}l10 -6"/><path d="M${px+8} ${py+12}l-6 -10"/>`; }
+      s += `<g stroke="#8b95a6" stroke-width="3" stroke-linecap="round" opacity=".55">${st}</g>`;
+      s += `<g fill="#6f7888" ${CT(1.5)}><circle cx="${x+14}" cy="${y+14}" r="3.5"/><circle cx="${x+86}" cy="${y+14}" r="3.5"/><circle cx="${x+14}" cy="${y+84}" r="3.5"/><circle cx="${x+86}" cy="${y+84}" r="3.5"/></g>`;
+      const v = h(1);
+      if (v < .16) s += `<rect x="${x+12}" y="${y+70}" width="76" height="12" rx="3" fill="#ffc21a"/>
+        <g stroke="${TRAIT_C}" stroke-width="4">${[0,1,2,3].map(k => `<path d="M${x+18+k*18} ${y+82}l9 -12"/>`).join('')}</g>
+        <rect x="${x+12}" y="${y+70}" width="76" height="12" rx="3" fill="none" ${CT(2.5)}/>`;
+      else if (v < .26) s += `<rect x="${x+30}" y="${y+32}" width="40" height="32" rx="5" fill="#5d6675" ${CT(2.5)}/>
+        <g stroke="#a7b1bf" stroke-width="3">${[0,1,2,3].map(k => `<path d="M${x+35} ${y+38+k*7}H${x+65}"/>`).join('')}</g>`;
+      else if (v < .34){ const fx = x + 50, fy = y + 50;
+        s += `<path d="M${fx-18} ${fy+6}H${fx+2}V${fy+16}L${fx+20} ${fy}L${fx+2} ${fy-16}V${fy-6}H${fx-18}Z" fill="#ffffff" opacity=".7"/>`; }
+      else if (v < .46){ const fx = x + 30 + h(2)*40, fy = y + 46 + h(3)*30;
+        s += `<ellipse cx="${fx}" cy="${fy}" rx="${13+h(4)*6}" ry="7" fill="#2b3550" opacity=".22"/><ellipse cx="${fx+12}" cy="${fy+6}" rx="5" ry="3" fill="#2b3550" opacity=".18"/>`; }
+      else if (v < .52){ const fx = x + 28 + h(5)*44, fy = y + 40 + h(6)*36;
+        s += `<g ${CT(2)}><path d="M${fx-7} ${fy}l3.5 -6h7l3.5 6l-3.5 6h-7Z" fill="#c9d0da"/><circle cx="${fx}" cy="${fy}" r="2.5" fill="#7d8696"/></g>`; }
+      break;
+    }
     case 'metal':
       // plaques de vaisseau spatial avec rivets
       s += `<g fill="#a9b6e6" opacity=".8"><circle cx="${x+16}" cy="${y+16}" r="3"/><circle cx="${x+84}" cy="${y+16}" r="3"/><circle cx="${x+16}" cy="${y+80}" r="3"/><circle cx="${x+84}" cy="${y+80}" r="3"/></g>`;
@@ -1579,6 +1622,13 @@ function dessinTrou(T, r, c){
       s += `<path d="M${x-42} ${y-12}L${x-24} ${y-30}L${x-4} ${y-20}L${x+16} ${y-34}L${x+42} ${y-10}L${x+30} ${y+22}L${x+8} ${y+32}L${x-14} ${y+24}L${x-38} ${y+26}Z" fill="#7d93b0" ${CT()}/>
         <path d="M${x-32} ${y-6}L${x-20} ${y-18}L${x-2} ${y-10}L${x+16} ${y-22}L${x+32} ${y-6}L${x+22} ${y+16}L${x-10} ${y+18}L${x-28} ${y+16}Z" fill="url(#tr-${t})"/>`;
       break;
+    case 'trappe':     // trappe ouverte, bordure jaune et noire, couvercle relevé
+      s += `<rect x="${x-36}" y="${y-34}" width="72" height="68" rx="8" fill="#ffc21a" ${CT()}/>
+        <rect x="${x-36}" y="${y-34}" width="72" height="68" rx="8" fill="none" stroke="${TRAIT_C}" stroke-width="7" stroke-dasharray="11 11" opacity=".85"/>
+        <rect x="${x-26}" y="${y-24}" width="52" height="48" rx="5" fill="url(#tr-${t})" ${CT(3)}/>
+        <path d="M${x-26} ${y-24}L${x-18} ${y-46}H${x+34}L${x+26} ${y-24}Z" fill="#8f99aa" ${CT(3)}/>
+        <path d="M${x-12} ${y-38}H${x+20}" stroke="#c9d0da" stroke-width="3" stroke-linecap="round"/>`;
+      break;
     case 'terrier':
     default:
       s += `<ellipse cx="${x}" cy="${y+2}" rx="40" ry="33" fill="${T.falaise[1]}" ${CT()}/>
@@ -1619,6 +1669,17 @@ function dessinBas(T, r, c, avecSol=true){
         <path d="M${x+20} ${y+40}l-10 22M${x+40} ${y+40}l-10 22M${x+60} ${y+40}l-10 22M${x+80} ${y+40}l-10 22" stroke="#e8463a" stroke-width="8"/>
         <rect x="${x+8}" y="${y+40}" width="84" height="22" rx="4" fill="none" ${CT(3.5)}/>
         <circle cx="${x+20}" cy="${y+34}" r="6" fill="#ffb020" ${CT(2.5)} class="lueur"/>`;
+      break;
+    case 'caisse':
+      if (hasard(r, c, 3) < .5)
+        s += `<rect x="${x+14}" y="${y+42}" width="72" height="36" rx="4" fill="#d49a5e" ${CT()}/>
+          <path d="M${x+14} ${y+54}H${x+86}M${x+14} ${y+66}H${x+86}" stroke="#a8703f" stroke-width="3"/>
+          <path d="M${x+18} ${y+76}L${x+82} ${y+44}" stroke="#a8703f" stroke-width="7" stroke-linecap="round"/>
+          <rect x="${x+14}" y="${y+42}" width="72" height="36" rx="4" fill="none" ${CT()}/>`;
+      else   // palette avec cartons
+        s += `<rect x="${x+12}" y="${y+66}" width="76" height="12" rx="2" fill="#c08a52" ${CT(3)}/><g fill="#8a5a30"><rect x="${x+18}" y="${y+78}" width="10" height="4"/><rect x="${x+45}" y="${y+78}" width="10" height="4"/><rect x="${x+72}" y="${y+78}" width="10" height="4"/></g>
+          <g ${CT(3)}><rect x="${x+16}" y="${y+42}" width="32" height="24" rx="2" fill="#e0b478"/><rect x="${x+50}" y="${y+46}" width="34" height="20" rx="2" fill="#d9a866"/></g>
+          <path d="M${x+32} ${y+42}V${y+66}M${x+67} ${y+46}V${y+66}" stroke="#b07a3a" stroke-width="3"/>`;
       break;
     case 'asteroide':
       s += `<path d="M${x+16} ${y+66}Q${x+12} ${y+40} ${x+40} ${y+36}Q${x+68} ${y+28} ${x+84} ${y+48}Q${x+92} ${y+72} ${x+64} ${y+78}Q${x+30} ${y+84} ${x+16} ${y+66}Z" fill="#8f8a9e" ${CT()}/>
@@ -1765,6 +1826,31 @@ function dessinObstacle(T, r, c, avecSol=true){
         s += ombre + `<ellipse cx="${cx}" cy="${y+74}" rx="40" ry="16" fill="#b8bfcc" ${C}/><ellipse cx="${cx}" cy="${y+70}" rx="32" ry="10" fill="#7fd0ff"/>
           <rect x="${cx-7}" y="${y+28}" width="14" height="42" rx="4" fill="#b8bfcc" ${C}/><ellipse cx="${cx}" cy="${y+30}" rx="20" ry="7" fill="#b8bfcc" ${C}/>
           <g class="vague" fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linecap="round"><path d="M${cx} ${y+24}Q${cx-20} ${y-4} ${cx-30} ${y+40}M${cx} ${y+24}Q${cx+20} ${y-4} ${cx+30} ${y+40}"/></g>`;
+      }
+      break;
+    }
+    case 'machine': {
+      const v = h(2);
+      if (v < .4){
+        // machine : écran, voyants, cheminée qui fume, engrenage qui tourne
+        s += ombre + `<rect x="${x+60}" y="${y+2}" width="14" height="26" fill="#6b7586" ${C}/>
+          <circle cx="${x+67}" cy="${y-4}" r="7" fill="#e3e6ec" class="fumee" style="animation-duration:3s;animation-delay:${-h(5)*3}s"/>
+          <rect x="${x+12}" y="${y+22}" width="76" height="64" rx="8" fill="#8fa0b8" ${C}/>
+          <rect x="${x+20}" y="${y+32}" width="38" height="24" rx="4" fill="#3d477a" ${CT(3)}/>
+          <path d="M${x+24} ${y+48}l6 -6l5 4l7 -8l6 5" stroke="#7ff0ff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="lueur"/>
+          <circle cx="${x+26}" cy="${y+70}" r="5" fill="#ff4d4d" ${CT(2)} class="gyro"/><circle cx="${x+42}" cy="${y+70}" r="5" fill="#9be86b" ${CT(2)}/>
+          <g class="rayons" style="transform-origin:${x+70}px ${y+66}px;animation-duration:6s"><g fill="#ffc21a" ${CT(3)}>${[0,45,90,135,180,225,270,315].map(a => `<rect x="${x+66}" y="${y+48}" width="8" height="10" transform="rotate(${a} ${x+70} ${y+66})"/>`).join('')}<circle cx="${x+70}" cy="${y+66}" r="12"/></g><circle cx="${x+70}" cy="${y+66}" r="4" fill="${TRAIT_C}"/></g>
+          <path d="M${x+20} ${y+28}H${x+50}" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (v < .7){
+        // pile de caisses
+        const caisse = (bx, by, w, hh) => `<rect x="${bx}" y="${by}" width="${w}" height="${hh}" rx="4" fill="#d49a5e" ${C}/><path d="M${bx+4} ${by+hh-4}L${bx+w-4} ${by+4}" stroke="#a8703f" stroke-width="6" stroke-linecap="round"/><path d="M${bx} ${by+hh/2}H${bx+w}" stroke="#a8703f" stroke-width="2.5"/><rect x="${bx}" y="${by}" width="${w}" height="${hh}" rx="4" fill="none" ${C}/>`;
+        s += ombre + caisse(x+10, y+48, 40, 38) + caisse(x+50, y+48, 40, 38) + caisse(x+28, y+8, 42, 40)
+          + `<path d="M${x+38} ${y+22}l5 -6l5 6M${x+43} ${y+16}v12" stroke="${TRAIT_C}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      } else {
+        // fûts jaunes
+        const fut = (fx, fy, e) => `<g transform="translate(${fx} ${fy}) scale(${e})"><rect x="-17" y="-44" width="34" height="44" rx="5" fill="#ffc21a" ${C}/><ellipse cx="0" cy="-44" rx="17" ry="6" fill="#ffd95a" ${CT(3)}/>
+          <path d="M-17 -30H17M-17 -14H17" stroke="#d99400" stroke-width="3"/><path d="M0 -26l6 10h-12Z" fill="${TRAIT_C}"/><path d="M-12 -40q4 -2 8 0" stroke="#fff" stroke-width="2" fill="none"/></g>`;
+        s += ombre + fut(cx-17, y+86, 1) + fut(cx+17, y+86, 1) + fut(cx, y+52, .95);
       }
       break;
     }
@@ -2238,6 +2324,42 @@ function decorFond(theme){
       for (let k = 0; k < 4; k++){ const x = 180 + k*420;
         s += `<rect x="${x-5}" y="600" width="10" height="160" fill="#4a4f63" ${C(4)}/><circle cx="${x}" cy="592" r="18" fill="#fff3a8" ${C(4)}/>`; }
       break;
+    case 'usine': {
+      // intérieur de l'usine : mur de briques, tuyaux, lampes suspendues, engrenages, tapis roulant
+      const v = 'usineC';
+      const briques = (bx, by, w, hh, f, j) => { let l = ''; for (let yy = by + 18; yy < by + hh; yy += 18) l += `M${bx} ${yy}H${bx+w}`;
+        for (let yy = by, k = 0; yy < by + hh; yy += 18, k++) for (let xx = bx + (k%2 ? 18 : 0); xx < bx + w; xx += 36) l += `M${xx} ${yy}V${Math.min(yy+18, by+hh)}`;
+        return `<rect x="${bx}" y="${by}" width="${w}" height="${hh}" fill="${f}" ${C()}/><path d="${l}" stroke="${j}" stroke-width="2.5" opacity=".7"/><rect x="${bx}" y="${by}" width="${w}" height="${hh}" fill="none" ${C()}/>`; };
+      const scie = (bx, by, w, n, f) => { let d = `M${bx} ${by}`; const p = w / n; for (let k = 0; k < n; k++) d += `L${bx+k*p+p*.8} ${by-60}V${by}H${bx+(k+1)*p}`; return `<path d="${d}V${by}Z" fill="${f}" ${C()}/>`; };
+      const fenetres = (bx, by, n, l, coul, an) => `<g ${C(4)}>${Array.from({length:n}, (_, k) => `<rect x="${bx+k*(l+22)}" y="${by}" width="${l}" height="44" rx="4" fill="${coul}" ${an && k%2 ? 'class="lueur" style="animation-duration:5s"' : ''}/>`).join('')}</g>`;
+      const cheminee = (cx0, top, w, bas0, rouge, k) => `<path d="M${cx0-w/2} ${bas0}L${cx0-w*.4} ${top}H${cx0+w*.4}L${cx0+w/2} ${bas0}Z" fill="${rouge ? '#c8553d' : '#8f99aa'}" ${C()}/>
+        ${rouge ? `<g stroke="${O}" stroke-width="2.5" opacity=".35">${Array.from({length:Math.floor((bas0-top)/22)}, (_, i) => `<path d="M${cx0-w*.45} ${top+22+i*22}H${cx0+w*.45}"/>`).join('')}</g>` : ''}
+        <rect x="${cx0-w*.4}" y="${top+30}" width="${w*.8}" height="18" fill="#fff" opacity="${rouge ? .9 : .5}"/><rect x="${cx0-w*.5}" y="${top-12}" width="${w}" height="16" rx="3" fill="#5d6675" ${C(4)}/>
+        ${v === 'usineB' ? `<circle cx="${cx0}" cy="${top-20}" r="6" fill="#ff4d4d" class="gyro" style="animation-delay:${-k*.3}s"/>` : ''}
+        ${[0,1,2].map(i => `<g transform="translate(${cx0} ${top-30}) scale(${1+i*.15})"><path d="M-22 10Q-34 10 -31 -1Q-28 -12 -15 -10Q-11 -24 4 -22Q18 -28 24 -12Q35 -10 33 1Q31 10 20 10Z" fill="${v === 'usineB' ? '#b8b0c8' : '#eef0f4'}" ${C(4)} class="fumee" style="animation-delay:${-(i*2.3+k*1.1)}s"/></g>`).join('')}`;
+      const roue = (gx, gy, r, k, f='#ffc21a') => `<g class="rayons" style="transform-origin:${gx}px ${gy}px;animation-duration:${14+k*6}s;${k%2 ? 'animation-direction:reverse' : ''}"><g fill="${f}" ${C(4)}>${Array.from({length:10}, (_, i) => `<rect x="${gx-9}" y="${gy-r-14}" width="18" height="22" transform="rotate(${i*36} ${gx} ${gy})"/>`).join('')}<circle cx="${gx}" cy="${gy}" r="${r}"/></g><circle cx="${gx}" cy="${gy}" r="${r*.35}" fill="#8f99aa" ${C(4)}/></g>`;
+      const tapis = () => `<rect x="-20" y="800" width="1640" height="40" rx="18" fill="#4a5262" ${C()}/><g fill="#8f99aa" ${C(3)}>${Array.from({length:17}, (_, i) => `<circle cx="${i*100}" cy="820" r="12"/>`).join('')}</g>`
+        + bas([0,1,2,3].map(i => `<g class="nuage" style="animation-duration:36s;animation-delay:${-i*9}s"><g transform="translate(0 752)">${i%2 ? `<rect x="0" y="0" width="56" height="48" rx="4" fill="#d49a5e" ${C(4)}/><path d="M4 44L52 4" stroke="#a8703f" stroke-width="5"/>` : `<rect x="4" y="2" width="44" height="46" rx="5" fill="#ffc21a" ${C(4)}/><path d="M4 18H48M4 32H48" stroke="#d99400" stroke-width="3"/>`}</g></g>`).join(''))
+        + `<rect x="-20" y="840" width="1640" height="80" fill="#5d6675"/><g stroke="#ffc21a" stroke-width="10">${Array.from({length:20}, (_, i) => `<path d="M${i*90} 900l40 -60"/>`).join('')}</g><rect x="-20" y="840" width="1640" height="8" fill="${O}" opacity=".4"/>`;
+      {
+        // intérieur : mur de briques, tuyaux, lampes suspendues, gyrophare
+        s += `<rect width="1600" height="900" fill="#b8604a"/>`;
+        let l = ''; for (let yy = 30; yy < 900; yy += 30) l += `M0 ${yy}H1600`;
+        for (let yy = 0, k = 0; yy < 900; yy += 30, k++) for (let xx = k%2 ? 30 : 0; xx < 1600; xx += 60) l += `M${xx} ${yy}V${yy+30}`;
+        s += `<path d="${l}" stroke="#8a3a28" stroke-width="3" opacity=".55"/>`;
+        s += `<g fill="none" stroke-linecap="round"><path d="M-20 140H460Q500 140 500 180V880" stroke="${O}" stroke-width="44"/><path d="M-20 140H460Q500 140 500 180V880" stroke="#8fa0b8" stroke-width="32"/>
+          <path d="M1620 120H1140Q1100 120 1100 160V880" stroke="${O}" stroke-width="44"/><path d="M1620 120H1140Q1100 120 1100 160V880" stroke="#8fa0b8" stroke-width="32"/>
+          <path d="M-20 300H260" stroke="${O}" stroke-width="30"/><path d="M-20 300H260" stroke="#c9a04a" stroke-width="20"/></g>
+          <g fill="#c8553d" ${C(4)}><circle cx="500" cy="660" r="22"/><circle cx="1100" cy="640" r="22"/></g><g stroke="${O}" stroke-width="5"><path d="M484 660H516M500 644V676M1084 640H1116M1100 624V656"/></g>`;
+        const lampe = (lx, k) => `<path d="M${lx} 0V${60}" stroke="${O}" stroke-width="4"/><path d="M${lx-34} 90Q${lx} 50 ${lx+34} 90Z" fill="#3e4552" ${C(4)}/><path d="M${lx-30} 92L${lx-80} 260H${lx+80}L${lx+30} 92Z" fill="#fff2a8" opacity=".25"/><circle cx="${lx}" cy="92" r="10" fill="#fff2a8"/>`;
+        s += haut(lampe(600, 0) + lampe(800, 2) + lampe(1000, 1));
+        s += roue(220, 520, 60, 0) + roue(320, 620, 38, 1) + roue(1340, 560, 56, 1) + roue(1440, 450, 34, 0);
+        s += `<g transform="translate(240 380)"><rect x="-40" y="-50" width="80" height="100" rx="8" fill="#e0e4ea" ${C(4)}/><path d="M0 -36l30 52h-60Z" fill="#ffc21a" ${C(4)}/><path d="M0 -14V4" stroke="${O}" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="12" r="3.5" fill="${O}"/></g>`;
+        s += `<g transform="translate(1400 300)"><rect x="-16" y="0" width="32" height="20" fill="#5d6675" ${C(4)}/><path d="M-20 0Q-20 -40 0 -40Q20 -40 20 0Z" fill="#ff8a1a" ${C(4)} class="gyro"/></g>`;
+        s += tapis();
+      }
+      break;
+    }
     case 'espace':
       s += `<defs><radialGradient id="ciel-espace" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#2d2a7a"/><stop offset=".6" stop-color="#14123f"/><stop offset="1" stop-color="#07061c"/></radialGradient></defs><rect width="1600" height="900" fill="url(#ciel-espace)"/>
         <ellipse cx="420" cy="300" rx="380" ry="160" fill="#8a4fd0" opacity=".18"/><ellipse cx="1200" cy="620" rx="420" ry="170" fill="#3fa0d0" opacity=".14"/>`;
@@ -2488,22 +2610,23 @@ const ETOILE_D = 'M24 4L30 17L44 18L33 28L37 43L24 35L11 43L15 28L4 18L18 17Z';
    et change d'aspect dans chaque monde, des décors placés au hasard
    (toujours le même hasard) sans jamais gêner le chemin.
    --------------------------------------------------------- */
-// position des 42 étapes, dessinée à la main pour un parcours varié
+// position des 48 étapes, dessinée à la main pour un parcours varié (resserrée pour la huitième région)
 const ETAPES = [
-  [80,830],[172,748],[118,652],[62,548],[150,468],[112,328],            // prés et rivières : on monte le long de la rivière
-  [292,232],[398,262],[412,378],[318,452],[330,586],[408,702],          // désert : grandes courbes entre les dunes
-  [526,818],[636,806],[646,690],[546,626],[560,500],[640,388],          // forêt : on contourne l'étang
-  [772,222],[882,272],[800,364],[886,454],[790,560],[868,690],          // montagne : les lacets
-  [986,812],[1100,832],[1124,712],[1020,640],[1016,506],[1096,372],     // grotte
-  [1216,226],[1340,242],[1336,376],[1226,442],[1252,592],[1346,712],    // ville
-  [1456,816],[1560,772],[1502,660],[1452,540],[1552,440],[1496,300]     // espace : on monte vers les étoiles
+  [70,830],[150,748],[103,652],[54,548],[131,468],[98,328],            // prés et rivières : on monte le long de la rivière
+  [256,232],[348,262],[360,378],[278,452],[289,586],[357,702],          // désert : grandes courbes entre les dunes
+  [460,818],[556,806],[565,690],[478,626],[490,500],[560,388],          // forêt : on contourne l'étang
+  [676,222],[772,272],[700,364],[775,454],[691,560],[760,690],          // montagne : les lacets
+  [863,812],[962,832],[984,712],[892,640],[889,506],[959,372],     // grotte
+  [1064,226],[1172,242],[1169,376],[1073,442],[1096,592],[1178,712],    // ville
+  [1274,816],[1365,772],[1314,660],[1270,540],[1358,440],[1309,300],    // espace : on monte vers les étoiles
+  [1452,214],[1548,262],[1462,370],[1552,470],[1460,580],[1540,712]          // usine : on redescend entre les machines
 ];
 function positionsCarte(){
   let k = 0;
   return MONDES.flatMap((m, mi) => m.niveaux.map((_, ni) => { const [x, y] = ETAPES[k++]; return {x, y, m:mi, n:ni}; }));
 }
 // frontières entre les mondes (de haut en bas), ondulées
-const FRONTIERES_X = [[232,224,250,246,226],[462,470,476,470,462],[706,714,716,712,704],[934,940,938,934,930],[1162,1166,1168,1170,1172],[1394,1398,1402,1400,1396]];
+const FRONTIERES_X = [[203,196,219,215,198],[404,411,416,411,404],[618,625,626,623,616],[817,822,821,817,814],[1017,1020,1022,1024,1026],[1220,1223,1227,1225,1222],[1402,1398,1404,1408,1400]];
 function frontiere(i){
   if (i < 0) return Array.from({length:91}, (_, k) => [-60, k*10]);
   if (i >= FRONTIERES_X.length) return Array.from({length:91}, (_, k) => [1660, k*10]);
@@ -2623,6 +2746,14 @@ const SPRITES = {
   lune:(x,y,e,v) => `<g transform="translate(${x} ${y-24*e}) scale(${e})"><circle r="24" fill="#e2deef" ${CO()}/><g fill="#c3bdd8" ${CO(2.5)}><circle cx="-8" cy="-6" r="6"/><circle cx="10" cy="6" r="4"/><circle cx="-4" cy="12" r="3"/></g></g>`,
   asteroide:(x,y,e,v) => `<g transform="translate(${x} ${y-16*e}) scale(${e}) rotate(${v*40})"><path d="M-22 4Q-24 -14 -6 -18Q14 -24 22 -6Q26 12 8 16Q-14 20 -22 4Z" fill="#8f8a9e" ${CO()}/><g fill="#6a6578" ${CO(2)}><circle cx="-6" cy="-4" r="5"/><circle cx="10" cy="4" r="3.5"/></g></g>`,
   etoile:(x,y,e,v) => `<path class="etoile-fond" style="animation-duration:${2+v%3}s;animation-delay:${-v*.37}s" transform="translate(${x} ${y-14*e}) scale(${e})" d="M0 -14L3.5 -3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5 -3.5Z" fill="#fff6b0" stroke="${O}" stroke-width="2"/>`,
+  atelier:(x,y,e,v) => ombreSol(x,y,34*e) + `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-30" y="-44" width="60" height="44" fill="#c8553d" ${CO()}/>
+    <path d="M-30 -44L-10 -64V-44L10 -64V-44L30 -64V-44Z" fill="#d9775a" ${CO(3.5)}/><rect x="14" y="-88" width="12" height="44" fill="#b84a34" ${CO(3)}/>
+    <g transform="translate(20 -96) scale(.4)"><path d="M-22 10Q-34 10 -31 -1Q-28 -12 -15 -10Q-11 -24 4 -22Q18 -28 24 -12Q35 -10 33 1Q31 10 20 10Z" fill="#eef0f4" ${CO(6)} class="fumee" style="animation-delay:${-v*.9}s"/></g>
+    <g fill="#ffe9a8" ${CO(2.5)}><rect x="-24" y="-34" width="14" height="12" rx="2"/><rect x="-4" y="-34" width="14" height="12" rx="2"/></g><rect x="-8" y="-18" width="16" height="18" rx="2" fill="#5d6675" ${CO(2.5)}/></g>`,
+  engrenage:(x,y,e,v) => `<g transform="translate(${x} ${y-22*e}) scale(${e})"><g class="rayons" style="animation-duration:${10+v%4*3}s;${v%2 ? 'animation-direction:reverse' : ''}"><g fill="${v%2 ? '#ffc21a' : '#c9d0da'}" ${CO(3)}>${[0,45,90,135,180,225,270,315].map(a => `<rect x="-5" y="-26" width="10" height="12" transform="rotate(${a})"/>`).join('')}<circle r="18"/></g><circle r="6" fill="#5d6675" ${CO(3)}/></g></g>`,
+  caisses:(x,y,e,v) => ombreSol(x,y,26*e) + `<g transform="translate(${x} ${y}) scale(${e})">${[[-22,-26],[2,-26],[-10,-50]].slice(0, 2 + v%2).map(([a,b]) => `<rect x="${a}" y="${b}" width="24" height="24" rx="3" fill="#d49a5e" ${CO(3)}/><path d="M${a+3} ${b+21}L${a+21} ${b+3}" stroke="#a8703f" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>`,
+  futs:(x,y,e,v) => ombreSol(x,y,22*e) + `<g transform="translate(${x} ${y}) scale(${e})">${[-11,11].map(a => `<rect x="${a-10}" y="-30" width="20" height="30" rx="4" fill="#ffc21a" ${CO(3)}/><ellipse cx="${a}" cy="-30" rx="10" ry="3.5" fill="#ffd95a" ${CO(2.5)}/><path d="M${a-10} -18H${a+10}" stroke="#d99400" stroke-width="2.5"/>`).join('')}</g>`,
+  tuyau:(x,y,e,v) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-34 -8H0Q14 -8 14 -22V-40" fill="none" ${CO(16)}/><path d="M-34 -8H0Q14 -8 14 -22V-40" fill="none" stroke="#8fa0b8" stroke-width="10"/><circle cx="-12" cy="-8" r="8" fill="#c8553d" ${CO(3)}/><path d="M-18 -8H-6M-12 -14V-2" stroke="${O}" stroke-width="2.5"/></g>`,
   ovni:(x,y,e,v) => `<g transform="translate(${x} ${y-20*e}) scale(${e})"><ellipse cy="-6" rx="14" ry="12" fill="#bfe4ff" ${CO(3)}/><ellipse rx="30" ry="9" fill="#9aa3b5" ${CO()}/><g fill="#ffd23f" stroke="none"><circle cx="-16" r="3"/><circle r="3"/><circle cx="16" r="3"/></g></g>`
 };
 
@@ -2634,7 +2765,8 @@ const REGIONS = {
   montagne: {fond:['#dfeaf5','#b9cde0'], taches:'#eef5fb', texture:'neige',  decors:[['sapin',13,.85,10],['rocher',7,.75,3],['bonhomme',2,.9]]},
   grotte:   {fond:['#5a4390','#2f2257'], taches:'#46337a', texture:'caillou',decors:[['flaque',3,1],['cristal',10,.85],['stalagmite',9,.9],['rocher',4,.7,2],['lumignon',12,1]]},
   ville:    {fond:['#e8e2d6','#cfc6b6'], taches:'#ded6c6', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
-  espace:   {fond:['#2a2a78','#0d0b2e'], taches:'#3b2f8f', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]}
+  espace:   {fond:['#2a2a78','#0d0b2e'], taches:'#3b2f8f', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
+  usine:    {fond:['#c9cfd8','#98a2b2'], taches:'#b6bdc9', texture:'rivet',  decors:[['atelier',3,.9],['engrenage',5,.9],['caisses',6,.85],['futs',6,.85],['tuyau',4,.9]]}
 };
 // au fond de chaque région, en haut : l'horizon (collines, dunes, cimes, plafond de grotte, gratte-ciel, galaxie)
 function horizon(theme, x0, x1){
@@ -2675,6 +2807,15 @@ function horizon(theme, x0, x1){
       s += `<ellipse cx="${x0+w*.4}" cy="230" rx="${w*.6}" ry="70" fill="#8a4fd0" opacity=".25"/><ellipse cx="${x0+w*.7}" cy="420" rx="${w*.5}" ry="60" fill="#3fa0d0" opacity=".18"/>`;
       s += SPRITES.planete(x0 + w*.72, 240, 1.6, 0);
       break;
+    case 'usine':
+      // l'horizon : des ateliers en briques à toits en dents de scie, et leurs cheminées qui fument
+      s += `<path d="M${x0-20} 240V170L${x0+w*.15} 130V170L${x0+w*.35} 130V170L${x0+w*.55} 130V170L${x0+w*.75} 130V170L${x1+20} 130V240Z" fill="#c8553d" ${CO(3.5)}/>`;
+      for (let k = 0; k < 3; k++){ const cx = x0 + w*(.18 + k*.32), top = 40 + H(k,7)*40;
+        s += `<rect x="${cx-12}" y="${top}" width="24" height="${150-top}" fill="#b84a34" ${CO(3.5)}/><rect x="${cx-12}" y="${top+16}" width="24" height="10" fill="#fff" opacity=".85"/>`
+          + [0,1,2].map(i => `<g transform="translate(${cx} ${top-12}) scale(${.55+i*.1})"><path d="M-22 10Q-34 10 -31 -1Q-28 -12 -15 -10Q-11 -24 4 -22Q18 -28 24 -12Q35 -10 33 1Q31 10 20 10Z" fill="#eef0f4" ${CO(4)} class="fumee" style="animation-delay:${-(i*2.3+k*1.3)}s"/></g>`).join(''); }
+      s += `<g fill="#ffe9a8" ${CO(2.5)}>${[0,1,2,3,4].map(k => `<rect x="${x0+8+k*w/5}" y="190" width="${w/5-18}" height="22" rx="3"/>`).join('')}</g>`;
+      s += `<rect x="${x0-20}" y="236" width="${w+40}" height="16" fill="#5d6675" ${CO(3.5)}/>`;
+      break;
   }
   return s;
 }
@@ -2686,6 +2827,7 @@ function texture(type, x, y, k){
     case 'neige': return `<path d="M${x} ${y-6}V${y+6}M${x-6} ${y}H${x+6}M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="#b9cde0" stroke-width="2.2" stroke-linecap="round"/>`;
     case 'caillou': return `<ellipse cx="${x}" cy="${y}" rx="${4+k%4}" ry="3" fill="#7a62ad" opacity=".7"/>`;
     case 'pave': return `<rect x="${x-9}" y="${y-6}" width="18" height="12" rx="3" fill="#c3b9a6" opacity=".7"/>`;
+    case 'rivet': return `<circle cx="${x}" cy="${y}" r="3.5" fill="#7d8696" opacity=".8"/>`;
     case 'etoiles': return `<circle class="${k%3 ? '' : 'etoile-fond'}" style="animation-duration:${2+k%4}s;animation-delay:${-k*.31}s" cx="${x}" cy="${y}" r="${1.2+(k%3)}" fill="#fff"/>`;
   }
   return '';
@@ -2698,7 +2840,8 @@ const STYLES_CHEMIN = {
   montagne: [[O,54],['#9fb6c9',47],['#ffffff',35],['#cfe0ee',4,'10 14']],
   grotte:   [[O,54],['#2a1d4a',47],['#8f7bbf',35],['#6a55a8',31,'24 7']],
   ville:    [[O,54],['#eeeef2',47],['#5e6575',33],['#ffffff',4,'16 14']],
-  espace:   [['#b18cff',66,'',.35],[O,50],['#3b2f8f',42],['#fff6b0',6,'1 20']]
+  espace:   [['#b18cff',66,'',.35],[O,50],['#3b2f8f',42],['#fff6b0',6,'1 20']],
+  usine:    [[O,54],['#4a5262',47],['#ffc21a',35],[O,8,'14 14']]
 };
 
 /* Le tracé de la carte ne change jamais : on le calcule une seule fois.
@@ -2914,7 +3057,8 @@ const INFOS_MONDES = [
   {blocs:['sauter','tg90','td90'], phrase:"On saute les précipices. « Pivoter » devient « tourner de 90° » : un angle droit."},
   {blocs:['reculer','demitour'], phrase:"Reculer sans se retourner, ou faire demi-tour."},
   {blocs:['nord','sud','ouest','est','avancerpas'], phrase:"Le nord est en haut. On passe par les lieux dans l'ordre des numéros. Puis on compte en pas : 1 case = 10 pas."},
-  {blocs:['avancerpas'], phrase:"Plus de quadrillage : on mesure les distances en pas avec les graduations des bords.", classe:'6e'}
+  {blocs:['avancerpas'], phrase:"Plus de quadrillage : on mesure les distances en pas avec les graduations des bords.", classe:'6e'},
+  {blocs:['rep', 'rep'], phrase:"Un « Répéter » dans un autre « Répéter » : on répète un motif qui contient lui-même une répétition.", classe:'6e'}
 ];
 function ouvrirInfoMonde(m){
   const M = MONDES[m], I = INFOS_MONDES[m], T = THEMES[M.theme];
@@ -3088,7 +3232,8 @@ function majCompteur(){
    Le niveau 7 (monde 2, niveau 1) parle de blocs : elle n'a de sens qu'en Défi, où il y a une limite et des étoiles. */
 const CONSIGNES = {
   '0-0': {texte:'Récupère la gemme et rejoins le drapeau.'},
-  '1-0': {texte:'Utilise le moins de blocs possible.', defiSeulement:true}
+  '1-0': {texte:'Utilise le moins de blocs possible.', defiSeulement:true},
+  '7-0': {texte:'Ici, un « Répéter » peut aller dans un autre « Répéter ».'}
 };
 function consigneNiveau(){
   const c = J.cle && CONSIGNES[J.cle];
@@ -3142,6 +3287,18 @@ function refuserImbrication(){
   const z = $('#programme'); z.classList.remove('refus'); void z.offsetWidth; z.classList.add('refus');
 }
 const dansRepeter = pid => typeof pid === 'number';
+/* Nombre de « Répéter » autour de la liste pid (0 = le programme lui-même) */
+function profondeur(pid){
+  if (typeof pid !== 'number') return 0;
+  let d = 0;
+  const chercher = (liste, prof) => liste.some(b => b.id === pid ? (d = prof + 1, true) : b.corps && chercher(b.corps, prof + 1));
+  if (!chercher(J.prog, 0)) J.libres.some(l => chercher(l.blocs, 0));
+  return d;
+}
+/* Nombre de « Répéter » emboîtés dans une pile de blocs */
+const profPile = liste => Math.max(0, ...liste.map(b => b.corps ? 1 + profPile(b.corps) : 0));
+/* Dans l'usine, on peut placer un « Répéter » dans un autre, sans dépasser deux « Répéter » emboîtés */
+const imbricationPermise = (pid, pile) => !!J.lv.imbrique && profondeur(pid) + pile <= 2;
 function nouveauBloc(type){
   const b = {id:compteurId++, type};
   if (BLOCS[type].conteneur){ b.corps = []; if (type === 'rep') b.n = 3; }
@@ -3151,7 +3308,7 @@ function nouveauBloc(type){
 function ajouterBloc(type, ou = J.curseur){
   if (J.enCours) return;
   if (totalBlocs() >= J.lv.limite) return;
-  if (BLOCS[type].conteneur && dansRepeter(ou.p)) return refuserImbrication();
+  if (BLOCS[type].conteneur && dansRepeter(ou.p) && !imbricationPermise(ou.p, 1)) return refuserImbrication();
   memoriser();
   SONS.clic();
   if (J.lv.nouveau === type){ J.lv = {...J.lv, nouveau:null}; dessinerPalette(); }
@@ -3235,7 +3392,8 @@ function supprimerPile(id){
 /* La pile (le bloc et ceux du dessous) va s'accrocher ailleurs */
 function deplacerPile(id, cible){
   if (J.enCours) return;
-  if (pileDe(id).some(b => b.corps) && dansRepeter(cible.p)) return refuserImbrication();
+  const pp = profPile(pileDe(id));
+  if (pp && dansRepeter(cible.p) && !imbricationPermise(cible.p, pp)) return refuserImbrication();
   memoriser();
   const dest = trouverListe(cible.p);
   const r = extrairePile(id);
