@@ -1126,21 +1126,21 @@ const MONDES = [
     // 43 · le tour de l’atelier (découverte)
     {map:['.........','.######..','.#R...*#.','..####.#.','...###.#.','..####.#.','.#F...*#.','..######.','.........'], dir:'N', blocs:B_USINE, limite:20, nouveau:'rep', imbrique:true,
      sol:[['rep',3,['td90',['rep',4,['avancer']]]]]},
-    // 44 · le tour des machines, l’une après l’autre
-    {map:['.#######.','#R.....F#','#.#..#.#.','#*.**.*#.','.#######.','.........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],['rep',3,['avancer']]]]]},
-    // 45 · les créneaux
-    {map:['.###.###...','#*..#..*#..','#.#.#.#.##.','#R#...#..F#','.#.###.###.'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',2,['avancer','avancer','td90']],['rep',2,['avancer','avancer','tg90']]]]]},
-    // 46 · la rampe : un escalier puis un palier, deux fois
-    {map:['.......###.','.#....#*.F#','...###*.##.','..#*...#...','.#*.###....','#R.#.......','.##......#.','...........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',2,['avancer','tg90','avancer','td90']],'avancer','avancer']]]},
-    // 47 · le carré à sauter
+    // 44 · le carré à sauter
     {map:['.#######.','#R....T*#','.######.#','......#.#','......#.#','......#.#','.######O#','#FT....*#','.#######.'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
      sol:[['rep',3,['td90',['rep',4,['avancer']],'sauter']]]},
-    // 48 · la grande tournée : le tour d’une machine, la trappe, et on recommence
+    // 45 · la rampe : un escalier puis un palier, deux fois
+    {map:['.......###.','.#....#*.F#','...###*.##.','..#*...#...','.#*.###....','#R.#.......','.##......#.','...........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',2,['avancer','tg90','avancer','td90']],'avancer','avancer']]]},
+    // 46 · le tour des machines, l’une après l’autre
+    {map:['.#######.','#R.....F#','#.#..#.#.','#*.**.*#.','.#######.','.........'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],'avancer','avancer','avancer']]]},
+    // 47 · la grande tournée : le tour d’une machine, la trappe, et on recommence
     {map:['.#########.','#R..O...OF#','#.#.#.#.##.','#*.*#*.*#..','.###.###...'], dir:'E', blocs:B_USINE, limite:20, imbrique:true,
-     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],'avancer','avancer','sauter']]]}
+     sol:[['rep',2,[['rep',4,['avancer','avancer','td90']],'avancer','avancer','sauter']]]},
+    // 48 · les créneaux : deux « Répéter » dans le même « Répéter », le défi final
+    {map:['.###.###...','#*..#..*#..','#.#.#.#.##.','#R#...#..F#','.#.###.###.'], dir:'N', blocs:B_USINE, limite:20, imbrique:true,
+     sol:[['rep',2,[['rep',2,['avancer','avancer','td90']],['rep',2,['avancer','avancer','tg90']]]]]}
   ]}
 ];
 /* Numéro d'un niveau sur la carte (1 à 42) */
@@ -2358,13 +2358,14 @@ function decorFond(theme){
           <path d="M1620 120H1140Q1100 120 1100 160V880" stroke="${O}" stroke-width="44"/><path d="M1620 120H1140Q1100 120 1100 160V880" stroke="#8fa0b8" stroke-width="32"/>
           <path d="M-20 300H260" stroke="${O}" stroke-width="30"/><path d="M-20 300H260" stroke="#c9a04a" stroke-width="20"/></g>
           <g fill="#c8553d" ${C(4)}><circle cx="500" cy="660" r="22"/><circle cx="1100" cy="640" r="22"/></g><g stroke="${O}" stroke-width="5"><path d="M484 660H516M500 644V676M1084 640H1116M1100 624V656"/></g>`;
-        // des néons au plafond : grands et lumineux, pour rester visibles même quand la bande au-dessus du plateau est fine
-        const neon = (lx, k) => `<path d="M${lx-90} 0V34M${lx+90} 0V34" stroke="${O}" stroke-width="5"/>
-          <ellipse cx="${lx}" cy="64" rx="190" ry="44" fill="#fff6b8" opacity=".35" class="lueur" style="animation-duration:${5+k}s"/>
-          <rect x="${lx-130}" y="34" width="260" height="26" rx="8" fill="#4a5262" ${C(5)}/>
-          <rect x="${lx-118}" y="56" width="236" height="22" rx="11" fill="#fffbe0" ${C(4)}/>
-          <rect x="${lx-104}" y="61" width="150" height="6" rx="3" fill="#fff" opacity=".9"/>`;
-        s += haut(neon(560, 0) + neon(1040, 1));
+        // trois lampes industrielles suspendues, grandes pour rester visibles au-dessus du plateau
+        const lampe = (lx, k) => `<path d="M${lx} 0V40" stroke="${O}" stroke-width="6"/>
+          <ellipse cx="${lx}" cy="104" rx="120" ry="40" fill="#fff6b8" opacity=".35" class="lueur" style="animation-duration:${5+k}s"/>
+          <path d="M${lx-70} 100Q${lx-60} 40 ${lx} 40Q${lx+60} 40 ${lx+70} 100Z" fill="#3e4552" ${C(5)}/>
+          <path d="M${lx-50} 70Q${lx-30} 52 ${lx-6} 50" stroke="#8f99aa" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="${lx}" cy="100" rx="70" ry="10" fill="#2b3140" ${C(4)}/>
+          <circle cx="${lx}" cy="104" r="22" fill="#fffbe0" ${C(4)}/><circle cx="${lx-7}" cy="98" r="7" fill="#fff"/>`;
+        s += haut(lampe(560, 0) + lampe(800, 2) + lampe(1040, 1));
         s += roue(220, 520, 60, 0) + roue(320, 620, 38, 1) + roue(1340, 560, 56, 1) + roue(1440, 450, 34, 0);
         s += `<g transform="translate(240 380)"><rect x="-40" y="-50" width="80" height="100" rx="8" fill="#e0e4ea" ${C(4)}/><path d="M0 -36l30 52h-60Z" fill="#ffc21a" ${C(4)}/><path d="M0 -14V4" stroke="${O}" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="12" r="3.5" fill="${O}"/></g>`;
         s += `<g transform="translate(1400 300)"><rect x="-16" y="0" width="32" height="20" fill="#5d6675" ${C(4)}/><path d="M-20 0Q-20 -40 0 -40Q20 -40 20 0Z" fill="#ff8a1a" ${C(4)} class="gyro"/></g>`;
