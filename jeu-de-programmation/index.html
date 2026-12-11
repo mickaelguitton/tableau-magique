@@ -911,7 +911,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.11</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.12</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -3016,6 +3016,7 @@ function lancerDefi(defi, depuisEditeur, index=null){
 }
 function ouvrirJeu(lv, titre, sous){
   arreterExecution();
+  if (G.source) nettoyerGlisser();
   lv = {...lv, theme:themeValide(lv.theme)};
   if (lv.sol && !solValide(lv)) lv = {...lv, sol:null};   // solution périmée : ni ampoule ni étoiles calculées
   J.libre = LIBRE();
@@ -3441,9 +3442,11 @@ window.addEventListener('resize', () => { if ($('#jeu').classList.contains('visi
    ailleurs dans l'espace de travail : ils restent posés à côté, sans s'exécuter ;
    sur la palette ou hors du programme : ils sont retirés. */
 const G = {source:null, el:null, fantome:null, x0:0, y0:0, dx:0, dy:0, actif:false, cible:null, libre:null, ignorerClic:false, pile:[]};
+/* Un seul doigt à la fois : un deuxième contact pendant un glisser (autre doigt, paume posée sur le TBI)
+   est ignoré, sinon le premier bloc restait figé à l'écran, sans pouvoir s'accrocher */
 function debutGlisser(e, source, el){
-  if (J.enCours || e.button > 0) return;
-  Object.assign(G, {source, el, x0:e.clientX, y0:e.clientY, actif:false, cible:null, libre:null, pile:[]});
+  if (J.enCours || e.button > 0 || (G.source && G.actif)) return;   // un simple toucher resté en suspens ne bloque rien
+  Object.assign(G, {source, el, x0:e.clientX, y0:e.clientY, actif:false, cible:null, libre:null, pile:[], doigt:e.pointerId});
   const r = el.getBoundingClientRect();
   G.dx = e.clientX - r.left; G.dy = e.clientY - r.top;
 }
@@ -3456,6 +3459,7 @@ function demarrerGlisser(){
     let s = G.el.nextElementSibling;
     while (s){ if (s.dataset.id && s.dataset.id !== 'debut') els.push(s); s = s.nextElementSibling; }
   }
+  $$('.fantome-pile').forEach(x => x.remove());      // jamais deux blocs « fantômes » à l'écran
   const f = document.createElement('div');
   f.className = 'fantome-pile';
   f.style.fontSize = getComputedStyle(G.el).fontSize;
@@ -3525,12 +3529,12 @@ function calculerCible(x, y){
   $('#palette').classList.toggle('corbeille-active', G.source.type === 'prog' && !cible && !G.libre);
 }
 function nettoyerGlisser(){
-  if (G.fantome) G.fantome.remove();
+  $$('.fantome-pile').forEach(x => x.remove());
   $$('#programme .depot').forEach(d => d.remove());
   $('#programme').classList.remove('glisse-en-cours');
   $('#palette').classList.remove('corbeille', 'corbeille-active');
   $$('#programme .deplace').forEach(x => x.classList.remove('deplace'));
-  Object.assign(G, {source:null, el:null, fantome:null, actif:false, cible:null, libre:null, pile:[]});
+  Object.assign(G, {source:null, el:null, fantome:null, actif:false, cible:null, libre:null, pile:[], doigt:null});
 }
 /* Quand on approche d'un bord du programme en glissant, il défile */
 function defilerAuBord(x, y){
@@ -3539,8 +3543,9 @@ function defilerAuBord(x, y){
   if (y < r.top + m) z.scrollTop -= 14; else if (y > r.bottom - m) z.scrollTop += 14;
   if (x < r.left + m) z.scrollLeft -= 14; else if (x > r.right - m) z.scrollLeft += 14;
 }
+const autreDoigt = e => G.doigt != null && e.pointerId !== G.doigt;
 document.addEventListener('pointermove', e => {
-  if (!G.source) return;
+  if (!G.source || autreDoigt(e)) return;
   if (!G.actif){
     if (Math.hypot(e.clientX - G.x0, e.clientY - G.y0) < 10) return;   // petit tremblement = simple toucher
     demarrerGlisser();
@@ -3552,7 +3557,7 @@ document.addEventListener('pointermove', e => {
   calculerCible(e.clientX, e.clientY);
 }, {passive:false});
 document.addEventListener('pointerup', e => {
-  if (!G.source) return;
+  if (!G.source || autreDoigt(e)) return;
   if (!G.actif){ G.source = null; return; }          // pas de glissement : le toucher fait son travail
   const s = G.source, c = G.cible, libre = G.libre;
   // position de la pile posée, en em, dans l'espace de travail
@@ -3570,7 +3575,9 @@ document.addEventListener('pointerup', e => {
   else if (libre) poserPile(s.id, x, y);
   else supprimerPile(s.id);                           // lâché hors du programme : retiré
 });
-document.addEventListener('pointercancel', () => { if (G.source) nettoyerGlisser(); });
+document.addEventListener('pointercancel', e => { if (G.source && !autreDoigt(e)) nettoyerGlisser(); });
+// fenêtre quittée en plein glisser (changement d'onglet, d'application) : on lâche proprement
+addEventListener('blur', () => { if (G.source) nettoyerGlisser(); });
 /* Faire glisser le fond de l'espace de travail pour le déplacer (voir les blocs hors de l'écran) */
 (() => {
   let pan = null;
