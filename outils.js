@@ -140,7 +140,7 @@ self.OUTILS = [
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '
          + '30 niveaux, du CP à la 6e, chaque tirage a au moins une solution. On calcule au tableau en touchant les nombres, '
-         + 'la solution se montre calcul par calcul. 1 à 3 défis de niveaux différents pour différencier, minuteur et fiches Word avec correction.',
+         + 'la solution se montre calcul par calcul. 1 à 3 défis de niveaux différents au tableau pour différencier, minuteur, et fiches Word avec correction qui peuvent mêler plusieurs niveaux.',
     donnees: ['ciblo.reglages'],
     couleur: '#1F6F80', ombre: '#D3EEF2'
   },
