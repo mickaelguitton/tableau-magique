@@ -295,7 +295,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.01</span></div>
 <button class="rond-aide" id="ouvrirAide" title="À propos de l'outil" aria-label="À propos de l'outil">?</button>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
@@ -336,7 +336,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p class="chapeau">Le compte est bon à projeter au tableau, du CP à la 6e : on combine des nombres pour atteindre une cible.</p>
 
     <h3>À quoi sert cet outil ?</h3>
-    <p>Ciblo affiche au TBI ou au vidéoprojecteur une cible et des nombres tirés au hasard, tous différents. Les élèves cherchent sur l'ardoise comment atteindre la cible avec les opérations permises. Chaque nombre ne sert qu'une fois. Chaque tirage a toujours au moins une solution exacte. Du niveau 1 au niveau 15, la cible n'a qu'une seule solution (deux calculs qui ne diffèrent que par l'ordre comptent pour une seule). À partir du niveau 16, il peut y avoir plusieurs façons de l'atteindre, mais jamais plus de 4 en un minimum de calculs ni plus de 10 en tout, pour que la correction reste rapide. C'est un outil gratuit, sans compte et sans publicité.</p>
+    <p>Ciblo affiche au TBI ou au vidéoprojecteur une cible et des nombres tirés au hasard, tous différents. Les élèves cherchent sur l'ardoise comment atteindre la cible avec les opérations permises. Chaque nombre ne sert qu'une fois. Chaque tirage a toujours au moins une solution exacte. Du niveau 1 au niveau 20, la cible n'a qu'une seule solution (deux calculs qui ne diffèrent que par l'ordre comptent pour une seule). À partir du niveau 21, il peut y avoir plusieurs façons de l'atteindre, mais jamais plus de 4 en un minimum de calculs ni plus de 10 en tout, pour que la correction reste rapide. C'est un outil gratuit, sans compte et sans publicité.</p>
 
     <h3>Au tableau</h3>
     <p>Cliquer sur un nombre, sur une opération, puis sur un deuxième nombre. Le résultat s'affiche sous les nombres du tirage et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
@@ -390,6 +390,8 @@ const avec = (n, grandsPossibles) => () => [...petits(n, 1, 10), auHasard(grands
 const unGrand = n => () => [...petits(n, 1, 10), ...grands(1)];
 const OPS1 = ["+"], OPS2 = ["+", "-"], OPS3 = ["+", "-", "*"], OPS4 = ["+", "-", "*", "/"];
 const NIVEAUX = [null,
+  /* Chaque niveau est au moins aussi difficile que le précédent : jamais moins de nombres, une cible jamais plus petite,
+     jamais moins de calculs. Une nouvelle opération (−, puis ×, puis :) arrive sans rien alléger d'autre. */
   /* CP */
   /*  1 */ { ops: OPS1, cible: [5, 13],    minOps: 1, maxOps: 2, unique: true, tirer: P(4, 7),            desc: "4 nombres de 1 à 7" },
   /*  2 */ { ops: OPS1, cible: [8, 18],    minOps: 1, maxOps: 2, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
@@ -397,29 +399,29 @@ const NIVEAUX = [null,
   /*  4 */ { ops: OPS1, cible: [15, 30],   minOps: 2, maxOps: 3, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
   /*  5 */ { ops: OPS1, cible: [20, 35],   minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
   /* CE1 */
-  /*  6 */ { ops: OPS2, cible: [10, 25],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /*  7 */ { ops: OPS2, cible: [15, 35],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /*  8 */ { ops: OPS2, cible: [20, 45],   minOps: 2, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 nombres de 1 à 10, et 25" },
-  /*  9 */ { ops: OPS2, cible: [30, 55],   minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 nombres de 1 à 10, et 25" },
-  /* 10 */ { ops: OPS2, cible: [40, 70],   minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25, 50]),  desc: "3 nombres de 1 à 10, et 25 ou 50" },
+  /*  6 */ { ops: OPS2, cible: [20, 40],   minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
+  /*  7 */ { ops: OPS2, cible: [25, 50],   minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
+  /*  8 */ { ops: OPS2, cible: [30, 60],   minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
+  /*  9 */ { ops: OPS2, cible: [40, 70],   minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
+  /* 10 */ { ops: OPS2, cible: [50, 80],   minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
   /* CE2 */
-  /* 11 */ { ops: OPS3, cible: [20, 50],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /* 12 */ { ops: OPS3, cible: [30, 60],   minOps: 2, maxOps: 3, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /* 13 */ { ops: OPS3, cible: [50, 100],  minOps: 3, maxOps: 3, unique: true, tirer: avec(3, [25]),      desc: "3 nombres de 1 à 10, et 25" },
-  /* 14 */ { ops: OPS3, cible: [40, 90],   minOps: 3, maxOps: 3, unique: true, tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /* 15 */ { ops: OPS3, cible: [60, 120],  minOps: 3, maxOps: 3, unique: true, tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 11 */ { ops: OPS3, cible: [50, 90],   minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
+  /* 12 */ { ops: OPS3, cible: [60, 100],  minOps: 3, maxOps: 4, unique: true, tirer: P(5),               desc: "5 nombres de 1 à 10" },
+  /* 13 */ { ops: OPS3, cible: [60, 110],  minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
+  /* 14 */ { ops: OPS3, cible: [70, 120],  minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
+  /* 15 */ { ops: OPS3, cible: [80, 130],  minOps: 3, maxOps: 4, unique: true, tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
   /* CM1 */
-  /* 16 */ { ops: OPS4, cible: [30, 80],   minOps: 2, maxOps: 3, division: 0.3, tirer: P(4),              desc: "4 nombres de 1 à 10" },
-  /* 17 */ { ops: OPS4, cible: [50, 100],  minOps: 3, maxOps: 3, division: 0.3, tirer: P(5),              desc: "5 nombres de 1 à 10" },
-  /* 18 */ { ops: OPS4, cible: [60, 150],  minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
-  /* 19 */ { ops: OPS4, cible: [100, 200], minOps: 3, maxOps: 3, division: 0.3, tirer: P(5),              desc: "5 nombres de 1 à 10" },
-  /* 20 */ { ops: OPS4, cible: [80, 180],  minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 16 */ { ops: OPS4, cible: [80, 140],  minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
+  /* 17 */ { ops: OPS4, cible: [90, 150],  minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
+  /* 18 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 19 */ { ops: OPS4, cible: [110, 190], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 20 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
   /* CM2 */
-  /* 21 */ { ops: OPS4, cible: [100, 220], minOps: 3, maxOps: 3, division: 0.3, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 22 */ { ops: OPS4, cible: [150, 300], minOps: 3, maxOps: 3, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 3, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 24 */ { ops: OPS4, cible: [200, 420], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 21 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 22 */ { ops: OPS4, cible: [180, 320], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 24 */ { ops: OPS4, cible: [220, 420], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 6e */
   /* 26 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 27 */ { ops: OPS4, cible: [350, 750], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
@@ -550,7 +552,7 @@ function resoudre(nombres, ops) {
 }
 
 /* =====================================================================
-   COMPTAGE DES SOLUTIONS (une seule aux niveaux 1 à 15, peu au-delà)
+   COMPTAGE DES SOLUTIONS (une seule aux niveaux 1 à 20, peu au-delà)
    Deux calculs qui ne diffèrent que par l'ordre comptent pour une seule solution :
    2 + 3 + 4 = 4 + 3 + 2, et (5 + 7) − 2 = (5 − 2) + 7.
    Pour cela, chaque calcul est écrit sous une forme « rangée » :
@@ -616,8 +618,8 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
 }
 
 /* Nombre de solutions permis pour une cible (formes déjà sans doublon d'ordre) :
-   - niveaux 1 à 15 : une seule solution ;
-   - niveaux 16 à 30 : au plus LIMITE.courtes solutions en un minimum de calculs et LIMITE.toutes en tout,
+   - niveaux 1 à 20 : une seule solution ;
+   - niveaux 21 à 30 : au plus LIMITE.courtes solutions en un minimum de calculs et LIMITE.toutes en tout,
      pour que les propositions des élèves restent rapides à corriger */
 const LIMITE = { courtes: 4, toutes: 10 };
 function peuDeSolutions(N, formes) {
@@ -652,7 +654,7 @@ function creerDefi(niv) {
       candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, toutes.get(v)));
     }
     if (candidats.length) {
-      /* À partir du CM1, une fois sur trois environ, on choisit une cible dont la solution la plus courte
+      /* À partir du CM1, une fois sur deux (CM1) ou trois (au-delà) environ, quand c'est possible, on choisit une cible dont la solution la plus courte
          passe par une division, pour que cette opération serve vraiment */
       const avecDivision = candidats.filter(v => sol.get(v).some(e => e[1] === "/"));
       const cible = auHasard(N.division && avecDivision.length && Math.random() < N.division ? avecDivision : candidats);
