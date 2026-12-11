@@ -1416,7 +1416,7 @@ const THEMES = {
   ville:   {tuile:['#c9ced8','#aab1be'], joint:'#6d7484', falaise:['#a89a86','#7f7262'], strate:'#5c5246', frange:null,
             eau:['#7fd6ff','#3b95dc'], trou:'egout', bas:'barriere', obstacle:'maison', deco:'rue', carte:'#e6dccb', bord:'#c0573a'},
   espace:  {tuile:['#7584b8','#55628f'], joint:'#262d55', falaise:['#3f4878','#252b52'], strate:'#161b38', frange:null,
-            eau:['#c08cff','#6a3fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#262b5c', bord:'#8f9cff'},
+            eau:['#7fb2ff','#2f5fd0'], trou:'noir', bas:'asteroide', obstacle:'planete', deco:'metal', carte:'#1f3366', bord:'#7fb2ff'},
   usine:   {tuile:['#c9d0da','#a7b1bf'], joint:'#5d6675', falaise:['#7d8696','#5a6272'], strate:'#3e4552', frange:null,
             eau:['#9be86b','#3fae4a'], trou:'trappe', bas:'caisse', obstacle:'machine', deco:'tole', carte:'#b9c0cc', bord:'#e0a020'}
 };
@@ -2369,8 +2369,8 @@ function decorFond(theme){
       break;
     }
     case 'espace':
-      s += `<defs><radialGradient id="ciel-espace" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#2d2a7a"/><stop offset=".6" stop-color="#14123f"/><stop offset="1" stop-color="#07061c"/></radialGradient></defs><rect width="1600" height="900" fill="url(#ciel-espace)"/>
-        <ellipse cx="420" cy="300" rx="380" ry="160" fill="#8a4fd0" opacity=".18"/><ellipse cx="1200" cy="620" rx="420" ry="170" fill="#3fa0d0" opacity=".14"/>`;
+      s += `<defs><radialGradient id="ciel-espace" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#1f3a7a"/><stop offset=".6" stop-color="#0e1d4a"/><stop offset="1" stop-color="#050b22"/></radialGradient></defs><rect width="1600" height="900" fill="url(#ciel-espace)"/>
+        <ellipse cx="420" cy="300" rx="380" ry="160" fill="#4f7fd0" opacity=".2"/><ellipse cx="1200" cy="620" rx="420" ry="170" fill="#3fa0d0" opacity=".14"/>`;
       for (let k = 0; k < 70; k++){ const x = h(k,1)*1600, y = h(k,2)*900, r = 1.5 + h(k,3)*3;
         s += `<circle class="etoile-fond" style="animation-duration:${2+h(k,4)*3}s;animation-delay:${-h(k,5)*4}s" cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`; }
       s += `<g transform="translate(1340 210)"><circle r="110" fill="#ff9f6b" ${C(6)}/><path d="M-104 -20Q0 20 106 -30M-90 50Q0 80 92 44" stroke="#e0603a" stroke-width="16" fill="none"/><circle r="110" fill="none" ${C(6)}/>
@@ -2785,7 +2785,7 @@ const REGIONS = {
   montagne: {fond:['#dfeaf5','#b9cde0'], taches:'#eef5fb', texture:'neige',  decors:[['sapin',13,.85,10],['rocher',7,.75,3],['bonhomme',2,.9]]},
   grotte:   {fond:['#5a4390','#2f2257'], taches:'#46337a', texture:'caillou',decors:[['flaque',3,1],['cristal',10,.85],['stalagmite',9,.9],['rocher',4,.7,2],['lumignon',12,1]]},
   ville:    {fond:['#e8e2d6','#cfc6b6'], taches:'#ded6c6', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
-  espace:   {fond:['#2a2a78','#0d0b2e'], taches:'#3b2f8f', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
+  espace:   {fond:['#1f3a7a','#0a1433'], taches:'#233f86', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
   // usine : le même rouge brique que le mur des niveaux
   usine:    {fond:['#b8604a','#b8604a'], taches:'#ad5842', texture:'brique', decors:[['atelier',2,.8],['machine',8,.62],['tapis',5,.6],['lampadaire',5,.75],['engrenage',10,.7],['caisses',12,.7],['futs',12,.7],['tuyau',6,.7]]}
 };
@@ -2825,7 +2825,7 @@ function horizon(theme, x0, x1){
       s += `<rect x="${x0-20}" y="230" width="${w+40}" height="20" fill="#8a93a3" ${CO(3.5)}/>`;
       break;
     case 'espace':
-      s += `<ellipse cx="${x0+w*.4}" cy="230" rx="${w*.6}" ry="70" fill="#8a4fd0" opacity=".25"/><ellipse cx="${x0+w*.7}" cy="420" rx="${w*.5}" ry="60" fill="#3fa0d0" opacity=".18"/>`;
+      s += `<ellipse cx="${x0+w*.4}" cy="230" rx="${w*.6}" ry="70" fill="#4f7fd0" opacity=".25"/><ellipse cx="${x0+w*.7}" cy="420" rx="${w*.5}" ry="60" fill="#3fa0d0" opacity=".18"/>`;
       s += SPRITES.planete(x0 + w*.72, 240, 1.6, 0);
       break;
     case 'usine':
@@ -2862,7 +2862,7 @@ const STYLES_CHEMIN = {
   montagne: [[O,54],['#9fb6c9',47],['#ffffff',35],['#cfe0ee',4,'10 14']],
   grotte:   [[O,54],['#2a1d4a',47],['#8f7bbf',35],['#6a55a8',31,'24 7']],
   ville:    [[O,54],['#eeeef2',47],['#5e6575',33],['#ffffff',4,'16 14']],
-  espace:   [['#b18cff',66,'',.35],[O,50],['#3b2f8f',42],['#fff6b0',6,'1 20']],
+  espace:   [['#7fb2ff',66,'',.35],[O,50],['#24407f',42],['#fff6b0',6,'1 20']],
   usine:    [[O,54],['#4a5262',47],['#ffc21a',35],[O,8,'14 14']]
 };
 
