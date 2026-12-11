@@ -708,7 +708,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
   </header>
   <div class="barre-modes">
-    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles, tous les niveaux ouverts">Jeu libre</button><button data-mode="mini" title="Blocs limités, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
+    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles, tous les niveaux ouverts">Jeu libre</button><button data-mode="mini" title="Niveaux dans l'ordre, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
     <div class="total-etoiles" id="acc-total"></div>
     <button class="gros-bouton" id="acc-joueur" title="Choisir qui joue"></button>
   </div>
@@ -872,7 +872,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <p>Le mode se choisit sur la carte.</p>
     <ul>
       <li><b>Jeu libre</b> : tous les niveaux sont ouverts, dans l'ordre que l'on veut, sans limite de blocs et sans étoiles. Pour se lancer, ou pour un programme long sans « Répéter ».</li>
-      <li><b>Défi</b> : les niveaux se jouent dans l'ordre, le suivant s'ouvre quand le précédent est réussi (un niveau déjà réussi se rejoue quand on veut). Le nombre de blocs est limité (indiqué au-dessus du programme) et trois étoiles récompensent le programme le plus court. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois.</li>
+      <li><b>Défi</b> : les niveaux se jouent dans l'ordre, le suivant s'ouvre quand le précédent est réussi (un niveau déjà réussi se rejoue quand on veut). Le nombre de blocs n'est pas limité, pour que personne ne reste bloqué : trois étoiles récompensent le programme le plus court, deux étoiles jusqu'à 2 blocs de plus, une étoile jusqu'à 4 blocs de plus. Au-delà, le niveau est réussi et le suivant s'ouvre, mais sans étoile. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois.</li>
       <li><b>Lire</b> : pas d'étoiles. Chaque niveau s'ouvre directement sur la lecture d'un programme (voir plus bas).</li>
       <li><b>L'ampoule</b> dévoile une solution bloc par bloc, grisée à côté du programme. Un niveau réussi avec cette aide ne rapporte pas d'étoile.</li>
     </ul>
@@ -911,7 +911,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.08</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.09</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -1349,10 +1349,15 @@ function genererErreur(lv){
   }
   return null;
 }
-/* Limite de blocs du mode « Défi » : la solution la plus courte + 4.
-   3 étoiles pour la plus courte, 2 étoiles jusqu'à 2 blocs de plus, 1 étoile au-delà.
-   (Les limites écrites dans les niveaux ci-dessus sont remplacées par ce calcul.) */
-MONDES.forEach(w => w.niveaux.forEach(lv => { lv.limite = compterBlocs(versProg(lv.sol)) + 4; }));
+/* Mode « Défi » : pas de limite de blocs sur les niveaux du jeu, pour qu'un élève ne reste jamais bloqué
+   (par exemple s'il n'utilise pas « Répéter »). Les étoiles récompensent un programme court (voir etoilesGagnees).
+   (Les limites écrites dans les niveaux ci-dessus ne servent plus ; celles des défis créés par l'enseignant restent.) */
+const SANS_LIMITE = 99;
+MONDES.forEach(w => w.niveaux.forEach(lv => { lv.limite = SANS_LIMITE; }));
+/* Étoiles selon le nombre de blocs, comparé au programme le plus court (opt) :
+   3 étoiles pour le plus court, 2 jusqu'à 2 blocs de plus, 1 jusqu'à 4 blocs de plus,
+   0 au-delà : le niveau est réussi et le suivant s'ouvre, mais sans étoile. */
+function etoilesGagnees(n, opt){ return n <= opt ? 3 : n <= opt + 2 ? 2 : n <= opt + 4 ? 1 : 0; }
 /* --- fin du moteur --- */
 
 /* =========================================================
@@ -3358,10 +3363,11 @@ function dessinerProg(){
   zone.classList.toggle('verrou', J.enCours);
   zone.onclick = e => { if ((e.target === zone || e.target === espace) && !J.enCours && !G.ignorerClic){ J.curseur = {p:null, i:J.prog.length}; J.selection = null; dessinerProg(); } };
   const n = totalBlocs();
-  // en Défi : le nombre de blocs et le maximum autorisé (pas « 5 / 7 », qui ferait croire qu'il faut atteindre 7).
+  // en Défi : le nombre de blocs, et le maximum autorisé seulement pour un défi créé par l'enseignant
+  // (pas « 5 / 7 », qui ferait croire qu'il faut atteindre 7).
   // Les étoiles ne se découvrent qu'après l'exécution, dans la fenêtre de victoire.
   const blocs = `${n} bloc${n > 1 ? 's' : ''}`;
-  if (J.libre || !J.lv.sol) $('#limite').textContent = blocs;
+  if (J.libre || !J.lv.sol || J.lv.limite >= SANS_LIMITE) $('#limite').textContent = blocs;
   else $('#limite').innerHTML = `<span>${blocs}</span><span class="max">max ${J.lv.limite}</span>`;
   $('#limite').classList.toggle('pleine', n >= J.lv.limite);
   $$('#palette .bloc').forEach(b => b.classList.toggle('off', n >= J.lv.limite || J.enCours));
@@ -4052,14 +4058,14 @@ function victoire(){
   let etoiles = 3;
   if (J.lv.sol){
     const opt = compterBlocs(versProg(J.lv.sol)), n = compterBlocs(J.prog);
-    etoiles = n <= opt ? 3 : n <= opt + 2 ? 2 : 1;
+    etoiles = etoilesGagnees(n, opt);
   }
   if (J.aide) etoiles = 0;   // réussi avec l'aide de l'ampoule : pas d'étoile
   if (J.cle && !J.libre){ SAUVE.etoiles[J.cle] = Math.max(SAUVE.etoiles[J.cle] || 0, etoiles); sauver(); }
   retenirSolution();
   // il manque des étoiles : on montre seulement combien de blocs il faut pour les 3 (sans dire comment)
   const opt = J.lv.sol ? compterBlocs(versProg(J.lv.sol)) : 0;
-  $('#vic-objectif').innerHTML = !J.libre && opt && etoiles > 0 && etoiles < 3
+  $('#vic-objectif').innerHTML = !J.libre && opt && !J.aide && etoiles < 3
     ? `<span class="petites">${ICONES.etoile(true).repeat(3)}</span><span>en ${opt} bloc${opt > 1 ? 's' : ''}</span>` : '';
   $('#vic-etoiles').innerHTML = J.libre ? '' : [1,2,3].map(k => ICONES.etoile(k <= etoiles).replace('<svg', `<svg class="${k<=etoiles?'gagnee':''}" style="animation-delay:${k*.25}s"`)).join('');
   const suivant = $('#vic-suivant');
