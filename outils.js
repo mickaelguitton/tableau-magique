@@ -218,7 +218,7 @@ self.OUTILS = [
     nom: 'Code en chemin',
     niveau: 'programmation · cycle 3',
     texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
-         + 'jusqu\u2019au drapeau, en ramassant les gemmes. 8 mondes et 48 niveaux, du plus simple jusqu\u2019au \u00ab\u00a0Répéter\u00a0\u00bb dans un \u00ab\u00a0Répéter\u00a0\u00bb. '
+         + 'jusqu\u2019au drapeau, en ramassant les gemmes. 8 mondes et 48 niveaux à la difficulté progressive. '
          + 'Mode Jeu libre, ou Défi avec étoiles et niveaux à jouer dans l\u2019ordre, lecture de programmes, recherche de l\u2019erreur, création de ses propres niveaux, '
          + 'profils d\u2019élèves et fiches Word à imprimer.',
     donnees: ['pas-a-pas-v1'],
