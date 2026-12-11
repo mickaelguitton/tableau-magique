@@ -230,7 +230,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 
 /* Écran presque carré (vidéoprojecteur 4:3, tablette en paysage) ou peu haut (téléphone en paysage) :
    grille à gauche, tout le reste dans une seule colonne à droite */
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2), (orientation: landscape) and (max-height: 560px){
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (min-height: 561px){
   .app{ grid-template-columns:auto minmax(240px,1fr); grid-template-rows:repeat(6, auto) 1fr auto; gap:10px 22px; }
   .side{ display:contents; }
   .board{ grid-column:1; grid-row:1 / -1; width:min(calc(100vh - 32px), calc(100vw - 310px)); }
@@ -241,14 +241,25 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
   .actions{ margin-top:0; }
   .tools{ justify-content:flex-start; }
 }
-/* Téléphone en paysage : la page peut défiler un peu sous la grille */
+/* Téléphone en paysage : la même disposition que sur un ordinateur, en plus compact.
+   À gauche le choix du jeu, la cible, le calcul et les boutons ; au milieu la grille ;
+   à droite Réglages, Fiches Word et Accueil (à la même place que d'habitude), puis les solutions. */
 @media (orientation: landscape) and (max-height: 560px){
-  body{ overflow:auto; }
-  .app{ height:auto; min-height:100vh; padding:10px 16px; }
-  .board{ width:min(calc(100vh - 20px), calc(100vw - 300px)); align-self:start; position:sticky; top:10px; }
-  .target{ --tw:min(90px, 24vh); }
-  .eq{ font-size:26px; }
-  .slots{ min-height:200px; overflow:visible; }
+  .app{ grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr); gap:10px; padding:8px 10px; height:100vh; height:100dvh; }
+  .board{ width:min(calc(100vh - 16px), calc(100vw - 340px)); width:min(calc(100dvh - 16px), calc(100vw - 340px)); align-self:center; }
+  .side{ gap:6px; }
+  .titlebar{ gap:6px; }
+  .round{ width:30px; height:30px; font-size:15px; }
+  .round svg{ width:16px; height:16px; }
+  .modes{ padding:3px; }
+  .modes button{ font-size:min(19px, 10cqw); padding:2px 0; }
+  .target{ --tw:min(72px, 20vh, 60cqw); margin-top:0; }
+  .eq{ font-size:min(24px, 6vh, 14cqw); }
+  .count{ font-size:13px; }
+  .actions{ gap:5px; }
+  .ghost{ font-size:11px; padding:5px 5px; border-radius:8px; }
+  .tools{ gap:4px; flex-wrap:wrap; }
+  .slots{ min-height:0; overflow:auto; padding-bottom:46px; }   /* place pour le rond « ? » */
 }
 
 /* Portrait (téléphone, tablette) : choix du jeu, cible et calcul, grille, boutons, solutions */
@@ -369,7 +380,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.03</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.04</span></span>
     </div>
   </aside>
 </div>
