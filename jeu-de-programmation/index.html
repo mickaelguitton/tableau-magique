@@ -2766,7 +2766,7 @@ const SPRITES = {
     <rect x="-40" y="-24" width="80" height="14" rx="7" fill="#4a5262" ${CO(3)}/><g fill="#8f99aa" ${CO(2)}>${[-30,-15,0,15,30].map(a => `<circle cx="${a}" cy="-17" r="4"/>`).join('')}</g>
     ${v%2 ? `<rect x="-22" y="-46" width="22" height="22" rx="3" fill="#d49a5e" ${CO(3)}/><path d="M-19 -27L-3 -43" stroke="#a8703f" stroke-width="3.5"/><rect x="6" y="-44" width="18" height="20" rx="3" fill="#ffc21a" ${CO(3)}/>`
       : `<rect x="-8" y="-48" width="24" height="24" rx="3" fill="#d49a5e" ${CO(3)}/><path d="M-5 -27L13 -45" stroke="#a8703f" stroke-width="3.5"/>`}</g>`,
-  lampadaire:(x,y,e,v) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M0 0V-70" stroke="${O}" stroke-width="4"/><path d="M-20 -62Q0 -86 20 -62Z" fill="#3e4552" ${CO(3)}/>
+  lampeAtelier:(x,y,e,v) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M0 0V-70" stroke="${O}" stroke-width="4"/><path d="M-20 -62Q0 -86 20 -62Z" fill="#3e4552" ${CO(3)}/>
     <circle cy="-60" r="6" fill="#fff2a8"/><path d="M-16 -60L-34 -6H34L16 -60Z" fill="#fff2a8" opacity=".22"/></g>`,
   atelier:(x,y,e,v) => ombreSol(x,y,34*e) + `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-30" y="-44" width="60" height="44" fill="#c8553d" ${CO()}/>
     <path d="M-30 -44L-10 -64V-44L10 -64V-44L30 -64V-44Z" fill="#d9775a" ${CO(3.5)}/><rect x="14" y="-88" width="12" height="44" fill="#b84a34" ${CO(3)}/>
@@ -2789,7 +2789,7 @@ const REGIONS = {
   ville:    {fond:['#e8e2d6','#cfc6b6'], taches:'#ded6c6', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
   espace:   {fond:['#1f3a7a','#0a1433'], taches:'#233f86', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
   // usine : le même rouge brique que le mur des niveaux
-  usine:    {fond:['#b8604a','#b8604a'], taches:'#ad5842', texture:'brique', decors:[['atelier',2,.8],['machine',8,.62],['tapis',5,.6],['lampadaire',5,.75],['engrenage',10,.7],['caisses',12,.7],['futs',12,.7],['tuyau',6,.7]]}
+  usine:    {fond:['#b8604a','#b8604a'], taches:'#ad5842', texture:'brique', decors:[['atelier',2,.8],['machine',8,.62],['tapis',5,.6],['lampeAtelier',5,.75],['engrenage',10,.7],['caisses',12,.7],['futs',12,.7],['tuyau',6,.7]]}
 };
 // au fond de chaque région, en haut : l'horizon (collines, dunes, cimes, plafond de grotte, gratte-ciel, galaxie)
 function horizon(theme, x0, x1){
