@@ -1386,9 +1386,31 @@ function genererErreur(lv){
       x[1] = n;
     } else continue;
     if (issue(lv, prog).fin === 'gagne') continue;   // le bloc changé doit vraiment empêcher d'arriver
+    if (autreCorrection(lv, prog, places, chemin, atomes)) continue;   // une seule bonne réponse : le bloc changé
     return {prog, chemin};
   }
   return null;
+}
+/* Un AUTRE bloc que celui qu'on a changé suffirait-il, une fois modifié, à faire arriver le robot ?
+   Si oui, l'exercice aurait deux bonnes réponses : on le refuse (l'élève qui désigne l'autre bloc aurait raison). */
+function autreCorrection(lv, prog, places, chemin, atomes){
+  const cle = chemin.join(',');
+  return places.some(ch => {
+    if (ch.join(',') === cle) return false;
+    const essais = [];
+    const lire = p => { let l = p; for (let d = 0; d < ch.length - 1; d++) l = l[ch[d]][2]; return l; };
+    const x = lire(prog)[ch[ch.length - 1]];
+    if (typeof x === 'string') atomes.filter(a => a !== x).forEach(a => essais.push(a));
+    else if (Array.isArray(x) && (x[0] === 'rep' || BLOCS[x[0]]?.nombre)){
+      const pl = BLOCS[x[0]].plage || [2, 12, 1];
+      for (let n = pl[0]; n <= pl[1]; n += pl[2]) if (n !== x[1]) essais.push(n);
+    }
+    return essais.some(v => {
+      const copie = JSON.parse(JSON.stringify(prog)), l = lire(copie), k = ch[ch.length - 1];
+      if (typeof v === 'string') l[k] = v; else l[k][1] = v;
+      return issue(lv, copie).fin === 'gagne';
+    });
+  });
 }
 /* Mode « Défi » : pas de limite de blocs sur les niveaux du jeu, pour qu'un élève ne reste jamais bloqué
    (par exemple s'il n'utilise pas « Répéter »). Les étoiles récompensent un programme court (voir etoilesGagnees).
