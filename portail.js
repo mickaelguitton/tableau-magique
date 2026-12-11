@@ -13,6 +13,32 @@
   /* 1. On est dans le portail : les boutons « Accueil » deviennent visibles */
   document.documentElement.classList.add('dans-portail');
 
+  /* 1 bis. Téléphone tenu à l'horizontale : l'outil s'affiche comme sur un petit écran d'ordinateur
+     (environ 600 px de haut, la largeur suit la forme de l'écran), réduit pour tenir dans le téléphone.
+     On retrouve ainsi exactement la disposition du PC, dès l'ouverture, sans rien qui dépasse.
+     En portrait, l'affichage normal revient (et le message « Tourne ton téléphone » reste affiché).
+     Seulement dans les outils : la page d'accueil du portail garde son affichage pour téléphone. */
+  (function affichagePC() {
+    if (new URL('./', location.href).href === racine.href) return;                     // page d'accueil
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (!meta) return;
+    const telephone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 500;
+    if (!telephone) return;
+    const NORMAL = 'width=device-width, initial-scale=1';
+    function regler() {
+      const portrait = innerHeight > innerWidth;
+      // innerWidth / innerHeight garde la forme de l'écran, quelle que soit la largeur déjà choisie
+      const largeur = Math.max(1024, Math.min(1600, Math.round(600 * innerWidth / innerHeight)));
+      const voulu = portrait ? NORMAL : 'width=' + largeur;
+      if (meta.getAttribute('content') !== voulu) meta.setAttribute('content', voulu);
+    }
+    regler();
+    matchMedia('(orientation: portrait)').addEventListener('change', () => {
+      meta.setAttribute('content', NORMAL);               // on repart de la vraie taille de l'écran…
+      requestAnimationFrame(() => requestAnimationFrame(regler));   // …puis on règle pour la nouvelle orientation
+    });
+  })();
+
   /* 2. Trois façons d'arriver :
      - dans l'APPLI INSTALLÉE : les tuiles s'affichent directement ;
      - sur le SITE, dans un onglet : la page d'accueil (titre, « Installer l'application », « Découvrir en ligne »,
