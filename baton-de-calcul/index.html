@@ -336,8 +336,13 @@
     h1 { font-size: clamp(20px, 6vh, 32px); }
     .barre { padding: 3px 12px; }
     #bandeau { font-size: clamp(20px, 7vh, 34px); }
-    footer { padding: 4px 12px 44px; }
+    footer { padding: 4px 12px 4px; }
     body.fleche-haut main { padding-top: 6vh; }
+    /* Téléphone en paysage : si tout ne tient pas (barre du navigateur affichée), la page défile
+       au lieu d'être coupée ; la signature et le « ? » passent sous les boutons au lieu de les recouvrir */
+    html, body { height: auto; min-height: 100%; }
+    body { overflow-y: auto; min-height: 100vh; min-height: 100dvh; }
+    .coin { position: static; align-self: flex-end; padding: 0 8px 6px; }
   }
 </style>
 </head>
@@ -427,7 +432,7 @@
 </footer>
 
 <div class="coin">
-  <span id="signature">M. Guitton<span class="app-version"> – v1.01</span></span>
+  <span id="signature">M. Guitton<span class="app-version"> – v1.02</span></span>
   <button id="btnAPropos" title="À propos" aria-label="À propos">?</button>
 </div>
 
@@ -1276,6 +1281,8 @@ document.querySelectorAll(".fermer").forEach(b => b.onclick = fermerFenetres);
 document.querySelectorAll(".fenetre").forEach(fen => fen.onclick = e => { if (e.target === fen) fermerFenetres(); });
 let minuteurTaille = null;
 window.addEventListener("resize", () => { clearTimeout(minuteurTaille); minuteurTaille = setTimeout(afficher, 120); });
+// Petit écran qui défile : la flèche du pas à pas, dessinée en coordonnées d'écran, suit le défilement
+window.addEventListener("scroll", () => dessinerSaut(), { passive: true });
 
 // Clavier
 let tampon = "", minuteurTampon = null;
