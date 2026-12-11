@@ -911,7 +911,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v1.10</span></span>
+  <span>M. Guitton<span class="app-version"> – v1.11</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -2310,7 +2310,10 @@ function changerJoueur(nom){
 sauver();
 
 let audio = null;
+/* Volume général des bruitages (touches, déplacements, gemmes…), la musique a son propre réglage */
+const VOLUME_BRUITAGES = .5;
 function bip(freq, duree=.12, type='sine', vol=.15, retard=0){
+  vol *= VOLUME_BRUITAGES;
   if (!SAUVE.son) return;
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
@@ -2345,7 +2348,7 @@ function jouer(nom, vol=.8){
   try {
     if (audio.state === 'suspended') audio.resume();
     const src = audio.createBufferSource(), g = audio.createGain();
-    src.buffer = t; g.gain.value = vol;
+    src.buffer = t; g.gain.value = vol * VOLUME_BRUITAGES;
     src.connect(g).connect(audio.destination); src.start();
     if (['victoire','choc','chute'].includes(nom)) baisserMusique(t.duration);
     return true;
