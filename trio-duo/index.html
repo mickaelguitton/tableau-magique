@@ -75,7 +75,7 @@ button{ font-family:inherit; }
    ========================================================= */
 .app{
   display:grid; grid-template-columns:minmax(230px,1fr) auto minmax(230px,1fr);
-  gap:24px; padding:16px 22px; height:100vh;
+  gap:24px; padding:16px 22px; height:100vh; height:100svh;
 }
 .side{ display:flex; flex-direction:column; gap:14px; min-height:0; min-width:0; container-type:inline-size; }
 .left{ align-items:center; }
@@ -114,7 +114,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 
 /* Cible : rond de la couleur du jeu ; un clic permet de la choisir */
 .target{
-  --tw:min(84cqw, 36vh);
+  --tw:min(84cqw, 36vh); --tw:min(84cqw, 36svh);
   width:var(--tw); aspect-ratio:1; border-radius:50%; flex:none; margin-top:1.5vh; cursor:pointer;
   display:grid; place-items:center; color:#fff; font-weight:900; font-size:calc(var(--tw) * .46);
   background:var(--accent); box-shadow:0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
@@ -131,7 +131,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 /* Calcul sous la cible : hauteur fixe, rien ne bouge quand il change */
 .eq{
   height:1.6em; width:100%; flex:none; display:flex; align-items:center; justify-content:center;
-  gap:.25em; font-weight:900; font-size:min(10cqw,6vh); white-space:nowrap;
+  gap:.25em; font-weight:900; font-size:min(10cqw,6vh); font-size:min(10cqw,6svh); white-space:nowrap;
 }
 .eq.idle{ opacity:.55; }
 .eq.picking{ gap:.35em; }
@@ -160,6 +160,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 .board{
   --n:7; align-self:center;
   width:min(calc(100vh - 32px), calc(100vw - 640px)); aspect-ratio:1;
+  width:min(calc(100svh - 32px), calc(100vw - 640px));   /* svh : hauteur visible même quand la barre d'adresse du téléphone est affichée */
   display:grid; grid-template-columns:repeat(var(--n),1fr); grid-template-rows:repeat(var(--n),1fr);
   gap:1.4%; padding:2.2%;
   background:var(--card); border-radius:30px;
@@ -233,10 +234,10 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (min-height: 561px){
   .app{ grid-template-columns:auto minmax(240px,1fr); grid-template-rows:repeat(6, auto) 1fr auto; gap:10px 22px; }
   .side{ display:contents; }
-  .board{ grid-column:1; grid-row:1 / -1; width:min(calc(100vh - 32px), calc(100vw - 310px)); }
+  .board{ grid-column:1; grid-row:1 / -1; width:min(calc(100vh - 32px), calc(100vw - 310px)); width:min(calc(100svh - 32px), calc(100vw - 310px)); }
   .titlebar, .target, .eq, .count, .actions, .tools, .slots, .foot{ grid-column:2; min-width:0; }
-  .target{ --tw:min(150px, 22vh); justify-self:center; margin-top:0; }
-  .eq{ font-size:min(34px, 6vh); }
+  .target{ --tw:min(150px, 22vh); --tw:min(150px, 22svh); justify-self:center; margin-top:0; }
+  .eq{ font-size:min(34px, 6vh); font-size:min(34px, 6svh); }
   .modes button{ font-size:24px; }
   .actions{ margin-top:0; }
   .tools{ justify-content:flex-start; }
@@ -380,7 +381,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.05</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.06</span></span>
     </div>
   </aside>
 </div>
