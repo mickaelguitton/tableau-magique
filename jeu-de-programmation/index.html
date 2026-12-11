@@ -2629,7 +2629,7 @@ const ETAPES = [
   [986,812],[1100,832],[1124,712],[1020,640],[1016,506],[1096,372],     // grotte
   [1216,226],[1340,242],[1336,376],[1226,442],[1252,592],[1346,712],    // ville
   [1456,816],[1560,772],[1502,660],[1452,540],[1552,440],[1496,300],    // espace : on monte vers les étoiles
-  [1680,214],[1778,262],[1690,370],[1782,470],[1688,580],[1770,712]          // usine : on redescend entre les machines
+  [1706,214],[1764,262],[1708,370],[1766,470],[1708,580],[1762,712]          // usine : on redescend entre les machines
 ];
 function positionsCarte(){
   let k = 0;
@@ -2786,7 +2786,8 @@ const REGIONS = {
   grotte:   {fond:['#5a4390','#2f2257'], taches:'#46337a', texture:'caillou',decors:[['flaque',3,1],['cristal',10,.85],['stalagmite',9,.9],['rocher',4,.7,2],['lumignon',12,1]]},
   ville:    {fond:['#e8e2d6','#cfc6b6'], taches:'#ded6c6', texture:'pave',   decors:[['fontaine',1,1],['immeuble',7,.95],['maison',7,.9],['arbre',6,.7],['voiture',5,.9],['lampadaire',8,.95]]},
   espace:   {fond:['#2a2a78','#0d0b2e'], taches:'#3b2f8f', texture:'etoiles',decors:[['lune',1,1],['fusee',1,1.1],['ovni',1,1],['planete',6,.9],['asteroide',8,.9],['etoile',26,1]]},
-  usine:    {fond:['#cf6f52','#a9513b'], taches:'#bb5c43', texture:'brique', decors:[['atelier',2,.9],['machine',5,.85],['tapis',3,.85],['engrenage',6,.85],['caisses',7,.85],['futs',7,.85],['tuyau',4,.85],['lampadaire',3,.9]]}
+  // usine : le même rouge brique que le mur des niveaux
+  usine:    {fond:['#b8604a','#b8604a'], taches:'#ad5842', texture:'brique', decors:[['atelier',2,.8],['machine',8,.62],['tapis',5,.6],['lampadaire',5,.75],['engrenage',10,.7],['caisses',12,.7],['futs',12,.7],['tuyau',6,.7]]}
 };
 // au fond de chaque région, en haut : l'horizon (collines, dunes, cimes, plafond de grotte, gratte-ciel, galaxie)
 function horizon(theme, x0, x1){
@@ -2847,7 +2848,7 @@ function texture(type, x, y, k){
     case 'neige': return `<path d="M${x} ${y-6}V${y+6}M${x-6} ${y}H${x+6}M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="#b9cde0" stroke-width="2.2" stroke-linecap="round"/>`;
     case 'caillou': return `<ellipse cx="${x}" cy="${y}" rx="${4+k%4}" ry="3" fill="#7a62ad" opacity=".7"/>`;
     case 'pave': return `<rect x="${x-9}" y="${y-6}" width="18" height="12" rx="3" fill="#c3b9a6" opacity=".7"/>`;
-    case 'brique': return `<rect x="${x-13}" y="${y-5}" width="26" height="10" rx="2" fill="${k%3 ? '#d9775a' : '#b8553e'}" stroke="#8a3a28" stroke-width="2" opacity=".75"/>`;
+    case 'brique': return `<path d="M${x-26} ${y}H${x+26}M${x-26} ${y+15}H${x+26}M${x} ${y}V${y+15}M${x-18} ${y-15}V${y}M${x+18} ${y-15}V${y}M${x-26} ${y-15}H${x+26}" stroke="#8a3a28" stroke-width="2.5" opacity=".55"/>`;   // joints de briques, comme le mur des niveaux
     case 'rivet': return `<circle cx="${x}" cy="${y}" r="3.5" fill="#7d8696" opacity=".8"/>`;
     case 'etoiles': return `<circle class="${k%3 ? '' : 'etoile-fond'}" style="animation-duration:${2+k%4}s;animation-delay:${-k*.31}s" cx="${x}" cy="${y}" r="${1.2+(k%3)}" fill="#fff"/>`;
   }
@@ -2917,6 +2918,20 @@ function dessinerFondCarte(){
       r += hasard(k,mi,54) < .35 ? `<path class="etoile-fond" style="animation-duration:${2+k%3}s;animation-delay:${-k*.3}s" transform="translate(${x} ${y}) scale(${.6+hasard(k,mi,55)*.6})" d="M0 -14L3.5 -3.5L14 0L3.5 3.5L0 14L-3.5 3.5L-14 0L-3.5 -3.5Z" fill="#fff6d0"/>`
         : `<circle class="${k%2 ? '' : 'etoile-fond'}" style="animation-duration:${2+k%4}s;animation-delay:${-k*.27}s" cx="${x}" cy="${y}" r="${ray}" fill="#fff"/>`;
     }
+    if (m.theme === 'usine'){
+      // de gros tuyaux le long des deux bords, avec des vannes et des manomètres, et des appliques au mur
+      const g = frontiere(mi-1).filter(p => p[1] >= 250).map(p => [p[0] + 26, p[1]]);
+      const gD = 'M' + g.map(p => p.join(' ')).join('L'), xd = LARGEUR_CARTE - 26;
+      r += `<path d="${gD}" stroke="${O}" stroke-width="20" fill="none"/><path d="${gD}" stroke="#8fa0b8" stroke-width="13" fill="none"/>
+        <path d="M${xd} 250V900" stroke="${O}" stroke-width="20"/><path d="M${xd} 250V900" stroke="#8fa0b8" stroke-width="13"/>`;
+      for (let k = 0; k < 4; k++){
+        const p = g[Math.min(g.length-1, 6 + k*17)], yd = 330 + k*150;
+        r += `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#c8553d" stroke="${O}" stroke-width="3"/><path d="M${p[0]-6} ${p[1]}H${p[0]+6}M${p[0]} ${p[1]-6}V${p[1]+6}" stroke="${O}" stroke-width="2.5"/>
+          <circle cx="${xd}" cy="${yd}" r="11" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M${xd} ${yd}l5 -5" stroke="#c8553d" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M${xd-12} ${yd+70}h-14v-10" stroke="${O}" stroke-width="3" fill="none"/><path d="M${xd-38} ${yd+58}Q${xd-26} ${yd+44} ${xd-14} ${yd+58}Z" fill="#3e4552" stroke="${O}" stroke-width="2.5"/>
+          <circle cx="${xd-26}" cy="${yd+60}" r="4" fill="#fff2a8"/><path d="M${xd-32} ${yd+61}L${xd-46} ${yd+100}H${xd-6}L${xd-20} ${yd+61}Z" fill="#fff2a8" opacity=".22"/>`;
+      }
+    }
     if (m.theme === 'foret') for (let k = 0; k < 8; k++)
       r += `<circle class="luciole" style="animation-delay:${-hasard(k,6,1)*4}s" cx="${x0+hasard(k,7,1)*(x1-x0)}" cy="${300+hasard(k,8,1)*550}" r="4" fill="#fff59a"/>`;
     s += `<g clip-path="url(#reg${mi})">${r}</g>`;
@@ -2925,7 +2940,7 @@ function dessinerFondCarte(){
     R.decors.forEach(([type, nombre, echelle, variante], ti) => {
       for (let essai = 0, n = 0; essai < 500 && n < nombre; essai++){
         const x = x0 + 14 + hasard(essai,ti*7+mi,41)*(x1-x0-28), y = 285 + hasard(essai,ti*7+mi,42)*600;
-        const taille = type === 'etang' ? 78 : type === 'immeuble' ? 34 : ['fleurs','etoile','champi','os','lumignon'].includes(type) ? 14 : 26;
+        const taille = type === 'etang' ? 78 : type === 'immeuble' ? 34 : type === 'tapis' ? 40 : type === 'machine' ? 30 : ['fleurs','etoile','champi','os','lumignon'].includes(type) ? 14 : 26;
         if (!dansPoly(x, y, poly) || !dansPoly(x-taille*.6, y, poly) || !dansPoly(x+taille*.6, y, poly)) continue;
         if (!loinDuChemin(x, y - 12, 44 + taille) || pts.some(p => Math.hypot(p.x-x, p.y+20-y) < 70 + taille)) continue;
         if (poses.some(q => Math.hypot(q[0]-x, q[1]-y) < (taille + q[2]) * .9)) continue;
