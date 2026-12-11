@@ -1302,18 +1302,25 @@ const auHasard = liste => liste[Math.floor(Math.random() * liste.length)];
    qui s'arrête sans erreur ailleurs qu'au départ. null si le niveau ne s'y prête pas. */
 function genererLecture(lv){
   if (lv.sansGrille) return null;   // sans quadrillage, pas de case à désigner
-  const sol = lv.sol, dep = preparer(lv).dep, candidats = [];
-  for (let k = 1; k < sol.length; k++) candidats.push(sol.slice(0, k));
-  sol.forEach((x, i) => {
-    if (!Array.isArray(x) || x[0] !== 'rep') return;
-    const corps = x[2];
-    // la répétition faite k fois, puis éventuellement le début de son contenu
-    for (let k = 0; k < x[1]; k++){
-      const avant = [...sol.slice(0, i), ...(k >= 2 ? [['rep', k, corps]] : k === 1 ? corps : [])];
-      if (k >= 1) candidats.push(avant);
-      for (let j = 1; j < corps.length; j++) candidats.push([...avant, ...corps.slice(0, j)]);
-    }
-  });
+  const sol = lv.sol, dep = preparer(lv).dep;
+  // tous les débuts possibles d'une liste : ses premiers blocs, ou un « Répéter » fait k fois puis le début de son contenu
+  // (récursif : dans l'usine, le contenu peut lui-même contenir un « Répéter » coupé en route)
+  const debuts = liste => {
+    const out = [];
+    liste.forEach((x, i) => {
+      const base = liste.slice(0, i);
+      if (i > 0) out.push(base);
+      if (!Array.isArray(x) || x[0] !== 'rep') return;
+      const corps = x[2];
+      for (let k = 0; k < x[1]; k++){
+        const avant = [...base, ...(k >= 2 ? [['rep', k, corps]] : k === 1 ? corps : [])];
+        if (k >= 1) out.push(avant);
+        debuts(corps).forEach(d => { if (d.length) out.push([...avant, ...d]); });
+      }
+    });
+    return out;
+  };
+  const candidats = debuts(sol);
   const bons = candidats.filter(c => {
     const r = issue(lv, c);
     return r.fin === 'fin' && r.pas >= 2 && (r.pos.r !== dep.r || r.pos.c !== dep.c);
@@ -1352,18 +1359,22 @@ function genererVariantes(lv){
   return {progs, bon:progs.indexOf(lv.sol)};
 }
 /* « Trouver l'erreur » : la solution avec UN seul bloc faux (un bloc remplacé par un autre, ou un nombre changé).
-   Renvoie le programme et le chemin vers le bloc faux : [i] en haut, [i, j] dans le « Répéter » i. */
+   Renvoie le programme et le chemin vers le bloc faux : [i] en haut, [i, j] dans le « Répéter » i, [i, j, k] un cran plus bas. */
 function genererErreur(lv){
   if (!lv.sol) return null;
   const atomes = lv.blocs.filter(b => !BLOCS[b].conteneur && !BLOCS[b].nombre);
   for (let essai = 0; essai < 80; essai++){
     const prog = JSON.parse(JSON.stringify(lv.sol)), places = [];
-    prog.forEach((x, i) => {
-      places.push([i]);
-      if (Array.isArray(x) && x[0] === 'rep') x[2].forEach((_, j) => places.push([i, j]));
+    // toutes les places : [i] en haut, [i, j] dans le « Répéter » i, [i, j, k] dans un « Répéter » placé dans un autre…
+    const parcourir = (liste, ch) => liste.forEach((x, i) => {
+      places.push([...ch, i]);
+      if (Array.isArray(x) && x[0] === 'rep') parcourir(x[2], [...ch, i]);
     });
+    parcourir(prog, []);
     const chemin = auHasard(places);
-    const liste = chemin.length === 1 ? prog : prog[chemin[0]][2], k = chemin[chemin.length - 1], x = liste[k];
+    let liste = prog;
+    for (let d = 0; d < chemin.length - 1; d++) liste = liste[chemin[d]][2];
+    const k = chemin[chemin.length - 1], x = liste[k];
     if (typeof x === 'string'){
       const autres = atomes.filter(a => a !== x);
       if (!autres.length) continue;
@@ -4133,7 +4144,7 @@ function nouvelleLecture(){
     const e = genererErreur(J.lv);
     L.prog = e ? versProg(e.prog) : []; L.choix = null; L.faux = null; L.trouve = false;
     let b = L.prog[e ? e.chemin[0] : 0];
-    if (e && e.chemin.length > 1) b = b.corps[e.chemin[1]];
+    if (e) for (let d = 1; d < e.chemin.length; d++) b = b.corps[e.chemin[d]];   // le bloc faux, à n'importe quelle profondeur
     L.faute = b ? b.id : null;
     J.prog = L.prog;
   } else {
