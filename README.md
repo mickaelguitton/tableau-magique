@@ -1,6 +1,6 @@
 # Le tableau magique : outils de classe gratuits du CP au CM2
 
-**Le tableau magique** réunit 14 outils de classe gratuits, à projeter au TBI ou au vidéoprojecteur : français, mathématiques et vie de la classe, du CP au CM2. Les élèves répondent sur l'ardoise, la classe corrige ensemble. Sans inscription, sans publicité, utilisables hors connexion une fois installés.
+**Le tableau magique** réunit des outils de classe gratuits, à projeter au TBI ou au vidéoprojecteur, du CP au CM2 : français, mathématiques, quelques autres disciplines et vie de la classe. Ils sont pensés avant tout pour l'enseignant, qui les utilise devant toute la classe, en interaction avec les élèves. Sans inscription, sans publicité, utilisables hors connexion une fois installés.
 
 **Adresse du portail : https://mickaelguitton.github.io/tableau-magique/**
 
