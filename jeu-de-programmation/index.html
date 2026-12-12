@@ -41,6 +41,7 @@
 /* ---------- 1. Variables ---------- */
 :root{
   font-size:min(2.05vh,1.3vw);
+  font-size:min(2.05svh,1.3vw);   /* svh : hauteur vraiment visible sur téléphone, barre d'adresse comprise */
   --police:"Nunito","Trebuchet MS",sans-serif;
   --encre:#20304e;--doux:#536581;--fond:#eaf4ff;--carte:#fff;
   --bleu:#3478e9;--violet:#8754d7;--turquoise:#079e9a;
@@ -559,7 +560,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .voile.visible{display:flex}
 .fenetre{
   background:#fff;border:1px solid #e1ebf5;border-radius:2rem;padding:2rem 2.4rem;max-width:min(80rem,92vw);
-  max-height:90vh;overflow:auto;box-shadow:0 1.4rem 3rem rgba(10,27,54,.3);position:relative;
+  max-height:90vh;max-height:90svh;overflow:auto;box-shadow:0 1.4rem 3rem rgba(10,27,54,.3);position:relative;
 }
 .fenetre h2{font-size:2.6rem;font-weight:900;margin-bottom:1rem}
 .fenetre p,.fenetre li{font-size:1.45rem;line-height:1.45;margin-bottom:.7rem}
@@ -606,11 +607,11 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 @media(max-width:900px){
   :root{font-size:clamp(10px,1.55vw,14px)}
   html,body{height:auto;min-height:100%;overflow:auto}
-  .ecran{position:relative;min-height:100vh;display:none}
+  .ecran{position:relative;min-height:100vh;min-height:100svh;display:none}
   .ecran.visible{display:flex}
   .barre{height:auto!important;min-height:6rem;flex-wrap:wrap;padding:.8rem;gap:.6rem}
   .jeu-corps{flex-direction:column;min-height:auto}
-  .zone-plateau{flex:none;height:min(56vh,48rem);min-height:28rem}
+  .zone-plateau{flex:none;height:min(56vh,48rem);height:min(56svh,48rem);min-height:28rem}
   .panneau,.ed-panneau{flex:none;overflow:visible}
   .panneau{flex-direction:column}
   .col-gauche{width:auto}
@@ -621,7 +622,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   #programme{min-height:14rem}
   .commandes{padding-bottom:0}
   .prog-boite{margin-bottom:4rem}
-  #carte{min-height:55vh}
+  #carte{min-height:55vh;min-height:55svh}
 }
 @media(max-width:520px){
   :root{font-size:11px}
@@ -631,7 +632,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   #logo-robot{width:3.6rem;height:3.6rem}
   .gros-bouton{font-size:1.2rem;padding:.55rem .7rem}
   .gros-bouton svg{width:1.7rem;height:1.7rem}
-  .zone-plateau{height:42vh;min-height:24rem}
+  .zone-plateau{height:42vh;height:42svh;min-height:24rem}
   .cmd{padding:0 .8rem;font-size:1.3rem}
   .cmd.petit{padding:0 .65rem}
   .cmd svg{width:2rem;height:2rem}
@@ -655,11 +656,11 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 /* Écran en hauteur (téléphone, tablette debout) : la carte garde une bonne taille et défile de gauche à droite */
 @media(max-width:900px) and (orientation:portrait){
   #carte{display:block;overflow-x:auto;overflow-y:hidden;padding:.6rem .6rem 1rem;-webkit-overflow-scrolling:touch}
-  #carte svg{height:min(68vh,60rem);width:auto;aspect-ratio:2/1;max-width:none;display:block}
+  #carte svg{height:min(68vh,60rem);height:min(68svh,60rem);width:auto;aspect-ratio:2/1;max-width:none;display:block}
 }
 /* Téléphone à l'horizontale (peu de hauteur) : on garde la disposition de l'ordinateur, plateau à gauche, programme à droite */
 @media(max-height:520px) and (orientation:landscape){
-  :root{font-size:clamp(7px,2.2vh,11px)}
+  :root{font-size:clamp(7px,2.2vh,11px);font-size:clamp(7px,2.2svh,11px)}
   html,body{height:100%;overflow:hidden}
   .ecran{position:absolute;inset:0;min-height:0}
   .barre{height:5rem!important;min-height:0;flex-wrap:nowrap;padding:.4rem .8rem}
@@ -916,7 +917,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.01</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.02</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
