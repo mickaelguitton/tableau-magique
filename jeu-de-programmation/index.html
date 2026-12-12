@@ -384,7 +384,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 }
 .fantome::after{display:none}
 .deplace{opacity:.3}
-.fantome-pile{display:flex;flex-direction:column;align-items:flex-start}
+.fantome-pile{display:flex;flex-direction:column;align-items:flex-start;--creux:#f4f8fe}   /* l'encoche reste visible pendant le glisser */
 .espace-prog{position:relative;min-width:100%;min-height:100%;width:max-content;box-sizing:border-box;padding-bottom:12em}   /* de la place sous le dernier bloc : on peut faire remonter tout le programme pour bien voir la fin */
 .espace-prog > .liste{padding-bottom:2em}
 .pile-libre{position:absolute;opacity:.62;filter:saturate(.7)}   /* posée à côté : ne s'exécute pas */
@@ -922,7 +922,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.03</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.04</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -3731,8 +3731,10 @@ function calculerCible(x, y){
      ou l'intérieur d'un « Répéter »). Décalé vers la droite, on peut donc poser les blocs à côté. */
   // on mesure sans la place en pointillés déjà insérée (elle décale les blocs du dessous)
   $$('#programme .depot').forEach(d => d.remove()); G.cible = null;
-  const fr = G.fantome.getBoundingClientRect(), em = parseFloat(getComputedStyle(prog).fontSize);
-  const coinX = fr.left, coinY = y;   // horizontalement le bord gauche des blocs, verticalement le doigt
+  const em = parseFloat(getComputedStyle(prog).fontSize);
+  /* coin haut gauche des blocs emportés, tel qu'ils sont posés (sans l'inclinaison du fantôme, qui décale son cadre) :
+     comme dans Scratch, peu importe où le doigt a saisi le bloc */
+  const coinX = x - G.dx, coinY = y - G.dy;
   let cible = null, liste = null, meilleur = Infinity;
   if (dansZone) prog.querySelectorAll('.liste').forEach(l => {
     if (l.closest('.deplace') || l.closest('.pile-indice')) return;
@@ -3740,7 +3742,7 @@ function calculerCible(x, y){
     const r = l.getBoundingClientRect(), ecart = Math.abs(coinX - r.left);
     const blocs = [...l.children].filter(c => c.dataset.id && !c.classList.contains('deplace'));
     const bas = blocs.length ? blocs[blocs.length - 1].getBoundingClientRect().bottom : r.top + 2*em;
-    if (ecart < 2.2*em && coinY > r.top - .8*em && coinY < bas + 2.2*em && ecart < meilleur){ meilleur = ecart; liste = l; }
+    if (ecart < 3.2*em && coinY > r.top - 2*em && coinY < bas + 2.4*em && ecart < meilleur){ meilleur = ecart; liste = l; }   // aimant assez large : « presque aligné » suffit
   });
   if (liste){
     const brut = liste.dataset.parent, pid = brut === '' ? null : brut[0] === 'L' ? brut : +brut;
