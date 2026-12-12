@@ -718,7 +718,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v3.00</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.30</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -6712,7 +6712,9 @@ function question(){
     case 'chaine':
       // « Le nom noyau » : le groupe est souligné, les élèves écrivent le numéro de son nom noyau
       Q.dessinees=new Set();
-      afficherPhrase(Q.toks,{numeros:new Map(Q.groupes.flatMap(g=>g.toks.map(t=>[t.id,g.couleur])))});   // seuls les mots des groupes soulignés sont numérotés, dans la couleur de leur groupe
+      // seuls les mots des groupes soulignés sont numérotés, dans la couleur de leur groupe ; dans un groupe long (avec un complément du nom),
+      // seulement les noms et les adjectifs (« le chien¹ féroce² des voisins³ »)
+      afficherPhrase(Q.toks,{numeros:new Map(Q.groupes.flatMap(g=>g.toks.filter(t=>!g.avecCdn || ['nom','nompropre','adj'].includes(t.nat)).map(t=>[t.id,g.couleur])))});
       Q.toks.forEach(t=>{ if(t.el && t.nat!=='ponct' && t.nat!=='autre') rendreCliquable(t.el); });
       $('consigne').innerHTML = Q.groupes.length>1 ? 'Quels sont les <em>noms noyaux</em> des deux groupes soulignés ?' : 'Quel est le <em>nom noyau</em> du groupe souligné ?';
       bouton('Réponse');
@@ -7013,8 +7015,28 @@ function choisirNoyau(q,sp){
   q.groupes.sort((x,y)=>q.toks.indexOf(x.toks[0])-q.toks.indexOf(y.toks[0]));   // dans l'ordre de la phrase
   q.groupes.forEach((x,i)=>{ x.couleur=i?'var(--vio)':'var(--bleu)'; x.c.couleur=i?'var(--vio)':'var(--nom)'; });
   q.gn=q.groupes[0].c; q.reponse=q.groupes[0].reponse;
+  // le complément du nom n'est plus un bloc grisé : ses mots prennent leurs couleurs de nature, et son nom devient un vrai piège
+  q.groupes.forEach(x=>{
+    const k=x.toks.findIndex(t=>t.nat==='autre' && sp && t.w===sp.cdn); if(k<0) return;
+    const morceaux=decouperCdn(x.toks[k].w), i=q.toks.indexOf(x.toks[k]);
+    q.toks.splice(i,1,...morceaux); x.toks.splice(k,1,...morceaux);
+    x.avecCdn=true;   // groupe long : seuls les noms et les adjectifs sont numérotés
+  });
   q.souligne=q.groupes.flatMap(x=>x.toks);   // tous les mots soulignés (numérotés de façon continue)
   return true;
+}
+// « de la ferme voisine » → de (préposition) · la (déterminant) · ferme (nom) · voisine (adjectif)
+function decouperCdn(txt){
+  const D=dictBanque(), mots=txt.replace(/'/g,"' ").split(/\s+/).filter(Boolean);
+  return mots.map(w=>{
+    const m=w.toLowerCase(), elide=w.endsWith("'");
+    const nat = /^(de|d')$/.test(m) ? 'prep'
+      : (DET_BANQUE[m] || /^(du|des|au|aux)$/.test(m)) ? 'det'
+      : /^[A-ZÉ]/.test(w) ? 'nompropre'
+      : D.noms.has(m) ? 'nom'
+      : adjDeForme(m) ? 'adj' : 'prep';
+    return mot(w,nat,{glue:elide});
+  });
 }
 function clicNoyau(t){
   if(Q.fini) return;
