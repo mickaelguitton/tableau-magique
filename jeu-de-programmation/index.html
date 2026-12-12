@@ -314,6 +314,10 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .limite{background:#edf4fc;color:#34557b;border-radius:1rem;padding:.2rem .9rem}
 .limite.pleine{background:#fff0d5;color:#985000}
 .limite{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.objectif-etoiles{display:flex;align-items:center;justify-content:center;gap:.15rem;margin:-.25rem 0 .45rem;font-size:1.3rem;font-weight:900;color:#985000;line-height:1}
+.objectif-etoiles[hidden]{display:none}
+.objectif-etoiles svg{width:1.25em;height:1.25em}
+.objectif-etoiles span{margin-left:.35rem}
 .prog-entete > :first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .prog-entete .limite:only-child, #prog-titre[style*="none"] + .limite{margin:0 auto}
 .prog-entete:has(.compteur-gemmes[hidden]) .limite{margin:0 auto}
@@ -758,6 +762,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
           <span class="limite" id="limite"></span>
           <div class="compteur-gemmes" id="compteur-gemmes"></div>
         </div>
+        <div class="objectif-etoiles" id="objectif-etoiles" hidden></div>
         <div id="programme"></div>
       </div>
     </div>
@@ -917,7 +922,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.02</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.03</span></span>
   <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
 </footer>
 
@@ -3612,8 +3617,13 @@ function dessinerProg(){
   const n = totalBlocs();
   // en Défi : le nombre de blocs, et le maximum autorisé seulement pour un défi créé par l'enseignant
   // (pas « 5 / 7 », qui ferait croire qu'il faut atteindre 7).
-  // Les étoiles ne se découvrent qu'après l'exécution, dans la fenêtre de victoire.
+  // Les étoiles se découvrent après l'exécution ; l'objectif des 3 étoiles s'affiche une fois le niveau réussi.
   const blocs = `${n} bloc${n > 1 ? 's' : ''}`;
+  // Défi, niveau déjà réussi une fois : on affiche l'objectif des 3 étoiles (la première fois, on cherche librement)
+  // (sur une ligne à part, sous l'en-tête, pour ne pas pousser le titre « Mon programme » hors de la boîte)
+  const obj = $('#objectif-etoiles'), avecObjectif = !J.lire && !J.libre && J.lv.sol && J.cle && SAUVE.faits[J.cle];
+  obj.hidden = !avecObjectif;
+  if (avecObjectif){ const opt = compterBlocs(versProg(J.lv.sol)); obj.innerHTML = `${ICONES.etoile(true).repeat(3)}<span>en ${opt} bloc${opt > 1 ? 's' : ''}</span>`; }
   if (J.libre || !J.lv.sol || J.lv.limite >= SANS_LIMITE) $('#limite').textContent = blocs;
   else $('#limite').innerHTML = `<span>${blocs}</span><span class="max">max ${J.lv.limite}</span>`;
   $('#limite').classList.toggle('pleine', n >= J.lv.limite);
@@ -4206,6 +4216,7 @@ function dessinerLecture(){
   zone.classList.toggle('verrou', J.enCours);
   zone.onclick = null;
   $('#limite').style.display = 'none';
+  $('#objectif-etoiles').hidden = true;
   $('#prog-titre').style.display = '';
   zone.classList.toggle('lecture-erreur', L.mode === 'erreur');
   if (L.mode === 'ou'){
