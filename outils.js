@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.30',
+    version: '2.31',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '

@@ -718,7 +718,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v2.30</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.31</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -6714,7 +6714,8 @@ function question(){
       Q.dessinees=new Set();
       // seuls les mots des groupes soulignés sont numérotés, dans la couleur de leur groupe ; dans un groupe long (avec un complément du nom),
       // seulement les noms et les adjectifs (« le chien¹ féroce² des voisins³ »)
-      afficherPhrase(Q.toks,{numeros:new Map(Q.groupes.flatMap(g=>g.toks.filter(t=>!g.avecCdn || ['nom','nompropre','adj'].includes(t.nat)).map(t=>[t.id,g.couleur])))});
+      { const NUM=['nom','nompropre','adj'], numerote=g=>g.avecCdn && g.toks.filter(t=>NUM.includes(t.nat)).length>=2 ? g.toks.filter(t=>NUM.includes(t.nat)) : g.toks;   // jamais un seul numéro
+        afficherPhrase(Q.toks,{numeros:new Map(Q.groupes.flatMap(g=>numerote(g).map(t=>[t.id,g.couleur])))}); }
       Q.toks.forEach(t=>{ if(t.el && t.nat!=='ponct' && t.nat!=='autre') rendreCliquable(t.el); });
       $('consigne').innerHTML = Q.groupes.length>1 ? 'Quels sont les <em>noms noyaux</em> des deux groupes soulignés ?' : 'Quel est le <em>nom noyau</em> du groupe souligné ?';
       bouton('Réponse');
@@ -7026,15 +7027,21 @@ function choisirNoyau(q,sp){
   return true;
 }
 // « de la ferme voisine » → de (préposition) · la (déterminant) · ferme (nom) · voisine (adjectif)
+// le premier mot après « de » et le déterminant est le nom (« du zoo », « de mon grand-père », « de ski »),
+// sauf un adjectif placé avant (« des grandes forêts ») ; après le nom, un adjectif connu reste un adjectif
 function decouperCdn(txt){
-  const D=dictBanque(), mots=txt.replace(/'/g,"' ").split(/\s+/).filter(Boolean);
-  return mots.map(w=>{
-    const m=w.toLowerCase(), elide=w.endsWith("'");
-    const nat = /^(de|d')$/.test(m) ? 'prep'
-      : (DET_BANQUE[m] || /^(du|des|au|aux)$/.test(m)) ? 'det'
-      : /^[A-ZÉ]/.test(w) ? 'nompropre'
-      : D.noms.has(m) ? 'nom'
-      : adjDeForme(m) ? 'adj' : 'prep';
+  const mots=txt.replace(/'/g,"' ").split(/\s+/).filter(Boolean);
+  let nomVu=false;
+  return mots.map((w,k)=>{
+    const m=w.toLowerCase(), elide=w.endsWith("'"), a=adjDeForme(m);
+    let nat;
+    if(/^(de|d')$/.test(m) && !nomVu) nat='prep';
+    else if(!nomVu && (DET_BANQUE[m] || /^(du|des|au|aux)$/.test(m))) nat='det';
+    else if(/^[A-ZÉ]/.test(w)){ nat='nompropre'; nomVu=true; }
+    else if(!nomVu && a && a.some(x=>x.pos==='av') && k<mots.length-1) nat='adj';   // « des grandes forêts »
+    else if(!nomVu){ nat='nom'; nomVu=true; }
+    else if(/^(de|d')$/.test(m)){ nat='prep'; nomVu=false; }   // « de l'école de ski » : un second complément, son nom suit
+    else nat='adj';   // après le nom : « voisine », « adverse », « scolaire », « équestre »
     return mot(w,nat,{glue:elide});
   });
 }
