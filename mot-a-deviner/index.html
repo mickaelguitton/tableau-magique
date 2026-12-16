@@ -77,6 +77,9 @@ button{font-family:inherit;cursor:pointer}
 /* Clavier */
 #clavier{position:absolute;left:6px;top:12px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px}   /* largeur = celle du titre (JS) */
 #clavier.cache{display:none}
+/* Disposition inversée : clavier à droite (au-dessus du « ? » et de la signature), boutons à gauche */
+body.inverse #clavier{left:auto;right:6px;bottom:64px}
+body.inverse #colonne{right:auto;left:16px}
 .touche{min-width:0;min-height:0;border:2px solid var(--case);border-radius:8px;background:#fff;color:#1b2433;font-weight:800;font-size:23px}
 .touche.effacer{grid-column:span 2;border-color:var(--marine);color:var(--marine);font-size:22px}
 .touche.ok{grid-column:span 4;background:var(--marine);border-color:var(--marine);color:#fff;font-size:24px}
@@ -191,7 +194,7 @@ a.bouton{text-decoration:none;display:inline-block}
 
 
 <button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.01</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.02</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
@@ -236,7 +239,7 @@ a.bouton{text-decoration:none;display:inline-block}
   <div>
   <h3>Le jeu</h3>
   <ul>
-    <li>On tape un mot de la bonne longueur avec le clavier de gauche ou celui de l’ordinateur, puis on valide avec OK ou Entrée. La première lettre est donnée, sauf si on la cache dans les réglages.</li>
+    <li>On tape un mot de la bonne longueur avec le clavier à l’écran ou celui de l’ordinateur, puis on valide avec OK ou Entrée. La première lettre est donnée, sauf si on la cache dans les réglages.</li>
     <li><span class="puce" style="background:#2d6fdb"></span>Lettre bien placée. <span class="puce" style="background:#f08a24;border-radius:999px"></span>Lettre dans le mot, mais mal placée. <span class="puce" style="background:#e8e4da"></span>Lettre absente.</li>
     <li>Les cases se retournent une à une, puis la ligne suivante apparaît. Un mot qui n’est pas dans le dictionnaire est refusé, sans perdre d’essai.</li>
     <li>Le thème du mot est affiché en haut. Un clic dessus le cache ou le montre.</li>
@@ -245,7 +248,7 @@ a.bouton{text-decoration:none;display:inline-block}
   <h3>Sons et affichage</h3>
   <ul>
     <li>Des sons accompagnent chaque essai. Une musique de fond peut être ajoutée dans les réglages. Le haut-parleur coupe tout.</li>
-    <li>Le clavier à l’écran peut être masqué dans les réglages. Le bouton en haut à droite passe en plein écran. Les réglages sont gardés d’une fois sur l’autre.</li>
+    <li>Dans les réglages, le clavier à l’écran se place à gauche ou à droite (les boutons passent de l’autre côté), ou se masque. Le bouton en haut à droite passe en plein écran. Les réglages sont gardés d’une fois sur l’autre.</li>
   </ul>
   </div>
   <div>
@@ -799,7 +802,7 @@ const EQUIPES = [
   {nom:'3', couleur:'#13908a'},   // turquoise
   {nom:'4', couleur:'#5f9b1e'}    // vert
 ];
-const REGLAGES_DEFAUT = {niveau:'CM2', lettres:0, liste:'niveau', equipes:2, nbMots:8, theme:true, controle:true, son:true, clavier:true, premiere:true, choixTheme:'', musique:false};
+const REGLAGES_DEFAUT = {niveau:'CM2', lettres:0, liste:'niveau', equipes:2, nbMots:8, theme:true, controle:true, son:true, clavier:true, cote:'gauche', premiere:true, choixTheme:'', musique:false};
 
 /* Rythme du retournement des cases (en secondes) */
 const ECART_CASES = 0.5;    // délai entre deux cases
@@ -1209,15 +1212,18 @@ function dessinerGrille(){
 function alignerClavier(){
   const k = $('clavier'), largeur = $('nom').offsetWidth;
   k.style.width = largeur+'px';
-  $('zone').style.paddingLeft = (k.classList.contains('cache') ? 18 : largeur + 30)+'px';
+  const place = k.classList.contains('cache') ? 18 : largeur + 30;   // place prise par le clavier
+  const inverse = document.body.classList.contains('inverse');
+  $('zone').style.paddingLeft  = (inverse ? 180 : place)+'px';    // 180 = colonne de boutons
+  $('zone').style.paddingRight = (inverse ? place : 180)+'px';
 }
 function ajuster(){
   if(!J) return;
   alignerClavier();
   const z = $('zone'), n = J.cible.length, g = 7;
-  const gauche = parseFloat($('zone').style.paddingLeft) || 18;
+  const cotes = (parseFloat(z.style.paddingLeft) || 18) + (parseFloat(z.style.paddingRight) || 180);   // clavier et colonne de boutons
   const marge = R.equipes>1 ? 100 : 40;
-  const largeur = (z.clientWidth - gauche - 180 - marge - 34) / n - g;   // 180 = colonne de boutons à droite
+  const largeur = (z.clientWidth - cotes - marge - 34) / n - g;
   const hauteur = ((z.clientHeight - 16 - 34) / J.lignes - g) / 0.76;
   const w = Math.max(30, Math.floor(Math.min(largeur, hauteur, 120)));
   const p = $('panneau');
@@ -1281,13 +1287,15 @@ function majReglages(){
   rangee('rTheme', [{v:true,t:'Affiché'},{v:false,t:'Caché'}], b.theme, v=>{ b.theme=v; });
   rangee('rPremiere', [{v:true,t:'Donnée'},{v:false,t:'Cachée'}], b.premiere, v=>{ b.premiere=v; });
   rangee('rMusique', [{v:true,t:'Oui'},{v:false,t:'Non'}], b.musique, v=>{ b.musique=v; });
-  rangee('rClavier', [{v:true,t:'Affiché'},{v:false,t:'Masqué'}], b.clavier, v=>{ b.clavier=v; });
+  // Un seul rang pour le clavier : à gauche (boutons à droite), à droite (boutons à gauche) ou masqué
+  rangee('rClavier', [{v:'gauche',t:'À gauche'},{v:'droite',t:'À droite'},{v:'masque',t:'Masqué'}],
+    !b.clavier ? 'masque' : b.cote, v=>{ b.clavier = v!=='masque'; if(v!=='masque') b.cote = v; });
 }
 function validerReglages(){
   const test = brouillon;
   const pool = motsFiltres(test);
   if(!pool.length){ $('message').textContent = 'Aucun mot pour ces réglages. Ajoute des mots à ta liste.'; return; }
-  const AFFICHAGE = ['clavier','son','musique'];   // réglages qui ne changent pas la partie
+  const AFFICHAGE = ['clavier','cote','son','musique'];   // réglages qui ne changent pas la partie
   const relancer = !J || listeModifiee || Object.keys(test).some(k=>!AFFICHAGE.includes(k) && test[k]!==R[k]);
   listeModifiee = false;
   R = Object.assign({}, test); ecrire('lal-reglages', R);
@@ -1297,7 +1305,11 @@ function validerReglages(){
 }
 
 /* ========== Affichage : clavier, son, plein écran ========== */
-function appliquerClavier(){ $('clavier').classList.toggle('cache', !R.clavier); ajuster(); }
+function appliquerClavier(){
+  $('clavier').classList.toggle('cache', !R.clavier);
+  document.body.classList.toggle('inverse', R.clavier && R.cote==='droite');
+  ajuster();
+}
 /* Pictos (SVG dessinés, pas d'emoji) */
 const HP = '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>';
 const PICTO = {
