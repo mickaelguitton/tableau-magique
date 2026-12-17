@@ -364,7 +364,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.04</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.05</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -390,7 +390,8 @@
   /* Dispose des cartes (tuiles ou aperçus) pour qu'elles tiennent toutes dans leur zone.
      Pour 1, 2, 3… colonnes : on estime la plus grande largeur de carte, on l'essaie, et on la réduit
      tant que les cartes débordent (noms sur deux lignes, police minimale sur téléphone…).
-     On garde le nombre de colonnes qui donne les plus grandes cartes. S'adapte tout seul quand on ajoute un outil. */
+     On garde le nombre de colonnes qui donne les plus grandes cartes. S'adapte tout seul quand on ajoute un outil :
+     les rangées sont équilibrées et il y a toujours au moins deux cartes par rangée, quel que soit le nombre d'outils. */
   function disposer(zone, selecteur, marge, texte){
     const cartes = zone.querySelectorAll(selecteur);
     const n = cartes.length;
@@ -405,7 +406,7 @@
     // Préférées aux rangées équilibrées tant qu'elles laissent des cartes presque aussi grandes (voir plus bas).
     const groupes = [];
     OUTILS.forEach((o, i) => { if(i && o.domaine && o.domaine === OUTILS[i - 1].domaine) groupes[groupes.length - 1]++; else groupes.push(1); });
-    const domainesPossibles = groupes.length > 1 && groupes.length < n;
+    const domainesPossibles = groupes.length > 1 && groupes.length < n && Math.min(...groupes) >= 2;   // jamais une carte seule sur sa rangée
     let domaine = false;   // disposition en cours d'essai : par domaine ou équilibrée
     const parDomaine = colonnes => domaine && colonnes >= Math.max(...groupes);
     const nbLignes = colonnes => parDomaine(colonnes) ? groupes.length : Math.ceil(n / colonnes);
@@ -425,7 +426,9 @@
         return;
       }
       const lignes = Math.ceil(n / colonnes);
-      if(lignes > 1 && n % lignes){
+      // sauts de rangée même quand les rangées sont égales (21 outils = 7 + 7 + 7) : sinon, sur un écran large,
+      // les cartes remplissent toute la largeur et la dernière se retrouve seule (10 + 10 + 1)
+      if(lignes > 1){
         const base = Math.floor(n / lignes), courtes = lignes - n % lignes;   // rangées de « base », puis de « base + 1 »
         let fin = 0;
         for(let r = 0; r < lignes - 1; r++){
@@ -450,6 +453,8 @@
       let meilleur = { l:0, colonnes:1 };
       for(let colonnes = domaine ? Math.max(...groupes) : 1; colonnes <= maxColonnes; colonnes++){
         const lignes = nbLignes(colonnes);
+        // rangées équilibrées : jamais une carte seule sur sa rangée (2 colonnes et 7 outils donneraient 1 + 2 + 2 + 2)
+        if(!parDomaine(colonnes) && lignes > 1 && Math.floor(n / lignes) < 2) continue;
         // largeur permise par la place en largeur, et par la place en hauteur (image 16/9 + texte ≈ « texte » × la largeur)
         const parLargeur = (W - ecart * (colonnes - 1)) / colonnes;
         const hTuile = (H - ecart * (lignes - 1)) / lignes - ombre;
@@ -473,7 +478,8 @@
        avec des cartes d'au moins 130 px (2 ou 3 par rangée en portrait). */
     const MINI = 105;
     if(meilleur.l < MINI){
-      const colonnes = Math.max(2, Math.min(n, Math.floor((W + ecart) / (130 + ecart))));
+      let colonnes = Math.max(2, Math.min(n, Math.floor((W + ecart) / (130 + ecart))));
+      if(n > 2 && Math.floor(n / Math.ceil(n / colonnes)) < 2) colonnes = 3;   // nombre impair d'outils sur 2 colonnes : 3 colonnes, pour qu'aucune carte ne reste seule
       meilleur = { l: Math.floor((W - ecart * (colonnes - 1)) / colonnes), colonnes };
       document.documentElement.classList.add('defile-' + zone.id);
     }
