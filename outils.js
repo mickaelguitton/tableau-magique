@@ -135,7 +135,7 @@ self.OUTILS = [
   {
     dossier: 'le-compte-est-bon',
     domaine: 'maths',
-    version: '1.02',
+    version: '1.03',
     nom: 'Ciblo',
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '

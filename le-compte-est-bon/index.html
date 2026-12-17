@@ -295,7 +295,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.02</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.03</span></div>
 <button class="rond-aide" id="ouvrirAide" title="À propos de l'outil" aria-label="À propos de l'outil">?</button>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
@@ -443,27 +443,28 @@ const AFFICHE = { "+": "+", "-": "−", "*": "×", "/": ":" };
    defis  : une couleur par défi quand il y en a 2 ou 3.
      f : fond du défi · c / ct : couleur pleine et son texte
      b / bt : boutons · bj : anneau des jetons · us / ut : jeton utilisé
+     Chaque disque (f) a un contraste d'environ 1,18 avec le fond de page, pour rester visible au vidéoprojecteur.
    Le vert reste réservé au « compte est bon ».
    ===================================================================== */
 const PALETTES = {
   ocean: { nom: "Océan",
     racine: { fond: "#F4FAFB", texte: "#21404A", principale: "#6CC0D0", principaleTx: "#0E3D47", clair: "#D3EEF2", fonce: "#1F6F80", bord: "#BFE3EA", anneauPale: "#DCEEF2" },
     defis: [
-      { f: "#C6E7EF", c: "#6CC0D0", ct: "#0E3D47", b: "#ABDCE7", bt: "#1F5E6B", bj: "#ABDCE7", us: "#D2E6EB", ut: "#8AA8AF" },   // disque bleu un peu foncé : visible au vidéoprojecteur
-      { f: "#FDE5DD", c: "#F2A08A", ct: "#5A2010", b: "#F9D3C6", bt: "#7A3420", bj: "#F5CFC2", us: "#F1E6E2", ut: "#C0AAA2" },
-      { f: "#F6EEDC", c: "#E2C48D", ct: "#4E3A12", b: "#EEDDB8", bt: "#6A5020", bj: "#EAD9B5", us: "#EEE9DF", ut: "#BDB29C" } ] },
+      { f: "#D0EBF1", c: "#6CC0D0", ct: "#0E3D47", b: "#B7E1E9", bt: "#1F5E6B", bj: "#B7E1E9", us: "#E0F2F6", ut: "#8AA8AF" },
+      { f: "#FCE0D7", c: "#F2A08A", ct: "#5A2010", b: "#FAD1C5", bt: "#7A3420", bj: "#FAD1C5", us: "#FDEBE5", ut: "#C0AAA2" },
+      { f: "#F2E5CC", c: "#E0C28C", ct: "#4E3A12", b: "#EEDCBA", bt: "#6A5020", bj: "#EEDCBA", us: "#F7EEDE", ut: "#BDB29C" } ] },
   pastel: { nom: "Pastel",
     racine: { fond: "#FFF8F2", texte: "#4A3B33", principale: "#F4A98A", principaleTx: "#5A2A15", clair: "#FBE3D6", fonce: "#7A3D22", bord: "#F3D3C2", anneauPale: "#F6E4DA" },
     defis: [
-      { f: "#FDEBE1", c: "#F4A98A", ct: "#5A2A15", b: "#F9D6C4", bt: "#7A3D22", bj: "#F3D3C2", us: "#F1E7E0", ut: "#C4B6AC" },
-      { f: "#E3F4EC", c: "#8FD3B6", ct: "#0F4A35", b: "#C9EAD9", bt: "#0F4A35", bj: "#C9EAD9", us: "#E6EFEA", ut: "#A9BDB2" },
-      { f: "#ECEAFB", c: "#B7AEEB", ct: "#2E2670", b: "#DAD5F6", bt: "#2E2670", bj: "#DAD5F6", us: "#E9E7F3", ut: "#B3AECB" } ] },
+      { f: "#FCE1D4", c: "#F4A98A", ct: "#5A2A15", b: "#FAD3C1", bt: "#7A3D22", bj: "#FAD3C1", us: "#FDECE3", ut: "#C4B6AC" },
+      { f: "#D1EDE1", c: "#8FD3B6", ct: "#0F4A35", b: "#BFE6D5", bt: "#0F4A35", bj: "#BFE6D5", us: "#E1F3EC", ut: "#A9BDB2" },
+      { f: "#E7E4F9", c: "#B7AEEB", ct: "#2E2670", b: "#DBD7F6", bt: "#2E2670", bj: "#DBD7F6", us: "#EFEDFB", ut: "#B3AECB" } ] },
   bonbon: { nom: "Bonbon",
     racine: { fond: "#FFF7FA", texte: "#45303A", principale: "#F28FB0", principaleTx: "#5E1533", clair: "#FBDCE7", fonce: "#A33462", bord: "#F6C9D8", anneauPale: "#F8E3EB" },
     defis: [
-      { f: "#FDE6EE", c: "#F28FB0", ct: "#5E1533", b: "#F9D0DE", bt: "#8A2A50", bj: "#F6C9D8", us: "#F3E6EB", ut: "#C9AAB6" },
-      { f: "#DDF5F4", c: "#6FD3CF", ct: "#0E4744", b: "#C3ECEA", bt: "#145E5A", bj: "#BDE8E6", us: "#E2F0EF", ut: "#9FBFBD" },
-      { f: "#FDF5D6", c: "#F2D46B", ct: "#5A4600", b: "#F7E7A8", bt: "#6E5600", bj: "#F2E2A0", us: "#F0EDE0", ut: "#BDB59A" } ] }
+      { f: "#FCDFE9", c: "#F28FB0", ct: "#5E1533", b: "#FACCDC", bt: "#8A2A50", bj: "#FACCDC", us: "#FDEAF1", ut: "#C9AAB6" },
+      { f: "#C7EEED", c: "#6FD3CF", ct: "#0E4744", b: "#AFE7E4", bt: "#145E5A", bj: "#AFE7E4", us: "#DBF4F3", ut: "#9FBFBD" },
+      { f: "#F8E6A7", c: "#E1C564", ct: "#5A4600", b: "#F6DF8F", bt: "#6E5600", bj: "#F6DF8F", us: "#FAEFC6", ut: "#BDB59A" } ] }
 };
 const ORDRE_PALETTES = ["ocean", "pastel", "bonbon"];
 let paletteActive = PALETTES.ocean;
