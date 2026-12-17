@@ -228,7 +228,7 @@ body.gate .screen{display:none!important}
   </header>
   <div id="levels" class="levels"></div>
   <div id="skills"></div>
-  <div id="ver">M. Guitton<span id="vnum"> – v2.00</span></div>
+  <div id="ver">M. Guitton<span id="vnum"> – v2.01</span></div>
 </section>
 
 <section id="play" class="screen">
@@ -643,9 +643,10 @@ G.mulDec=()=>{const k=pick(POW.md||[10,100,1000]);                              
   const it=I(`${sw(fr(n),k===1000?fr(1000):k,'×')} =`,fr(n*k));it.x=k===10?0:k===100?3:6;return it;};
 G.divDec=()=>{const k=pick(POW.dd||[10,100,1000]);                                   // 724 : 10 ; : 100 ; : 1 000
   const r=rnd(0,9);let n;
-  if(r<3)n=rnd(0,1)?(k===10?rnd(1,9):notTen(1,99)):mkDec(1,9,1,false);                              // petit nombre : le résultat commence par 0, ou 0,0 ou 0,00
+  // Au plus 3 chiffres après la virgule dans le résultat : on divise par 1 000 seulement des nombres entiers
+  if(r<3)n=k===1000?(rnd(0,2)?notTen(1,99):rnd(1,9)):rnd(0,1)?(k===10?rnd(1,9):notTen(1,99)):mkDec(1,9,1,false);   // petit nombre : le résultat commence par 0, ou 0,0 ou 0,00
   else if(r<6)n=rnd(0,1)?rnd(2,99)*10:rnd(2,40)*100;                                                  // nombre qui se termine par 0 ou 00
-  else n=k===1000?(rnd(0,2)<2?rnd(112,9999):mkDec(12,999,1,false)):rnd(0,1)?notTen(12,999):(k===10?mkDec(2,99,1,false):mkDec(12,99,1,false));
+  else n=k===1000?rnd(112,9999):rnd(0,1)?notTen(12,999):(k===10?mkDec(2,99,1,false):mkDec(12,99,1,false));
   const it=I(`${fr(n)} : ${k===1000?fr(1000):k} =`,fr(n/k));it.x=k===10?0:k===100?3:6;return it;};
 G.addDecimaux=()=>{const t=rnd(0,3);let A,B;
   if(t===0){A=10*rnd(1,8)+rnd(1,9);B=10*rnd(1,8);}                               // 2,3 + 4

@@ -108,7 +108,7 @@ self.OUTILS = [
   {
     dossier: 'calcul-mental',
     domaine: 'maths',
-    version: '2.00',                             // numéro de CET outil : à changer quand on le modifie
+    version: '2.01',                             // numéro de CET outil : à changer quand on le modifie
     nom: 'Calculs en tête',
     niveau: 'calcul mental · du CP au CM2',
     texte: 'Compétences du programme. Projection de calculs au tableau. Les élèves répondent sur leur ardoise. '
