@@ -497,7 +497,7 @@ input,select{font-family:inherit}
 #voileFiche{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:50}
 #voileFiche.on{display:grid}
 #voileFiche .carte{background:#fff;border-radius:20px;padding:3vh 3vw;max-width:min(1000px,94vw);font-size:clamp(15px,1.2vw,20px)}
-#voileFiche h3{margin:0 0 .5em;font-size:1.4em}
+#voileFiche h3{margin:0 0 .5em;font-size:1.4em;color:var(--bleu-f,#075757)}   /* titre « Fiche à imprimer » en vert foncé */
 #voileFiche .f-ligne{display:flex;align-items:center;gap:1em;margin:.8em 0}
 #voileFiche .f-q{min-width:7em;font-weight:700}
 #voileFiche .bas{display:flex;justify-content:flex-end;gap:12px;margin-top:1.5em}
@@ -563,6 +563,11 @@ input,select{font-family:inherit}
 #voileFiche .f-haut{align-items:flex-start}
 #voileFiche #fPaires{display:flex;flex-direction:column;gap:.4em;font-size:.9em}
 #voileFiche .btn-haut[disabled]{opacity:.4}
+#voileFiche .f-q{min-width:9.5em}
+#voileFiche .f-note{min-height:1.3em;margin:.4em 0 0;font-size:.9em;color:#4f6b6b}
+#voileFiche .f-note.alerte{color:#a14b00;font-weight:700}
+#voileFiche .puce.case::before{content:'';display:inline-block;width:.8em;height:.8em;margin-right:.45em;border:2px solid currentColor;border-radius:4px;vertical-align:-.05em}
+#voileFiche .puce.case.on::before{content:'✓';border-color:#fff;background:#fff;color:var(--bleu,#0E8A8A);font-size:.75em;line-height:1.05em;width:1.05em;height:1.05em;text-align:center;font-weight:900}
 
 /* caméléons : signature dans la barre du jeu, et sur l'écran de fin */
 .cam-barre{height:46px;width:auto;margin-left:8px;flex:none}
@@ -827,7 +832,7 @@ input,select{font-family:inherit}
     </div>
   </div>
   <div class="m-droite">
-    <div class="m-haut"><button class="btn-haut" id="btnImprimer" title="Créer une fiche d'exercices Word (avec le corrigé)">Imprimer</button></div>
+    <div class="m-haut"><button class="btn-haut" id="btnImprimer" title="Créer une fiche d'exercices Word">Imprimer</button></div>
     <div class="zone-jeux">
       <div class="m-etape">
         <h3 class="m-q"><span class="num-etape">1</span>Quels homophones jouer ?</h3>
@@ -901,59 +906,16 @@ input,select{font-family:inherit}
 <!-- ===================== FICHE WORD ===================== -->
 <div id="voileFiche"><div class="carte" role="dialog" aria-label="Fiche à imprimer">
   <h3>Fiche à imprimer</h3>
-  <p>Un fichier Word avec des phrases à trous (choisir le bon homophone) et le corrigé à la fin.</p>
+  <p>Un fichier Word avec des phrases à trous, à compléter avec le bon homophone.</p>
   <div class="f-ligne"><span class="f-q">Classe</span><div class="puces" id="fNiveau"></div></div>
   <div class="f-ligne f-haut"><span class="f-q">Homophones</span><div id="fPaires"></div></div>
-  <div class="f-ligne"><span class="f-q">Phrases</span><div class="puces" id="fNombre"></div></div>
+  <div class="f-ligne" id="fLignePres"><span class="f-q">Exercices</span><div class="puces" id="fPres"></div></div>
+  <div class="f-ligne"><span class="f-q" id="fQNombre">Phrases</span><div class="puces" id="fNombre"></div></div>
+  <div class="f-ligne"><span class="f-q">Exemplaires par page A4</span><div class="puces" id="fCopies"></div></div>
+  <div class="f-ligne"><span class="f-q">Ajouter</span><div class="puces" id="fAjouts"></div></div>
+  <p class="f-note" id="fNote"></p>
   <div class="bas"><button class="btn-haut" id="fAnnuler">Annuler</button><button class="btn-haut bleu" id="fCreer">Créer la fiche Word</button></div>
 </div></div>
-
-<!-- ===================== À PROPOS (présentation pour les collègues, ouverte par le bouton « ? » du portail) ===================== -->
-<dialog id="aPropos" aria-labelledby="titreAPropos">
-  <article>
-    <h2 id="titreAPropos">Homophix</h2>
-    <p class="chapeau">Les homophones grammaticaux à projeter au tableau, du CE2 au CM2 : a ou à, et ou est, son ou sont… On choisit le bon mot avec un test de remplacement et on justifie par la nature du mot.</p>
-
-    <h3>À quoi sert cet outil ?</h3>
-    <p>Homophix affiche au TBI ou au vidéoprojecteur des phrases où il manque un homophone. Les élèves cherchent, répondent sur leur ardoise ou à l’oral, puis la classe valide ensemble. L’outil fait travailler le test de remplacement (a ou à : peut-on dire « avait » ?) et la nature du mot (verbe, préposition, déterminant…), avec les couleurs des natures de La gym des mots.</p>
-
-    <h3>Quels homophones ?</h3>
-    <ul>
-      <li><b>CE2 :</b> a/à, et/est, son/sont, on/ont, ou/où, ces/ses, mes/mais.</li>
-      <li><b>CM1 :</b> en plus, ce/se, c’est/s’est, on/on n’, la/l’a/là, c’était/s’était.</li>
-      <li><b>CM2 :</b> en plus, leur/leurs, sans/s’en, dont/donc, quel/qu’elle, tout/tous.</li>
-      <li>On choisit la classe, puis les homophones à travailler : un seul, ou plusieurs mélangés. Le nuage de mots du menu montre ceux qui sont choisis.</li>
-    </ul>
-
-    <h3>Cinq jeux, du plus guidé au plus autonome</h3>
-    <ul>
-      <li><b>Le remplacement :</b> utiliser le test de remplacement pour choisir le bon mot.</li>
-      <li><b>La nature :</b> trouver la nature du mot souligné.</li>
-      <li><b>Le bon mot :</b> choisir la bonne orthographe.</li>
-      <li><b>La chasse à l’erreur :</b> dire si le mot souligné est bien écrit.</li>
-      <li><b>Les phrases :</b> écrire les mots qui manquent dans plusieurs phrases, puis retourner les cartes une à une pour corriger.</li>
-    </ul>
-
-    <h3>Des réglages simples</h3>
-    <ul>
-      <li>Le nombre de phrases par partie : 5, 10, 15 ou 20.</li>
-      <li>Le bouton « Astuce » (l’ampoule) rappelle les tests de remplacement et la nature de chaque homophone.</li>
-      <li>« Réponse » montre la bonne réponse quand on le décide, « Autre phrase » en change.</li>
-    </ul>
-
-    <h3>Les phrases : proposées ou les vôtres</h3>
-    <p>Les phrases proposées viennent d’une banque d’environ 2 000 phrases écrites à la main et relues, adaptées à chaque classe, avec des temps et des constructions variés. Dans « Mes phrases », on écrit ses propres phrases, une par ligne, en mettant le mot à trouver entre deux étoiles. L’outil montre aussitôt ce qu’il a compris. On peut ensuite jouer avec ses phrases seules ou mélangées aux phrases proposées, et les exporter pour les retrouver sur un autre ordinateur.</p>
-
-    <h3>En classe</h3>
-    <ul>
-      <li>En rituel d’orthographe, avec l’ardoise et la correction collective.</li>
-      <li>Pour introduire un homophone avec le test de remplacement, puis s’entraîner au fil de la semaine.</li>
-      <li>Avec des fiches Word à imprimer (bouton « Imprimer ») : des phrases à trous sur les homophones choisis, avec le corrigé à la fin.</li>
-    </ul>
-    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification. Police Andika (SIL Open Font License).</p>
-  </article>
-  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
-</dialog>
 
 <div class="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
 
@@ -1000,7 +962,7 @@ input,select{font-family:inherit}
     <ul>
       <li>En rituel d’orthographe, avec les défis sur ardoise et la correction collective.</li>
       <li>Pour introduire ou revoir un homophone, avec l’aide et le défi du remplacement.</li>
-      <li>Avec des fiches Word à imprimer (bouton « Imprimer ») : phrases à trous, avec le corrigé.</li>
+      <li>Avec des fiches Word à imprimer (bouton « Imprimer ») : phrases à trous, un exercice par homophone ou tout mélangé, de 1 à 3 exemplaires par page, avec ou sans prénom et date, avec ou sans corrigé.</li>
     </ul>
     <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
   </article>
@@ -1553,32 +1515,145 @@ function verifierEditeur(){
     return x.err ? '<li class="ko">'+esc(x.ligne)+' : '+esc(x.err)+'</li>' : '<li class="ok">'+phraseHTML(x, forme(x,x.r)).replace('class="trou"','class="trou" style="font-weight:700;color:var(--bleu)"')+' <small>('+esc(choixDe(x.paire).join(' / '))+')</small></li>'; }).join('');
 }
 
-/* ---------- 7. FICHE WORD ---------- */
-const fiche = {nombre:10, niveau:'CM2', paires:new Set()};
+/* ---------- 7. FICHE WORD ----------
+   Même modèle que les fiches des autres outils du portail (Machine à conjuguer…) : vrai fichier Word (.docx),
+   police Cambria 12 pt, 1 à 3 exemplaires par page A4 séparés par un trait de coupe, prénom et date, corrigé à la fin.
+   Un exercice par homophone : le choix (« a ou à ») est écrit seulement dans la consigne.
+   Tout mélangé : le choix est rappelé au bout de chaque phrase. */
+const FKEY = 'homophix-fiche';
+const fiche = {nombre:10, niveau:'CM2', paires:new Set(), separe:true, copies:1, nom:true, corrige:true};
+try{ const o = JSON.parse(localStorage.getItem(FKEY)||'null'); if(o) ['nombre','separe','copies','nom','corrige'].forEach(k=>{ if(o[k]!==undefined) fiche[k]=o[k]; }); }catch(e){}
+const sauverFiche = () => { try{ localStorage.setItem(FKEY, JSON.stringify({nombre:fiche.nombre, separe:fiche.separe, copies:fiche.copies, nom:fiche.nom, corrige:fiche.corrige})); }catch(e){} };
+const ouEt = l => l.length<2 ? l.join('') : l.slice(0,-1).join(', ')+' ou '+l[l.length-1];      // « la, l'a ou là »
+
 function ouvrirFiche(){
   fiche.niveau = etat.niveau; fiche.paires = new Set(etat.paires);     // on part des choix du menu
   dessinerFiche(); $('#voileFiche').classList.add('on');
 }
+/* Exercices de la fiche : un par homophone, ou un seul tout mélangé (un seul homophone : son choix va dans la consigne) */
+function exercicesFiche(){
+  const paires = PAIRES.map(p=>p.id).filter(id=>fiche.paires.has(id));   // dans l'ordre de la liste
+  const niv = etat.niveau; etat.niveau = fiche.niveau;                 // phrases simples ou « niveau CM » selon la classe de la fiche
+  const de = p => melange(phrasesDe(p)).map(([ph,r,t])=>({paire:p,p:ph,r,t}));
+  let ex;
+  if(paires.length===1 || fiche.separe) ex = paires.map(p=>({choix:choixDe(p), items:de(p).slice(0,fiche.nombre)}));
+  else{
+    const tas = paires.map(de); let liste = [];
+    for(let i=0; liste.length<fiche.nombre && i<200; i++){ const t = tas[i%tas.length]; if(t.length) liste.push(t.pop()); }   // chaque homophone à tour de rôle
+    ex = [{choix:null, items:melange(liste)}];
+  }
+  etat.niveau = niv;
+  return ex;
+}
+/* hauteur estimée d'un exemplaire (en twips, comme dans Word) : sert à prévenir si ça ne tient pas sur la page */
+function hauteurExemplaire(ex){
+  const lignes = it => Math.ceil((it.p.length + 18 + (ex.length===1 && !ex[0].choix ? 16 : 0)) / 82);
+  return (fiche.nom ? 420 : 0) + 520 + ex.length*420 + ex.reduce((a,e)=>a+e.items.reduce((b,it)=>b+lignes(it)*300+200,0),0);
+}
 function dessinerFiche(){
-  $('#fNiveau').innerHTML = NIVEAUX.map(n=>'<button class="puce'+(n.id===fiche.niveau?' on':'')+'" data-v="'+n.id+'">'+n.id+'</button>').join('');
+  const puces = (id, liste, actif) => { $(id).innerHTML = liste.map(([v,t])=>'<button class="puce'+(String(v)===String(actif)?' on':'')+'" data-v="'+v+'">'+t+'</button>').join(''); };
+  puces('#fNiveau', NIVEAUX.map(n=>[n.id,n.id]), fiche.niveau);
   $('#fPaires').innerHTML = NIVEAUX.map(n=>'<div class="rang"><span class="niv">'+n.id+'</span>'+
     PAIRES.filter(p=>p.niv===n.id).map(p=>'<button class="paire'+(fiche.paires.has(p.id)?' on':'')+'" data-p="'+p.id+'">'+esc(p.mots.join(' / '))+'</button>').join('')+'</div>').join('');
-  $('#fNombre').innerHTML = [10,15,20,30].map(n=>'<button class="puce'+(n===fiche.nombre?' on':'')+'" data-v="'+n+'">'+n+'</button>').join('');
+  const plusieurs = fiche.paires.size>1;
+  $('#fLignePres').style.display = plusieurs ? '' : 'none';
+  puces('#fPres', [['1','Un exercice par homophone'],['0','Tout mélangé']], fiche.separe?'1':'0');
+  $('#fQNombre').textContent = plusieurs && fiche.separe ? 'Phrases par exercice' : 'Phrases';
+  puces('#fNombre', [5,10,15,20].map(n=>[n,n]), fiche.nombre);
+  puces('#fCopies', [1,2,3].map(n=>[n,n]), fiche.copies);
+  $('#fAjouts').innerHTML = '<button class="puce case'+(fiche.nom?' on':'')+'" data-a="nom">Prénom et date</button><button class="puce case'+(fiche.corrige?' on':'')+'" data-a="corrige">Corrigé (dernière page)</button>';
+  // résumé, et alerte si les exemplaires risquent de ne pas tenir sur la page
+  const note = $('#fNote'); note.classList.remove('alerte');
+  if(!fiche.paires.size) note.textContent = 'Coche au moins un homophone.';
+  else{
+    const ex = exercicesFiche(), n = ex.reduce((a,e)=>a+e.items.length,0);
+    const place = (16838 - 2*(fiche.copies===1?850:567)) / fiche.copies - (fiche.copies>1?350:0);
+    // un seul exemplaire peut continuer sur la page suivante : l'alerte ne concerne que 2 ou 3 exemplaires par page
+    if(fiche.copies>1 && hauteurExemplaire(ex) > place){ note.classList.add('alerte'); note.textContent = n+' phrases par exemplaire : '+fiche.copies+' exemplaires risquent de ne pas tenir sur une page A4. Choisis moins de phrases ou moins d’exemplaires.'; }
+    else note.textContent = ex.length>1 ? ex.length+' exercices de '+fiche.nombre+' phrases.' : n+' phrases.';
+  }
   $('#fCreer').disabled = fiche.paires.size===0;
 }
+
+/* Fichier Word (.docx) fabriqué sans bibliothèque : XML Office Open + archive ZIP « stockée » (comme la Machine à conjuguer) */
+const DOCX = (function(){
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const FONT = '<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>';
+  const rpr = o => '<w:rPr>'+FONT+(o.b?'<w:b/>':'')+(o.col?'<w:color w:val="'+o.col+'"/>':'')+'<w:sz w:val="'+(o.sz||24)+'"/><w:szCs w:val="'+(o.sz||24)+'"/>'+(o.u?'<w:u w:val="single"/>':'')+'</w:rPr>';
+  const tR = (s,o={}) => s ? '<w:r>'+rpr(o)+'<w:t xml:space="preserve">'+esc(s)+'</w:t></w:r>' : '';
+  const para = (inner,o={}) => '<w:p><w:pPr>'+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.tabs||'')+(o.ind||'')
+    +'<w:spacing w:before="'+(o.bef||0)+'" w:after="'+(o.aft||0)+'" w:line="'+(o.line||240)+'" w:lineRule="auto"/>'+(o.jc?'<w:jc w:val="'+o.jc+'"/>':'')+'</w:pPr>'+inner+'</w:p>';
+  const SIDE = 1134, TW = 11906 - 2*SIDE;                          /* marges de 2 cm */
+  const head = (txt,sz,pb) => para(tR(txt,{b:true,sz,u:true}),{jc:'center',keep:true,aft:120,pb});
+  const consigne = (num, choix) => para((num?tR(num+'. ',{b:true,sz:26}):'')
+      + (choix ? tR('Complète avec ',{b:true,sz:26})+tR(ouEt(choix),{b:true,sz:26,u:true})+tR('.',{b:true,sz:26})
+               : tR('Complète chaque phrase avec le bon mot.',{b:true,sz:26})), {keep:true,bef:num>1?240:0,aft:140});
+  const TROU = '……………';
+  /* une phrase : numéro, trou (ou réponse en gras souligné dans le corrigé), choix rappelé en gris si tout est mélangé */
+  const phrase = (it, i, choix, corr) => {
+    const [a,b0] = it.p.split('_'), mot = forme(it, it.r), b = corr && it.r.endsWith("'") ? b0.replace(/^ /,'') : b0;
+    return para(tR((i+1)+'. ') + tR(a) + (corr ? tR(mot,{b:true,u:true}) : tR(TROU)) + tR(b)
+      + (!choix && !corr ? tR('   ('+choixEtendu(it.paire, fiche.paires).join(' / ')+')',{col:'666666',sz:22}) : ''),
+      {ind:'<w:ind w:left="340" w:hanging="340"/>', aft:corr?80:200, line:corr?240:300});
+  };
+  const exercices = (ex, corr) => ex.map((e,k) => (ex.length>1 ? consigne(k+1, e.choix) : consigne(0, e.choix)) + e.items.map((it,i)=>phrase(it,i,e.choix,corr)).join('')).join('');
+  const nameTabs = '<w:tabs><w:tab w:val="left" w:pos="'+Math.round(TW*.59)+'" w:leader="underscore"/><w:tab w:val="right" w:pos="'+TW+'" w:leader="underscore"/></w:tabs>';
+  const nameLine = () => para(tR('Prénom : ')+'<w:r><w:tab/></w:r>'+tR('     Date : ')+'<w:r><w:tab/></w:r>',{tabs:nameTabs,aft:140,keep:true});
+  const CUT = '<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="1" w:color="000000"/></w:pBdr><w:spacing w:before="160" w:after="200"/></w:pPr></w:p>';
+  const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const XH = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sect = m => '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="'+m+'" w:right="'+SIDE+'" w:bottom="'+m+'" w:left="'+SIDE+'" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr>';
+  /* o = {ex:[{choix, items}], copies:1|2|3, nom, corrige} : chaque exemplaire = prénom et date, titre, tous les exercices */
+  function documentXml(o){
+    const k = o.copies||1, mar = k===1 ? 850 : 567;
+    let b = '';
+    for(let c=0; c<k; c++){
+      if(c>0) b += CUT;
+      if(o.nom) b += nameLine();
+      b += head('Les homophones', k===1?32:26) + exercices(o.ex, false);
+    }
+    if(o.corrige) b += head('Corrigé', 32, true) + exercices(o.ex, true);
+    return XH+'<w:document '+NS+'><w:body>'+b+sect(mar)+'</w:body></w:document>';
+  }
+  const STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="fr-FR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  const CT = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/header2.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>';
+  const RELS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const DRELS = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header2.xml"/></Relationships>';
+  let T = null;
+  function crc32(u){
+    if(!T){T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}}
+    let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;
+  }
+  function zip(files){
+    const enc=new TextEncoder(),u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+    const date=((2026-1980)<<9)|(1<<5)|1;
+    const parts=[],cen=[];let off=0;
+    files.forEach(f=>{
+      const nm=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d),sz=d.length;
+      const lh=Uint8Array.from([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(date),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0)]);
+      parts.push(lh,nm,d);
+      cen.push(Uint8Array.from([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(date),...u32(crc),...u32(sz),...u32(sz),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+      off+=lh.length+nm.length+sz;
+    });
+    const cl=cen.reduce((a,x)=>a+x.length,0);
+    const end=Uint8Array.from([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0]);
+    const all=[...parts,...cen,end],out=new Uint8Array(all.reduce((a,x)=>a+x.length,0));let p=0;
+    all.forEach(x=>{out.set(x,p);p+=x.length;});return out;
+  }
+  const vide = XH+'<w:hdr '+NS+'><w:p/></w:hdr>';
+  function build(o){
+    return zip([{name:'[Content_Types].xml',data:CT},{name:'_rels/.rels',data:RELS},{name:'word/document.xml',data:documentXml(o)},{name:'word/styles.xml',data:STYLES},{name:'word/header1.xml',data:vide},{name:'word/header2.xml',data:vide},{name:'word/_rels/document.xml.rels',data:DRELS}]);
+  }
+  return {build, documentXml};
+})();
+
 function creerFiche(){
-  const paires=[...fiche.paires]; if(!paires.length) return;
-  const niv = etat.niveau; etat.niveau = fiche.niveau;                 // phrases simples ou « niveau CM » selon la classe de la fiche
-  let liste=[]; paires.forEach(p=>phrasesDe(p).forEach(([ph,r,t])=>liste.push({paire:p,p:ph,r,t})));
-  etat.niveau = niv;
-  liste=melange(liste).slice(0,fiche.nombre);
-  const trou = it => { const [a,b]=it.p.split('_'); return esc(a)+'……………'+esc(b); };
-  const ligne = (it,i) => '<p style="margin:0 0 10pt">'+(i+1)+'. '+trou(it)+' <span style="color:#555">('+esc(choixEtendu(it.paire, fiche.paires).join(' / '))+')</span></p>';
-  const corr = (it,i) => { const [a,b]=it.p.split('_'); return '<p style="margin:0 0 6pt">'+(i+1)+'. '+esc(a)+'<b>'+esc(forme(it,it.r))+'</b>'+esc(it.r.endsWith("'")?b.replace(/^ /,''):b)+'</p>'; };
-  const html='<html><head><meta charset="utf-8"><style>body{font-family:Arial;font-size:14pt}h1{font-size:20pt;color:#0E8A8A}</style></head><body>'+
-    '<h1>Homophix : les homophones</h1><p>Prénom : ……………………………… Date : ………………</p><p><b>Complète avec le bon mot.</b></p>'+liste.map(ligne).join('')+
-    '<br style="page-break-before:always" clear="all"><h1>Corrigé</h1>'+liste.map(corr).join('')+'</body></html>';
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'})); a.download='Homophix fiche.doc'; a.click();
+  if(!fiche.paires.size) return;
+  sauverFiche();
+  const bytes = DOCX.build({ex:exercicesFiche(), copies:fiche.copies, nom:fiche.nom, corrige:fiche.corrige});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  a.download = 'homophones.docx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
   $('#voileFiche').classList.remove('on');
 }
 
@@ -1609,6 +1684,9 @@ document.addEventListener('click', e=>{
   if(b.id==='edAnnuler'||b.id==='edRetour'){ ecran('menu'); return; }
   // fiche
   if(b.matches('#fNombre .puce')){ fiche.nombre=+b.dataset.v; return dessinerFiche(); }
+  if(b.matches('#fPres .puce')){ fiche.separe = b.dataset.v==='1'; return dessinerFiche(); }
+  if(b.matches('#fCopies .puce')){ fiche.copies=+b.dataset.v; return dessinerFiche(); }
+  if(b.matches('#fAjouts .puce')){ fiche[b.dataset.a] = !fiche[b.dataset.a]; return dessinerFiche(); }
   if(b.matches('#fNiveau .puce')){ fiche.niveau=b.dataset.v; fiche.paires=new Set(PAIRES.filter(p=>RANG[p.niv]<=RANG[b.dataset.v]).map(p=>p.id)); return dessinerFiche(); }
   if(b.matches('#fPaires .paire')){ const p=b.dataset.p; fiche.paires.has(p)?fiche.paires.delete(p):fiche.paires.add(p); return dessinerFiche(); }
   if(b.id==='fAnnuler') return $('#voileFiche').classList.remove('on');
