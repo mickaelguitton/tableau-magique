@@ -95,12 +95,14 @@ body.inverse #colonne{right:auto;left:16px}
 #colonne{position:absolute;right:16px;top:8px;bottom:58px;width:142px;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
 #colonne .groupe{display:flex;flex-direction:column;gap:12px}
 #colonne .bouton{width:100%;text-align:center;font-size:20px;padding:5px 4px;box-shadow:0 3px 0 rgba(31,58,95,.22)}
-/* Couleurs : lilas pâle pour le haut et les réglages, jaune pour les commandes de jeu */
+/* Couleurs : lilas pâle pour le haut et les réglages, menthe pour les trois aides (de la plus légère à la réponse), jaune pour « Mot suivant » */
 #barre .bouton.picto,#bAccueil,#bReglages{background:var(--lilas);border-color:var(--lilas-bord)}
-#bVoir{background:var(--soleil-pale);border-color:var(--soleil-pale-bord)}
+#bLettre{background:#eef9f4;border-color:#b9e3cf}
+#bDef{background:#d6f1e4;border-color:#97d3b6}
+#bVoir{background:#b7e4cd;border-color:#6fbf98}
 #bSuivant{background:var(--soleil);border-color:var(--soleil-bord)}
 #barre .bouton.picto:hover,#bAccueil:hover,#bReglages:hover{background:#ece7fc}
-#bVoir:hover{background:#ffeebb} #bSuivant:hover{background:#fbe08a}
+#bLettre:hover{background:#e2f5ec} #bDef:hover{background:#c6ebd9} #bVoir:hover{background:#a5dcc0} #bSuivant:hover{background:#fbe08a}
 #bVoir{margin-bottom:14px}   /* éloigné de « Mot suivant » pour éviter les erreurs */
 a.bouton{text-decoration:none;display:inline-block}
 .bouton.picto{flex:none;width:50px;height:50px;padding:0;display:flex;align-items:center;justify-content:center}
