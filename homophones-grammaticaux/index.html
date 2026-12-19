@@ -1581,7 +1581,7 @@ const DOCX = (function(){
   const FONT = '<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>';
   const rpr = o => '<w:rPr>'+FONT+(o.b?'<w:b/>':'')+(o.col?'<w:color w:val="'+o.col+'"/>':'')+'<w:sz w:val="'+(o.sz||24)+'"/><w:szCs w:val="'+(o.sz||24)+'"/>'+(o.u?'<w:u w:val="single"/>':'')+'</w:rPr>';
   const tR = (s,o={}) => s ? '<w:r>'+rpr(o)+'<w:t xml:space="preserve">'+esc(s)+'</w:t></w:r>' : '';
-  const para = (inner,o={}) => '<w:p><w:pPr>'+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.tabs||'')+(o.ind||'')
+  const para = (inner,o={}) => '<w:p><w:pPr>'+(o.keep?'<w:keepNext/><w:keepLines/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.tabs||'')+(o.ind||'')
     +'<w:spacing w:before="'+(o.bef||0)+'" w:after="'+(o.aft||0)+'" w:line="'+(o.line||240)+'" w:lineRule="auto"/>'+(o.jc?'<w:jc w:val="'+o.jc+'"/>':'')+'</w:pPr>'+inner+'</w:p>';
   const SIDE = 1134, TW = 11906 - 2*SIDE;                          /* marges de 2 cm */
   const head = (txt,sz,pb) => para(tR(txt,{b:true,sz,u:true}),{jc:'center',keep:true,aft:120,pb});
@@ -1590,13 +1590,14 @@ const DOCX = (function(){
                : tR('Complète chaque phrase avec le bon mot.',{b:true,sz:26})), {keep:true,bef:num>1?240:0,aft:140});
   const TROU = '……………';
   /* une phrase : numéro, trou (ou réponse en gras souligné dans le corrigé), choix rappelé en gris si tout est mélangé */
-  const phrase = (it, i, choix, corr) => {
+  /* garder = true pour toutes les phrases sauf la dernière : Word garde l'exercice entier sur une page, sinon il le passe à la page suivante */
+  const phrase = (it, i, choix, corr, garder) => {
     const [a,b0] = it.p.split('_'), mot = forme(it, it.r), b = corr && it.r.endsWith("'") ? b0.replace(/^ /,'') : b0;
     return para(tR((i+1)+'. ') + tR(a) + (corr ? tR(mot,{b:true,u:true}) : tR(TROU)) + tR(b)
       + (!choix && !corr ? tR('   ('+choixEtendu(it.paire, fiche.paires).join(' / ')+')',{col:'666666',sz:22}) : ''),
-      {ind:'<w:ind w:left="340" w:hanging="340"/>', aft:corr?80:200, line:corr?240:300});
+      {ind:'<w:ind w:left="340" w:hanging="340"/>', aft:corr?80:200, line:corr?240:300, keep:garder});
   };
-  const exercices = (ex, corr) => ex.map((e,k) => (ex.length>1 ? consigne(k+1, e.choix) : consigne(0, e.choix)) + e.items.map((it,i)=>phrase(it,i,e.choix,corr)).join('')).join('');
+  const exercices = (ex, corr) => ex.map((e,k) => (ex.length>1 ? consigne(k+1, e.choix) : consigne(0, e.choix)) + e.items.map((it,i)=>phrase(it,i,e.choix,corr,i<e.items.length-1)).join('')).join('');
   const nameTabs = '<w:tabs><w:tab w:val="left" w:pos="'+Math.round(TW*.59)+'" w:leader="underscore"/><w:tab w:val="right" w:pos="'+TW+'" w:leader="underscore"/></w:tabs>';
   const nameLine = () => para(tR('Prénom : ')+'<w:r><w:tab/></w:r>'+tR('     Date : ')+'<w:r><w:tab/></w:r>',{tabs:nameTabs,aft:140,keep:true});
   const CUT = '<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="1" w:color="000000"/></w:pBdr><w:spacing w:before="160" w:after="200"/></w:pPr></w:p>';
