@@ -9,7 +9,7 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 ## Français
 
 - [Accords parfaits](https://mickaelguitton.github.io/tableau-magique/accords-parfaits/) : travailler les accords (groupe nominal, sujet et verbe, participes passés, attributs), du CP au CM2. Défis sur ardoise, fiches Word avec corrigé.
-- [Homophix](https://mickaelguitton.github.io/tableau-magique/homophix/) : les homophones grammaticaux (a/à, et/est, son/sont, ces/ses, c'est/s'est…) avec le test de remplacement et la nature du mot, du CE2 au CM2.
+- [Homophix](https://mickaelguitton.github.io/tableau-magique/homophones-grammaticaux/) : les homophones grammaticaux (a/à, et/est, son/sont, ces/ses, c'est/s'est…) avec le test de remplacement et la nature du mot, du CE2 au CM2.
 - [La gym des mots](https://mickaelguitton.github.io/tableau-magique/nature-des-mots/) : réviser les natures de mots avec des gestes, cycles 2 et 3.
 - [Machine à conjuguer](https://mickaelguitton.github.io/tableau-magique/machine-conjugaison/) : une machine à sous de conjugaison pour le rituel du jour, cycles 2 et 3.
 - [La copie guidée](https://mickaelguitton.github.io/tableau-magique/copie-guidee/) : copier un texte à son rythme, cycles 2 et 3.

@@ -7,16 +7,16 @@
 <meta name="author" content="Mickaël Guitton">
 <meta name="license" content="CC BY-NC-ND 4.0">
 <meta name="description" content="Homophix, outil gratuit à projeter pour travailler les homophones grammaticaux du CE2 au CM2 : a/à, et/est, son/sont, ces/ses, c'est/s'est, leur/leurs… Cinq défis (remplacement, nature, bon mot, chasse à l'erreur, phrases) à faire sur ardoise, phrases proposées ou les vôtres, fiches Word avec corrigé.">
-<meta name="keywords" content="homophones, homophones grammaticaux, a à, et est, son sont, on ont, ces ses, ce se, c'est s'est, leur leurs, quel qu'elle, jeu pour le TBI, CE2 CM1 CM2, orthographe grammaticale, ardoise">
+<meta name="keywords" content="homophones, homophones grammaticaux, homonymes grammaticaux, a à, et est, son sont, on ont, ces ses, ce se, c'est s'est, leur leurs, quel qu'elle, jeu pour le TBI, CE2 CM1 CM2, orthographe grammaticale, ardoise">
 <!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
-<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/homophix/">
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/homophones-grammaticaux/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Le tableau magique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Homophix : les homophones grammaticaux à projeter en classe – Le tableau magique">
 <meta property="og:description" content="Homophix, outil gratuit à projeter pour travailler les homophones grammaticaux du CE2 au CM2 : a/à, et/est, son/sont, ces/ses, c'est/s'est, leur/leurs… Cinq défis (remplacement, nature, bon mot, chasse à l'erreur, phrases) à faire sur ardoise, phrases proposées ou les vôtres, fiches Word avec corrigé.">
-<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/homophix/">
-<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-homophix.jpg">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/homophones-grammaticaux/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-homophones-grammaticaux.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -1352,7 +1352,7 @@ const JOUER = {
       boutonsOptions(P.choix, /* étiquettes toujours en minuscule, la majuscule va dans la phrase */ (i,b)=>{
         const mot = P.choix[i];
         if(mot===P.item.r){ poserDansTrou(mot,'bon'); b.classList.add('bon'); $$('#options .opt').forEach(o=>{ if(o!==b) o.classList.add('efface'); }); terminer(P.premier?'vert':'rouge'); }
-        else{ P.premier=false; poserDansTrou(mot,'faux'); b.classList.add('mauvais'); setTimeout(()=>{ if(!P.fini) afficherPhrase(phraseHTML(P.item)); },1300); }
+        else{ P.premier=false; poserDansTrou(mot,'faux'); b.classList.add('mauvais'); const it=P.item; setTimeout(()=>{ if(!P.fini && P.item===it) afficherPhrase(phraseHTML(P.item)); },1300); }
       });
     },
     reponse(){
@@ -1394,9 +1394,12 @@ const JOUER = {
       const cx = rc.left-rs.left+rc.width/2 - taille*10/24, cy = rc.top-rs.top+rc.height/2 - taille*10/24;
       l.style.left=(rp.left-rs.left-taille)+'px'; l.style.top=cy+'px';
       requestAnimationFrame(()=>requestAnimationFrame(()=>{ l.style.left=cx+'px'; }));
+      const it = P.item;   // si l'on change de phrase ou de jeu pendant l'animation, elle s'arrête
       setTimeout(()=>{
+        if(P.item!==it) return;
         c.classList.add('zoom');
         setTimeout(()=>{
+          if(P.item!==it) return;
           l.remove(); c.classList.remove('zoom');
           if(P.erreur){ c.classList.add('faux'); c.innerHTML='<span class="barre">'+esc(forme(P.item,P.montre))+'</span><span class="corr">'+esc(forme(P.item,P.item.r))+'</span>'; }
           else{ c.classList.add('bon'); }

@@ -92,7 +92,7 @@ self.OUTILS = [
   },
 
   {
-    dossier: 'homophix',
+    dossier: 'homophones-grammaticaux',
     domaine: 'francais',
     version: '1.00',
     nom: 'Homophix',
