@@ -240,6 +240,51 @@ h1,h2,p{margin:0}
 /* Picto du son (le même dans la gym des mots, la machine à conjuguer et à qui le tour) : barré quand le son est coupé */
 .ico-son{width:1.35em;height:1.35em;display:block}
 .ico-pe{width:1.35em;height:1.35em;display:block}
+/* ---------- Style « doux » du menu enseignant : cadres sans contour, une couleur par étape (rose, turquoise, orange) ---------- */
+#menu{--c1:#ff4f8b;--c1t:#ffe6ef;--c2:#12a596;--c2t:#dcf5f1;--c3:#f29a0e;--c3t:#fff0d6}
+#menu .panel{border:none!important;box-shadow:0 12px 32px rgba(38,33,92,.10),0 2px 6px rgba(38,33,92,.06)!important;border-radius:28px!important;padding:20px 26px!important}
+#menu .mwrap>.panel:nth-of-type(1){--c:var(--c1);--t:var(--c1t)}
+#menu .mwrap>.panel:nth-of-type(2){--c:var(--c2);--t:var(--c2t)}
+#menu .mwrap>.panel:nth-of-type(3){--c:var(--c3);--t:var(--c3t)}
+#menu .panel h2{font-size:1.3rem!important;color:#26215c}
+#menu .panel h2 i{background:var(--c)!important;width:34px!important;height:34px!important;font-size:1.05rem!important;box-shadow:0 3px 0 rgba(38,33,92,.18)}
+#menu .natItem{border:2px solid #ebe9f5!important;background:#f7f6fc!important;box-shadow:none!important;color:#6b6894!important;border-radius:999px!important;height:46px!important;padding:0 18px!important}
+#menu .natItem.on{background:color-mix(in srgb,var(--c) 16%,#fff)!important;border-color:color-mix(in srgb,var(--c) 70%,#fff)!important;color:#26215c!important}
+#menu .natItem .sw{width:16px!important;height:16px!important;box-shadow:none!important}
+#menu .natItem.fixed{border-style:dashed!important;border-color:#c9c6dd!important}
+#menu .kind,#menu .mode{border:2px solid #ebe9f5!important;background:#fbfaff!important;box-shadow:none!important;border-radius:18px!important}
+#menu .kind:has(input:checked),#menu .mode:has(input:checked){border-color:var(--c)!important;background:var(--t)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)!important}
+#menu .kind:has(input:checked) b,#menu .mode:has(input:checked) b{color:color-mix(in srgb,var(--c) 75%,#26215c)}
+#menu .inset{background:#f6f5fb!important;border:none!important;border-radius:20px!important}
+#menu .inset .seg{border:none!important;background:#e9e7f4!important;border-radius:999px!important}
+#menu .seg span{border-radius:999px!important}
+#menu .inset .seg input:checked + span{box-shadow:0 2px 6px rgba(38,33,92,.18)!important;color:var(--c)!important}
+#menu select{border:2px solid #e3e1f0!important;background:#fbfaff!important;border-radius:14px!important}
+#menu .opt input{accent-color:var(--c3)!important}
+#menu .btn.small{border:none!important;background:#efeafd!important;box-shadow:0 3px 0 #d8d0f6!important;border-radius:999px!important;color:#26215c!important}
+#menu #play{border:none!important;border-radius:999px!important;font-size:1.35rem!important;padding:.5em 1.4em!important;background:linear-gradient(135deg,#ff6a9c,#ff4f8b)!important;box-shadow:0 6px 0 #c9306a,0 10px 24px rgba(255,79,139,.35)!important}
+
+/* ---------- Mes phrases : éditeur et liste ---------- */
+#delRow{display:none!important}   /* la suppression se fait dans la liste */
+#mineBar{margin-top:2px}
+#menu .btn.small.nouveau{background:#ffe6ef!important;box-shadow:0 3px 0 #f5b8cf!important;color:#b0204f!important;font-size:1rem!important}
+.okMsg{color:#0f8a5f;font-weight:800}
+#customBox{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(38,33,92,.08);display:flex;flex-direction:column;gap:8px}
+.edTitle{font-weight:800;font-size:1.05rem;color:#26215c}
+#customText{min-height:64px!important;font-size:1.1rem!important}
+#chips{margin-top:0!important}
+#menu .chip{border:none!important;border-left:6px solid var(--c)!important;background:color-mix(in srgb,var(--c) 16%,#fff)!important;border-radius:12px!important;padding:6px 10px!important}
+#menu .chip b{font-size:1.15rem}
+#menu .chip select{font-size:.95rem!important;padding:.3em .4em!important;border:none!important;background:#fff!important;border-radius:8px!important}
+.edActions{margin-top:2px}
+#menu #saveCustom{font-size:1.05rem;padding:.45em 1.4em;background:linear-gradient(135deg,#ff6a9c,#ff4f8b)!important;color:#fff!important;border:none!important;border-radius:999px!important;box-shadow:0 4px 0 #c9306a!important;text-shadow:none!important}
+#savedBox{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+#savedBox.hidden{display:none!important}
+.savedTitle{font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--m-soft)}
+#savedList .srow{background:#fff;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer}
+#savedList .srow:hover{border-color:#e3e0f3}
+#savedList .srow.choisie{border-color:#12a596;background:#f0fbf8}
+#savedList .mot{border-bottom:4px solid var(--c);padding:0 1px;margin-right:2px}
 </style>
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -282,23 +327,29 @@ h1,h2,p{margin:0}
         </div>
       </div>
     <select id="src" aria-label="Choix du contenu"></select>
+    <div class="row hidden" id="mineBar">
+      <button class="btn small nouveau" id="newCustom" type="button">+ Nouvelle phrase</button>
+      <span class="okMsg" id="mineMsg"></span>
+    </div>
     <div class="row hidden" id="wcountRow">
       <label class="opt" style="margin:0;align-items:center"><span>Nombre de mots :</span>
         <select id="wcount" style="width:auto"><option selected>10</option><option>20</option></select></label>
     </div>
+    <!-- Éditeur : on écrit, les natures se proposent toutes seules, on corrige, on enregistre -->
     <div id="customBox" class="hidden">
-      <div class="row">
-        <textarea id="customText" placeholder="Écris ici la phrase du jour…"></textarea>
-      </div>
-      <div class="row">
-        <button class="btn small" id="analyse" type="button">Analyser les mots</button>
-        <button class="btn small hidden" id="saveCustom" type="button">Enregistrer dans « Mes phrases »</button>
+      <div class="edTitle" id="edTitle">Nouvelle phrase</div>
+      <textarea id="customText" placeholder="Écris ici la phrase du jour…"></textarea>
+      <p class="muted" id="hintTxt"></p>
+      <div id="chips"></div>
+      <div class="row edActions">
+        <button class="btn primary hidden" id="saveCustom" type="button">Enregistrer</button>
+        <button class="btn small" id="cancelCustom" type="button">Annuler</button>
+        <button class="btn small hidden" id="analyse" type="button">Analyser les mots</button>
         <span class="muted" id="saveMsg"></span>
       </div>
-      <p class="muted" style="margin-top:8px" id="hintTxt">Les mots outils sont reconnus automatiquement ; vérifie et corrige la nature de chaque mot.</p>
-      <div id="chips"></div>
     </div>
-    <details id="savedBox" class="hidden"><summary id="savedSum"></summary><div id="savedList"></div></details>
+    <!-- Mes phrases : toujours visibles, un clic sur une phrase la choisit pour jouer -->
+    <div id="savedBox" class="hidden"><div class="savedTitle" id="savedSum"></div><div id="savedList"></div></div>
     <div class="row hidden" id="backupRow">
       <button class="btn small" id="exportBtn" type="button">Exporter mes phrases</button>
       <button class="btn small" id="pasteBtn" type="button">Coller des phrases (Word…)</button>
@@ -349,7 +400,7 @@ h1,h2,p{margin:0}
       <button class="btn small" type="button" id="sndTest">Écouter</button></div>
   </section>
   </div>
-  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.01</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
+  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.02</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
 </main>
 
 <!-- ======================= JEU ======================= -->
@@ -566,16 +617,22 @@ function renderSaved(){
   $('#pasteBtn').textContent = w ? 'Coller des listes de mots (Word…)' : 'Coller des phrases (Word…)';
   $('#pasteText').placeholder = w ? 'Colle ici tes listes de mots, une liste par ligne (mots séparés par des virgules ou des espaces).'
                                   : 'Colle ici tes phrases, une par ligne (copiées depuis Word, un PDF, un site…).';
-  $('#savedSum').textContent = (w ? 'Mes listes de mots' : 'Mes phrases') + ' (' + list.length + ') : modifier ou supprimer';
-  $('#savedList').innerHTML = list.map((t,i) => `<div class="srow"><span>${t.check ? '<em class="averif">à vérifier</em> ' : ''}${esc(w ? t.tokens.map(x => x.t).join(', ') : plain(t.tokens))}</span><button class="btn small" type="button" data-edit="${i}">Modifier</button> <button class="btn small" type="button" data-del="${i}">Supprimer</button></div>`).join('');
+  $('#savedSum').textContent = (w ? 'Mes listes de mots' : 'Mes phrases') + ' (' + list.length + ') : un clic pour la choisir';
+  // chaque mot est souligné de la couleur de sa nature : on voit d'un coup d'œil si tout est juste
+  const sel = $('#src').value;
+  $('#savedList').innerHTML = list.map((t,i) => `<div class="srow${sel === 's'+i ? ' choisie' : ''}" data-pick="${i}"><span>${t.check ? '<em class="averif">à vérifier</em> ' : ''}${t.tokens.map(x => `<span class="mot" style="--c:${NAT_BY[x.n].color}">${esc(x.t)}</span>`).join(w ? ', ' : ' ')}</span><button class="btn small" type="button" data-edit="${i}">Modifier</button> <button class="btn small" type="button" data-del="${i}">Supprimer</button></div>`).join('');
+  document.querySelectorAll('#savedList [data-pick]').forEach(r => r.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    $('#src').value = 's' + r.dataset.pick; $('#mineMsg').textContent = ''; onSrcChange(); renderSaved();
+  }));
   document.querySelectorAll('#savedList [data-edit]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.edit; editIdx = i;
     buildSrc('custom', 'mine');
     customTokens = list[i].tokens.map(t => ({t:t.t, n:t.n}));
     $('#customText').value = w ? customTokens.map(t => t.t).join(', ') : plain(customTokens);
-    renderChips();
-    $('#saveMsg').textContent = 'Tu modifies cette ' + (w ? 'liste' : 'phrase') + ' : corrige les natures ou le texte, puis enregistre.';
+    renderChips(); onSrcChange();
     $('#customBox').scrollIntoView({block:'nearest'});
+    $('#customText').focus();
   }));
   document.querySelectorAll('#savedList [data-del]').forEach(b => b.addEventListener('click', () => {
     if (!confirm(w ? 'Supprimer cette liste ?' : 'Supprimer cette phrase ?')) return;
@@ -590,7 +647,7 @@ function buildSrc(sel, org){
   if (org){ const rb = document.querySelector('[name=origin][value=' + org + ']'); if (rb) rb.checked = true; }
   const w = kind() === 'words', mine = srcOrigin() === 'mine', list = w ? savedW : saved;
   $('#oPropTxt').innerHTML = w ? '<b>Mots proposés</b>' : '<b>Phrases proposées</b>';
-  $('#oMineTxt').innerHTML = (w ? '<b>Mes listes de mots</b>' : '<b>Mes phrases</b>') + (list.length ? ' (' + list.length + ')' : '');
+  $('#oMineTxt').innerHTML = (w ? '<b>Mes listes de mots</b>' : '<b>Mes phrases</b>') + (list.length ? '\u00a0(' + list.length + ')' : '');
   let h;
   if (!mine){
     h = w ? `<option value="rand">Des mots au hasard (selon les natures cochées)</option>`
@@ -607,16 +664,17 @@ function buildSrc(sel, org){
 function onSrcChange(){
   const v = $('#src').value, words = kind() === 'words';
   $('#customBox').classList.toggle('hidden', v !== 'custom');
+  $('#mineBar').classList.toggle('hidden', srcOrigin() !== 'mine' || v === 'custom');
+  $('#edTitle').textContent = editIdx >= 0 ? (words ? 'Modifier la liste' : 'Modifier la phrase') : (words ? 'Nouvelle liste de mots' : 'Nouvelle phrase');
+  $('#newCustom').textContent = words ? '+ Nouvelle liste de mots' : '+ Nouvelle phrase';
   $('#delRow').classList.toggle('hidden', !/^s\d/.test(v));
   $('#wcountRow').classList.toggle('hidden', !(words && v === 'rand'));
   $('#src').classList.toggle('hidden', words && v === 'rand');
   $('#customText').placeholder = words ? 'Écris ici tes mots, séparés par des espaces, des virgules ou des retours à la ligne…' : 'Écris ici la phrase du jour…';
   if (v !== 'custom') editIdx = -1;
-  $('#saveCustom').textContent = editIdx >= 0 ? 'Enregistrer les modifications' : words ? 'Enregistrer dans « Mes listes de mots »' : 'Enregistrer dans « Mes phrases »';
+  $('#saveCustom').textContent = editIdx >= 0 ? 'Enregistrer les modifications' : 'Enregistrer';
   $('#delSaved').textContent = words ? 'Supprimer cette liste de « Mes listes de mots »' : 'Supprimer cette phrase de « Mes phrases »';
-  $('#hintTxt').textContent = words
-    ? 'Les mots courants sont reconnus automatiquement ; vérifie et corrige la nature de chaque mot.'
-    : 'Les mots outils sont reconnus automatiquement ; vérifie et corrige la nature de chaque mot.';
+  $('#hintTxt').textContent = 'Les natures se proposent toutes seules pendant que tu écris. Vérifie-les et corrige au besoin sous chaque mot, puis enregistre.';
 }
 document.querySelectorAll('[name=kind]').forEach(r => r.addEventListener('change', () => {
   editIdx = -1; customTokens = []; $('#chips').innerHTML = ''; $('#saveMsg').textContent = ''; $('#saveCustom').classList.add('hidden');
@@ -730,7 +788,7 @@ $('#importFile').addEventListener('change', e => {
   if (f) importPhrases(f);
   e.target.value = '';                       // permet de réimporter le même fichier
 });
-$('#src').addEventListener('change', onSrcChange);
+$('#src').addEventListener('change', () => { onSrcChange(); renderSaved(); });
 
 /* natures */
 function buildNat(){
@@ -894,19 +952,28 @@ function tokenizeWords(text){
   return text.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).map(t => ({t, n:guess(t)}));
 }
 function analyse(){
+  const avant = customTokens;
   customTokens = kind() === 'words' ? tokenizeWords($('#customText').value) : tokenize($('#customText').value);
+  // un mot déjà là garde la nature choisie (on ne perd pas ses corrections en ajoutant un mot)
+  const pris = new Set();
+  customTokens.forEach((t, i) => {
+    const j = avant[i] && avant[i].t === t.t && !pris.has(i) ? i : avant.findIndex((a, k) => a.t === t.t && !pris.has(k));
+    if (j >= 0){ t.n = avant[j].n; pris.add(j); }
+  });
   $('#saveMsg').textContent = '';
   renderChips();
 }
+let minuteurAnalyse = null;
+$('#customText').addEventListener('input', () => { clearTimeout(minuteurAnalyse); minuteurAnalyse = setTimeout(analyse, 300); });
 function renderChips(){
   $('#saveCustom').classList.toggle('hidden', !customTokens.length);
   $('#chips').innerHTML = customTokens.map((t,i) => `
-    <div class="chip" style="border-color:${NAT_BY[t.n].color}"><b>${esc(t.t)}</b>
+    <div class="chip" style="--c:${NAT_BY[t.n].color}"><b>${esc(t.t)}</b>
       <select data-i="${i}">${NAT.map(m => `<option value="${m.k}"${m.k===t.n?' selected':''}>${m.name}</option>`).join('')}</select>
     </div>`).join('');
   document.querySelectorAll('#chips select').forEach(s => s.addEventListener('change', () => {
     const i = +s.dataset.i; customTokens[i].n = s.value;
-    s.parentElement.style.borderColor = NAT_BY[s.value].color;
+    s.parentElement.style.setProperty('--c', NAT_BY[s.value].color);
   }));
 }
 $('#analyse').addEventListener('click', analyse);
@@ -916,10 +983,21 @@ $('#saveCustom').addEventListener('click', () => {
   const w = kind() === 'words';
   const item = {tokens: customTokens.map(t => ({t:t.t, n:t.n}))}, arr = w ? savedW : saved, was = editIdx >= 0 && editIdx < arr.length;
   if (was) arr[editIdx] = item; else arr.push(item);
+  const idx = was ? editIdx : arr.length - 1;
   editIdx = -1;
   store.set(w ? 'gymDesMotsListes' : 'gymDesMotsPhrases', w ? savedW : saved);
-  buildSrc('custom', 'mine');
-  $('#saveMsg').textContent = was ? 'Modification enregistrée !' : w ? 'Liste enregistrée !' : 'Phrase enregistrée !';
+  viderEditeur();
+  buildSrc('s' + idx, 'mine');            // la phrase enregistrée est choisie : « Jouer » la lance
+  direOk((was ? 'Modification enregistrée' : w ? 'Liste enregistrée' : 'Phrase enregistrée') + ' : elle est choisie pour jouer.');
+});
+function viderEditeur(){ customTokens = []; $('#customText').value = ''; $('#chips').innerHTML = ''; $('#saveMsg').textContent = ''; $('#saveCustom').classList.add('hidden'); }
+let minuteurOk = null;
+function direOk(t){ $('#mineMsg').textContent = t; clearTimeout(minuteurOk); minuteurOk = setTimeout(() => $('#mineMsg').textContent = '', 6000); }
+$('#newCustom').addEventListener('click', () => { editIdx = -1; viderEditeur(); buildSrc('custom', 'mine'); $('#customText').focus(); });
+$('#cancelCustom').addEventListener('click', () => {
+  const w = kind() === 'words', list = w ? savedW : saved, i = editIdx;
+  editIdx = -1; viderEditeur();
+  buildSrc(i >= 0 ? 's' + i : (list.length ? 'srand' : 'custom'), 'mine');
 });
 $('#delSaved').addEventListener('click', () => {
   const v = $('#src').value, w = kind() === 'words';
@@ -1365,7 +1443,8 @@ buildSrc('rand');
     <ul>
       <li>Les natures choisies par l’enseignant : nom, déterminant, adjectif, verbe, pronom, adverbe, préposition… Les natures non révisées reçoivent la posture « on ne sait pas ».</li>
       <li>Une phrase entière, ou des mots isolés, sans contexte.</li>
-      <li>Des phrases proposées par l’outil, ou les vôtres : les mots outils sont reconnus automatiquement, et l’on vérifie la nature de chaque mot.</li>
+      <li>Des phrases proposées par l’outil, ou les vôtres : « + Nouvelle phrase », on l’écrit, les natures se proposent toutes seules, on les corrige au besoin sous chaque mot, puis « Enregistrer ». La phrase est aussitôt choisie pour jouer.</li>
+      <li>« Mes phrases » restent affichées sous le choix : un clic sur une phrase la choisit, « Modifier » et « Supprimer » sont sur sa ligne. Chaque mot y est souligné de la couleur de sa nature.</li>
     </ul>
 
     <h3>Trois déroulements</h3>
