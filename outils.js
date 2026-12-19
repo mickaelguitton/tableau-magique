@@ -98,7 +98,7 @@ self.OUTILS = [
     nom: 'Lettre à lettre',
     niveau: 'mot à deviner · en équipes',
     texte: 'Un mot à deviner, dans l’esprit de Motus ou de Wordle, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '
-            + 'Seul ou de 1 à 4 équipes qui jouent à tour de rôle sur la même grille. Thème au choix, première lettre donnée ou non, définition du mot à la fin. '
+            + 'Seul ou de 1 à 4 équipes qui jouent à tour de rôle sur la même grille. Thème au choix, première lettre donnée ou non, une lettre ou la définition en indice. '
             + '1 000 mots du CP au CM2, avec de petits sons.',
        donnees: ['lal-'],
     couleur: '#7B4FC9', ombre: '#DCD0F4',

@@ -193,8 +193,8 @@ a.bouton{text-decoration:none;display:inline-block}
       <button class="bouton" id="bReglages">Réglages</button>
     </div>
     <div class="groupe">
-      <button class="bouton" id="bDef">Définition</button>
       <button class="bouton" id="bLettre">Une lettre</button>
+      <button class="bouton" id="bDef">Définition</button>
       <button class="bouton" id="bVoir">Réponse</button>
       <button class="bouton" id="bSuivant">Mot suivant</button>
     </div>
@@ -260,6 +260,7 @@ a.bouton{text-decoration:none;display:inline-block}
     <li><span class="puce" style="background:#2d6fdb"></span>Lettre bien placée. <span class="puce" style="background:#f08a24;border-radius:999px"></span>Lettre dans le mot, mais mal placée. <span class="puce" style="background:#e8e4da"></span>Lettre absente.</li>
     <li>Les cases se retournent une à une, puis la ligne suivante apparaît. Un mot qui n’est pas dans le dictionnaire est refusé, sans perdre d’essai.</li>
     <li>Le thème du mot est affiché en haut. Un clic dessus le cache ou le montre.</li>
+    <li>En cas de blocage, « Une lettre » donne la première lettre pas encore trouvée, en pointillés sur la ligne en cours (jamais la dernière qui manque). « Définition » affiche la définition du mot.</li>
     <li>« Réponse » montre le mot. À la fin de chaque mot, sa définition s’affiche. Le bilan de la partie reprend tous les mots avec leur définition.</li>
   </ul>
   <h3>Sons et affichage</h3>
@@ -277,7 +278,7 @@ a.bouton{text-decoration:none;display:inline-block}
   </ul>
   <h3>Les mots</h3>
   <ul>
-    <li>200 mots par niveau, du CP au CM2, avec leur thème, leur nature et leur définition. Deux mots du même thème ne se suivent jamais.</li>
+    <li>200 mots par niveau, du CP au CM2, avec leur thème, leur nature et leur définition. Un mot ne revient jamais dans une même série, et deux mots du même thème ne se suivent jamais.</li>
     <li>Dans les réglages, on peut jouer sur un seul thème, par exemple la géographie.</li>
     <li>« Ma liste » permet d’ajouter ses propres mots, de 4 à 8 lettres. « Mots admis » choisit entre le dictionnaire et le jeu libre.</li>
   </ul>
@@ -1724,8 +1725,8 @@ function dessinerGrille(){
       } else if(r===J.essais.length && !J.fini && !enRevelation() && J.saisie[c]){
         k.textContent = J.saisie[c]; k.classList.add('saisie');
         if(c===0 && R.premiere) k.classList.add('donnee');
-      } else if(r>=J.essais.length && !J.fini && J.indices.has(c)){
-        k.textContent = J.cible[c]; k.classList.add('indice');   // rappel de la lettre donnée, sur les lignes encore vides
+      } else if(r===J.essais.length && !J.fini && J.indices.has(c)){
+        k.textContent = J.cible[c]; k.classList.add('indice');   // lettre donnée, seulement sur la ligne où l'on joue
       }
       l.appendChild(k);
     }
