@@ -205,7 +205,7 @@ a.bouton{text-decoration:none;display:inline-block}
 
 
 <button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.03</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.04</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
@@ -262,7 +262,7 @@ a.bouton{text-decoration:none;display:inline-block}
     <li><span class="puce" style="background:#2d6fdb"></span>Lettre bien placée. <span class="puce" style="background:#f08a24;border-radius:999px"></span>Lettre dans le mot, mais mal placée. <span class="puce" style="background:#e8e4da"></span>Lettre absente.</li>
     <li>Les cases se retournent une à une, puis la ligne suivante apparaît. Un mot qui n’est pas dans le dictionnaire est refusé, sans perdre d’essai.</li>
     <li>Le thème du mot est affiché en haut. Un clic dessus le cache ou le montre.</li>
-    <li>En cas de blocage, « Une lettre » donne la première lettre pas encore trouvée, en pointillés sur la ligne en cours (jamais la dernière qui manque). « Définition » affiche la définition du mot.</li>
+    <li>En cas de blocage, « Une lettre » donne la première lettre pas encore trouvée, en pointillés sur la ligne en cours seulement (jamais la dernière qui manque). « Définition » affiche la définition du mot.</li>
     <li>« Réponse » montre le mot. À la fin de chaque mot, sa définition s’affiche. Le bilan de la partie reprend tous les mots avec leur définition.</li>
   </ul>
   <h3>Sons et affichage</h3>
@@ -1422,7 +1422,7 @@ function demarrerMot(){
   J.depart = (J.numero-1) % R.equipes;          // chaque équipe commence à son tour : 1 2 3 4, puis 2 3 4 1…
   J.lignes = R.equipes===1 ? 6 : Math.max(6, 2*R.equipes);
   J.essais = []; J.touches = {}; J.fini = false;
-  J.indices = new Set();   // positions des lettres données avec « Une lettre »
+  J.indices = new Map();   // lettres données avec « Une lettre » : position → ligne où on l'a demandée
   nouvelleSaisie();
   J.themeVisible = R.theme;
   fermer('vFin');
@@ -1727,8 +1727,8 @@ function dessinerGrille(){
       } else if(r===J.essais.length && !J.fini && !enRevelation() && J.saisie[c]){
         k.textContent = J.saisie[c]; k.classList.add('saisie');
         if(c===0 && R.premiere) k.classList.add('donnee');
-      } else if(r===J.essais.length && !J.fini && J.indices.has(c)){
-        k.textContent = J.cible[c]; k.classList.add('indice');   // lettre donnée, seulement sur la ligne où l'on joue
+      } else if(r===J.essais.length && !J.fini && J.indices.get(c)===r){
+        k.textContent = J.cible[c]; k.classList.add('indice');   // lettre donnée : seulement sur la ligne où on l'a demandée, jamais sur les suivantes
       }
       l.appendChild(k);
     }
@@ -1778,7 +1778,7 @@ function dessinerClavier(){
 /* ========== Indices ========== */
 /* Positions déjà connues : première lettre donnée, lettres bien placées dans un essai, lettres déjà données */
 function positionsConnues(){
-  const k = new Set(J.indices);
+  const k = new Set(J.indices.keys());
   if(R.premiere) k.add(0);
   J.essais.forEach(e=>e.res.forEach((r,i)=>{ if(r==='bien') k.add(i); }));
   return k;
@@ -1788,7 +1788,7 @@ function donnerLettre(){
   if(!J || J.fini || enRevelation()) return;
   const k = positionsConnues(), manquantes = [...J.cible].map((_,i)=>i).filter(i=>!k.has(i));
   if(manquantes.length<=1){ afficherInfo('Plus de lettre à donner'); return; }
-  J.indices.add(manquantes[0]); sonTouche(); dessinerGrille();
+  J.indices.set(manquantes[0], J.essais.length); sonTouche(); dessinerGrille();
 }
 function montrerDefinition(){
   if(!J || J.fini) return;
