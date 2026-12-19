@@ -205,7 +205,7 @@ a.bouton{text-decoration:none;display:inline-block}
 
 
 <button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.04</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.05</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
@@ -281,7 +281,7 @@ a.bouton{text-decoration:none;display:inline-block}
   <h3>Les mots</h3>
   <ul>
     <li>200 mots par niveau, du CP au CM2, avec leur thème, leur nature et leur définition. Un mot ne revient jamais dans une même série, et deux mots du même thème ne se suivent jamais.</li>
-    <li>Dans les réglages, on peut jouer sur un seul thème, par exemple la géographie.</li>
+    <li>Dans les réglages, on peut jouer sur un seul thème, par exemple la géographie, et choisir une ou plusieurs longueurs de mots, par exemple 5 et 6 lettres.</li>
     <li>« Ma liste » permet d’ajouter ses propres mots, de 4 à 8 lettres. « Mots admis » choisit entre le dictionnaire et le jeu libre.</li>
   </ul>
   <p class="petit">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
@@ -1327,7 +1327,7 @@ const EQUIPES = [
   {nom:'3', couleur:'#13908a'},   // turquoise
   {nom:'4', couleur:'#5f9b1e'}    // vert
 ];
-const REGLAGES_DEFAUT = {niveau:'CM2', lettres:0, liste:'niveau', equipes:2, nbMots:8, theme:true, controle:true, son:true, clavier:true, cote:'gauche', premiere:true, choixTheme:'', musique:false};
+const REGLAGES_DEFAUT = {niveau:'CM2', lettres:[], liste:'niveau', equipes:2, nbMots:8, theme:true, controle:true, son:true, clavier:true, cote:'gauche', premiere:true, choixTheme:'', musique:false};
 
 /* Rythme du retournement des cases (en secondes) */
 const ECART_CASES = 0.5;    // délai entre deux cases
@@ -1373,11 +1373,14 @@ function motsDisponibles(r){
   const vus = new Set();
   return l.filter(m => !vus.has(m.norme) && vus.add(m.norme));
 }
+/* Nombres de lettres cochés (liste vide = toutes les longueurs). Ancien réglage : un seul nombre, ou 0 pour toutes */
+function longueursChoisies(r){ return Array.isArray(r.lettres) ? r.lettres : (r.lettres ? [r.lettres] : []); }
 /* Les mots réellement jouables avec ces réglages (thème choisi puis nombre de lettres) */
 function motsFiltres(r){
   let l = motsDisponibles(r);
   if(r.choixTheme) l = l.filter(m=>m.theme===r.choixTheme);
-  if(r.lettres) l = l.filter(m=>m.norme.length===r.lettres);
+  const lg = longueursChoisies(r);
+  if(lg.length) l = l.filter(m=>lg.includes(m.norme.length));
   return l;
 }
 
@@ -1834,9 +1837,22 @@ function majReglages(){
     .forEach(t=>opt(t, t+' ('+compte[t]+(compte[t]>1?' mots)':' mot)')));
   sel.value = b.choixTheme;
   sel.onchange = ()=>{ b.choixTheme = sel.value; majReglages(); };
-  const longueurs = new Set(motsFiltres(Object.assign({}, b, {lettres:0})).map(m=>m.norme.length));
-  if(b.lettres && !longueurs.has(b.lettres)) b.lettres = 0;
-  rangee('rLettres', [{v:0,t:'Toutes'}].concat([4,5,6,7,8].map(n=>({v:n,t:String(n)}))), b.lettres, v=>{ b.lettres=v; }, v=>v>0 && !longueurs.has(v));
+  // Nombre de lettres : on peut en cocher plusieurs (par exemple 5 et 6) ; « Toutes » décoche le reste
+  const longueurs = new Set(motsFiltres(Object.assign({}, b, {lettres:[]})).map(m=>m.norme.length));
+  b.lettres = longueursChoisies(b).filter(n=>longueurs.has(n));
+  const zl = $('rLettres'); zl.innerHTML = '';
+  [0,4,5,6,7,8].forEach(n=>{
+    const bt = document.createElement('button');
+    bt.className = 'choix' + ((n===0 ? !b.lettres.length : b.lettres.includes(n)) ? ' sel' : '');
+    bt.textContent = n===0 ? 'Toutes' : String(n);
+    if(n>0 && !longueurs.has(n)) bt.disabled = true;
+    bt.onclick = ()=>{
+      if(n===0) b.lettres = [];
+      else b.lettres = b.lettres.includes(n) ? b.lettres.filter(x=>x!==n) : b.lettres.concat(n).sort((x,y)=>x-y);   // nouveau tableau : R n'est pas touché
+      majReglages();
+    };
+    zl.appendChild(bt);
+  });
   rangee('rListe', [{v:'niveau',t:'Du niveau'},{v:'perso',t:'Ma liste'},{v:'deux',t:'Les deux'}], b.liste, v=>{ b.liste=v; });
   $('bMaListe').style.display = b.liste==='niveau' ? 'none' : '';
   rangee('rEquipes', [1,2,3,4].map(n=>({v:n,t:String(n)})), b.equipes, v=>{ b.equipes=v; });
@@ -1855,7 +1871,7 @@ function validerReglages(){
   const pool = motsFiltres(test);
   if(!pool.length){ $('message').textContent = 'Aucun mot pour ces réglages. Ajoute des mots à ta liste.'; return; }
   const AFFICHAGE = ['clavier','cote','son','musique'];   // réglages qui ne changent pas la partie
-  const relancer = !J || listeModifiee || Object.keys(test).some(k=>!AFFICHAGE.includes(k) && test[k]!==R[k]);
+  const relancer = !J || listeModifiee || Object.keys(test).some(k=>!AFFICHAGE.includes(k) && JSON.stringify(test[k])!==JSON.stringify(R[k]));
   listeModifiee = false;
   R = Object.assign({}, test); ecrire('lal-reglages', R);
   appliquerClavier(); majMusique();
