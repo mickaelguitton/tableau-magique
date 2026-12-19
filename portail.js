@@ -4,7 +4,8 @@
    - affiche les boutons « Accueil » (cachés quand l'outil est ouvert seul, hors du portail) ;
    - gère la page d'accueil du site : « Installer l'application » ou « Découvrir en ligne » ;
    - envoie des statistiques anonymes d'utilisation (aucun affichage) ;
-   - active le fonctionnement hors ligne et la mise à jour automatique.
+   - active le fonctionnement hors ligne et la mise à jour automatique ;
+   - empêche le zoom par double tape sur téléphone et tablette.
    M. Guitton — fichier mis au point avec l'aide de Claude AI. */
 (function () {
   const racine = new URL('./', document.currentScript.src);          // adresse du portail
@@ -12,6 +13,14 @@
 
   /* 1. On est dans le portail : les boutons « Accueil » deviennent visibles */
   document.documentElement.classList.add('dans-portail');
+
+  /* 1 ter. Téléphone et tablette : taper vite deux fois sur un bouton ne zoome plus l'écran (double tape).
+     Le zoom en écartant deux doigts reste possible ; les zones qui gèrent leurs propres gestes (carte, figures) ne changent pas. */
+  (function sansZoomDoubleTape() {
+    const st = document.createElement('style');
+    st.textContent = 'html{touch-action:manipulation}';
+    document.head.appendChild(st);
+  })();
 
   /* 1 bis. Téléphone tenu à l'horizontale : l'outil s'affiche comme sur un petit écran d'ordinateur
      (environ 600 px de haut, la largeur suit la forme de l'écran), réduit pour tenir dans le téléphone.
