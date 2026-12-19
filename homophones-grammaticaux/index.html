@@ -930,7 +930,7 @@ input,select{font-family:inherit}
   <div class="bas"><button class="btn-haut" id="fAnnuler">Annuler</button><button class="btn-haut bleu" id="fCreer">Créer la fiche Word</button></div>
 </div></div>
 
-<div class="signature">M. Guitton<span class="app-version"> – v1.02</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.03</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1268,6 +1268,17 @@ function nouvelle(){
 }
 /* le panneau d'aide commence sous la consigne, pour ne jamais la cacher */
 function placerAide(){ const r=$('.bandeau').getBoundingClientRect(); $('#aide').style.top=(r.bottom+12)+'px'; }
+/* une nature écrite sur deux lignes : l'étiquette se resserre autour de la ligne la plus longue (pas de grand vide coloré sur les côtés) */
+function ajusterEtiquettesAide(){
+  $$('#aide .aide-nat span').forEach(sp=>{
+    sp.style.width=''; sp.style.borderRadius='';
+    const rg=document.createRange(); rg.selectNodeContents(sp);
+    const lignes=[...rg.getClientRects()]; if(lignes.length<2) return;
+    const st=getComputedStyle(sp), large=Math.max(...lignes.map(l=>l.width));
+    sp.style.width=Math.ceil(large+parseFloat(st.paddingLeft)+parseFloat(st.paddingRight)+parseFloat(st.borderLeftWidth)+parseFloat(st.borderRightWidth)+1)+'px';
+    sp.style.borderRadius='.8em';   // coins arrondis plutôt qu'un ovale
+  });
+}
 function majAstuce(){
   majAide();
   $('#infoPaire').textContent = P.jeu==='texte' ? '' : choixEtendu(P.item.paire, etat.paires).join(' / ');
@@ -1690,7 +1701,7 @@ document.addEventListener('click', e=>{
   if(b.id==='btnMain') return suivante();
   if(b.id==='btnAutre') return autre();
   if(b.id==='btnMenu'){ ecran('menu'); return; }
-  if(b.id==='btnAstuce'){ placerAide(); $('#aide').classList.toggle('on'); b.classList.toggle('on'); return; }
+  if(b.id==='btnAstuce'){ placerAide(); $('#aide').classList.toggle('on'); b.classList.toggle('on'); ajusterEtiquettesAide(); return; }
   if(e.target.closest('#aide')){ $('#aide').classList.remove('on'); $('#btnAstuce').classList.remove('on'); return; }
   if(b.id==='btnRejouer'){ $('#hxFin').classList.remove('on'); return lancer(); }
   if(b.id==='btnFinMenu'){ $('#hxFin').classList.remove('on'); ecran('menu'); return; }
