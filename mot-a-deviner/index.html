@@ -62,6 +62,7 @@ button{font-family:inherit;cursor:pointer}
 .case{width:var(--w);height:var(--h);border:3px solid var(--case);border-radius:9px;background:#fff;color:#1b2433;font-weight:800;font-size:var(--f);display:flex;align-items:center;justify-content:center}
 .case.saisie{border-color:var(--marine)}
 .case.donnee{color:var(--bien);border-color:var(--bien)}
+.case.indice{color:#8fb0e8;border-color:var(--bien);border-style:dashed;background:#f2f6fe}   /* lettre donnée par « Une lettre » : à retaper */
 .case.bien{background:var(--bien);border-color:var(--bien);color:#fff}
 .case.mal{background:var(--mal);border-color:var(--mal);color:#fff;border-radius:999px}
 .case.abs{background:var(--abs);border-color:var(--abs);color:var(--absc)}
@@ -117,6 +118,12 @@ a.bouton{text-decoration:none;display:inline-block}
 #fin .mot{font-size:68px;font-weight:800;letter-spacing:6px;color:var(--marine);margin-top:10px}
 #fin .def{font-size:29px;line-height:1.3;margin-top:8px}
 #fin .def i{margin-right:8px}
+#definition{width:760px;text-align:center}
+#definition .etiq{font-size:22px;font-weight:800;color:var(--bien);text-transform:uppercase;letter-spacing:.06em}
+#definition .texte{font-size:40px;line-height:1.3;font-weight:700;margin:14px 0 6px}
+#definition .nature{font-size:24px;color:#6b7a99;font-style:italic}
+#definition .actions{margin-top:20px}
+#bLettre.epuise{opacity:.45}
 #fin .actions{margin-top:16px;display:flex;gap:12px;justify-content:center}
 #fin .bouton{font-size:25px}
 #bilan{width:1000px;text-align:center}
@@ -186,6 +193,8 @@ a.bouton{text-decoration:none;display:inline-block}
       <button class="bouton" id="bReglages">Réglages</button>
     </div>
     <div class="groupe">
+      <button class="bouton" id="bDef">Définition</button>
+      <button class="bouton" id="bLettre">Une lettre</button>
       <button class="bouton" id="bVoir">Réponse</button>
       <button class="bouton" id="bSuivant">Mot suivant</button>
     </div>
@@ -202,6 +211,14 @@ a.bouton{text-decoration:none;display:inline-block}
   <div class="mot" id="finMot"></div>
   <div class="def" id="finDef"></div>
   <div class="actions"><button class="bouton plein" id="finSuivant">Mot suivant</button></div>
+</div></div>
+
+<!-- Définition demandée en cours de mot (indice) -->
+<div class="voile" id="vDef"><div class="fenetre" id="definition">
+  <div class="etiq">Définition</div>
+  <div class="texte" id="defTexte"></div>
+  <div class="nature" id="defNature"></div>
+  <div class="actions"><button class="bouton plein" id="defFermer">Fermer</button></div>
 </div></div>
 
 <!-- Bilan de la partie -->
@@ -1402,6 +1419,7 @@ function demarrerMot(){
   J.depart = (J.numero-1) % R.equipes;          // chaque équipe commence à son tour : 1 2 3 4, puis 2 3 4 1…
   J.lignes = R.equipes===1 ? 6 : Math.max(6, 2*R.equipes);
   J.essais = []; J.touches = {}; J.fini = false;
+  J.indices = new Set();   // positions des lettres données avec « Une lettre »
   nouvelleSaisie();
   J.themeVisible = R.theme;
   fermer('vFin');
@@ -1706,12 +1724,15 @@ function dessinerGrille(){
       } else if(r===J.essais.length && !J.fini && !enRevelation() && J.saisie[c]){
         k.textContent = J.saisie[c]; k.classList.add('saisie');
         if(c===0 && R.premiere) k.classList.add('donnee');
+      } else if(r>=J.essais.length && !J.fini && J.indices.has(c)){
+        k.textContent = J.cible[c]; k.classList.add('indice');   // rappel de la lettre donnée, sur les lignes encore vides
       }
       l.appendChild(k);
     }
     p.appendChild(l);
   }
   J.essais.forEach(e=>e.nouveau=false);
+  majBoutonLettre();
   ajuster();
 }
 
@@ -1751,6 +1772,34 @@ function dessinerClavier(){
 }
 
 /* ========== Fenêtres ========== */
+/* ========== Indices ========== */
+/* Positions déjà connues : première lettre donnée, lettres bien placées dans un essai, lettres déjà données */
+function positionsConnues(){
+  const k = new Set(J.indices);
+  if(R.premiere) k.add(0);
+  J.essais.forEach(e=>e.res.forEach((r,i)=>{ if(r==='bien') k.add(i); }));
+  return k;
+}
+/* « Une lettre » : la première lettre pas encore trouvée, en partant de la gauche. Jamais la dernière qui manque. */
+function donnerLettre(){
+  if(!J || J.fini || enRevelation()) return;
+  const k = positionsConnues(), manquantes = [...J.cible].map((_,i)=>i).filter(i=>!k.has(i));
+  if(manquantes.length<=1){ afficherInfo('Plus de lettre à donner'); return; }
+  J.indices.add(manquantes[0]); sonTouche(); dessinerGrille();
+}
+function montrerDefinition(){
+  if(!J || J.fini) return;
+  if(!J.mot.def){ afficherInfo('Pas de définition pour ce mot'); return; }
+  $('defTexte').textContent = J.mot.def;
+  $('defNature').textContent = J.mot.nature || '';
+  ouvrir('vDef');
+}
+function majBoutonLettre(){
+  if(!J) return;
+  const k = positionsConnues();
+  $('bLettre').classList.toggle('epuise', J.fini || J.cible.length - k.size <= 1);
+}
+
 function ouvrir(id){ $(id).classList.add('ouvert'); }
 function fermer(id){ $(id).classList.remove('ouvert'); }
 const fenetreOuverte = () => document.querySelector('.voile.ouvert');
@@ -1867,6 +1916,10 @@ $('bPlein').onclick = ()=>{
 document.addEventListener('fullscreenchange', ()=>{ majPlein(); setTimeout(echelle, 100); });
 $('bSon').onclick = ()=>{ R.son = !R.son; ecrire('lal-reglages', R); majSon(); majMusique(); if(R.son) sonTouche(); };
 $('bSuivant').onclick = ()=>{ if(J) motSuivant(); };
+$('bLettre').onclick = donnerLettre;
+$('bDef').onclick = montrerDefinition;
+$('defFermer').onclick = ()=>fermer('vDef');
+$('vDef').onclick = e=>{ if(e.target.id==='vDef') fermer('vDef'); };
 $('finSuivant').onclick = motSuivant;
 $('theme').onclick = ()=>{ J.themeVisible = !J.themeVisible; dessinerBarre(); };
 
@@ -1874,7 +1927,8 @@ document.addEventListener('keydown', e=>{
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   const ouv = fenetreOuverte();
   if(ouv){
-    if(e.key==='Escape' && ['vAide','vReglages','vListe'].includes(ouv.id)) fermer(ouv.id);
+    if(e.key==='Escape' && ['vAide','vReglages','vListe','vDef'].includes(ouv.id)) fermer(ouv.id);
+    if(ouv.id==='vDef' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); fermer('vDef'); }
     if(ouv.id==='vFin' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); motSuivant(); }
     return;
   }
