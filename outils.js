@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'homophones-grammaticaux',
     domaine: 'francais',
-    version: '1.00',
+    version: '1.01',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '

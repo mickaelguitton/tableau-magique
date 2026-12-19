@@ -580,6 +580,16 @@ input,select{font-family:inherit}
 
 /* menu : partie 2 centrée dans l'espace entre les parties 1 et 3 */
 @media (min-width:901px){ .m-droite{grid-template-rows:minmax(0,1fr) auto} .zone-jeux{padding-bottom:0} .m-etape2{margin:auto 0} }
+/* grand écran : les étapes 2 et 3 suivent l'étape 1 ; le bouton Jouer reste seul en bas à droite, loin des options */
+@media (min-width:901px) and (min-height:521px){
+  #menu{--ecart:7.5vh}
+  .m-etape{margin-bottom:0}   /* même écart entre 1 et 2 qu'entre 2 et 3 */
+  .zone-jeux{padding-top:var(--decal,.6vh)}   /* --decal : calculé pour aligner le numéro 1 sur le milieu des lettres du titre */
+  .m-droite{grid-template-rows:auto minmax(0,1fr)}
+  .m-etape2{margin:var(--ecart) 0 0}
+  .zone-options{justify-content:flex-start;padding-top:var(--ecart)}
+  .options-menu .m-jouer{position:absolute;right:3vw;bottom:var(--marge)}
+}
 
 /* ---------- Boutons de propositions : même taille dans tous les défis ---------- */
 :root{--bleu:#0E8A8A;--bleu-m:#BFE6E3;--bleu-l:#E6F5F4;--bleu-f:#075757;
@@ -819,7 +829,7 @@ input,select{font-family:inherit}
 </g>
 </symbol></svg>
 <section id="menu" class="screen on">
-  <div class="m-accueil"><button class="btn-haut bleu portail-accueil" onclick="location.href='../'">Accueil</button><button class="btn-haut carre" data-plein title="Plein écran" aria-label="Plein écran"></button></div>
+  <div class="m-accueil"><button class="btn-haut bleu portail-accueil" onclick="location.href='../'">Accueil</button></div>
   <div class="m-gauche">
     <div class="m-titre">
       <div class="m-entete">
@@ -832,7 +842,7 @@ input,select{font-family:inherit}
     </div>
   </div>
   <div class="m-droite">
-    <div class="m-haut"><button class="btn-haut" id="btnImprimer" title="Créer une fiche d'exercices Word">Imprimer</button></div>
+    <div class="m-haut"><button class="btn-haut" id="btnImprimer" title="Créer une fiche d'exercices Word">Imprimer</button><button class="btn-haut carre" data-plein title="Plein écran" aria-label="Plein écran"></button></div>
     <div class="zone-jeux">
       <div class="m-etape">
         <h3 class="m-q"><span class="num-etape">1</span>Quels homophones jouer ?</h3>
@@ -917,7 +927,7 @@ input,select{font-family:inherit}
   <div class="bas"><button class="btn-haut" id="fAnnuler">Annuler</button><button class="btn-haut bleu" id="fCreer">Créer la fiche Word</button></div>
 </div></div>
 
-<div class="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.01</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1187,7 +1197,7 @@ function majMenu(){
   $$('#nombre .puce').forEach(b=>b.classList.toggle('on', +b.dataset.v===etat.nombre));
   $('#btnJouer').disabled = etat.paires.size===0;
 }
-function ecran(id){ $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); }
+function ecran(id){ $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); if(id==='menu' && typeof alignerMenu==='function') alignerMenu(); }
 
 /* ---------- 4. PARTIE ---------- */
 const P = {};   // la partie en cours
@@ -1713,4 +1723,28 @@ $('#edFichier').addEventListener('change', e=>{
 /* ---------- DÉMARRAGE ---------- */
 construireNuage(); construireMenu(); majSource();
 choisirNiveau('CM2');
+
+/* ---------- Alignement du menu ----------
+   Sur grand écran, le numéro 1 est placé à la hauteur du milieu des lettres de « Homophix »
+   (entre la ligne de base et le haut du H). Les parties 2 et 3 suivent avec les mêmes écarts. */
+function alignerMenu(){
+  const menu = $('#menu'), zone = $('.zone-jeux'), logo = $('.m-titre .logo'), num = $('.m-etape .num-etape');
+  if(!menu || !logo || !num) return;
+  menu.style.removeProperty('--decal');
+  if(innerWidth < 901 || innerHeight < 521 || !menu.classList.contains('on')) return;
+  // ligne de base du titre : un repère invisible posé sur la ligne
+  const rep = document.createElement('span'); rep.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+  logo.appendChild(rep); const base = rep.getBoundingClientRect().top; rep.remove();
+  // hauteur du H dans la police du titre
+  const st = getComputedStyle(logo), ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = st.fontWeight+' '+st.fontSize+' '+st.fontFamily;
+  const haut = ctx.measureText('H').actualBoundingBoxAscent;
+  const milieuTitre = base - haut/2;
+  const r = num.getBoundingClientRect(), milieuNum = r.top + r.height/2;
+  const actuel = parseFloat(getComputedStyle(zone).paddingTop) || 0;
+  menu.style.setProperty('--decal', Math.max(0, actuel + milieuTitre - milieuNum)+'px');
+}
+addEventListener('resize', alignerMenu);
+if(document.fonts) document.fonts.ready.then(alignerMenu);
+alignerMenu();
 </script></body></html>
