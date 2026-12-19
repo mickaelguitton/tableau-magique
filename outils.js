@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'mot-a-deviner',
     domaine: 'francais',
-    version: '1.07',
+    version: '1.08',
     nom: 'Lettre à lettre',
     niveau: 'mot à deviner · en équipes',
     texte: 'Un mot à deviner, dans l’esprit de Motus ou de Wordle, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '

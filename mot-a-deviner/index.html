@@ -29,6 +29,9 @@
 <style>
 :root{--lilas:#f6f3fe;--lilas-bord:#ddd5f5;--soleil-pale:#fff3cf;--soleil-pale-bord:#f0d68a;--soleil:#fde89f;--soleil-bord:#e8c55a;--marine:#1f3a5f;--bordure:#a9bfdc;--fond:#dbe7f6;--creme:#fffdf8;--bien:#2d6fdb;--mal:#f08a24;--abs:#e8e4da;--absc:#8a8576;--case:#cfc8b8}
 *{box-sizing:border-box;margin:0}
+/* Sur téléphone et tablette : pas de zoom quand on tape vite deux fois sur une touche (double tape), le pincement reste possible */
+html,body,button,#clavier,#grille{touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{background:linear-gradient(160deg,#dfe2fa 0%,#ebe3f7 55%,#fbf0d6 100%);font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1b2433;display:flex;flex-direction:column;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 
@@ -205,7 +208,7 @@ a.bouton{text-decoration:none;display:inline-block}
 
 
 <button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.07</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.08</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
