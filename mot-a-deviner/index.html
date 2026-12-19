@@ -95,14 +95,14 @@ body.inverse #colonne{right:auto;left:16px}
 #colonne{position:absolute;right:16px;top:8px;bottom:58px;width:142px;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
 #colonne .groupe{display:flex;flex-direction:column;gap:12px}
 #colonne .bouton{width:100%;text-align:center;font-size:20px;padding:5px 4px;box-shadow:0 3px 0 rgba(31,58,95,.22)}
-/* Couleurs : lilas pâle pour le haut et les réglages, menthe pour les trois aides (de la plus légère à la réponse), jaune pour « Mot suivant » */
+/* Couleurs : lilas pâle pour le haut et les réglages, lilas en dégradé pour les trois aides (de la plus légère à la réponse), jaune pour « Mot suivant » */
 #barre .bouton.picto,#bAccueil,#bReglages{background:var(--lilas);border-color:var(--lilas-bord)}
-#bLettre{background:#eef9f4;border-color:#b9e3cf}
-#bDef{background:#d6f1e4;border-color:#97d3b6}
-#bVoir{background:#b7e4cd;border-color:#6fbf98}
+#bLettre{background:#f6f3fe;border-color:#ddd5f5}
+#bDef{background:#e9e2fc;border-color:#c9bcf0}
+#bVoir{background:#d8ccf8;border-color:#ab98e6}
 #bSuivant{background:var(--soleil);border-color:var(--soleil-bord)}
 #barre .bouton.picto:hover,#bAccueil:hover,#bReglages:hover{background:#ece7fc}
-#bLettre:hover{background:#e2f5ec} #bDef:hover{background:#c6ebd9} #bVoir:hover{background:#a5dcc0} #bSuivant:hover{background:#fbe08a}
+#bLettre:hover{background:#ece7fc} #bDef:hover{background:#ddd3fa} #bVoir:hover{background:#c9baf4} #bSuivant:hover{background:#fbe08a}
 #bVoir{margin-bottom:14px}   /* éloigné de « Mot suivant » pour éviter les erreurs */
 a.bouton{text-decoration:none;display:inline-block}
 .bouton.picto{flex:none;width:50px;height:50px;padding:0;display:flex;align-items:center;justify-content:center}
@@ -205,7 +205,7 @@ a.bouton{text-decoration:none;display:inline-block}
 
 
 <button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.05</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.06</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
