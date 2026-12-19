@@ -9,6 +9,7 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 ## Français
 
 - [Accords parfaits](https://mickaelguitton.github.io/tableau-magique/accords-parfaits/) : travailler les accords (groupe nominal, sujet et verbe, participes passés, attributs), du CP au CM2. Défis sur ardoise, fiches Word avec corrigé.
+- [Homophix](https://mickaelguitton.github.io/tableau-magique/homophix/) : les homophones grammaticaux (a/à, et/est, son/sont, ces/ses, c'est/s'est…) avec le test de remplacement et la nature du mot, du CE2 au CM2.
 - [La gym des mots](https://mickaelguitton.github.io/tableau-magique/nature-des-mots/) : réviser les natures de mots avec des gestes, cycles 2 et 3.
 - [Machine à conjuguer](https://mickaelguitton.github.io/tableau-magique/machine-conjugaison/) : une machine à sous de conjugaison pour le rituel du jour, cycles 2 et 3.
 - [La copie guidée](https://mickaelguitton.github.io/tableau-magique/copie-guidee/) : copier un texte à son rythme, cycles 2 et 3.
@@ -38,4 +39,4 @@ On peut installer le portail comme une application (ordinateur, tablette) depuis
 
 ## Licence
 
-Créé par Mickaël Guitton, enseignant en CM2, avec l'aide de Claude AI. Licence CC BY-NC-ND 4.0 : utilisation et partage tel quel libres en citant l'auteur, sans usage commercial et sans modification. Seul l'outil « Copie guidée », inspiré de l'outil Copilote de Mathilde Lollier, reste sous licence CC BY-NC 4.0. Voir [LICENSE](LICENSE). Dans « Lettre à lettre », la liste de mots acceptés (`mot-a-deviner/mots-valides.js`) est extraite de [Lexique 3.83](http://www.lexique.org) (New, Pallier, Brysbaert, Ferrand) et reste sous licence CC BY-SA 4.0 ; les sons viennent de Pixabay (licence de contenu Pixabay).
+Créé par Mickaël Guitton, enseignant en CM2, avec l'aide de Claude AI. Licence CC BY-NC-ND 4.0 : utilisation et partage tel quel libres en citant l'auteur, sans usage commercial et sans modification. Seul l'outil « Copie guidée », inspiré de l'outil Copilote de Mathilde Lollier, reste sous licence CC BY-NC 4.0. Voir [LICENSE](LICENSE). Dans « Lettre à lettre », la liste de mots acceptés (`mot-a-deviner/mots-valides.js`) est extraite de [Lexique 3.83](http://www.lexique.org) (New, Pallier, Brysbaert, Ferrand) et reste sous licence CC BY-SA 4.0 ; les sons viennent de Pixabay (licence de contenu Pixabay). « Homophix » utilise la police Andika (SIL Open Font License).

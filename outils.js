@@ -92,6 +92,19 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'homophix',
+    domaine: 'francais',
+    version: '1.00',
+    nom: 'Homophix',
+    niveau: 'les homophones · du CE2 au CM2',
+    texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
+         + 'Cinq jeux à faire sur l’ardoise : le test de remplacement, la nature du mot, le bon mot, la chasse à l’erreur et des phrases à compléter. '
+         + 'Phrases fournies ou les vôtres. Fiches Word avec corrigé.',
+    donnees: ['homophix-'],
+    couleur: '#0E8A8A', ombre: '#BFE6E3'
+  },
+
+  {
     dossier: 'mot-a-deviner',
     domaine: 'francais',
     version: '1.08',
