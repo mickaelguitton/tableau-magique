@@ -440,7 +440,7 @@ input,select{font-family:inherit}
 .cible .barre{text-decoration:line-through;text-decoration-color:var(--ko);text-decoration-thickness:.08em;opacity:.7}
 .cible .corr{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);color:var(--ok-f);font-size:.8em;white-space:nowrap;animation:pose .45s cubic-bezier(.3,1.5,.6,1)}
 /* le mot prend la couleur de sa nature (un mot double : deux couleurs) */
-.cible.nat{color:#fff;border-bottom-color:transparent;padding:0 .2em}
+.cible.nat{color:#fff;border-bottom-color:var(--f,transparent);padding:0 .2em}
 .cases-nat{display:flex;justify-content:center;gap:.6em;margin-top:2.5vh;font-size:clamp(16px,min(1.8vw,3.4vh),30px)}
 
 /* boutons de réponse : ceux d'Accords parfaits, en sarcelle */
@@ -529,13 +529,13 @@ input,select{font-family:inherit}
 /* ---------- La nature : étiquettes comme dans « La gym des mots », en plus grand ---------- */
 #options .etq-nat{font-family:'Andika',sans-serif;
   font-size:clamp(22px,min(2.4vw,4.6vh),42px);font-weight:700;line-height:1.1;background:var(--c);color:var(--k);
-  border:3px solid #26215c;border-radius:999px;padding:.2em .85em;cursor:pointer;transition:opacity .3s,filter .3s,transform .2s}
+  border:3px solid var(--f,#26215c);border-radius:999px;padding:.2em .85em;cursor:pointer;transition:opacity .3s,filter .3s,transform .2s}
 #options .etq-nat:hover{transform:translateY(-2px)}
 #options .etq-nat.mauvais{animation:secoue .45s;outline:4px solid var(--ko);outline-offset:2px}
 #options .etq-nat.off{opacity:.38;filter:saturate(.4)}
-#options .etq-nat.bon{outline:4px solid #26215c;outline-offset:3px}
+#options .etq-nat.bon{outline:4px solid var(--f,#26215c);outline-offset:3px}
 .cases-nat span{min-width:7em;height:1.9em;border:.12em dashed var(--trait);border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;font-family:'Andika',sans-serif;font-weight:700}
-.cases-nat span.ok{border-style:solid;animation:pose .45s cubic-bezier(.3,1.5,.6,1);border:3px solid #26215c;border-radius:999px}
+.cases-nat span.ok{border-style:solid;animation:pose .45s cubic-bezier(.3,1.5,.6,1);border:3px solid var(--f,#26215c);border-radius:999px}
 .m-entete .logo{align-self:center;margin-left:auto;margin-right:auto}
 /* les trois classes : cases plus petites */
 .m-niveau .clavier{height:calc(var(--t)*1.05);width:78%;margin:0 auto}
@@ -555,7 +555,7 @@ input,select{font-family:inherit}
 .aide-mot{font-size:2.1em;font-weight:700;color:var(--bleu-f);line-height:1.1}
 .aide-nat{margin:.4em 0}
 .aide-nat span{display:inline-block;font-family:'Andika',sans-serif;font-weight:700;
-  background:var(--c);color:var(--k);border:3px solid #26215c;border-radius:999px;padding:.05em .7em;margin:.1em 0}
+  background:var(--c);color:var(--k);border:3px solid var(--f,#26215c);border-radius:999px;padding:.05em .7em;margin:.1em 0}
 .aide-test{font-size:1.25em;font-weight:700;color:var(--encre)}
 .aide-ex{margin-top:.4em;color:var(--encre-2);line-height:1.4}
 .aide-ex b{color:var(--bleu)}
@@ -600,6 +600,9 @@ input,select{font-family:inherit}
 #options .opt,#options .etq-nat{font-size:var(--prop);min-height:2.1em;min-width:4.4em;padding:.2em 1em;
   display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.1}
 #options.grille-nat{display:flex;justify-content:center;gap:2vw}
+#options .etq-nat{padding:.06em 1em .34em}
+.cases-nat span.ok{min-width:7em;width:auto;padding:0 .7em .18em;white-space:nowrap}   /* « conj. de coord. » tient dans sa case */   /* les lettres d'Andika sont basses : on les remonte pour qu'elles soient au milieu de l'étiquette */
+.cases-nat span{padding-bottom:.18em}
 .btn-haut.bleu{box-shadow:0 3px 0 var(--bleu-f);box-shadow:0 3px 0 var(--bleu-f)}
 .btn-haut.bleu:hover{border-color:var(--bleu-f)}
 
@@ -927,7 +930,7 @@ input,select{font-family:inherit}
   <div class="bas"><button class="btn-haut" id="fAnnuler">Annuler</button><button class="btn-haut bleu" id="fCreer">Créer la fiche Word</button></div>
 </div></div>
 
-<div class="signature">M. Guitton<span class="app-version"> – v1.01</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.02</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1032,7 +1035,7 @@ function majAide(){
   $('#aide').style.setProperty('--nb', cartes.length>3 ? 4 : cartes.length);
   $('#aide').innerHTML = cartes.map(c=>
     '<div class="aide-carte"><div class="aide-mot">'+esc(c.m)+'</div>'+
-    '<div class="aide-nat">'+c.n.map(([nid,txt])=>{ const n=coul(nid); return '<span style="--c:'+n.c+';--k:'+n.k+'">'+esc(txt)+'</span>'; }).join(c.ou?' ou ':' + ')+'</div>'+
+    '<div class="aide-nat">'+c.n.map(([nid,txt])=>{ const n=coul(nid); return '<span style="--c:'+n.c+';--k:'+n.k+';--f:'+n.f+'">'+esc(txt)+'</span>'; }).join(c.ou?' ou ':' + ')+'</div>'+
     '<div class="aide-test">→ '+esc(c.t)+'</div>'+
     '<div class="aide-ex">'+c.ex.map(mev).join('<br>')+'</div></div>').join('');
   if(cartes.length<=3){
@@ -1088,15 +1091,16 @@ const NIVEAUX = [{id:'CE2',cycle:'cycle 2'},{id:'CM1',cycle:'cycle 3'},{id:'CM2'
 const RANG = {CE2:0, CM1:1, CM2:2};
 
 /* natures (couleurs de « La gym des mots ») ; un mot double a deux natures */
-const NATURES = [   // mêmes couleurs, mêmes mots et même ordre que « La gym des mots »
-  {id:'ver', nom:'verbe',           c:'#FF0000', k:'#ffffff'},
-  {id:'det', nom:'déterminant',     c:'#FFFF00', k:'#26215c'},
-  {id:'nom', nom:'nom',             c:'#0070C0', k:'#ffffff'},   // pièges : jamais la bonne réponse ici
-  {id:'adj', nom:'adjectif',        c:'#00B050', k:'#26215c'},
-  {id:'pro', nom:'pronom',          c:'#02EEEE', k:'#26215c'},
-  {id:'adv', nom:'adverbe',         c:'#FFC000', k:'#26215c'},
-  {id:'conj',nom:'conj. de coord.', c:'#FF66FF', k:'#26215c'},
-  {id:'prep',nom:'préposition',     c:'#7030A0', k:'#ffffff'},
+const NATURES = [   // mêmes mots, même ordre et mêmes teintes que « La gym des mots », un peu moins fluo pour le vidéoprojecteur
+  // c : fond, k : texte, f : bordure
+  {id:'ver', nom:'verbe',           c:'#E23C4A', k:'#ffffff', f:'#26215c'},
+  {id:'det', nom:'déterminant',     c:'#FFD93D', k:'#26215c', f:'#26215c'},
+  {id:'nom', nom:'nom',             c:'#1E6FD9', k:'#ffffff', f:'#26215c'},   // pièges : jamais la bonne réponse ici
+  {id:'adj', nom:'adjectif',        c:'#2A9D4B', k:'#ffffff', f:'#26215c'},
+  {id:'pro', nom:'pronom',          c:'#22C3D6', k:'#26215c', f:'#26215c'},
+  {id:'adv', nom:'adverbe',         c:'#F59E0B', k:'#26215c', f:'#26215c'},
+  {id:'conj',nom:'conj. de coord.', c:'#E45BD8', k:'#26215c', f:'#26215c'},
+  {id:'prep',nom:'préposition',     c:'#7B3FB0', k:'#ffffff', f:'#26215c'},
 ];
 const NAT = Object.fromEntries(NATURES.map(n=>[n.id,n]));
 const NAT_MOT = {a:['ver'],'à':['prep'],et:['conj'],est:['ver'],son:['det'],sont:['ver'],on:['pro'],ont:['ver'],
@@ -1379,7 +1383,7 @@ const JOUER = {
     }
   },
 
-  /* La nature : étiquettes aux couleurs de « La gym des mots » ; un mot double a deux cases */
+  /* La nature : étiquettes aux teintes de « La gym des mots » ; un mot double a deux cases */
   nature:{
     debut(){
       $('#consigne').textContent = JEU.nature.consigne;
@@ -1390,7 +1394,7 @@ const JOUER = {
       $('#scene').insertAdjacentHTML('beforeend','<div class="cases-nat" id="cases">'+P.nats.map(()=>'<span></span>').join('')+'</div>');
       $('#options').classList.add('grille-nat');
       const ids = NAT_PAIRE[P.item.paire] || NATURES.map(n=>n.id);
-      $('#options').innerHTML = NATURES.filter(n=>ids.includes(n.id)).map(n=>'<button class="etq-nat" data-n="'+n.id+'" style="--c:'+n.c+';--k:'+n.k+'">'+n.nom+'</button>').join('');
+      $('#options').innerHTML = NATURES.filter(n=>ids.includes(n.id)).map(n=>'<button class="etq-nat" data-n="'+n.id+'" style="--c:'+n.c+';--k:'+n.k+';--f:'+n.f+'">'+n.nom+'</button>').join('');
       $$('#options .etq-nat').forEach(b=>b.onclick=()=>{ if(!P.fini) this.choisir(b); });
     },
     choisir(b){
@@ -1399,10 +1403,11 @@ const JOUER = {
       else{ P.premier=false; b.classList.add('mauvais'); setTimeout(()=>b.classList.remove('mauvais'),700); }
     },
     remplir(){
-      $$('#cases span').forEach((s,i)=>{ const id=P.trouvees[i]; if(id && !s.classList.contains('ok')){ s.classList.add('ok'); s.style.background=NAT[id].c; s.style.color=NAT[id].k; s.textContent=NAT[id].nom; } });
+      $$('#cases span').forEach((s,i)=>{ const id=P.trouvees[i]; if(id && !s.classList.contains('ok')){ s.classList.add('ok'); s.style.background=NAT[id].c; s.style.color=NAT[id].k; s.style.setProperty('--f',NAT[id].f); s.textContent=NAT[id].nom; } });
     },
     fin(classe){
       const c=$('#cible'), cs=P.nats.map(n=>NAT[n].c);
+      c.style.setProperty('--f', NAT[P.nats[0]].f);   // le trait sous le mot prend la couleur franche de la nature
       c.classList.add('nat'); c.style.background = cs.length>1 ? 'linear-gradient(90deg,'+cs[0]+' 50%,'+cs[1]+' 50%)' : cs[0];
       c.style.color = NAT[P.nats[0]].k;
       $$('#options .etq-nat').forEach(o=>o.classList.add(P.nats.includes(o.dataset.n)?'bon':'off'));
