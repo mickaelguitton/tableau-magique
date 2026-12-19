@@ -879,7 +879,7 @@ input,select{font-family:inherit}
   <div class="bandeau"><div class="consigne" id="consigne"></div></div>
   
   <div class="hx-scene" id="scene"></div>
-  <div class="aide" id="aide" title="Cliquer pour fermer"></div>
+  <div class="aide" id="aide"></div>
   <div class="hx-options" id="options"></div>
   <div class="g-bas">
     <button class="btn clair" id="btnAutre" title="Changer de phrase">Autre phrase</button>
@@ -998,10 +998,10 @@ const AIDE = {
        {m:'on', n:[['pro','pronom']], t:'il, elle', ex:['*On* travaille.','*Il* travaille.']} ],
   ou:[ {m:'ou', n:[['conj','conj. de coord.']], t:'ou bien', ex:['Tu veux du café *ou* du chocolat ?','Tu veux du café *ou bien* du chocolat ?']},
        {m:'où', n:[['adv','adverbe'],['pro','pronom relatif']], ou:1, t:'indique un lieu ou un moment', ex:['*Où* est passée ma gomme ?','Je sais *où* tu habites.']} ],
-  ces:[ {m:'ses', n:[['det','déterminant possessif']], t:'son, sa (au singulier)', ex:['*Ses* billes, *ses* stylos','*Sa* bille, *son* stylo']},
+  ces:[ {m:'ses', n:[['det','déterminant possessif']], t:'mes, tes', ex:['Il range *ses* billes.','Il range *mes* billes.']},
         {m:'ces', n:[['det','déterminant démonstratif']], t:'ce, cet, cette (au singulier)', ex:['*Ces* chats, *ces* filles','*Ce* chat, *cette* fille']} ],
   mes:[ {m:'mais', n:[['conj','conj. de coord.']], t:'pourtant', ex:['Le soleil brille *mais* il fait froid.','Le soleil brille, *pourtant* il fait froid.']},
-        {m:'mes', n:[['det','déterminant possessif']], t:'les miens, les miennes', ex:['Où sont *mes* pantoufles ?','Où sont *les miennes* ?']} ],
+        {m:'mes', n:[['det','déterminant possessif']], t:'tes, ses', ex:['Où sont *mes* pantoufles ?','Où sont *tes* pantoufles ?']} ],
   ce:[ {m:'se', n:[['pro','pronom']], t:'me, te (devant un verbe)', ex:['Julien *se* lève.','Je *me* lève.']},
        {m:'ce', n:[['det','déterminant'],['pro','pronom']], ou:1, t:'ces (devant un nom) ou cela', ex:['*Ce* garçon, *ce* crayon','*Ces* garçons, *ces* crayons']} ],
   cest:[ {m:"c'est", n:[['pro','pronom'],['ver','verbe être']], t:'cela est', ex:['*C\'est* bon.','*Cela est* bon.']},
@@ -1674,6 +1674,8 @@ function creerFiche(){
 
 /* ---------- CLICS ---------- */
 document.addEventListener('click', e=>{
+  // aide ouverte : un clic n'importe où en dehors des cartes (et de l'ampoule) la ferme
+  if($('#aide').classList.contains('on') && !e.target.closest('.aide-carte,#btnAstuce')){ $('#aide').classList.remove('on'); $('#btnAstuce').classList.remove('on'); }
   const b = e.target.closest('button'); if(!b) return;
   if(b.matches('[data-plein]')){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); return; }
   // menu
