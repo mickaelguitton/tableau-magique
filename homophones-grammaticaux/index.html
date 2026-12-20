@@ -64,11 +64,11 @@
   /* 2. Le bleu « Accords parfaits » (le mot « parfaits » du titre) : tout ce qu'on choisit ou qu'on touche.
         Boutons, niveaux, tuiles de jeux, cases réponses, sélection. Foncé / moyen / clair. */
   --bleu:#1E6FD9; --bleu-m:#C7DBF8; --bleu-l:#E8F1FD; --bleu-f:#0E3C8C;   /* 3. Les natures de mots (couleurs de l'affiche de classe) : sur les mots, les liaisons et les cases « Accords ». */
-  --det:#E9B800; --det-l:#FFF3C4;
-  --nom:#1E6FD9; --nom-l:#DCEAFF;
-  --adj:#2A9D4B; --adj-l:#DBF3E2;
-  --pro:#2FA6DA; --pro-l:#DAF1FB;
-  --ver:#E23C4A; --ver-l:#FDE1E3;
+  --det:var(--nat-det); --det-l:var(--nat-det-l);   /* couleurs communes aux outils de grammaire (../portail.js) */
+  --nom:var(--nat-nom); --nom-l:var(--nat-nom-l);
+  --adj:var(--nat-adj); --adj-l:var(--nat-adj-l);
+  --pro:var(--nat-pro); --pro-l:var(--nat-pro-l);
+  --ver:var(--nat-ver); --ver-l:var(--nat-ver-l);
   --vio:#8A3FB0; --vio-l:#F0E2F7;
   /* 4. Réponses : juste (le vert de l'adjectif), faux (le rouge du verbe), marque d'accord. */
   --ok:#2A9D4B; --ok-f:#1D7337; --ko:#E23C4A; --ko-f:#A82733;
@@ -596,8 +596,7 @@ input,select{font-family:inherit}
 :root{--bleu:#0E8A8A;--bleu-m:#BFE6E3;--bleu-l:#E6F5F4;--bleu-f:#075757;
   --papier:#FBFEFE;--portee:#D5ECEA;--encre:#17383A;--encre-2:#5C7C7D;--voile:#EEF8F7;--trait:#CFE5E3;
   --gris-nuage:#CAD7D7;
-  /* couleurs des natures : celles de « La gym des mots » */
-  --n-det:#E9B800;--n-pro:#2FA6DA;--n-ver:#E23C4A;--n-adv:#F08A24;--n-prep:#8A3FB0;--n-conj:#E86AA6;--prop:clamp(24px,min(2.6vw,4.8vh),44px)}
+  --prop:clamp(24px,min(2.6vw,4.8vh),44px)}
 #options .opt,#options .etq-nat{font-size:var(--prop);min-height:2.1em;min-width:4.4em;padding:.2em 1em;
   display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.1}
 #options.grille-nat{display:flex;justify-content:center;gap:2vw}
@@ -931,7 +930,7 @@ input,select{font-family:inherit}
   <p class="impr-res" id="fNote"></p>
 </article><div class="bas"><button type="button" id="fAnnuler" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="fCreer">Créer la fiche Word</button></div></dialog>
 
-<div class="signature">M. Guitton<span class="app-version"> – v1.06</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.07</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1090,16 +1089,17 @@ const NIVEAUX = [{id:'CE2',cycle:'cycle 2'},{id:'CM1',cycle:'cycle 3'},{id:'CM2'
 const RANG = {CE2:0, CM1:1, CM2:2};
 
 /* natures (couleurs de « La gym des mots ») ; un mot double a deux natures */
-const NATURES = [   // mêmes mots, même ordre et mêmes teintes que « La gym des mots », un peu moins fluo pour le vidéoprojecteur
+const NC = self.NATURES_COULEURS;   // couleurs communes aux outils de grammaire (../portail.js)
+const NATURES = [   // mêmes mots, même ordre et mêmes couleurs que « La gym des mots » et « Accords parfaits »
   // c : fond, k : texte, f : bordure
-  {id:'ver', nom:'verbe',           c:'#E23C4A', k:'#ffffff', f:'#26215c'},
-  {id:'det', nom:'déterminant',     c:'#FFD93D', k:'#26215c', f:'#26215c'},
-  {id:'nom', nom:'nom',             c:'#1E6FD9', k:'#ffffff', f:'#26215c'},   // pièges : jamais la bonne réponse ici
-  {id:'adj', nom:'adjectif',        c:'#2A9D4B', k:'#ffffff', f:'#26215c'},
-  {id:'pro', nom:'pronom',          c:'#22C3D6', k:'#26215c', f:'#26215c'},
-  {id:'adv', nom:'adverbe',         c:'#F59E0B', k:'#26215c', f:'#26215c'},
-  {id:'conj',nom:'conj. de coord.', c:'#E45BD8', k:'#26215c', f:'#26215c'},
-  {id:'prep',nom:'préposition',     c:'#7B3FB0', k:'#ffffff', f:'#26215c'},
+  {id:'ver', nom:'verbe',           c:NC.ver.c, k:NC.ver.tx, f:'#26215c'},
+  {id:'det', nom:'déterminant',     c:NC.det.c, k:NC.det.tx, f:'#26215c'},
+  {id:'nom', nom:'nom',             c:NC.nom.c, k:NC.nom.tx, f:'#26215c'},   // pièges : jamais la bonne réponse ici
+  {id:'adj', nom:'adjectif',        c:NC.adj.c, k:NC.adj.tx, f:'#26215c'},
+  {id:'pro', nom:'pronom',          c:NC.pro.c, k:NC.pro.tx, f:'#26215c'},
+  {id:'adv', nom:'adverbe',         c:NC.adv.c, k:NC.adv.tx, f:'#26215c'},
+  {id:'conj',nom:'conj. de coord.', c:NC.conj.c, k:NC.conj.tx, f:'#26215c'},
+  {id:'prep',nom:'préposition',     c:NC.prep.c, k:NC.prep.tx, f:'#26215c'},
 ];
 const NAT = Object.fromEntries(NATURES.map(n=>[n.id,n]));
 const NAT_MOT = {a:['ver'],'à':['prep'],et:['conj'],est:['ver'],son:['det'],sont:['ver'],on:['pro'],ont:['ver'],

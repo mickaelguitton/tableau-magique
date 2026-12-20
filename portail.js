@@ -11,6 +11,30 @@
   const racine = new URL('./', document.currentScript.src);          // adresse du portail
   const enLigne = /^https?:$/.test(location.protocol);
 
+  /* 0. Couleurs des natures de mots, les mêmes dans tous les outils de grammaire
+     (La gym des mots, Homophix, Accords parfaits).
+     c : couleur de l'étiquette ; tx : couleur du mot écrit dessus (blanc sur les couleurs foncées,
+     foncé sur les claires, pour rester lisible du fond de la classe) ; l : fond pâle (Accords parfaits).
+     pp : participe passé employé avec un auxiliaire (rouge foncé, de la famille du verbe).
+     Utilisables en JavaScript (self.NATURES_COULEURS) et en CSS (var(--nat-ver), var(--nat-ver-tx), var(--nat-ver-l)…). */
+  self.NATURES_COULEURS = {
+    ver:  { c: '#E23C4A', tx: '#ffffff', l: '#FDE1E3' },
+    det:  { c: '#FFD93D', tx: '#26215c', l: '#FFF6D3' },
+    nom:  { c: '#1E6FD9', tx: '#ffffff', l: '#DCEAFF' },
+    adj:  { c: '#2A9D4B', tx: '#ffffff', l: '#DBF3E2' },
+    pro:  { c: '#22C3D6', tx: '#26215c', l: '#D6F4F8' },
+    adv:  { c: '#F59E0B', tx: '#26215c', l: '#FDEFD3' },
+    conj: { c: '#E45BD8', tx: '#26215c', l: '#FADFF7' },
+    prep: { c: '#7B3FB0', tx: '#ffffff', l: '#ECE0F5' },
+    pp:   { c: '#9E1B32', tx: '#ffffff', l: '#F3D6D9' }
+  };
+  (function variablesNatures() {
+    const st = document.createElement('style');
+    st.textContent = ':root{' + Object.entries(self.NATURES_COULEURS)
+      .map(([k, v]) => `--nat-${k}:${v.c};--nat-${k}-tx:${v.tx};--nat-${k}-l:${v.l};`).join('') + '}';
+    document.head.prepend(st);   // en premier : les outils peuvent s'en servir dans leurs propres variables
+  })();
+
   /* 1. On est dans le portail : les boutons « Accueil » deviennent visibles */
   document.documentElement.classList.add('dans-portail');
 

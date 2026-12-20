@@ -60,11 +60,12 @@
         Boutons, niveaux, tuiles de jeux, cases réponses, sélection. Foncé / moyen / clair. */
   --bleu:#1E6FD9; --bleu-m:#C7DBF8; --bleu-l:#E8F1FD; --bleu-f:#0E3C8C;   /* --bleu-f : bleu foncé des lettres A, B, C, D */
   /* 3. Les natures de mots (couleurs de l'affiche de classe) : sur les mots, les liaisons et les cases « Accords ». */
-  --det:#E9B800; --det-l:#FFF3C4;
-  --nom:#1E6FD9; --nom-l:#DCEAFF;
-  --adj:#2A9D4B; --adj-l:#DBF3E2;
-  --pro:#2FA6DA; --pro-l:#DAF1FB;
-  --ver:#E23C4A; --ver-l:#FDE1E3;
+  --det:var(--nat-det); --det-l:var(--nat-det-l);   /* couleurs communes aux outils de grammaire (../portail.js) */
+  --nom:var(--nat-nom); --nom-l:var(--nat-nom-l);
+  --adj:var(--nat-adj); --adj-l:var(--nat-adj-l);
+  --pro:var(--nat-pro); --pro-l:var(--nat-pro-l);
+  --ver:var(--nat-ver); --ver-l:var(--nat-ver-l);
+  --pp:var(--nat-pp); --pp-l:var(--nat-pp-l);   /* participe passé avec un auxiliaire : rouge foncé, de la famille du verbe */
   --vio:#8A3FB0; --vio-l:#F0E2F7;
   /* 4. Réponses : juste (le vert de l'adjectif), faux (le rouge du verbe), marque d'accord. */
   --ok:#2A9D4B; --ok-f:#1D7337; --ko:#E23C4A; --ko-f:#A82733;
@@ -293,7 +294,7 @@ input,select{font-family:inherit}
 .tok.c-adj{background:var(--adj-l);border-bottom-color:var(--adj)}
 .tok.c-pro{background:var(--pro-l);border-bottom-color:var(--pro)}
 .tok.c-ver{background:var(--ver-l);border-bottom-color:var(--ver)}
-.tok.c-vio{background:var(--vio-l);border-bottom-color:var(--vio)}
+.tok.c-pp{background:var(--pp-l);border-bottom-color:var(--pp)}
 .tok.donneur{box-shadow:0 0 0 .07em var(--nom)}
 .tok.donneur .lab,.tok.etiq .lab{opacity:1}
 .tok.trou .w{color:var(--encre-2);letter-spacing:.1em}
@@ -728,7 +729,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v2.34</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.35</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -5312,7 +5313,7 @@ function rendreBrut(sp){
     if(sp.lieu) toks.push(mot(sp.lieu,'autre'));
     toks.push(point());
     chaines.push({type:'sv',donneurs:[psuj.id],receveurs:[aux.id],cote:'bas',couleur:'var(--ver)'});
-    chaines.push({type:'cod',donneurs:[C.tete.id],receveurs:[pron.id,pp.id],cote:'bas',couleur:'var(--vio)'});
+    chaines.push({type:'cod',donneurs:[C.tete.id],receveurs:[pron.id,pp.id],cote:'bas',couleur:'var(--pp)'});
     return {toks,chaines,sp,codToks:C.toks};
   }
   if(sp.struct==='rel'){            // « Les enfants qui jouent dans la cour sont contents. »
@@ -5344,7 +5345,7 @@ function rendreBrut(sp){
     const ta=mot(a[C.g+C.n],'adj',{forms:{ms:a.ms,fs:a.fs,mp:a.mp,fp:a.fp},key:C.g+C.n,dom:'attr',recv:true,genreLibre:!!C.epicene,rel:{type:'attr',suj:txtCod,g:C.g,n:C.n}});
     toks.push(...C.toks,que,...S2.toks,aux,pp,ve,ta,point());
     chaineSV(S2,[aux]);
-    chaines.push({type:'cod',donneurs:C.tetes.map(t=>t.id),receveurs:[pp.id],cote:'bas',couleur:'var(--vio)'});
+    chaines.push({type:'cod',donneurs:C.tetes.map(t=>t.id),receveurs:[pp.id],cote:'bas',couleur:'var(--pp)'});
     chaines.push({type:'sv',donneurs:C.tetes.map(t=>t.id),receveurs:[ve.id,ta.id],cote:'bas',couleur:'var(--ver)'});
     return {toks,chaines,sp};
   }
@@ -5943,7 +5944,7 @@ if(typeof module!=='undefined') module.exports={plusDeTerminaisons,placerBonne,r
    9. AFFICHAGE DE LA PHRASE ET DES CHAÎNES
    ========================================================= */
 const $ = id => document.getElementById(id);
-const classeNat = t => t.nat==='verbe' && (t.dom==='pp'||t.dom==='ppa'||t.dom==='ppc') ? 'c-vio' : (({det:'c-det',nom:'c-nom',nompropre:'c-nom',adj:'c-adj',pro:'c-pro',verbe:'c-ver'})[t.nat]||'');
+const classeNat = t => t.nat==='verbe' && (t.dom==='pp'||t.dom==='ppa'||t.dom==='ppc') ? 'c-pp' : (({det:'c-det',nom:'c-nom',nompropre:'c-nom',adj:'c-adj',pro:'c-pro',verbe:'c-ver'})[t.nat]||'');
 // partie du mot qui porte l'accord (soulignée en rouge)
 function marque(t){
   const w=t.w;
@@ -6067,7 +6068,7 @@ function tracer(Q,animer){
   const liens=[];
   (Q.chaines||[]).forEach(ch=>{ if(Q.dessinees && Q.dessinees.has(ch)) ch.receveurs.forEach(rid=>ch.donneurs.forEach(did=>liens.push({ch,base:ch,did,rid,barre:false}))); });
   (Q.barrees||[]).forEach(b=>{ if((Q.dessinees && Q.dessinees.has(b.base)) || (Q.barreesMontrees && Q.barreesMontrees.has(b))){
-    const ch={type:'barre',cote:'haut',couleur:'var(--vio)'}; b.donneurs.forEach(did=>liens.push({ch,base:b.base,did,rid:b.receveur,barre:true,aux:b.aux})); } });
+    const ch={type:'barre',cote:'haut',couleur:'var(--pp)'}; b.donneurs.forEach(did=>liens.push({ch,base:b.base,did,rid:b.receveur,barre:true,aux:b.aux})); } });
   const entoures=new Set();   // auxiliaires déjà entourés
   (Q.auxCod||[]).forEach(a=>{ if(Q.dessinees && Q.dessinees.has(a.chaine) && !entoures.has(a.aux)){ entoures.add(a.aux); entourerAuxiliaire(svg,parId(a.aux),pw,fs,animer(a.chaine,0)?delai:0,animer(a.chaine,0)); } });
   liens.forEach(({ch,base,did,rid,barre,aux})=>{
@@ -6251,9 +6252,9 @@ const DOMAINES = [
   {id:'adj',label:'Nom et épithète',niv:0,c:'var(--adj)'},
   {id:'sv',label:'Sujet et verbe',niv:0,c:'var(--ver)'},
   {id:'attr',label:'Sujet et attribut',niv:4,c:'var(--adj)'},
-  {id:'pp',label:'Participe passé avec être',niv:3,c:'var(--vio)'},
-  {id:'ppa',label:'Participe passé avec avoir (COD postposé)',niv:4,c:'var(--vio)'},   // CM2 : jamais d'accord avec le sujet
-  {id:'ppc',label:'Participe passé avec avoir (COD antéposé)',niv:4,c:'var(--vio)'}    // CM2 : accord avec le COD placé avant le verbe
+  {id:'pp',label:'Participe passé avec être',niv:3,c:'var(--pp)'},
+  {id:'ppa',label:'Participe passé avec avoir (COD postposé)',niv:4,c:'var(--pp)'},   // CM2 : jamais d'accord avec le sujet
+  {id:'ppc',label:'Participe passé avec avoir (COD antéposé)',niv:4,c:'var(--pp)'}    // CM2 : accord avec le COD placé avant le verbe
 ];
 // ordre de progression : d'abord repérer (genre, nombre, sujet, chaînes),
 // puis appliquer (choisir, écrire la fin, corriger, transformer)
@@ -6406,11 +6407,11 @@ function regles(R){
   }
   if(R.doms.attr && R.niv>=4) l.push(['var(--adj)',"L'attribut du sujet se trouve après un verbe d'état (être, sembler, paraître, devenir, rester). Il s'accorde en genre et en nombre avec le sujet.",'Les lionnes sont puissant<u>es</u>.<br>Ces fleurs semblent fané<u>es</u>.']);
   if(R.doms.pp && R.niv>=3)
-    l.push(['var(--vio)',"Avec l'auxiliaire être, le participe passé s'accorde en genre et en nombre avec le sujet.",'Les filles sont arrivé<u>es</u>.']);
+    l.push(['var(--pp)',"Avec l'auxiliaire être, le participe passé s'accorde en genre et en nombre avec le sujet.",'Les filles sont arrivé<u>es</u>.']);
   if(R.doms.ppa && R.niv>=4)
-    l.push(['var(--vio)',"Avec l'auxiliaire avoir, le participe passé ne s'accorde jamais avec le sujet.",'Les filles ont joué.']);
+    l.push(['var(--pp)',"Avec l'auxiliaire avoir, le participe passé ne s'accorde jamais avec le sujet.",'Les filles ont joué.']);
   if(R.doms.ppc && R.niv>=4)
-    l.push(['var(--vio)',"Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD seulement s'il est placé avant le verbe (le, la, l', les).",'Les fleurs, Léa les a cueilli<u>es</u>.']);
+    l.push(['var(--pp)',"Avec l'auxiliaire avoir, le participe passé s'accorde avec le COD seulement s'il est placé avant le verbe (le, la, l', les).",'Les fleurs, Léa les a cueilli<u>es</u>.']);
   return l;
 }
 function montrerRegle(R){

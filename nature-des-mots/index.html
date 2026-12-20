@@ -414,7 +414,7 @@ h1,h2,p{margin:0}
       <button class="btn small" type="button" id="sndTest">Écouter</button></div>
   </section>
   </div>
-  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.05</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
+  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.06</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
 </main>
 
 <!-- ======================= JEU ======================= -->
@@ -447,15 +447,16 @@ h1,h2,p{margin:0}
 /* ============================================================
    Natures de mots, couleurs et postures
    ============================================================ */
+const NC = self.NATURES_COULEURS;   // couleurs communes aux outils de grammaire (../portail.js)
 const NAT = [
-  {k:'v', name:'Verbe',                       lab:'verbe',           short:'verbe', color:'#FF0000', ink:'#ffffff'},
-  {k:'d', name:'Déterminant',                 lab:'déterminant',     short:'dét.',  color:'#FFFF00', ink:'#26215c'},
-  {k:'n', name:'Nom',                         lab:'nom',             short:'nom',   color:'#0070C0', ink:'#ffffff'},
-  {k:'a', name:'Adjectif',                    lab:'adjectif',        short:'adj.',  color:'#00B050', ink:'#26215c'},
-  {k:'p', name:'Pronom',                      lab:'pronom',          short:'pron.', color:'#02EEEE', ink:'#26215c'},
-  {k:'r', name:'Adverbe',                     lab:'adverbe',         short:'adv.',  color:'#FFC000', ink:'#26215c'},
-  {k:'c', name:'Conjonction de coordination', lab:'conj. de coord.', short:'conj.', color:'#FF66FF', ink:'#26215c'},
-  {k:'e', name:'Préposition',                 lab:'préposition',     short:'prép.', color:'#7030A0', ink:'#ffffff'},
+  {k:'v', name:'Verbe',                       lab:'verbe',           short:'verbe', color:NC.ver.c, ink:NC.ver.tx},
+  {k:'d', name:'Déterminant',                 lab:'déterminant',     short:'dét.',  color:NC.det.c, ink:NC.det.tx},
+  {k:'n', name:'Nom',                         lab:'nom',             short:'nom',   color:NC.nom.c, ink:NC.nom.tx},
+  {k:'a', name:'Adjectif',                    lab:'adjectif',        short:'adj.',  color:NC.adj.c, ink:NC.adj.tx},
+  {k:'p', name:'Pronom',                      lab:'pronom',          short:'pron.', color:NC.pro.c, ink:NC.pro.tx},
+  {k:'r', name:'Adverbe',                     lab:'adverbe',         short:'adv.',  color:NC.adv.c, ink:NC.adv.tx},
+  {k:'c', name:'Conjonction de coordination', lab:'conj. de coord.', short:'conj.', color:NC.conj.c, ink:NC.conj.tx},
+  {k:'e', name:'Préposition',                 lab:'préposition',     short:'prép.', color:NC.prep.c, ink:NC.prep.tx},
   {k:'x', name:'On ne sait pas',              lab:'on ne sait pas',  short:'?',     color:'#000000', ink:'#ffffff'}
 ];
 const NAT_BY = Object.fromEntries(NAT.map(n => [n.k, n]));

@@ -26,7 +26,7 @@ self.OUTILS = [
   {
     dossier: 'nature-des-mots',
     domaine: 'francais',
-    version: '2.05',
+    version: '2.06',
     nom: 'La gym des mots',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de la grammaire gym du blog Charivari à l’école. Les élèves identifient la nature de chaque mot de la phrase '
@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.34',
+    version: '2.35',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'homophones-grammaticaux',
     domaine: 'francais',
-    version: '1.06',
+    version: '1.07',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
