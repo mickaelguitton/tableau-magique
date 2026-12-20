@@ -177,7 +177,10 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 #app.app-fakefullscreen #accueilbtn{align-self:flex-start;display:inline-flex;font:700 clamp(16px,2.3vh,22px) Georgia,serif;padding:.4em 1.15em;
   border-radius:999px;border:3px solid #7a5000;background:#c8a030;color:#2a1500;box-shadow:0 4px 0 #7a5000,0 6px 14px rgba(0,0,0,.35)}
 #app.app-fakefullscreen #accueilbtn:hover{background:#d8b040}
-#app.app-fakefullscreen .ligne-accueil{display:flex;gap:clamp(6px,1vh,10px);align-items:center}
+#app.app-fakefullscreen .ligne-accueil{display:contents}
+/* Accueil et Réglages sur la première ligne, Annuler centré sous Réglages */
+#app.app-fakefullscreen #gauche{display:grid;grid-template-columns:auto auto;column-gap:clamp(6px,1vh,10px);row-gap:clamp(10px,2.2vh,22px);align-items:center;justify-items:center}
+#app.app-fakefullscreen #undobtn{grid-column:2}
 #app.app-fakefullscreen #regbtn,#app.app-fakefullscreen #controls #rulesbtn{display:inline-flex;align-items:center;font:700 clamp(16px,2.3vh,22px) Georgia,serif;padding:.4em 1.05em;border-radius:999px;border:3px solid #7a5000;background:#c8a030;color:#2a1500;box-shadow:0 4px 0 #7a5000,0 6px 14px rgba(0,0,0,.35);cursor:pointer;width:auto;height:auto}
 #app.app-fakefullscreen #regbtn:hover,#app.app-fakefullscreen #controls #rulesbtn:hover{background:#d8b040}
 #app.app-fakefullscreen #undobtn{width:clamp(36px,5.6vh,54px);height:clamp(36px,5.6vh,54px);padding:0;border-radius:50%;border:2px solid #8b6000;
@@ -292,7 +295,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
   <div id="confetti-layer"></div>
 
   <div id="credits">
-    <span id="signature">M. Guitton<span class="app-version"> – v2.03</span></span>
+    <span id="signature">M. Guitton<span class="app-version"> – v2.04</span></span>
   </div>
 
   <div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qtitre" onclick="if(event.target===this)fermerQuestions()">
@@ -844,6 +847,13 @@ function fitFullscreenMap(recentre){
   }
   titre.style.fontSize = '';
   var tailleTitre = parseFloat(getComputedStyle(titre).fontSize);
+  // La carte commence toujours après le picto Annuler (placé sous Réglages, à gauche)
+  game.style.paddingLeft = '';
+  var ub = document.getElementById('undobtn');
+  if (ub) {
+    var besoinG = ub.getBoundingClientRect().right - game.getBoundingClientRect().left + 10;
+    if (besoinG > (parseFloat(getComputedStyle(game).paddingLeft) || 0)) game.style.paddingLeft = Math.ceil(besoinG) + 'px';
+  }
   // Trois passes : la taille de la carte dépend de la hauteur de la bande du haut, qui dépend
   // de la barre de boutons et du titre, qui dépendent eux-mêmes de la largeur de la carte.
   for (var passe = 0; passe < 3; passe++) {
@@ -872,7 +882,7 @@ function fitFullscreenMap(recentre){
     wrap.style.width = Math.ceil(useW) + 'px';
     // 4. Titre : même largeur et même position que la carte (#game la centre), sur une seule ligne :
     //    sa taille diminue si la carte est étroite.
-    var rW = wrap.getBoundingClientRect(), rT = topbar.getBoundingClientRect(), lg = document.querySelector('.ligne-accueil');
+    var rW = wrap.getBoundingClientRect(), rT = topbar.getBoundingClientRect(), lg = document.getElementById('regbtn');
     var debut = Math.max(rW.left, lg ? lg.getBoundingClientRect().right + 14 : 0);   // jamais sous Accueil et Réglages
     var largeur = Math.max(120, rW.width - 2 * (debut - rW.left));   // même retrait des deux côtés : centré sur la carte
     title.style.width = Math.floor(largeur) + 'px';
@@ -880,7 +890,7 @@ function fitFullscreenMap(recentre){
     titre.style.fontSize = Math.min(tailleTitre, (largeur - 60) / 14.5).toFixed(1) + 'px';   // 60 px : clous et marges du bandeau
   }
   // Boutons du haut (Accueil, Réglages / Règles, son, plein écran) : à la hauteur du milieu du bandeau de titre
-  var gch = document.getElementById('gauche'), lgn = document.querySelector('.ligne-accueil');
+  var gch = document.getElementById('gauche'), lgn = document.getElementById('regbtn');
   if (gch && lgn) {
     gch.style.marginTop = controls.style.marginTop = '';
     var rt = title.getBoundingClientRect(), milieu = rt.top + rt.height / 2;
