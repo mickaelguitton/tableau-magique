@@ -40,7 +40,7 @@ self.OUTILS = [
   {
     dossier: 'machine-conjugaison',
     domaine: 'francais',
-    version: '2.05',
+    version: '2.06',
     nom: 'Machine à conjuguer',
     niveau: 'cycles 2 et 3',
     texte: 'La machine tire au sort un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise puis on affiche '
@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.35',
+    version: '2.36',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'homophones-grammaticaux',
     domaine: 'francais',
-    version: '1.07',
+    version: '1.08',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
@@ -107,7 +107,7 @@ self.OUTILS = [
   {
     dossier: 'mot-a-deviner',
     domaine: 'francais',
-    version: '1.11',
+    version: '1.12',
     nom: 'Lettre à lettre',
     niveau: 'mot à deviner · en équipes',
     texte: 'Un mot à deviner, dans l’esprit de Motus ou de Wordle, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '
@@ -133,7 +133,7 @@ self.OUTILS = [
   {
     dossier: 'duo-trio',
     domaine: 'maths',
-    version: '2.11',
+    version: '2.12',
     nom: 'Duo Trio',
     niveau: 'calcul mental · du CE2 au CM2',
     texte: 'Un jeu de calcul mental à projeter au tableau, sur une grille de nombres. En Duo, on cherche deux nombres voisins '
@@ -148,7 +148,7 @@ self.OUTILS = [
   {
     dossier: 'le-compte-est-bon',
     domaine: 'maths',
-    version: '1.07',
+    version: '1.08',
     nom: 'Ciblo',
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '
@@ -161,7 +161,7 @@ self.OUTILS = [
   {
     dossier: 'glisse-nombre',
     domaine: 'maths',
-    version: '2.09',
+    version: '2.10',
     nom: 'Le glisse-nombre',
     niveau: 'calcul mental · du CE1 au CM2',
     texte: 'Un glisse-nombre interactif à projeter au tableau : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier '
@@ -201,7 +201,7 @@ self.OUTILS = [
   {
     dossier: 'droites-graduees',
     domaine: 'maths',
-    version: '2.05',
+    version: '2.06',
     nom: 'La route des nombres',
     niveau: 'droites graduées · du CP au CM2',
     texte: 'Des droites graduées à projeter, sur le modèle des évaluations nationales. Trouver le nombre montré par la flèche, '
@@ -214,7 +214,7 @@ self.OUTILS = [
   {
     dossier: 'fractions',
     domaine: 'maths',
-    version: '2.04',
+    version: '2.05',
     nom: 'À parts égales',
     niveau: 'fractions et décimaux · du CE1 au CM2',
     texte: 'Les fractions et les décimaux à projeter : barres, disques et droites graduées qu’on partage et qu’on colorie, '
@@ -227,7 +227,7 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-programmation',
     domaine: 'maths',
-    version: '2.08',
+    version: '2.09',
     nom: 'Code en chemin',
     niveau: 'programmation · cycle 3',
     texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
@@ -241,7 +241,7 @@ self.OUTILS = [
   {
     dossier: 'lire-l-heure',
     domaine: 'maths',
-    version: '2.04',
+    version: '2.05',
     nom: 'Les aiguilles du temps\u00a0· Tic\u2011Tac\u00a0Time',   // coupure seulement après « · »
     niveau: 'lire l’heure · français et anglais',
     texte: 'Une horloge à aiguilles à faire tourner au tableau pour apprendre à lire l’heure en français et en anglais, '

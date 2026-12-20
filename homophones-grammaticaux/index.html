@@ -71,7 +71,7 @@
   --ver:var(--nat-ver); --ver-l:var(--nat-ver-l);
   --vio:#8A3FB0; --vio-l:#F0E2F7;
   /* 4. Réponses : juste (le vert de l'adjectif), faux (le rouge du verbe), marque d'accord. */
-  --ok:#2A9D4B; --ok-f:#1D7337; --ko:#E23C4A; --ko-f:#A82733;
+   --ok:var(--juste); --ok-f:var(--juste-f); --ko:var(--faux); --ko-f:var(--faux-f);
   --mk:#C8102E;
 }
 *{box-sizing:border-box}
@@ -270,8 +270,8 @@ input,select{font-family:inherit}
 .opt:hover{border-color:var(--bleu)}
 .opt:active{transform:translateY(2px);box-shadow:none}
 
-.opt.bon{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 .1em 0 var(--ok-f)}
-.opt.mauvais{border-color:var(--ko);background:var(--ko);color:#fff;box-shadow:0 .1em 0 var(--ko-f);animation:secoue .45s}
+.opt.bon{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 .1em 0 var(--ok-f);animation:tm-juste .32s ease-out}
+.opt.mauvais{border-color:var(--ko);background:var(--ko);color:#fff;box-shadow:0 .1em 0 var(--ko-f);animation:tm-faux .42s ease-in-out}
 .opt.efface{opacity:.35;background:#fff;border-color:var(--bleu-m);box-shadow:none}   /* à la correction : blanc, jamais de bleu à côté du vert et du rouge */
 .opt.fin,.opt.pro{min-width:4.2em;justify-content:center;padding:.25em .8em .3em}
 
@@ -447,8 +447,8 @@ input,select{font-family:inherit}
 .trou.vide{color:transparent}
 .trou .num{position:absolute;top:-.85em;left:50%;transform:translateX(-50%);font-size:.42em;background:var(--bleu);color:#fff;border-radius:999px;padding:0 .45em;line-height:1.5}
 .trou.pose{animation:pose .45s cubic-bezier(.3,1.5,.6,1)}
-.trou.bon{color:var(--ok-f);border-bottom-color:var(--ok);animation:rebond .55s ease}
-.trou.faux{color:var(--ko);border-bottom-color:var(--ko);animation:secoue .45s}
+.trou.bon{color:var(--ok-f);border-bottom-color:var(--ok);animation:tm-juste .32s ease-out}
+.trou.faux{color:var(--ko);border-bottom-color:var(--ko);animation:tm-faux .42s ease-in-out}
 .cible{display:inline-block;position:relative;padding:0 .12em;border-radius:.2em;border-bottom:.2em solid var(--bleu-f);background:var(--bleu-m);transition:transform .4s,background .4s}
 .cible.zoom{transform:scale(1.25);background:var(--bleu-l)}
 .cible.bon{border-bottom-color:var(--ok);color:var(--ok-f)}
@@ -540,7 +540,7 @@ input,select{font-family:inherit}
   font-size:clamp(22px,min(2.4vw,4.6vh),42px);font-weight:700;line-height:1.1;background:var(--c);color:var(--k);
   border:3px solid var(--f,#26215c);border-radius:999px;padding:.2em .85em;cursor:pointer;transition:opacity .3s,filter .3s,transform .2s}
 #options .etq-nat:hover{transform:translateY(-2px)}
-#options .etq-nat.mauvais{animation:secoue .45s;outline:4px solid var(--ko);outline-offset:2px}
+#options .etq-nat.mauvais{animation:tm-faux .42s ease-in-out;outline:4px solid var(--ko);outline-offset:2px}
 #options .etq-nat.off{opacity:.38;filter:saturate(.4)}
 #options .etq-nat.bon{outline:4px solid var(--f,#26215c);outline-offset:3px}
 .cases-nat span{min-width:7em;height:1.9em;border:.12em dashed var(--trait);border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff;font-family:'Andika',sans-serif;font-weight:700}
@@ -930,7 +930,7 @@ input,select{font-family:inherit}
   <p class="impr-res" id="fNote"></p>
 </article><div class="bas"><button type="button" id="fAnnuler" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="fCreer">Créer la fiche Word</button></div></dialog>
 
-<div class="signature">M. Guitton<span class="app-version"> – v1.07</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.08</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -1238,7 +1238,7 @@ function lancer(){
 function majProgression(){
   $('#prog').innerHTML = Array.from({length:P.total},(_,i)=>'<i class="'+(P.etats[i]||'')+(i===P.n&&!P.fini?' cour':'')+'"></i>').join('');
 }
-/* fin d'une question : couleur de la pastille, bouton « Suivante » */
+/* fin d'une question : couleur de la pastille, bouton « Phrase suivante » */
 function terminer(classe){
   if(P.fini) return;
   P.fini = true;
@@ -1246,7 +1246,7 @@ function terminer(classe){
   if(classe==='vert') P.reussis++;
   majProgression();
   const i = $$('#prog i')[P.n]; if(i) i.classList.add('pop');
-  $('#btnMain').textContent = P.n+1>=P.total ? 'Terminer' : 'Suivante';
+  $('#btnMain').textContent = P.n+1>=P.total ? 'Terminer' : 'Phrase suivante';
   $('#btnAutre').style.visibility = 'hidden';
 }
 function suivante(){

@@ -151,8 +151,8 @@
   #explication .espace{display:inline-block; width:2.5em}
   #explication b.vert{color:var(--vert)}
   #explication .bilan{font-weight:700; padding:.05em .5em; border-radius:6px}
-  #explication .bilan.ok{background:var(--vert); color:#fff}
-  #explication .bilan.non{background:var(--orange); color:#fff}
+  #explication .bilan.ok{background:var(--juste); color:#fff}   /* retours communs (../portail.js) */
+  #explication .bilan.non{background:var(--faux); color:#fff}
   #explication .zoom{display:block; color:var(--noir)}
   /* « Pas à pas » : étapes numérotées ; les étapes déjà vues passent en gris */
   #explication .etape{display:block}
@@ -174,8 +174,8 @@
   #propositions.longues button{font-size:clamp(1rem, 1.6vw, 1.35rem); min-width:70px; padding:8px 14px}
   #propositions .frac{color:inherit; font-size:.8em}
   #propositions .frac span:first-child{border-bottom-width:3px}
-  #propositions button.juste{background:var(--vert); border-color:var(--vert); color:#fff}
-  #propositions button.faux{background:var(--orange); border-color:var(--orange); color:#fff; opacity:.6}
+  #propositions button.juste{background:var(--juste); border-color:var(--juste); color:#fff; animation:tm-juste .32s ease-out}
+  #propositions button.faux{background:var(--faux); border-color:var(--faux); color:#fff; opacity:.6; animation:tm-faux .42s ease-in-out}
 
   /* Boutons du bas */
   #actions{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:10px 0 2px}
@@ -313,7 +313,7 @@
   <p class="impr-res" id="ficheResume"></p>
 </article><div class="bas"><button type="button" id="ficheAnnuler" data-fermer-impr>Annuler</button><button type="button" id="ficheCreer" class="impr-go">Créer la fiche Word</button></div></dialog>
 
-<footer>M. Guitton<span class="app-version"> – v2.05</span></footer>
+<footer>M. Guitton<span class="app-version"> – v2.06</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->

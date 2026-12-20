@@ -42,6 +42,10 @@
       `unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}` +
       `@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:block;ascent-override:98.6%;descent-override:34.4%;line-gap-override:0%;src:url(${fichier('nunito-latin-ext.woff2')}) format("woff2");` +
       `unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}` +
+      // Retours communs : juste (vert) et faux (rouge), avec leurs effets (secousse courte, petit « pop »)
+      `:root{--juste:#1F9D55;--juste-f:#157A41;--juste-l:#E3F5EA;--faux:#D7263D;--faux-f:#A81C2F;--faux-l:#FDE4E7}` +
+      `@keyframes tm-faux{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}` +
+      `@keyframes tm-juste{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}` +
       `:root{--police-outil:"Nunito","Segoe UI",Arial,sans-serif}` +
       // Arial et Georgia ne sont pas sur tous les appareils (tablettes, téléphones, Linux) : on fournit des polices
       // aux mêmes mesures (Arimo pour Arial, Gelasio pour Georgia), pour un affichage identique partout.

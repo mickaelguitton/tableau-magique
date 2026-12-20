@@ -41,7 +41,7 @@
   /* Couleurs générales : celles de la palette Océan, remplacées par appliquerPalette() */
   --fond:#F4FAFB; --texte:#21404A;
   --principale:#6CC0D0; --principale-tx:#0E3D47; --clair:#D3EEF2; --fonce:#1F6F80; --bord:#BFE3EA; --anneau-pale:#DCEEF2;
-  --vert:#7CCB8A; --vert-tx:#0B3D1A; --rouge:#F2A6A6; --rouge-tx:#6E1414;
+  --vert:var(--juste); --vert-tx:#fff; --rouge:var(--faux); --rouge-tx:#fff;   /* retours communs (../portail.js) */
 }
 /* Téléphones et tablettes : la hauteur visible (sans la barre d'adresse du navigateur) */
 @supports (height:1dvh){:root{--u:min(1dvh, 0.5625vw)}}
@@ -172,7 +172,7 @@ button{font-family:inherit;cursor:pointer;border:none}
   background:var(--c);color:var(--ct);--a:var(--c);transition:background .3s}
 .m1 .cible{box-shadow:inset 0 0 0 calc(var(--u)*1) var(--a),inset 0 0 0 calc(var(--u)*1.8) var(--fd),inset 0 0 0 calc(var(--u)*2.8) var(--a),inset 0 0 0 calc(var(--u)*3.6) var(--fd)}
 .m2 .cible,.m3 .cible{box-shadow:inset 0 0 0 calc(var(--u)*0.8) var(--a),inset 0 0 0 calc(var(--u)*1.4) var(--fd)}
-.gagne .cible{background:var(--vert);color:var(--vert-tx);--a:var(--vert)}
+.gagne .cible{background:var(--vert);color:var(--vert-tx);--a:var(--vert);animation:tm-juste .32s ease-out}
 
 /* Minuteur : anneau autour de la cible qui se vide (pathLength = 100) */
 .chrono{position:absolute;inset:calc(var(--u)*-1.6);width:calc(100% + var(--u)*3.2);height:calc(100% + var(--u)*3.2);pointer-events:none;transform:rotate(-90deg)}
@@ -196,7 +196,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .jeton.used{background:var(--us);color:var(--ut);box-shadow:inset 0 0 0 calc(var(--e)*0.04) var(--us);cursor:default}
 .jeton.sel{background:var(--c);color:var(--ct);box-shadow:inset 0 0 0 calc(var(--e)*0.09) var(--c),inset 0 0 0 calc(var(--e)*0.12) var(--fd)}
 .jeton.ok{background:var(--vert);color:var(--vert-tx);box-shadow:inset 0 0 0 calc(var(--e)*0.09) var(--vert),inset 0 0 0 calc(var(--e)*0.12) #fff}
-.jeton.rouge{background:var(--rouge);color:var(--rouge-tx);box-shadow:none}
+.jeton.rouge{background:var(--rouge);color:var(--rouge-tx);box-shadow:none;animation:tm-faux .42s ease-in-out}
 
 /* =====================================================================
    BARRE DES OPÉRATIONS
@@ -309,7 +309,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.07</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.08</span></div>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
 <div class="voile" id="reglages">

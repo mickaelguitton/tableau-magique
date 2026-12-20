@@ -121,7 +121,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 }
 .target.bump{ animation:pop .4s; }
 .target.editing{ background:#fff; color:var(--accent); box-shadow:inset 0 0 0 7px var(--accent); }
-.target.bad{ background:var(--wrong); color:#fff; animation:shake .45s; }
+.target.bad{ background:var(--wrong); color:#fff; animation:tm-faux .42s ease-in-out; }
 .target input{
   width:90%; border:0; outline:0; background:transparent; color:inherit; text-align:center;
   font:inherit; padding:0; -moz-appearance:textfield;
@@ -135,7 +135,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 }
 .eq.idle{ opacity:.55; }
 .eq.picking{ gap:.35em; }
-.eq.wrong{ animation:shake .45s; }
+.eq.wrong{ animation:tm-faux .42s ease-in-out; }
 .eq .op{ color:var(--muted); }
 .eq .po{ margin-right:-.12em; }        /* « ( » collée au nombre qui suit */
 .eq .pc{ margin-left:-.12em; }         /* « ) » collée au nombre qui précède */
@@ -184,9 +184,9 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 .cell.hint{ color:color-mix(in srgb, var(--hint) 40%, black); }   /* chiffres foncés sur l'ambre : lisibles */
 .cell.sel{ box-shadow:none; }
 .cell.sel{ background:color-mix(in srgb, var(--accent) 40%, white); color:color-mix(in srgb, var(--accent) 62%, black); animation:pop .25s; }   /* sélection en cours : teinte claire */
-.cell.pair{ background:var(--accent); animation:pop .3s; }
-.cell.third{ background:color-mix(in srgb, var(--accent) 62%, black); animation:pop .3s; }
-.cell.wrong{ background:var(--wrong); animation:shake .45s; }
+.cell.pair{ background:var(--accent); animation:tm-juste .32s ease-out; }
+.cell.third{ background:color-mix(in srgb, var(--accent) 62%, black); animation:tm-juste .32s ease-out; }
+.cell.wrong{ background:var(--wrong); animation:tm-faux .42s ease-in-out; }
 .cell.hint{ background:var(--hint); animation:pulse 1s infinite; }
 
 /* ---------- Colonne de droite : outils, cases des solutions, signature ---------- */
@@ -393,7 +393,7 @@ body{--barre-acc:var(--accent);--barre-bord:var(--accent)}   /* barre, « ? » e
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.11</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.12</span></span>
     </div>
   </aside>
 </div>

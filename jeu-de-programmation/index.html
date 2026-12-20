@@ -238,7 +238,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .lieu .lieu-ok{display:none}
 .lieu.visite .lieu-ok{display:inline}
 .lieu.visite .lieu-pin{fill:#26a04b}
-.lieu.mauvais .lieu-pin{fill:var(--rouge)}
+.lieu.mauvais .lieu-pin{fill:var(--faux)}
 .lieu.mauvais{animation:secoue .4s 3;transform-box:fill-box}
 /* rose des vents quand on code avec les points cardinaux */
 
@@ -410,7 +410,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 @keyframes clignote{50%{opacity:.15}}
 .vide-aide{color:#70829f;font-size:1.2em;font-weight:800;padding:.5em 0 0 .2em}
 .actif{outline:.35em solid var(--or);outline-offset:.12em;z-index:3}
-.erreur{outline:.4em solid var(--rouge);outline-offset:.12em;animation:secoue .4s 2}
+.erreur{outline:.4em solid var(--faux);outline-offset:.12em;animation:tm-faux .42s ease-in-out}   /* retours communs (../portail.js) */
 /* « Créer un niveau » : drapeau ou gemme impossible à atteindre ; un second appui enregistre quand même */
 #ed-enregistrer.attention{background:#f08a24;color:#fff;animation:secoue .4s 1}
 .case-inaccessible{animation:brille 1s ease-in-out infinite}
@@ -448,7 +448,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 #btn-origine.sur{background:var(--rouge);color:#fff}
 #btn-origine.sur svg{color:#fff}
 .etat-sol{padding:.4rem .9rem;border-radius:1rem;font-size:1.25rem;font-weight:900}
-.etat-sol.ok{background:#dff5e7;color:#16683b}
+.etat-sol.ok{background:var(--juste-l);color:var(--juste-f)}
 .etat-sol.non{background:#eef2f7;color:#5b6785}
 
 /* Mode « Lire un programme » */
@@ -476,8 +476,8 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 #programme{transition:filter .3s,opacity .3s}
 #programme.brouille{filter:blur(12px) grayscale(1);opacity:.75;pointer-events:none}
 .lecture-erreur .choisi-erreur{outline:.32em solid var(--bleu);outline-offset:.12em;border-radius:.6em}
-.lecture-erreur .faux-erreur{outline:.32em solid var(--rouge);outline-offset:.12em;animation:secoue .4s 1}
-.lecture-erreur .juste-erreur{outline:.32em solid var(--vert);outline-offset:.12em}
+.lecture-erreur .faux-erreur{outline:.32em solid var(--faux);outline-offset:.12em;animation:tm-faux .42s ease-in-out}
+.lecture-erreur .juste-erreur{outline:.32em solid var(--juste);outline-offset:.12em}
 .lecture .marque,.lecture .vide-aide{display:none}
 .choix-progs{display:flex;gap:.6em;align-items:flex-start;justify-content:center;width:max-content;margin:0 auto}
 .choix-prog{flex:1;min-width:0;border-radius:.8em;background:#fff;border:.25em solid #dce9f7;padding:.4em .5em .8em;cursor:pointer;overflow:hidden}
@@ -853,7 +853,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 <dialog class="impr" id="imprimer" aria-labelledby="titreImpr"><article id="impr-contenu"></article>
   <div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="btn-creer-word">Créer la fiche Word</button></div></dialog>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.08</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.09</span></span>
 </footer>
 
 <dialog id="aPropos" aria-labelledby="titreAPropos">

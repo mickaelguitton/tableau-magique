@@ -83,7 +83,7 @@ button{font-family:inherit;cursor:pointer}
 .case.mal{background:var(--mal);border-color:var(--mal);color:#fff;border-radius:999px}
 .case.abs{background:var(--abs);border-color:var(--abs);color:var(--absc)}
 .case.rev{animation:retourne var(--duree-case,.5s) both;animation-delay:calc(var(--i) * var(--ecart-cases,.35s))}
-.ligne.secoue{animation:secoue .35s}
+.ligne.secoue{animation:tm-faux .42s ease-in-out}
 /* Pendant l'attente et la première moitié, la case reste blanche ; la couleur apparaît quand elle est de profil */
 @keyframes retourne{0%{transform:rotateX(0);background:#fff;border-color:var(--marine);color:#1b2433;border-radius:9px}49.9%{transform:rotateX(90deg);background:#fff;border-color:var(--marine);color:#1b2433;border-radius:9px}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 @keyframes secoue{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -204,7 +204,7 @@ a.bouton{text-decoration:none;display:inline-block}
 </div>
 
 
-<div id="signature">M. Guitton<span class="app-version"> – v1.11</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.12</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">

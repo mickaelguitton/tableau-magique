@@ -180,15 +180,15 @@ button{font:inherit;color:inherit}
 .target-sub{color:var(--muted);font-weight:650;min-height:1.3em}
 .feedback{border-radius:16px;padding:12px 16px;font-weight:700;font-size:1.15rem;min-height:56px;display:flex;align-items:center;gap:10px}
 .fb-detail{font-weight:600;font-size:1rem;margin-top:3px}
-.feedback.ok{background:var(--ok-soft);color:#1d6e3e}
-.feedback.ko{background:var(--warn-soft);color:#9a4314}
+.feedback.ok{background:var(--juste-l);color:var(--juste-f)}   /* retours communs (../portail.js) */
+.feedback.ko{background:var(--faux-l);color:var(--faux-f)}
 .feedback.info{background:var(--primary-soft);color:var(--primary)}
 .score{display:flex;gap:6px;flex-wrap:wrap}
 .mine input{flex:1;min-width:0;font:inherit;font-weight:650;border:2px solid var(--primary-soft);border-radius:12px;padding:9px 12px;color:var(--ink)}
 .mine input:focus{outline:none;border-color:var(--primary)}
-.mine input.bad{border-color:var(--warn);background:var(--warn-soft)}
+.mine input.bad{border-color:var(--faux);background:var(--faux-l);animation:tm-faux .42s ease-in-out}
 .score i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block}
-.score i.ok{background:var(--ok)} .score i.ko{background:var(--warn)}
+.score i.ok{background:var(--juste)} .score i.ko{background:var(--faux)}
 
 /* ---------- Mode Imprimer ---------- */
 #mode-imprimer{flex-direction:column;gap:14px}
@@ -264,7 +264,7 @@ button{font:inherit;color:inherit}
 .hand-s{fill:var(--ok);stroke:var(--ok);stroke-width:1;filter:url(#ombre)}
 .hub{fill:var(--ink)} .hub-dot{fill:var(--accent)}
 .hand-h.grabbed,.hand-m.grabbed,.hand-s.grabbed{filter:drop-shadow(0 0 7px rgba(242,177,52,.95))}
-.hand-h.wrong,.hand-m.wrong,.hand-s.wrong{stroke:#ffc21a;stroke-width:10;paint-order:stroke;animation:wrongPulse .9s ease-in-out 4}
+.hand-h.wrong,.hand-m.wrong,.hand-s.wrong{stroke:var(--faux);stroke-width:10;paint-order:stroke;animation:wrongPulse .9s ease-in-out 4}
 @keyframes wrongPulse{50%{stroke-width:3}}
 .ghost .hand-h,.ghost .hand-m,.ghost .hand-s{opacity:.38;filter:none;stroke-dasharray:6 5;stroke:var(--ink)}
 .ghost .hub,.ghost .hub-dot{display:none}
@@ -402,7 +402,7 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
           </div>
           <div class="row fill">
             <button class="btn primary" id="pCheck" data-ui="check">Vérifier</button>
-            <button class="btn" id="pSolution" data-ui="solution">Solution</button>
+            <button class="btn" id="pSolution" data-ui="solution">Réponse</button>
             <button class="btn" id="pListen" data-ui="listen">Écouter</button>
           </div>
           <button class="btn next" id="pNext" data-ui="next">Heure suivante</button>
@@ -457,7 +457,7 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
       <button class="btn" id="hidePanel">Masquer les réglages</button>
     </aside>
   </main>
-  <div class="signature">M. Guitton<span class="app-version"> – v2.04</span></div>
+  <div class="signature">M. Guitton<span class="app-version"> – v2.05</span></div>
 </div>
 
 <div id="printOnly"></div>
@@ -681,7 +681,7 @@ const T = () => TXT[S.lang];
 const UI = {
   fr:{ hide:"Masquer l'heure", show:"Montrer l'heure", listen:'Écouter', random:'Heure au hasard', now:'Maintenant',
        clocks:'Horloges', newClocks:'Nouvelles horloges', reveal:'Voir les réponses', unreveal:'Masquer les réponses',
-       consigne:'Consigne', check:'Vérifier', solution:'Solution', next:'Heure suivante',
+       consigne:'Consigne', check:'Vérifier', solution:'Réponse', next:'Heure suivante',
        propose:'Proposer', mine:"Écris l'heure que tu souhaites",
        hour:'1 h',
        fmt:{ chiffres:'En chiffres', lettres:'En lettres', oral:"À l'oral", hasard:'Au hasard' } },

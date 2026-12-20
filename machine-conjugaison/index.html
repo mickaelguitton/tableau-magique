@@ -100,7 +100,7 @@ h1 .grad{
 .topbar.left{left:14px}
 .topbar.right{right:14px}
 .btn-icon{
-  background:rgba(245,197,24,.06);border:2px solid rgba(245,197,24,.4);color:var(--yellow);   /* même famille que « Correction » */
+  background:rgba(245,197,24,.06);border:2px solid rgba(245,197,24,.4);color:var(--yellow);   /* même famille que « Réponse » */
   border-radius:12px;padding:7px 14px;font-size:.9rem;font-weight:800;cursor:pointer;
   font-family:inherit;transition:filter .15s,background .15s;
 }
@@ -322,7 +322,7 @@ body.light h1 .grad span{display:inline-block;padding:0 .04em;
   background:linear-gradient(100deg,#f76707 0%,#d6336c 50%,#1c7ed6 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 5px 6px rgba(18,58,54,.3))}
-/* boutons du haut et bouton « Correction » : texte et contour sarcelle, même famille que « Lancer » */
+/* boutons du haut et bouton « Réponse » : texte et contour sarcelle, même famille que « Lancer » */
 body.light .btn-icon{background:rgba(255,255,255,.55);border-color:rgba(11,122,111,.45);color:var(--accent)}
 body.light .btn-icon:hover{filter:none;background:rgba(255,255,255,.85);border-color:var(--accent)}
 body.light .machine{background:linear-gradient(160deg,#f2fbf8 0%,#b5e6d8 100%);border-color:rgba(15,110,102,.18);
@@ -412,7 +412,7 @@ body.fs .topbar:hover{opacity:1}
     </div>
     <div class="actions">
       <button id="spin">🎰 &nbsp;LANCER !</button>
-      <button id="show" disabled>👁️ Correction</button>
+      <button id="show" disabled>👁️ Réponse</button>
     </div>
     <div class="answer" id="answer"></div>
   </div>
@@ -1044,7 +1044,7 @@ function buildOptions(){
   const o = document.createElement('div'); o.className='sec';
   o.innerHTML = '<h3>Autres options</h3>';
   o.append(optLine('Passé simple : uniquement à la 3ᵉ personne (il, elle, on, ils, elles, groupes nominaux)', S.ps3, v=>{S.ps3=v;save();}));
-  o.append(optLine('Correction : mettre en valeur les terminaisons et les auxiliaires (sauf pour les verbes très irréguliers)', S.hl, v=>{S.hl=v;save();}));
+  o.append(optLine('Réponse : mettre en valeur les terminaisons et les auxiliaires (sauf pour les verbes très irréguliers)', S.hl, v=>{S.hl=v;save();}));
 
   optsEl.append(o);
   optsEl.append(radioSection('🏆 Récompense (3 dessins + confettis)', 'reward',
@@ -1278,7 +1278,7 @@ function toggleAnswer(){
   if(html && !S.hl) html = conjugate(s, v, last.t).replace(/\((ils?|elles?|nous|vous)\)/g, '<span class="pr">($1)</span>');   // option décochée : texte simple
   const color = TENSE_COLORS[last.t] || 'var(--c-verb)';
   if(html) ansEl.innerHTML = '<span class="line">' + html + '</span>';
-  else     ansEl.textContent = 'Correction indisponible pour ce verbe';
+  else     ansEl.textContent = 'Réponse indisponible pour ce verbe';
   ansEl.style.color = html ? color : 'var(--muted)';
   ansEl.style.setProperty('--tc', color);
   ansEl.classList.add('show');
@@ -1752,7 +1752,7 @@ document.getElementById('ppgo').onclick = ()=>{
 
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.05</span></div>
+<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.06</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">

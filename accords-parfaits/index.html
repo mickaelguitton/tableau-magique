@@ -68,7 +68,7 @@
   --pp:var(--nat-pp); --pp-l:var(--nat-pp-l);   /* participe passé avec un auxiliaire : rouge foncé, de la famille du verbe */
   --vio:#8A3FB0; --vio-l:#F0E2F7;
   /* 4. Réponses : juste (le vert de l'adjectif), faux (le rouge du verbe), marque d'accord. */
-  --ok:#2A9D4B; --ok-f:#1D7337; --ko:#E23C4A; --ko-f:#A82733;
+   --ok:var(--juste); --ok-f:var(--juste-f); --ko:var(--faux); --ko-f:var(--faux-f);
   --mk:#C8102E;
 }
 *{box-sizing:border-box}
@@ -298,8 +298,8 @@ input,select{font-family:inherit}
 .tok.donneur{box-shadow:0 0 0 .07em var(--nom)}
 .tok.donneur .lab,.tok.etiq .lab{opacity:1}
 .tok.trou .w{color:var(--encre-2);letter-spacing:.1em}
-.tok.faux{background:#FFE0E0!important;border-bottom-color:var(--ko)!important;animation:secoue .5s}
-.tok.rate{animation:secoue .45s}
+.tok.faux{background:var(--faux-l)!important;border-bottom-color:var(--ko)!important;animation:tm-faux .42s ease-in-out}
+.tok.rate{animation:tm-faux .42s ease-in-out}
 @keyframes secoue{20%,60%{transform:translateX(-.06em)}40%,80%{transform:translateX(.06em)}}
 .tok.flip{animation:flip .6s ease}
 #arcs .feutre{transform-box:fill-box;transform-origin:left;animation:feutre .45s ease-out both}   /* le groupe se souligne de gauche à droite */
@@ -331,9 +331,9 @@ input,select{font-family:inherit}
 /* Les bons liens : les couleurs bleu / violet disent quel verbe est relié, on garde le fond clair d'origine */
 .fl .opt{background:var(--bleu-l);border-color:var(--bleu-m);box-shadow:0 .1em 0 var(--bleu-m)}
 .opt.vise{border-color:var(--bleu-f);background:#8DB6F0}
-.opt.bon,.case.bon{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 .1em 0 var(--ok-f)}
+.opt.bon,.case.bon{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 .1em 0 var(--ok-f);animation:tm-juste .32s ease-out}
 .opt.bon .let{background:#fff;color:var(--ok);border-color:#fff}
-.opt.mauvais,.case.mauvais{border-color:var(--ko);background:var(--ko);color:#fff;box-shadow:0 .1em 0 var(--ko-f);animation:secoue .45s}
+.opt.mauvais,.case.mauvais{border-color:var(--ko);background:var(--ko);color:#fff;box-shadow:0 .1em 0 var(--ko-f);animation:tm-faux .42s ease-in-out}
 .opt.mauvais .let{background:#fff;color:var(--ko);border-color:#fff}
 .opt.efface{opacity:.35;background:#fff;border-color:var(--bleu-m);box-shadow:none}   /* à la correction : blanc, jamais de bleu à côté du vert et du rouge */
 .opt.efface .let{background:var(--voile)}
@@ -385,7 +385,7 @@ input,select{font-family:inherit}
 .phrase{pointer-events:none} .phrase .tok{pointer-events:auto}
 .case{border:2px solid var(--trait);background:#fff;border-radius:16px;padding:1.2vh 1vw;font-size:clamp(20px,2.1vw,32px);font-weight:700}
 .case:hover{border-color:var(--encre)}
-.case.bon{border-color:var(--ok);background:#E5F6EA}
+.case.bon{border-color:var(--ok);background:var(--juste-l)}
 .case.mauvais{border-color:var(--ko);background:#FDE6E6}
 /* explications : toujours entières, en deux colonnes si elles sont nombreuses */
 @keyframes monte{from{opacity:0;transform:translateY(8px)}}
@@ -729,7 +729,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v2.35</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.36</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
