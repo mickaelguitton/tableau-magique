@@ -344,7 +344,7 @@
 <header>
   <h1 id="titre"><img class="icone-titre" src="images/icone-tableau.svg" alt="">Le tableau <span class="magique">magique</span></h1>
   <p id="accroche">Des outils clés en main à projeter au TBI · du CP au CM2</p>
-  <p id="aide-choix">Touchez l’étoile des outils à mettre en avant</p>
+  <p id="aide-choix">Touchez les outils à mettre en avant, puis « Valider »</p>
 </header>
 
 <!-- Tuiles des outils : fabriquées à partir de outils.js (voir le script en bas) -->
@@ -404,7 +404,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.18</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.19</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -506,7 +506,7 @@
     }
   }));
 
-  /* Bouton « Choisir mes outils » / « Terminé » */
+  /* Bouton « Choisir mes outils » / « Valider » */
   const boutonChoisir = document.getElementById('choisir');
   function terminerChoix(){
     const choisis = [...document.querySelectorAll('#tuiles .tuile.choisi')].map(t => t.dataset.dossier);
@@ -520,7 +520,7 @@
     if (html.classList.contains('en-ligne')) { ouvrirInfoFavoris(); return; }
     if (html.classList.contains('choix-outils')) { terminerChoix(); return; }
     html.classList.add('choix-outils');
-    boutonChoisir.textContent = 'Terminé';
+    boutonChoisir.textContent = 'Valider';
     afficherTuiles(); disposerTout();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && html.classList.contains('choix-outils')) terminerChoix(); });
