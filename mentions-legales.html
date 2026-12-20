@@ -37,10 +37,10 @@
   .retour:hover,.retour:focus-visible{background:var(--violet);color:#fff;outline:none}
   .retour.bas{margin:26px 0 0}
   #contact-ligne{font-weight:600}
-  #contact-ligne button{
+  #contact-ligne a{
     font:600 17px "Fredoka",system-ui,sans-serif;border-radius:999px;padding:6px 14px;cursor:pointer;
-    border:2px solid var(--violet);background:var(--violet);color:#fff;margin-right:6px}
-  #contact-ligne button:hover{filter:brightness(1.1)}
+    border:2px solid var(--violet);background:var(--violet);color:#fff;margin-right:6px;text-decoration:none;display:inline-block}
+  #contact-ligne a:hover{filter:brightness(1.1)}
   @media print{body{background:#fff;padding:0}main{box-shadow:none;border-radius:0}.retour{display:none}}
 </style>
 </head>
@@ -53,7 +53,7 @@
   <h2>Qui édite ce site ?</h2>
   <p>« Le tableau magique » est un site personnel, gratuit et sans but commercial. Il est édité à titre non professionnel
      par M. Guitton, enseignant, qui en est aussi le directeur de la publication. Les outils sont mis au point avec l’aide de Claude AI.</p>
-  <p id="contact-ligne">Pour écrire à l’éditeur : <button id="ecrire" type="button">Afficher l’adresse</button><span id="adresse"></span></p>
+  <p id="contact-ligne">Pour écrire à l’éditeur : <a id="ecrire" href="./#ecrire">Une erreur ? Une idée ? Écrire à M. Guitton</a></p>
 
   <h2>Où est hébergé le site ?</h2>
   <p>Le site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis
@@ -90,20 +90,10 @@
 
   <h2>Vos droits</h2>
   <p>Vous pouvez demander l’accès, la correction ou la suppression des informations conservées vous concernant (un éventuel échange de courriels)
-     en écrivant à l’adresse ci-dessus. Pour une réclamation, vous pouvez vous adresser à la
+     en m’écrivant avec le formulaire ci-dessus. Pour une réclamation, vous pouvez vous adresser à la
      <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
 
   <a class="retour bas" href="./">← Retour au tableau magique</a>
 </main>
-<script>
-  /* L'adresse n'est jamais écrite en entier dans la page : elle est reconstituée seulement au clic (protection contre les robots). */
-  document.getElementById('ecrire').addEventListener('click', function(){
-    var a = ['mickael', 'guitton'].join('.') + String.fromCharCode(64) + ['yahoo', 'com'].join('.');
-    var lien = document.createElement('a');
-    lien.href = 'mailto:' + a + '?subject=' + encodeURIComponent('Le tableau magique');
-    lien.textContent = a;
-    this.replaceWith(lien);
-  });
-</script>
 </body>
 </html>

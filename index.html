@@ -514,6 +514,7 @@
 
   /* Bulle de contact : ouvre la fenêtre commune « Une erreur ? Une idée ? » (portail.js), sans afficher d'adresse */
   document.getElementById('contact').addEventListener('click', () => self.ecrireAuteur({ outil: '' }));
+  if (location.hash === '#ecrire') { history.replaceState(null, '', location.pathname); self.ecrireAuteur({ outil: '' }); }   // lien des mentions légales
 
   /* « Données sur cet appareil » : la fenêtre s'ouvre au clic et se referme au clic ailleurs ou avec Échap */
   (function fenetreDonnees(){
