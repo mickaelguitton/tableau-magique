@@ -25,7 +25,18 @@
 <script src="../version.js"></script>
 <script src="../outils.js"></script>
 <script src="../portail.js"></script>
-<style>.portail-accueil{display:none!important}html.dans-portail .portail-accueil{display:inline-flex!important}</style>
+<style>.portail-accueil{display:none!important}html.dans-portail .portail-accueil{display:inline-flex!important}/* ===== Barre commune du portail (même forme dans toutes les applis) =====
+   Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
+   Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
+.barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
+  height:clamp(40px,5.6vh,52px)!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:clamp(16px,2.1vh,21px)!important;
+  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+.barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+.barre-btn,.barre-picto{background:#fff!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
+.barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
+.barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
+:root{--barre-acc:var(--bleu);--barre-bord:var(--bleu)}
+</style>
 <!--
   Homophix : outil collectif projeté pour travailler les homophones grammaticaux (CE2 à CM2).
   Mickaël Guitton, licence CC BY-NC-ND 4.0. Mis au point avec l'aide de Claude AI.
@@ -832,7 +843,7 @@ input,select{font-family:inherit}
 </g>
 </symbol></svg>
 <section id="menu" class="screen on">
-  <div class="m-accueil"><button class="btn-haut bleu portail-accueil" onclick="location.href='../'">Accueil</button></div>
+  <div class="m-accueil"><button class="btn-haut bleu portail-accueil barre-accueil" onclick="location.href='../'">Accueil</button></div>
   <div class="m-gauche">
     <div class="m-titre">
       <div class="m-entete">
@@ -845,7 +856,7 @@ input,select{font-family:inherit}
     </div>
   </div>
   <div class="m-droite">
-    <div class="m-haut"><button class="btn-haut" id="btnImprimer" title="Créer une fiche d'exercices Word">Imprimer</button><button class="btn-haut carre" data-plein title="Plein écran" aria-label="Plein écran"></button></div>
+    <div class="m-haut"><button class="btn-haut barre-btn" id="btnImprimer" title="Créer une fiche d'exercices Word">Imprimer</button><button class="btn-haut carre barre-picto" data-plein title="Plein écran" aria-label="Plein écran"></button></div>
     <div class="zone-jeux">
       <div class="m-etape">
         <h3 class="m-q"><span class="num-etape">1</span>Quels homophones jouer ?</h3>
