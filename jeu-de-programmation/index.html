@@ -702,12 +702,12 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
    Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
 .barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
   height:var(--barre-h,clamp(40px,5.6vh,52px))!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:var(--barre-fs,clamp(16px,2.1vh,21px))!important;
-  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+  padding:0 1.15em!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
 .barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
 .barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
-:root{--barre-acc:var(--bleu);--barre-bord:var(--bleu);--barre-h:auto;--barre-fs:1.5rem}
+:root{--barre-acc:var(--bleu);--barre-bord:var(--bleu);--barre-h:3.7rem;--barre-fs:1.5rem}
 .gros-bouton.barre-accueil{padding:.75rem 1.4rem!important}
 #signature .rond[data-action="aide"]{background:var(--barre-acc);color:#fff}   /* « ? » de la couleur d'Accueil */
 </style>
@@ -914,7 +914,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 
     <h3>Pour l'enseignant</h3>
     <ul>
-      <li><b>Fiches</b> : crée un fichier Word d'exercices sur quadrillage, pour l'écrit (suivre un programme, écrire le programme, trouver l'erreur). On choisit le codage, le nombre d'exercices, la difficulté, la taille du quadrillage, la ligne prénom et date, et le corrigé. Les exercices changent à chaque fois.</li>
+      <li><b>Imprimer</b> : crée un fichier Word d'exercices sur quadrillage, pour l'écrit (suivre un programme, écrire le programme, trouver l'erreur). On choisit le codage, le nombre d'exercices, la difficulté, la taille du quadrillage, la ligne prénom et date, et le corrigé. Les exercices changent à chaque fois.</li>
       <li><b>Créer un niveau</b> : dessiner ses propres défis, les tester, puis les partager par export et import de fichiers. Le nombre maximum de blocs choisi pour un défi s'applique en mode Défi. Un défi réussi en test garde le programme gagnant comme solution. Si une gemme, un lieu ou le drapeau est inaccessible, « Enregistrer » passe en orange et entoure les cases : un second appui enregistre quand même.</li>
       <li><b>Remplacer un niveau</b> : dans « Mes défis », le bouton aux deux flèches place un défi à la place d'un niveau de la carte. Un crayon orange le signale ; « Niveau d'origine » le remet comme avant.</li>
     </ul>
@@ -3081,7 +3081,7 @@ function afficherAccueil(){
   $('#logo-robot').innerHTML = unique(dessinRobot());
   orienterRobot($('#logo-robot'), -90);
   $('#acc-atelier').innerHTML = `${ICONES.crayon}<span>Créer un niveau</span>`;
-  $('#acc-imprimer').innerHTML = `${ICONES.imprimante}<span>Fiches</span>`;
+  $('#acc-imprimer').innerHTML = `${ICONES.imprimante}<span>Imprimer</span>`;
   if (!$('#carte-etapes')) $('#carte').innerHTML = dessinerFondCarte();
   $('#carte-etapes').innerHTML = dessinerEtapesCarte();
   // carte plus large que l'écran (téléphone debout) : on la fait défiler jusqu'à la prochaine étape
