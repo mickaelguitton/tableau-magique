@@ -29,6 +29,17 @@
 .signature{font-size:.7rem;font-weight:600;opacity:.45;text-align:right}
 .signature a{color:inherit;text-decoration:none}
 .signature a:hover{text-decoration:underline}
+/* ===== Barre commune du portail (même forme dans toutes les applis) =====
+   Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
+   Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
+.barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
+  height:clamp(40px,5.6vh,52px)!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:clamp(16px,2.1vh,21px)!important;
+  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+.barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+.barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
+.barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
+.barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
+:root{--barre-acc:#f5c518;--barre-acc-tx:#1a1530;--barre-bord:#f5c518;--barre-fond:rgba(255,255,255,.04)}
 </style>
 <style>
 :root{
@@ -373,14 +384,15 @@ body.fs .topbar:hover{opacity:1}
 <div class="celebration" id="celebration"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f0a30a"/></linearGradient><linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#1e63c9"/></linearGradient><linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa3d0"/><stop offset="1" stop-color="#e0409a"/></linearGradient><linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#d62839"/></linearGradient></defs></svg>
 
+<!-- Barre commune du portail : Accueil à gauche ; Réglages, Imprimer, son, plein écran à droite (en haut : le titre, trop large, ne laisse pas de place à côté) -->
 <div class="topbar left">
-  <button class="btn-icon portail-accueil" onclick="location.href='../'">Accueil</button>
-  <button class="btn-icon" id="snd" title="Activer / couper le son" aria-label="Son activé"></button>
-  <button class="btn-icon" id="fs" title="Plein écran" aria-label="Plein écran"></button>
+  <button class="btn-icon portail-accueil barre-accueil" onclick="location.href='../'">Accueil</button>
 </div>
 <div class="topbar right">
-  <button class="btn-icon" id="openOpts" title="Options">⚙️ Options</button>
-  <button class="btn-icon" id="btnPrint" title="Imprimer une fiche d’exercices" aria-haspopup="dialog" aria-expanded="false">🖨️ Imprimer</button>
+  <button class="btn-icon barre-btn" id="openOpts" title="Réglages">Réglages</button>
+  <button class="btn-icon barre-btn" id="btnPrint" title="Imprimer une fiche d’exercices" aria-haspopup="dialog" aria-expanded="false">Imprimer</button>
+  <button class="btn-icon barre-picto" id="snd" title="Activer / couper le son" aria-label="Son activé"></button>
+  <button class="btn-icon barre-picto" id="fs" title="Plein écran" aria-label="Plein écran"></button>
 </div>
 
 <div class="container">
@@ -405,8 +417,8 @@ body.fs .topbar:hover{opacity:1}
 
 <div id="msg"></div>
 
-<aside id="drawer" aria-label="Options">
-  <div class="d-head"><h2>⚙️ Options</h2><button class="btn-icon" id="closeOpts">✕</button></div>
+<aside id="drawer" aria-label="Réglages">
+  <div class="d-head"><h2>⚙️ Réglages</h2><button class="btn-icon" id="closeOpts">✕</button></div>
   <div class="d-body" id="opts"></div>
 </aside>
 
@@ -1670,7 +1682,7 @@ function ppInfo(){
   const nS = [...DATA.pronoms.map(x=>x.id),'gn','multi'].filter(id=>isOn('pron',id)).length, nV = verbsOn().length, nT = tensesOn().length;
   document.getElementById('ppsrc').textContent = prob
     ? prob
-    : 'Les exercices suivent les Options : '+nT+' temps, '+nV+' verbe'+(nV>1?'s':'')+' et '+nS+' case'+(nS>1?'s':'')+' de sujets cochés.';
+    : 'Les exercices suivent les Réglages : '+nT+' temps, '+nV+' verbe'+(nV>1?'s':'')+' et '+nS+' case'+(nS>1?'s':'')+' de sujets cochés.';
   go.disabled = !!prob;
   const n = +pv('pn'), mx = n<=5 ? 3 : n<=10 ? 2 : 1;      /* une fiche répétée doit tenir dans sa part de page */
   /* un seul temps coché : pas de séries par temps, le temps est écrit dans la consigne */
@@ -1734,6 +1746,7 @@ document.getElementById('ppgo').onclick = ()=>{
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
   closePP();
 };
+
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
 <div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.02</span></div>

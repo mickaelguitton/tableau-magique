@@ -393,6 +393,17 @@ body.fs-active .history-panel { max-width:760px; padding:10px 16px; }
 /* Picto du son (le même dans la gym des mots, la machine à conjuguer et à qui le tour) : barré quand le son est coupé */
 .ico-son{width:1.35em;height:1.35em;display:block}
 .ico-pe{width:1.35em;height:1.35em;display:block}
+/* ===== Barre commune du portail (même forme dans toutes les applis) =====
+   Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
+   Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
+.barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
+  height:clamp(40px,5.6vh,52px)!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:clamp(16px,2.1vh,21px)!important;
+  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+.barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+.barre-btn,.barre-picto{background:#fff!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
+.barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
+.barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
+:root{--barre-acc:var(--purple);--barre-bord:var(--purple)}
 </style>
 
 <!-- Polices intégrées dans le fichier (licence SIL Open Font License) : aucune connexion Internet nécessaire.
@@ -418,20 +429,18 @@ body.fs-active .history-panel { max-width:760px; padding:10px 16px; }
 <!-- Canevas des animations de victoire -->
 <div class="celebration" id="celebration"></div>
 
-<!-- Barre du haut, à gauche : accueil et plein écran -->
+<!-- Barre commune du portail : Accueil à gauche ; Réglages, son, plein écran à droite ; centrés sur le titre -->
 <div class="toolbar-left">
-  <button class="top-btn top-btn--fullscreen portail-accueil" onclick="location.href='../'">Accueil</button>
-  <button class="top-btn top-btn--fullscreen" id="fsBtn" aria-label="Plein écran"></button>
+  <button class="top-btn portail-accueil barre-accueil" onclick="location.href='../'">Accueil</button>
 </div>
-
-<!-- Barre du haut, à droite : son (picto) et options -->
 <div class="toolbar-right">
-  <button class="top-btn top-btn--sound" id="soundBtn" aria-label="Son activé"></button>
-  <button class="top-btn top-btn--options" id="optBtn">⚙️ Options <span class="opt-badge" id="optBadge"></span></button>
+  <button class="top-btn top-btn--options barre-btn" id="optBtn">Réglages <span class="opt-badge" id="optBadge"></span></button>
+  <button class="top-btn top-btn--sound barre-picto" id="soundBtn" aria-label="Son activé"></button>
+  <button class="top-btn barre-picto" id="fsBtn" aria-label="Plein écran"></button>
 </div>
 <aside class="options-panel" id="optPanel">
   <div class="opt-head">
-    <h2>⚙️ Options</h2>
+    <h2>⚙️ Réglages</h2>
     <button class="modal-close" id="closeOptionsBtn" title="Fermer">✕</button>
   </div>
 
@@ -2110,6 +2119,14 @@ async function init() {
 }
 
 init();
+
+/* Barre commune : les boutons du haut sont centrés en hauteur sur le titre « À qui le tour ? » */
+function alignerBarre(){
+  const h=document.querySelector('h1'); if(!h) return; const r=h.getBoundingClientRect(); if(!r.height) return;
+  const milieu=r.top+r.height/2;
+  document.querySelectorAll('.toolbar-left,.toolbar-right').forEach(g=>{ g.style.top=''; const b=g.getBoundingClientRect(); g.style.top=Math.max(4,Math.round(b.top+milieu-(b.top+b.height/2)))+'px'; });
+}
+addEventListener('resize',alignerBarre); addEventListener('load',alignerBarre); if(document.fonts) document.fonts.ready.then(alignerBarre);
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
 <div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.02</span></div>
