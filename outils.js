@@ -306,7 +306,7 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-revision',
     domaine: 'classe',
-    version: '2.01',
+    version: '2.02',
     nom: 'À la poursuite des diamants',
     niveau: 'jeu de révision · tous niveaux',
     texte: 'Jeu de révision en équipes. Trois ou quatre équipages de pirates tournent autour de l’île : une bonne réponse '
