@@ -182,8 +182,12 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 /* Accueil et Réglages sur la première ligne, Annuler centré sous Réglages */
 #app.app-fakefullscreen #gauche{display:grid;grid-template-columns:auto auto;column-gap:clamp(6px,1vh,10px);row-gap:clamp(10px,2.2vh,22px);align-items:center;justify-items:center}
 #app.app-fakefullscreen #undobtn{grid-column:2}
-#app.app-fakefullscreen #regbtn,#app.app-fakefullscreen #controls #rulesbtn{display:inline-flex;align-items:center;font:700 clamp(16px,2.3vh,22px) Georgia,serif;padding:.4em 1.05em;border-radius:999px;border:3px solid #7a5000;background:#c8a030;color:#2a1500;box-shadow:0 4px 0 #7a5000,0 6px 14px rgba(0,0,0,.35);cursor:pointer;width:auto;height:auto}
-#app.app-fakefullscreen #regbtn:hover,#app.app-fakefullscreen #controls #rulesbtn:hover{background:#d8b040}
+/* « Règles du jeu » : à côté d'Accueil, plus discret (fond bois, contour doré, texte plus petit) */
+#app.app-fakefullscreen #gauche #rulesbtn{display:inline-flex;align-items:center;font:700 clamp(13px,1.8vh,17px) Georgia,serif;padding:.45em .95em;border-radius:999px;
+  border:2px solid #c8a030;background:#2a1500;color:#e8c060;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer}
+#app.app-fakefullscreen #gauche #rulesbtn:hover{background:#3a2200}
+#app.app-fakefullscreen #controls #regbtn{display:inline-flex;align-items:center;font:700 clamp(16px,2.3vh,22px) Georgia,serif;padding:.4em 1.05em;border-radius:999px;border:3px solid #7a5000;background:#c8a030;color:#2a1500;box-shadow:0 4px 0 #7a5000,0 6px 14px rgba(0,0,0,.35);cursor:pointer;width:auto;height:auto}
+#app.app-fakefullscreen #controls #regbtn:hover{background:#d8b040}
 #app.app-fakefullscreen #undobtn{width:clamp(36px,5.6vh,54px);height:clamp(36px,5.6vh,54px);padding:0;border-radius:50%;border:2px solid #8b6000;
   background:#2a1500;color:#e8c060;font-size:clamp(18px,2.8vh,26px);font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 #app.app-fakefullscreen #undobtn:disabled{opacity:.35}
@@ -256,15 +260,15 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
   <div id="gauche">
     <div class="ligne-accueil">
     <button id="accueilbtn" class="portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
-  <button id="regbtn" onclick="ouvrirReglages()" title="Réglages de la partie et questions" aria-haspopup="dialog">Réglages</button>
+    <button id="rulesbtn" onclick="openRules()" title="Règles du jeu et mode d'emploi" aria-haspopup="dialog">Règles du jeu</button>
     </div>
     <button id="undobtn" onclick="undoMove()" title="Annuler la dernière action (bateau, diamant, nouvelle partie)" aria-label="Annuler" disabled>↶</button>
   </div>
   <div id="topbar">
     <div id="titlebanner"><span>⚓ À la poursuite des diamants ⚓</span></div>
     <div id="controls">
-      <!-- ordre : règles, son, plein écran (Réglages, avec les questions, est à côté d'Accueil) -->
-      <button id="rulesbtn" onclick="openRules()" title="Règles du jeu et mode d'emploi" aria-haspopup="dialog">Règles</button>
+      <!-- ordre commun aux applis : Réglages, son, plein écran (Règles du jeu est à côté d'Accueil) -->
+      <button id="regbtn" onclick="ouvrirReglages()" title="Réglages de la partie et questions" aria-haspopup="dialog">Réglages</button>
       <button id="mutebtn" onclick="toggleMute()" title="Couper le son" aria-label="Couper le son"></button>
       <button id="fsbtn" onclick="toggleFullscreen()" title="Plein écran" aria-label="Plein écran"></button>
     </div>
@@ -883,7 +887,7 @@ function fitFullscreenMap(recentre){
     wrap.style.width = Math.ceil(useW) + 'px';
     // 4. Titre : même largeur et même position que la carte (#game la centre), sur une seule ligne :
     //    sa taille diminue si la carte est étroite.
-    var rW = wrap.getBoundingClientRect(), rT = topbar.getBoundingClientRect(), lg = document.getElementById('regbtn');
+    var rW = wrap.getBoundingClientRect(), rT = topbar.getBoundingClientRect(), lg = document.getElementById('rulesbtn');
     var debut = Math.max(rW.left, lg ? lg.getBoundingClientRect().right + 14 : 0);   // jamais sous Accueil et Réglages
     var largeur = Math.max(120, rW.width - 2 * (debut - rW.left));   // même retrait des deux côtés : centré sur la carte
     title.style.width = Math.floor(largeur) + 'px';
@@ -891,7 +895,7 @@ function fitFullscreenMap(recentre){
     titre.style.fontSize = Math.min(tailleTitre, (largeur - 60) / 14.5).toFixed(1) + 'px';   // 60 px : clous et marges du bandeau
   }
   // Boutons du haut (Accueil, Réglages / Règles, son, plein écran) : à la hauteur du milieu du bandeau de titre
-  var gch = document.getElementById('gauche'), lgn = document.getElementById('regbtn');
+  var gch = document.getElementById('gauche'), lgn = document.getElementById('accueilbtn');
   if (gch && lgn) {
     gch.style.marginTop = controls.style.marginTop = '';
     var rt = title.getBoundingClientRect(), milieu = rt.top + rt.height / 2;
