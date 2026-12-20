@@ -276,6 +276,52 @@
   .boutons-sauvegarde button:hover{transform:scale(1.04)}
   #donnees-message{font-size:14px;color:var(--violet);margin:8px 0 0}
   #donnees-confirmation .attention{font-weight:600;color:#C0392B}
+  /* ---------- Mes outils (favoris) ----------
+     Dans l'appli installée : les outils choisis en grand (#tuiles), les autres en petites étiquettes (#autres).
+     Sur le site en ligne, le bouton ouvre seulement une fenêtre qui invite à installer l'appli. */
+  #choisir{display:none}
+  html.appli #choisir, html.en-ligne #choisir{
+    display:block;position:fixed;top:clamp(10px,2vh,22px);left:clamp(12px,2vw,28px);z-index:5;
+    font:600 15px "Fredoka",system-ui,sans-serif;color:#5B3FC4;cursor:pointer;
+    background:#fff;border:2px solid var(--violet);border-radius:999px;padding:.45em 1.1em;box-shadow:0 4px 0 rgba(106,75,209,.35);
+  }
+  html.choix-outils #choisir{background:var(--violet);color:#fff;box-shadow:0 4px 0 #6A4BD1}
+  #autres{display:none}
+  html.avec-favoris #autres{display:block;flex:none;width:min(1440px,100%);margin:2vh auto 1vh}
+  html.avec-favoris main{flex:1}
+  #autres h2{font:600 18px "Fredoka",system-ui,sans-serif;color:var(--encre-douce);margin:0 0 12px 4px;display:flex;align-items:center;gap:10px}
+  #autres h2::after{content:"";flex:1;height:2px;background:rgba(91,103,133,.2)}
+  .rang-mini{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+  .mini{width:var(--lm,170px);display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 10px 6px 6px;
+    text-decoration:none;box-shadow:0 4px 0 var(--ombre);min-height:48px;position:relative;border:2px solid transparent;transition:transform .15s ease}
+  .mini:hover,.mini:focus-visible{transform:translateY(-3px);border-color:var(--couleur);outline:none}
+  .mini img{width:56px;height:32px;object-fit:cover;border-radius:6px;flex:none}
+  .mini span{font:600 14.5px/1.12 "Fredoka",system-ui,sans-serif;color:var(--couleur)}
+  .nouveau{position:absolute;top:-12px;right:-10px;z-index:3;background:#F25C54;color:#fff;font:600 14px/1.5 "Fredoka",system-ui,sans-serif;
+    border-radius:999px;padding:1px 11px;box-shadow:0 3px 0 #b63a33;pointer-events:none}
+  .mini .nouveau{top:-10px;right:-8px;font-size:12px;padding:0 8px}
+  /* Écran de choix : une étoile sur chaque tuile ; un toucher ajoute ou retire l'outil (il ne s'ouvre pas) */
+  #aide-choix{display:none}
+  html.choix-outils #accroche{display:none}
+  html.choix-outils #aide-choix{display:inline-block;margin-top:.5vh;font:600 clamp(15px,2.2vh,19px) "Fredoka",system-ui,sans-serif;color:#26215c;background:#FFF4CC;border-radius:999px;padding:.3em 1.1em}
+  .etoile{display:none}
+  html.choix-outils .tuile .etoile{display:grid;position:absolute;top:-14px;right:-12px;z-index:3;width:42px;height:42px;border-radius:50%;place-items:center;
+    background:#fff;border:3px solid #F5A400;color:#F5A400;font-size:22px;line-height:1;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+  html.choix-outils .tuile.choisi .etoile{background:#F5A400;color:#fff}
+  html.choix-outils .tuile:not(.choisi){opacity:.5}
+  html.choix-outils .tuile .nouveau{display:none}
+  #favoris-info{position:fixed;inset:0;margin:auto;height:fit-content;width:min(620px,92vw);padding:0;border:none;border-radius:22px;
+    background:#fff;color:#1F2A44;box-shadow:0 10px 40px rgba(0,0,0,.25);font:400 17.5px/1.5 "Fredoka",system-ui,sans-serif;text-align:left}
+  #favoris-info::backdrop{background:rgba(0,0,0,.4)}
+  #favoris-info article{padding:24px 30px 8px}
+  #favoris-info h2{margin:0 0 8px;font-size:27px;font-weight:600;line-height:1.25;color:#6A4BD1}
+  #favoris-info p{margin:6px 0}
+  #favoris-info .lien{font-size:16px}
+  #favoris-info .bas{display:flex;justify-content:flex-end;gap:12px;padding:10px 22px 16px;border-top:2px solid #eee;margin-top:10px}
+  #favoris-info .bas button{font:600 17px "Fredoka",system-ui,sans-serif;border-radius:999px;padding:8px 22px;cursor:pointer;border:2px solid #6A4BD1}
+  #favoris-info .plein{color:#fff;background:#6A4BD1}
+  #favoris-info .vide{color:#6A4BD1;background:#fff}
+
   /* Mentions légales : fenêtre par-dessus le portail, comme l'« À propos » des outils */
   #mentions{position:fixed;inset:0;margin:auto;height:fit-content;max-height:88vh;width:min(840px,94vw);padding:0;border:none;border-radius:22px;
     background:#fff;color:#1F2A44;box-shadow:0 10px 40px rgba(0,0,0,.25);font:400 17.5px/1.5 "Fredoka",system-ui,sans-serif;text-align:left}
@@ -298,10 +344,13 @@
 <header>
   <h1 id="titre"><img class="icone-titre" src="images/icone-tableau.svg" alt="">Le tableau <span class="magique">magique</span></h1>
   <p id="accroche">Des outils clés en main à projeter au TBI · du CP au CM2</p>
+  <p id="aide-choix">Touchez l’étoile des outils à mettre en avant</p>
 </header>
 
 <!-- Tuiles des outils : fabriquées à partir de outils.js (voir le script en bas) -->
 <main id="tuiles"></main>
+<section id="autres" aria-label="Autres outils"></section>
+<button id="choisir" type="button">★ Choisir mes outils</button>
 <button id="installer-coin" type="button">Installer l’application</button>
 
 <!-- Page d'accueil du site : deux choix, puis l'aperçu des outils (fabriqué à partir de outils.js) -->
@@ -355,7 +404,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.17</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.18</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -363,12 +412,146 @@
   const couleurs = o => '--couleur:' + o.couleur + ';--ombre:' + o.ombre;
 
   /* Tuiles (appli installée et « Découvrir en ligne ») */
-  document.getElementById('tuiles').innerHTML = OUTILS.map(o =>
-    '<a class="tuile" style="' + couleurs(o) + '" href="' + o.dossier + '/">'
+  const tuile = o =>
+    '<a class="tuile" style="' + couleurs(o) + '" href="' + o.dossier + '/" data-dossier="' + o.dossier + '" data-domaine="' + (o.domaine || '') + '">'
     + (o.etat === 'beta' ? '<span class="pastille-beta">Bêta / en test</span>' : '')
+    + '<span class="etoile" aria-hidden="true">★</span>'
     + '<img src="images/' + o.dossier + '.jpg" alt="">'
     + '<div class="nom">' + echapper(o.nom) + '</div>'
-    + '<div class="niveau">' + echapper(o.niveau) + '</div></a>').join('');
+    + '<div class="niveau">' + echapper(o.niveau) + '</div></a>';
+
+  /* ---------- Mes outils (favoris) ----------
+     Mémoire du navigateur « tableau-favoris » : { choisis, connus, nouveaux } (listes de dossiers).
+     - rien d'enregistré, aucun outil choisi ou tous choisis : tous les outils à la même taille, comme avant ;
+     - sinon : les outils choisis en grand, les autres en petites étiquettes sous « Autres outils » ;
+     - un nouvel outil (absent de « connus ») rejoint les outils choisis, avec la pastille « Nouveau »,
+       jusqu'à ce qu'on l'ouvre, qu'on passe par l'écran de choix, ou au bout de 30 jours (« arrivees » : date d'arrivée).
+     Réservé à l'appli installée : en ligne, « Choisir mes outils » invite à l'installer. */
+  const html = document.documentElement;
+  if (!html.classList.contains('bienvenue') && !html.classList.contains('en-ligne')) html.classList.add('appli');
+  const CLE_FAVORIS = 'tableau-favoris';
+  const DOSSIERS = OUTILS.map(o => o.dossier);
+  function lireFavoris(){
+    let f = null;
+    try { f = JSON.parse(localStorage.getItem(CLE_FAVORIS)); } catch(e) {}
+    if (!f || !Array.isArray(f.choisis)) return null;
+    const garder = l => (Array.isArray(l) ? l : []).filter(d => DOSSIERS.includes(d));   // outils retirés du portail : oubliés
+    const arrivees = f.arrivees && typeof f.arrivees === 'object' ? f.arrivees : {};
+    f = { choisis: garder(f.choisis), connus: garder(f.connus), nouveaux: garder(f.nouveaux), arrivees };
+    const maintenant = Date.now(), TRENTE_JOURS = 30 * 24 * 3600 * 1000;
+    let change = false;
+    const arrives = DOSSIERS.filter(d => !f.connus.includes(d));
+    if (arrives.length) {
+      if (f.choisis.length) { f.choisis.push(...arrives); f.nouveaux.push(...arrives); arrives.forEach(d => { f.arrivees[d] = maintenant; }); }   // aucun outil choisi : rien à mettre en avant
+      f.connus.push(...arrives);
+      change = true;
+    }
+    const encore = f.nouveaux.filter(d => maintenant - (f.arrivees[d] || maintenant) < TRENTE_JOURS);   // « Nouveau » pendant 30 jours au plus
+    if (encore.length !== f.nouveaux.length) { f.nouveaux = encore; change = true; }
+    Object.keys(f.arrivees).forEach(d => { if (!f.nouveaux.includes(d)) { delete f.arrivees[d]; change = true; } });
+    if (change) ecrireFavoris(f);
+    return f;
+  }
+  function ecrireFavoris(f){ try { localStorage.setItem(CLE_FAVORIS, JSON.stringify(f)); } catch(e) {} }
+  let favoris = html.classList.contains('appli') ? lireFavoris() : null;
+
+  function afficherTuiles(){
+    const enChoix = html.classList.contains('choix-outils');
+    const choisis = favoris ? favoris.choisis : [];
+    const avecFavoris = !enChoix && choisis.length > 0 && choisis.length < OUTILS.length;
+    html.classList.toggle('avec-favoris', avecFavoris);
+    const grands = avecFavoris ? OUTILS.filter(o => choisis.includes(o.dossier)) : OUTILS;   // dans l'ordre du portail
+    const nouveau = o => favoris && favoris.nouveaux.includes(o.dossier) ? '<span class="nouveau">Nouveau</span>' : '';
+    const zone = document.getElementById('tuiles');
+    zone.innerHTML = grands.map(o => tuile(o).replace('</a>', nouveau(o) + '</a>')).join('');
+    if (enChoix) zone.querySelectorAll('.tuile').forEach(t => t.classList.toggle('choisi', choisis.includes(t.dataset.dossier)));
+    const autres = avecFavoris ? OUTILS.filter(o => !choisis.includes(o.dossier)) : [];
+    document.getElementById('autres').innerHTML = autres.length ? '<h2>Autres outils</h2>' + autres.map(o =>
+      '<a class="mini" style="' + couleurs(o) + '" href="' + o.dossier + '/" data-dossier="' + o.dossier + '">'
+      + '<img src="images/' + o.dossier + '.jpg" alt=""><span>' + echapper(o.nom) + '</span>' + nouveau(o) + '</a>').join('') : '';
+  }
+
+  /* Autres outils : rangées équilibrées de 9 étiquettes au plus, la plus courte en haut */
+  function placerAutres(){
+    const zone = document.getElementById('autres');
+    const minis = [...zone.querySelectorAll('.mini')];
+    zone.querySelectorAll('.rang-mini').forEach(r => { r.before(...r.children); r.remove(); });
+    if (!minis.length) return;
+    const W = zone.clientWidth, n = minis.length;
+    const parRangee = Math.max(2, Math.min(9, Math.floor((W + 12) / (150 + 12))));
+    const lignes = Math.ceil(n / parRangee), base = Math.floor(n / lignes), courtes = lignes - n % lignes;
+    const colonnes = Math.ceil(n / lignes);
+    zone.style.setProperty('--lm', Math.min(176, Math.floor((W - 12 * (colonnes - 1)) / colonnes)) + 'px');
+    let i = 0;
+    for (let r = 0; r < lignes; r++) {
+      const k = r < courtes ? base : base + 1, rang = document.createElement('div');
+      rang.className = 'rang-mini';
+      rang.append(...minis.slice(i, i += k));
+      zone.append(rang);
+    }
+  }
+
+  /* Ouvrir un outil marqué « Nouveau » : la pastille disparaît */
+  ['tuiles', 'autres'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+    const lien = e.target.closest('[data-dossier]');
+    if (!lien) return;
+    if (html.classList.contains('choix-outils')) {             // écran de choix : on coche ou décoche, sans ouvrir l'outil
+      e.preventDefault();
+      lien.classList.toggle('choisi');
+      return;
+    }
+    if (favoris && favoris.nouveaux.includes(lien.dataset.dossier)) {
+      favoris.nouveaux = favoris.nouveaux.filter(d => d !== lien.dataset.dossier);
+      ecrireFavoris(favoris);
+    }
+  }));
+
+  /* Bouton « Choisir mes outils » / « Terminé » */
+  const boutonChoisir = document.getElementById('choisir');
+  function terminerChoix(){
+    const choisis = [...document.querySelectorAll('#tuiles .tuile.choisi')].map(t => t.dataset.dossier);
+    favoris = { choisis, connus: DOSSIERS.slice(), nouveaux: [], arrivees: {} };
+    ecrireFavoris(favoris);
+    html.classList.remove('choix-outils');
+    boutonChoisir.textContent = '★ Choisir mes outils';
+    afficherTuiles(); disposerTout();
+  }
+  boutonChoisir.addEventListener('click', () => {
+    if (html.classList.contains('en-ligne')) { ouvrirInfoFavoris(); return; }
+    if (html.classList.contains('choix-outils')) { terminerChoix(); return; }
+    html.classList.add('choix-outils');
+    boutonChoisir.textContent = 'Terminé';
+    afficherTuiles(); disposerTout();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && html.classList.contains('choix-outils')) terminerChoix(); });
+
+  /* Sur le site : fenêtre qui présente la fonction et propose d'installer l'appli
+     (même installation que le bouton « Installer l'application » ; « déjà installée » si le site le sait) */
+  function ouvrirInfoFavoris(){
+    let fen = document.getElementById('favoris-info');
+    if (!fen) {
+      fen = document.createElement('dialog');
+      fen.id = 'favoris-info';
+      document.body.append(fen);
+      fen.addEventListener('click', e => { if (e.target === fen) fen.close(); });
+    }
+    const installee = !window.propositionInstall && (() => { try { return localStorage.getItem('tableau-installe') === '1'; } catch(e) { return false; } })();
+    fen.innerHTML = '<article><h2>★ Choisir mes outils</h2>'
+      + '<p>Dans l’application installée, vous pouvez mettre vos outils préférés en avant, en grand, sur l’écran d’accueil. Les autres restent disponibles juste en dessous.</p>'
+      + (installee
+        ? '<p><b>L’application est déjà installée :</b> ouvrez Le tableau magique depuis votre bureau ou le menu Démarrer.</p>'
+          + '<p><button class="lien" type="button" data-plus-installee>Elle n’est plus installée ? L’installer à nouveau</button></p>'
+        : '<p>L’application est gratuite et fonctionne aussi sans connexion.</p>')
+      + '</article><div class="bas"><button class="vide" type="button" data-fermer>Fermer</button>'
+      + (installee ? '' : '<button class="plein" type="button" data-installer>Installer l’application</button>') + '</div>';
+    fen.querySelector('[data-fermer]').onclick = () => fen.close();
+    const installer = fen.querySelector('[data-installer]');
+    if (installer) installer.onclick = () => { fen.close(); document.getElementById('installer').click(); };
+    const plus = fen.querySelector('[data-plus-installee]');
+    if (plus) plus.onclick = () => { document.getElementById('reinstaller').click(); fen.close(); ouvrirInfoFavoris(); };
+    if (!fen.open) fen.showModal();
+  }
+  afficherTuiles();
 
   /* Aperçus de la page d'accueil : un clic ouvre la bulle d'explication, avec un lien « Ouvrir … » vers l'outil */
   document.getElementById('apercus').innerHTML = OUTILS.map((o, i) =>
@@ -383,7 +566,7 @@
      tant que les cartes débordent (noms sur deux lignes, police minimale sur téléphone…).
      On garde le nombre de colonnes qui donne les plus grandes cartes. S'adapte tout seul quand on ajoute un outil :
      les rangées sont équilibrées et il y a toujours au moins deux cartes par rangée, quel que soit le nombre d'outils. */
-  function disposer(zone, selecteur, marge, texte){
+  function disposer(zone, selecteur, marge, texte, maxL = Infinity){
     const cartes = zone.querySelectorAll(selecteur);
     const n = cartes.length;
     document.documentElement.classList.remove('defile-' + zone.id);   // on mesure la zone telle qu'elle est sans défilement
@@ -396,8 +579,10 @@
     // Rangées par domaine : tailles des groupes de « domaine » consécutifs dans outils.js (ex. 4, 5, 4).
     // Préférées aux rangées équilibrées tant qu'elles laissent des cartes presque aussi grandes (voir plus bas).
     const groupes = [];
-    OUTILS.forEach((o, i) => { if(i && o.domaine && o.domaine === OUTILS[i - 1].domaine) groupes[groupes.length - 1]++; else groupes.push(1); });
-    const domainesPossibles = groupes.length > 1 && groupes.length < n && Math.min(...groupes) >= 2;   // jamais une carte seule sur sa rangée
+    // domaine de chaque carte affichée (tuiles : data-domaine ; aperçus : tous les outils, dans l'ordre)
+    const domaines = [...cartes].map((c, i) => c.dataset.domaine !== undefined ? c.dataset.domaine : (OUTILS[i] || {}).domaine);
+    domaines.forEach((d, i) => { if(i && d && d === domaines[i - 1]) groupes[groupes.length - 1]++; else groupes.push(1); });
+    const domainesPossibles = maxL === Infinity && groupes.length > 1 && groupes.length < n && Math.min(...groupes) >= 2;   // jamais une carte seule sur sa rangée
     let domaine = false;   // disposition en cours d'essai : par domaine ou équilibrée
     const parDomaine = colonnes => domaine && colonnes >= Math.max(...groupes);
     const nbLignes = colonnes => parDomaine(colonnes) ? groupes.length : Math.ceil(n / colonnes);
@@ -409,7 +594,7 @@
       zone.style.setProperty('--bord', Math.max(0, Math.floor((W - rangee) / 2) - 1) + 'px');
       zone.style.setProperty('--largeur', l + 'px');
       zone.style.setProperty('--ecart', ecart + 'px');
-      zone.style.setProperty('--police', Math.max(12, Math.min(34, l * 0.065)) + 'px');   // police plus petite sur téléphone : le nom reste entier
+      zone.style.setProperty('--police', Math.max(12, Math.min(34, l * (maxL === Infinity ? 0.065 : 0.085))) + 'px');   // outils choisis : nom plus grand   // police plus petite sur téléphone : le nom reste entier
       zone.querySelectorAll('.saut-rangee').forEach(s => s.remove());
       if(parDomaine(colonnes)){                     // une rangée par domaine (français, maths, classe)
         let fin = 0;
@@ -438,7 +623,7 @@
 
     // Au moins deux rangées dès 4 outils (3 + 3 pour 6 outils), sauf sur un écran très bas (téléphone
     // à l'horizontale) où une seule rangée laisse des cartes plus lisibles.
-    const maxColonnes = (n >= 4 && H >= 260) ? Math.ceil(n / 2) : n;
+    const maxColonnes = (n >= 4 && H >= 260 && maxL === Infinity) ? Math.ceil(n / 2) : n;   // outils choisis : une seule rangée permise
     // Cherche le nombre de colonnes qui donne les plus grandes cartes, pour la disposition en cours d'essai
     const chercher = () => {
       let meilleur = { l:0, colonnes:1 };
@@ -449,7 +634,7 @@
         // largeur permise par la place en largeur, et par la place en hauteur (image 16/9 + texte ≈ « texte » × la largeur)
         const parLargeur = (W - ecart * (colonnes - 1)) / colonnes;
         const hTuile = (H - ecart * (lignes - 1)) / lignes - ombre;
-        let l = Math.floor(Math.min(parLargeur, (hTuile - marge) / (9/16 + texte) + 24));
+        let l = Math.floor(Math.min(parLargeur, (hTuile - marge) / (9/16 + texte) + 24, maxL));
         if(l <= meilleur.l) continue;                        // ne peut pas faire mieux que la meilleure trouvée
         appliquer(colonnes, l);
         while(!tient() && l > meilleur.l && l > 50) appliquer(colonnes, l = Math.floor(l * 0.95));
@@ -478,7 +663,9 @@
   }
   function disposerTout(){
     document.documentElement.classList.remove('defile-apercus', 'defile-tuiles');   // chaque zone se mesure sans défilement
-    disposer(document.getElementById('tuiles'), '.tuile', 32, innerHeight > 500 ? 0.17 : 0.12);   // 0.17 : nom + niveau
+    placerAutres();   // d'abord les autres outils : les outils choisis prennent la place qui reste
+    const choisis = html.classList.contains('avec-favoris');
+    disposer(document.getElementById('tuiles'), '.tuile', 32, innerHeight > 500 ? (choisis ? 0.21 : 0.17) : 0.12, choisis ? Math.max(300, innerWidth * 0.24) : Infinity);   // 0.17 : nom + niveau
     disposer(document.getElementById('apercus'), '.apercu', 24, innerHeight > 500 ? 0.19 : 0.14);   // 0.19 : nom + niveau
     fermerBulle();
   }
@@ -594,6 +781,7 @@
        - la marque laissée par l'appli elle-même (voir portail.js) ;
        - la réponse de Chrome / Edge (« related_applications » du manifeste), quand ils savent la donner. */
     async function dejaInstallee(){
+      if (window.propositionInstall) { oublierInstallee(); return false; }   // le navigateur propose l'installation : l'appli a été supprimée
       try { if (localStorage.getItem('tableau-installe') === '1') return true; } catch(e) {}
       try {
         const apps = navigator.getInstalledRelatedApps ? await navigator.getInstalledRelatedApps() : [];
@@ -601,6 +789,9 @@
       } catch(e){ return false; }
     }
     dejaInstallee().then(montrerInstallee);
+    function oublierInstallee(){ try { localStorage.removeItem('tableau-installe'); } catch(e) {} }
+    // Chrome et Edge ne proposent l'installation que si l'appli n'est pas installée : vieille marque effacée
+    document.addEventListener('installation-possible', () => { oublierInstallee(); montrerInstallee(false); });
 
     addEventListener('appinstalled', () => {
       try { localStorage.setItem('tableau-installe', '1'); } catch(e) {}
