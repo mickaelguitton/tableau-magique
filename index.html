@@ -276,6 +276,21 @@
   .boutons-sauvegarde button:hover{transform:scale(1.04)}
   #donnees-message{font-size:14px;color:var(--violet);margin:8px 0 0}
   #donnees-confirmation .attention{font-weight:600;color:#C0392B}
+  /* Mentions légales : fenêtre par-dessus le portail, comme l'« À propos » des outils */
+  #mentions{position:fixed;inset:0;margin:auto;height:fit-content;max-height:88vh;width:min(840px,94vw);padding:0;border:none;border-radius:22px;
+    background:#fff;color:#1F2A44;box-shadow:0 10px 40px rgba(0,0,0,.25);font:400 17.5px/1.5 "Fredoka",system-ui,sans-serif;text-align:left}
+  #mentions[open]{display:flex;flex-direction:column}
+  #mentions::backdrop{background:rgba(0,0,0,.4)}
+  #mentions article{flex:1 1 auto;min-height:0;overflow-y:auto;padding:24px 30px 8px}
+  #mentions h1{margin:0 0 4px;font-size:27px;font-weight:600;line-height:1.25;color:#6A4BD1}
+  #mentions .sous-titre{margin:0 0 10px;color:#5B6785}
+  #mentions h2{margin:18px 0 4px;font-size:19.5px;font-weight:600;color:#6A4BD1}
+  #mentions p,#mentions li{margin:4px 0}
+  #mentions ul{margin:4px 0;padding-left:1.3em}
+  #mentions a{color:#6A4BD1}
+  #mentions .bas{flex:none;display:flex;justify-content:flex-end;padding:10px 22px 16px;border-top:2px solid #eee}
+  #mentions .bas button{font:600 17px "Fredoka",system-ui,sans-serif;color:#fff;background:#6A4BD1;border:none;border-radius:999px;padding:8px 22px;cursor:pointer}
+  #mentions .bas button:hover{filter:brightness(1.1)}
 </style>
 </head>
 <body>
@@ -340,7 +355,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.16</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.17</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -522,6 +537,32 @@
   /* Bulle de contact : ouvre la fenêtre commune « Une erreur ? Une idée ? » (portail.js), sans afficher d'adresse */
   document.getElementById('contact').addEventListener('click', () => self.ecrireAuteur({ outil: '' }));
   if (location.hash === '#ecrire') { history.replaceState(null, '', location.pathname); self.ecrireAuteur({ outil: '' }); }   // lien des mentions légales
+
+  /* Mentions légales : la page est lue et affichée dans une fenêtre, sans quitter le portail.
+     La page mentions-legales.html reste disponible seule (lien direct, impression). */
+  (function fenetreMentions(){
+    const lien = document.getElementById('lien-mentions');
+    let fenetre = null;
+    async function ouvrir(){
+      if (!fenetre) {
+        const texte = await (await fetch('mentions-legales.html')).text();
+        const page = new DOMParser().parseFromString(texte, 'text/html').querySelector('main');
+        page.querySelectorAll('.retour').forEach(e => e.remove());   // « Retour au tableau magique » inutile ici
+        fenetre = document.createElement('dialog');
+        fenetre.id = 'mentions';
+        fenetre.innerHTML = '<article></article><div class="bas"><button type="button">Fermer</button></div>';
+        fenetre.querySelector('article').append(...page.childNodes);
+        fenetre.querySelector('.bas button').addEventListener('click', () => fenetre.close());
+        fenetre.addEventListener('click', e => { if (e.target === fenetre) fenetre.close(); });   // clic à côté : ferme
+        const ecrire = fenetre.querySelector('#ecrire');   // le formulaire s'ouvre à la place
+        if (ecrire) ecrire.addEventListener('click', e => { e.preventDefault(); fenetre.close(); self.ecrireAuteur({ outil: '' }); });
+        document.body.append(fenetre);
+      }
+      fenetre.querySelector('article').scrollTop = 0;
+      fenetre.showModal();
+    }
+    lien.addEventListener('click', e => { e.preventDefault(); ouvrir().catch(() => { location.href = lien.href; }); });
+  })();
 
   /* « Données sur cet appareil » : la fenêtre s'ouvre au clic et se referme au clic ailleurs ou avec Échap */
   (function fenetreDonnees(){
