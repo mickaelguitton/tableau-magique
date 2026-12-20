@@ -35,6 +35,7 @@
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#2f7de1;--barre-bord:#2f7de1;--barre-h:34px;--barre-fs:15px}
+#aPropos input#largeur{width:5em;font:inherit;padding:2px 6px}
 </style>
 <style>
 /* =========================================================
@@ -111,9 +112,7 @@ body.barre-cachee #zone{ top:0; }
 /* =========================================================
    4. Aide, signature, fenêtres
    ========================================================= */
-#aide{ position:fixed; right:14px; bottom:12px; z-index:12; width:40px; height:40px; border-radius:50%; border:0;
-  background:var(--barre-acc); color:#fff;   /* même couleur qu'Accueil */ font-size:22px; font-weight:700; cursor:pointer; }
-#signature{ position:fixed; right:64px; bottom:20px; z-index:12; font-size:13px; color:#555; background:#ffffffb0; padding:1px 6px; border-radius:6px; }
+#signature{ position:fixed; right:14px; bottom:20px; z-index:12; font-size:13px; color:#555; background:#ffffffb0; padding:1px 6px; border-radius:6px; }
 dialog{ border:0; border-radius:14px; padding:22px 26px; max-width:660px; font-size:16px; line-height:1.45; box-shadow:0 10px 40px #0005; }
 dialog h2{ margin:0 0 10px; }
 dialog h3{ margin:16px 0 6px; font-size:17px; }
@@ -196,8 +195,7 @@ dialog .fermer{ float:right; }
 <div id="zone" hidden><div id="grille"></div></div>
 
 <!-- ===================== Aide et fenêtres ===================== -->
-<button id="aide" title="À propos de l'outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.02</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.03</span></div>
 
 <dialog id="fenetreFiche">
   <button class="btn fermer" data-fermer>Fermer</button>
@@ -209,47 +207,44 @@ dialog .fermer{ float:right; }
   </p>
 </dialog>
 
-<dialog id="fenetreAide">
-  <h2>Toile de fond</h2>
-  <p>Des fonds et des tableaux vides à projeter. On écrit dessus au feutre, directement au tableau.</p>
 
-  <h3>Les fonds</h3>
-  <ul>
-    <li>Uni, Seyès (avec marge), 5 × 5 et pointé (carré ou triangle).</li>
-    <li>Fond blanc ou de couleur pastel : jaune, orange, rose, vert, bleu, violet.</li>
-    <li>Les carreaux sont 10 fois plus grands que ceux du cahier : 8 cm pour le Seyès, 5 cm pour le 5 × 5 et le pointé. Le curseur Taille change ce rapport.</li>
-  </ul>
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Toile de fond</h2>
+    <p class="chapeau">Des fonds lignés ou quadrillés et des tableaux vides à projeter, pour écrire dessus au feutre, directement au tableau.</p>
 
-  <h3>Les tableaux</h3>
-  <ul>
-    <li>Numération jusqu'aux unités, aux milliers ou aux millions.</li>
-    <li>Nombres décimaux, de la classe des milliers aux millièmes. Le trait rouge marque la place de la virgule.</li>
-    <li>Conversions de longueurs, de masses (avec ou sans tonne et quintal) et de contenances. L'unité de référence est en rouge.</li>
-    <li>Le tableau occupe toute la hauteur, avec 7 lignes par défaut. Les boutons − et + changent ce nombre.</li>
-    <li>Le bouton Couleurs passe le tableau en noir et blanc.</li>
-  </ul>
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Toile de fond transforme le tableau blanc en page de cahier géante : lignes Seyès, quadrillage ou papier pointé, ou un tableau de numération ou de conversion prêt à remplir. L’enseignant écrit au feutre comme sur le cahier des élèves, avec les mêmes repères. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
 
-  <h3>Fiche Word</h3>
-  <ul>
-    <li>Le tableau affiché, en 2 exemplaires sur une page A4 pour 2 élèves, en couleur ou en noir et blanc.</li>
-  </ul>
+    <h3>Les fonds</h3>
+    <ul>
+      <li>Uni, Seyès (avec marge), 5 × 5 et pointé (carré ou triangle).</li>
+      <li>Fond blanc ou de couleur pastel : jaune, orange, rose, vert, bleu, violet.</li>
+      <li>Les carreaux sont 10 fois plus grands que ceux du cahier : 8 cm pour le Seyès, 5 cm pour le 5 × 5 et le pointé. Le curseur Taille change ce rapport.</li>
+    </ul>
 
-  <h3>La barre</h3>
-  <ul>
-    <li>Les options du mode choisi s'affichent juste en dessous de son bouton.</li>
-    <li>La flèche sous le plein écran masque la barre. La languette en haut la fait revenir.</li>
-    <li>Les derniers réglages sont gardés d'une fois sur l'autre.</li>
-  </ul>
+    <h3>Les tableaux</h3>
+    <ul>
+      <li>Numération jusqu’aux unités, aux milliers ou aux millions.</li>
+      <li>Nombres décimaux, de la classe des milliers aux millièmes. Le trait rouge marque la place de la virgule.</li>
+      <li>Conversions de longueurs, de masses (avec ou sans tonne et quintal) et de contenances. L’unité de référence est en rouge.</li>
+    </ul>
 
-  <h3>Taille réelle au tableau</h3>
-  <p>Largeur de l'image projetée, mesurée une fois au mètre :
-    <input type="number" id="largeur" min="30" max="600" step="1"> cm</p>
-  <p class="petit">Avec la bonne largeur, un grand carreau Seyès mesure vraiment 8 cm au tableau.</p>
-  <p class="petit">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
-  <div class="pied-aide">
-    <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
-    <button class="btn" data-fermer>Fermer</button>
-  </div>
+    <h3>En classe</h3>
+    <ul>
+      <li>Pour montrer l’écriture et la mise en page attendues sur le cahier.</li>
+      <li>Pour poser une opération ou un calcul sur quadrillage, devant la classe.</li>
+      <li>Pour travailler la numération et les conversions dans un tableau.</li>
+      <li>Avec une fiche Word : le tableau affiché, en 2 exemplaires sur une page A4, en couleur ou en noir et blanc.</li>
+    </ul>
+
+    <h3>Régler la taille réelle</h3>
+    <p>Largeur de l’image projetée, mesurée une fois au mètre :
+      <input type="number" id="largeur" min="30" max="600" step="1"> cm</p>
+    <p>Avec la bonne largeur, un grand carreau Seyès mesure vraiment 8 cm au tableau.</p>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
 </dialog>
 
 <script>
@@ -526,7 +521,8 @@ barre.addEventListener('transitionend', dessinerTableau);   // le tableau repren
 
 /* Fenêtres : aide (avec la largeur projetée) et fiche Word */
 document.querySelectorAll('[data-fermer]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
-$('aide').onclick = () => { $('largeur').value = etat.largeur; $('fenetreAide').showModal(); };
+// À l'ouverture de « À propos » (bouton « ? » du portail), la case montre la largeur enregistrée
+document.addEventListener('click', e => { if (e.target.closest('[data-a-propos]')) $('largeur').value = etat.largeur; }, true);
 $('largeur').onchange = e => {
   const v = Number(e.target.value);
   if (v >= 30 && v <= 600) changer(() => { etat.largeur = v; });

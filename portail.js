@@ -190,24 +190,24 @@
     const style = document.createElement('style');
     style.textContent = `
       .signature-bas{position:fixed;right:16px;bottom:5px;z-index:20;font:11px/1.3 "Segoe UI",Arial,sans-serif;text-align:right}
-      #aPropos{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px;padding:0!important;width:min(760px,94vw)!important;max-width:none!important;max-height:88vh;color:#222!important;background:#fff!important;
+      #aPropos{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px;padding:0!important;width:min(840px,94vw)!important;max-width:none!important;max-height:88vh;color:#222!important;background:#fff!important;
         box-shadow:0 10px 40px rgba(0,0,0,.25);font:16px/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;text-align:left}
       #aPropos article:focus,#aPropos:focus{outline:none}
       #aPropos::backdrop{background:rgba(0,0,0,.4)}
       #aPropos article{margin:0;border:none;background:none;box-shadow:none;padding:24px 30px 8px;overflow-y:auto;max-height:calc(88vh - 70px);box-sizing:border-box}
-      #aPropos h2{margin:0 0 4px;color:${c};font-weight:700;font-size:1.5rem;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0}
-      #aPropos .chapeau{margin:0 0 10px;font-weight:600;color:#444}
-      #aPropos h3{margin:18px 0 4px;color:${c};font-weight:700;font-size:1.08rem;line-height:1.3;font-family:inherit;text-shadow:none;letter-spacing:0}
-      #aPropos p,#aPropos li{font-size:.98rem;color:#222;margin:4px 0}
+      #aPropos h2{margin:0 0 4px;color:var(--apropos-titre,var(--barre-acc,${c}));font-weight:700;font-size:27px;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0}
+      #aPropos .chapeau{margin:0 0 10px;font-weight:600;color:#444;font-size:17.5px;line-height:1.4}
+      #aPropos h3{margin:18px 0 4px;color:var(--apropos-titre,var(--barre-acc,${c}));font-weight:700;font-size:19.5px;line-height:1.3;font-family:inherit;text-shadow:none;letter-spacing:0}
+      #aPropos p,#aPropos li{font-size:17.5px;line-height:1.45;color:#222;margin:4px 0}
       #aPropos ul{margin:4px 0;padding-left:1.3em;list-style:disc}
       #aPropos b{color:#111}
-      #aPropos .licence{margin-top:16px;font-size:.88rem;color:#666}
+      #aPropos .licence{margin-top:16px;font-size:15px;color:#666}
       #aPropos .bas,#aPropos .pied{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:10px 22px 16px;border-top:2px solid #eee}
-      #aPropos .lien-portail{margin-right:auto;display:flex;align-items:center;gap:8px;color:#2B3A67;font-weight:600;font-size:.92rem;text-decoration:none}
+      #aPropos .lien-portail{margin-right:auto;display:flex;align-items:center;gap:8px;color:#2B3A67;font-weight:600;font-size:16px;text-decoration:none}
       #aPropos .lien-portail img{width:26px;height:26px;border-radius:22%}
       #aPropos .lien-portail b{color:#7048E8}
       #aPropos .lien-portail:hover span,#aPropos .lien-portail:focus-visible span{text-decoration:underline}
-      #aPropos .bas button,#aPropos .pied button{all:unset;cursor:pointer;border-radius:999px;padding:9px 20px;background:${c};color:#fff;font-weight:700}`;
+      #aPropos .bas button,#aPropos .pied button{all:unset;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;background:var(--barre-acc,${c});color:var(--barre-acc-tx,#fff);font-weight:700}`;
     document.head.appendChild(style);
     // En bas de la fenêtre : lien vers le portail, pour les collègues arrivés directement sur un outil
     const pied = fenetre.querySelector('.bas, .pied');

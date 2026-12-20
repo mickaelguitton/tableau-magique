@@ -41,6 +41,7 @@
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#f5c518;--barre-acc-tx:#1a1530;--barre-bord:#f5c518;--barre-fond:rgba(255,255,255,.04)}
 body.light{--barre-acc:var(--accent);--barre-acc-tx:#fff;--barre-bord:var(--accent);--barre-fond:rgba(255,255,255,.7)}   /* mode clair : le vert de l'appli */
+body:not(.light){--apropos-titre:#8a6a00}   /* palette sombre, titres de « À propos » : le jaune d'Accueil, foncé pour être lisible sur fond blanc */
 </style>
 <style>
 :root{
@@ -1750,7 +1751,7 @@ document.getElementById('ppgo').onclick = ()=>{
 
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.03</span></div>
+<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.04</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
@@ -1759,13 +1760,13 @@ document.getElementById('ppgo').onclick = ()=>{
     <p class="chapeau">Un rituel de conjugaison à projeter : la machine à sous tire un sujet, un verbe et un temps, cycles 2 et 3.</p>
 
     <h3>À quoi sert cet outil ?</h3>
-    <p>La machine à conjuguer fait tourner trois rouleaux, comme une machine à sous : un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise, puis on affiche la correction. Le tirage au sort donne envie de jouer, et chaque tour est différent. C’est un outil gratuit, sans inscription, qui fonctionne aussi sans connexion une fois installé.</p>
+    <p>La machine à conjuguer fait tourner trois rouleaux, comme une machine à sous : un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise, puis on affiche la correction. Le tirage au sort donne envie de jouer, et chaque tour est différent. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
 
     <h3>Ce qu’on peut choisir</h3>
     <ul>
       <li><b>Les temps :</b> présent, imparfait, futur, passé composé, passé simple, plus-que-parfait.</li>
       <li><b>Les verbes :</b> 1er groupe (dont les verbes à particularité : manger, commencer, nettoyer, appeler, acheter…), 2e groupe, et 3e groupe (être, avoir, aller, faire, dire, venir, prendre, pouvoir, vouloir, voir…). Une catégorie réunit les verbes conjugués avec « être », pour travailler l’accord du participe passé aux temps composés.</li>
-      <li><b>Les sujets :</b> pronoms personnels (il et elle, ils et elles séparés, pour l’accord avec « être »), groupes nominaux et sujets multiples. Chaque personne sort aussi souvent que les autres. Pour un groupe nominal, le pronom correspondant est rappelé dans la correction.</li>
+      <li><b>Les sujets :</b> pronoms personnels (il et elle, ils et elles séparés, pour l’accord avec « être »), groupes nominaux et sujets multiples.</li>
     </ul>
 
     <h3>En classe</h3>

@@ -257,6 +257,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .fenetre p{margin:0 0 calc(var(--u)*1)}
 .fenetre table{border-collapse:collapse;font-size:calc(var(--u)*2.1);margin-bottom:calc(var(--u)*1.2)}
 .fenetre td,.fenetre th{padding:calc(var(--u)*0.4) calc(var(--u)*1.4);border-bottom:1px solid var(--bord);text-align:left}
+#aPropos table{border-collapse:collapse;font-size:.88rem;margin:6px 0 10px}
+#aPropos td,#aPropos th{padding:3px 10px;border-bottom:1px solid var(--bord);text-align:left}
 .fermer{position:absolute;top:calc(var(--u)*1.6);right:calc(var(--u)*1.8);background:var(--clair);color:var(--fonce);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;font-size:calc(var(--u)*2.6);font-weight:700}
 
 .ligne{display:flex;align-items:center;gap:calc(var(--u)*1.2);margin-bottom:calc(var(--u)*1.6)}
@@ -305,8 +307,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.04</span></div>
-<button class="rond-aide" id="ouvrirAide" title="À propos de l'outil" aria-label="À propos de l'outil">?</button>
+<div class="signature">M. Guitton<span class="app-version"> – v1.05</span></div>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
 <div class="voile" id="reglages">
@@ -339,36 +340,29 @@ button{font-family:inherit;cursor:pointer;border:none}
 </div>
 
 <!-- ============ FENÊTRE « À PROPOS » ============ -->
-<div class="voile" id="aide">
-  <div class="fenetre" role="dialog" aria-modal="true" aria-label="À propos de Ciblo">
-    <button class="fermer" aria-label="Fermer">×</button>
-    <h2><span class="logo">Cibl<span class="o"></span></span></h2>
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Ciblo</h2>
     <p class="chapeau">Le compte est bon à projeter au tableau, du CP à la 6e : on combine des nombres pour atteindre une cible.</p>
 
     <h3>À quoi sert cet outil ?</h3>
-    <p>Ciblo affiche au TBI ou au vidéoprojecteur une cible et des nombres tirés au hasard, tous différents. Les élèves cherchent sur l'ardoise comment atteindre la cible avec les opérations permises. Chaque nombre ne sert qu'une fois. Chaque tirage a toujours au moins une solution exacte. Du niveau 1 au niveau 20, la cible n'a qu'une seule solution (deux calculs qui ne diffèrent que par l'ordre comptent pour une seule). À partir du niveau 21, il peut y avoir plusieurs façons de l'atteindre, mais jamais plus de 4 en un minimum de calculs ni plus de 10 en tout, pour que la correction reste rapide. C'est un outil gratuit, sans compte et sans publicité.</p>
+    <p>Ciblo affiche au TBI ou au vidéoprojecteur une cible et des nombres tirés au hasard, tous différents. Les élèves cherchent sur l'ardoise comment atteindre la cible avec les opérations permises. Chaque nombre ne sert qu'une fois. Chaque tirage a toujours au moins une solution. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
 
     <h3>Au tableau</h3>
     <p>Cliquer sur un nombre, sur une opération, puis sur un deuxième nombre. Le résultat s'affiche sous les nombres du tirage et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
     <p>Une soustraction doit donner un nombre plus grand que zéro et une division doit tomber juste : sinon, le nombre passe en rouge. Quand le compte est bon, la cible passe au vert.</p>
     <ul>
-      <li><b>Annuler :</b> efface le dernier calcul.</li>
-      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic (« Calcul suivant »), puis « Masquer ».</li>
-      <li><b>Niveau en bas à gauche :</b> avec un seul défi, les boutons − et + changent le niveau et lancent aussitôt un nouveau tirage. Avec plusieurs défis, le niveau de chacun se choisit dans les réglages.</li>
-      <li><b>Petite cible en bas :</b> nouveau tirage. Tous les nombres et la cible tournent, puis s'arrêtent en même temps. Avec plusieurs défis, la cible aux couleurs des défis les relance tous, ou bien, si on choisit « Défi par défi » dans les réglages, une petite cible sous chaque cercle relance seulement ce défi.</li>
-      <li><b>En haut à droite :</b> plein écran. La touche Échap ferme les fenêtres.</li>
+      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic.</li>
     </ul>
 
     <h3>Réglages</h3>
     <ul>
       <li><b>Nombre de défis :</b> 1, 2 ou 3 défis côte à côte, chacun avec son niveau et sa couleur, pour différencier.</li>
       <li><b>Niveau :</b> de 1 à 30, cinq niveaux par classe du CP à la 6e, avec les boutons − et +. Chaque défi a son propre niveau.</li>
-      <li><b>Minuteur :</b> sans, 2, 3, 4 ou 5 minutes. Un anneau autour de chaque cible se vide pendant la recherche, puis un son doux annonce la fin. Il s'arrête quand le défi est trouvé. En « Défi par défi », relancer un défi ne remet à zéro que son propre minuteur.</li>
+      <li><b>Minuteur :</b> sans, 2, 3, 4 ou 5 minutes. Un anneau autour de chaque cible se vide pendant la recherche, puis un son doux annonce la fin. Il s'arrête quand le défi est trouvé.</li>
       <li><b>Couleurs :</b> trois palettes au choix, Océan, Pastel et Bonbon.</li>
     </ul>
-    <p>L'appli garde les derniers réglages.</p>
     <table id="tableNiveaux"></table>
-    <p>Dans un même tirage, les nombres sont tous différents. La colonne « Calculs » indique combien de calculs demande la solution la plus courte : par exemple, « 2 ou 3 » veut dire qu'on peut toujours atteindre la cible en 2 ou 3 calculs.</p>
 
     <h3>Fiches Word</h3>
     <p>Le bouton « Imprimer », en haut de l'écran, crée des fiches Word : des feuilles A4 de 4, 6 ou 8 défis, avec une correction regroupée à la fin si on le souhaite. Pour différencier, on peut réunir jusqu'à 3 niveaux dans le même fichier, chacun avec son nombre de feuilles. Les fiches n'indiquent que le numéro du niveau, jamais la classe : un élève qui travaille sur un niveau plus facile ne le voit pas.</p>
@@ -381,9 +375,9 @@ button{font-family:inherit;cursor:pointer;border:none}
     </ul>
 
     <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
-    <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
-  </div>
-</div>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
+</dialog>
 
 <script>
 "use strict";
@@ -1209,7 +1203,6 @@ document.addEventListener("keydown", e => {
     else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
   }
 });
-$("#ouvrirAide").addEventListener("click", () => ouvrir("#aide"));
 $("#ouvrirFiches").addEventListener("click", () => { afficherFiches(); ouvrir("#fiches"); });
 
 /* =====================================================================

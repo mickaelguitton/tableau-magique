@@ -709,7 +709,6 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:var(--bleu);--barre-bord:var(--bleu);--barre-h:3.7rem;--barre-fs:1.5rem}
 .gros-bouton.barre-accueil{padding:.75rem 1.4rem!important}
-#signature .rond[data-action="aide"]{background:var(--barre-acc);color:#fff}   /* « ? » de la couleur d'Accueil */
 </style>
 
 </head>
@@ -853,91 +852,63 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 <div class="voile" id="info-monde" role="dialog" aria-modal="true">
   <div class="fenetre info-monde" id="info-monde-contenu"></div>
 </div>
-<div class="voile" id="aide" role="dialog" aria-modal="true" aria-labelledby="aide-titre">
-  <div class="fenetre">
-    <button class="rond fermer" data-action="fermer-aide" title="Fermer" aria-label="Fermer"></button>
-    <div class="logo-titre grand"><svg class="logo-robot" viewBox="-60 -60 120 120" aria-hidden="true"></svg><h2 id="aide-titre">Code en chemin</h2></div>
-    <p>Le robot doit ramasser toutes les gemmes puis rejoindre le drapeau. On ne le dirige pas directement : on écrit son programme avec des blocs, puis on le lance.</p>
-
-    <h3>Compétences travaillées</h3>
-    <p>Cycle 3, du CM1 à la 6e.</p>
-    <ul>
-      <li>Se repérer et se déplacer dans l'espace.</li>
-      <li>Coder et décoder un déplacement : écrire un programme, lire un programme, trouver l'erreur.</li>
-      <li>Utiliser une boucle « Répéter ».</li>
-      <li>Vocabulaire de l'orientation : gauche, droite, quart de tour, demi-tour, points cardinaux.</li>
-      <li>Mesurer des distances en pas, avec ou sans quadrillage.</li>
-    </ul>
-
-    <h3>Les huit mondes</h3>
-    <p>48 niveaux. Chaque monde apporte une nouveauté dès son premier niveau, puis la difficulté monte. Sur la carte, le rond « i » d'un monde rappelle sa nouveauté.</p>
-    <ul>
-      <li><b>Prés et rivières</b> (1 à 6) : les flèches haut, bas, gauche, droite.</li>
-      <li><b>Le désert</b> (7 à 12) : « Répéter ». Jusqu'à l'usine, on ne place pas de « Répéter » dans un autre « Répéter ».</li>
-      <li><b>La grotte</b> (13 à 18) : avancer et pivoter, en se mettant à la place du robot.</li>
-      <li><b>La montagne</b> (19 à 24) : sauter ; « pivoter » devient « tourner de 90° ».</li>
-      <li><b>La forêt</b> (25 à 30) : reculer et le demi-tour.</li>
-      <li><b>La ville</b> (31 à 36) : les points cardinaux et les lieux à visiter dans l'ordre des numéros, puis « Avancer de … pas » sur le quadrillage (1 case = 10 pas). Le nord est en haut, comme sur la rose des vents.</li>
-      <li><b>L'espace</b> (37 à 42, niveau 6e) : le robot devient un vaisseau, sans quadrillage ; on mesure les pas avec les graduations des bords.</li>
-      <li><b>L'usine</b> (43 à 48, niveau 6e) : un « Répéter » dans un autre « Répéter », pour répéter un motif qui contient lui-même une répétition (jamais plus de deux « Répéter » l'un dans l'autre). Les machines bordent le chemin : sans « Répéter » dans un « Répéter », pas de trois étoiles.</li>
-    </ul>
-    <p>Les obstacles hauts se contournent. Les obstacles bas, les trous et l'eau se sautent (à partir de la montagne), mais on ne saute jamais au-dessus d'une case libre.</p>
-
-    <h3>Écrire un programme</h3>
-    <ul>
-      <li>Toucher un bloc de la palette l'ajoute au programme, à l'endroit du trait bleu clignotant. On peut aussi le faire glisser à la place voulue.</li>
-      <li>Toucher un bloc du programme place le trait juste après lui et l'entoure de rouge : le toucher une seconde fois le retire. Toucher « Début du programme » remet le trait au début.</li>
-      <li>Dans un « Répéter », les blocs ajoutés vont à l'intérieur. Toucher le fond du programme pour en ressortir.</li>
-      <li>Comme dans Scratch, faire glisser un bloc emporte aussi tous ceux du dessous. Ils s'accrochent quand leur bord gauche arrive près du bord gauche du programme ou de l'intérieur d'un « Répéter », même sans être parfaitement alignés. Nettement décalés vers la droite, ils restent posés à côté, plus pâles, et ne s'exécutent pas. Lâchés sur la palette, ils sont retirés. On fait glisser le fond pour voir les blocs hors de l'écran.</li>
-      <li>Le bouton pas à pas (flèche et barre) exécute un bloc à la fois, pour chercher l'erreur.</li>
-    </ul>
-
-    <h3>Jeu libre, Défi ou Lire</h3>
-    <p>Le mode se choisit sur la carte.</p>
-    <ul>
-      <li><b>Jeu libre</b> : tous les niveaux sont ouverts, dans l'ordre que l'on veut, sans limite de blocs et sans étoiles. Pour se lancer, ou pour choisir librement ses niveaux.</li>
-      <li><b>Défi</b> : les niveaux se jouent dans l'ordre, le suivant s'ouvre quand le précédent est réussi (un niveau déjà réussi se rejoue quand on veut). Le nombre de blocs n'est pas limité, pour que personne ne reste bloqué : trois étoiles récompensent le programme le plus court, deux étoiles jusqu'à 2 blocs de plus, une étoile jusqu'à 4 blocs de plus. Au-delà, le niveau est réussi et le suivant s'ouvre, mais sans étoile. Les étoiles se découvrent après l'exécution ; s'il en manque, la fenêtre de victoire indique en combien de blocs on obtient les trois. Une fois le niveau réussi, cet objectif s'affiche aussi sous le compteur de blocs.</li>
-      <li><b>Lire</b> : pas d'étoiles. Chaque niveau s'ouvre directement sur la lecture d'un programme (voir plus bas).</li>
-      <li><b>L'ampoule</b> dévoile une solution bloc par bloc, grisée à côté du programme. Chaque bloc dévoilé retire une étoile : 2 étoiles au plus avec 1 bloc dévoilé, 1 étoile avec 2 blocs, aucune avec 3 blocs ou plus (ou toute la solution).</li>
-    </ul>
-
-    <h3>Lire un programme</h3>
-    <p>Le bouton « Lire un programme », au-dessus de « Lancer » (ou le mode « Lire » de la carte), propose trois exercices ; « Écrire » ramène à son propre programme. La consigne s'affiche sous les boutons, et « Nouveau programme » en tire un autre.</p>
-    <ul>
-      <li><b>Où arrive le robot ?</b> Les colonnes portent des lettres et les lignes des numéros : on peut répondre sur l'ardoise (par exemple C2), puis toucher la case et lancer pour vérifier. Pas dans l'espace, qui n'a pas de quadrillage.</li>
-      <li><b>Quel programme ?</b> Trois programmes, un seul mène au drapeau.</li>
-      <li><b>Trouver l'erreur</b> : la solution avec un seul bloc faux. On le touche puis on lance : le robot joue le programme faux, et le bloc choisi devient vert si c'était bien lui, rouge sinon.</li>
-    </ul>
-
-    <h3>Joueurs et enregistrement</h3>
-    <p>Le bouton avec le prénom, sur la carte, ouvre « Qui joue ? » : chaque élève ajoute son prénom et retrouve ses étoiles. La partie « Invité » repart de zéro à chaque ouverture : un élève qui a commencé en Invité peut ajouter son prénom en cours de partie, sa progression est alors gardée. Remettre à zéro ou supprimer un joueur se fait dans cette fenêtre (deux appuis pour confirmer). Tout reste dans ce navigateur, sur cet ordinateur. Le jeu fonctionne sans connexion.</p>
-
-    <h3>Pour l'enseignant</h3>
-    <ul>
-      <li><b>Imprimer</b> : crée un fichier Word d'exercices sur quadrillage, pour l'écrit (suivre un programme, écrire le programme, trouver l'erreur). On choisit le codage, le nombre d'exercices, la difficulté, la taille du quadrillage, la ligne prénom et date, et le corrigé. Les exercices changent à chaque fois.</li>
-      <li><b>Créer un niveau</b> : dessiner ses propres défis, les tester, puis les partager par export et import de fichiers. Le nombre maximum de blocs choisi pour un défi s'applique en mode Défi. Un défi réussi en test garde le programme gagnant comme solution. Si une gemme, un lieu ou le drapeau est inaccessible, « Enregistrer » passe en orange et entoure les cases : un second appui enregistre quand même.</li>
-      <li><b>Remplacer un niveau</b> : dans « Mes défis », le bouton aux deux flèches place un défi à la place d'un niveau de la carte. Un crayon orange le signale ; « Niveau d'origine » le remet comme avant.</li>
-    </ul>
-
-    <h3>Sons et musique</h3>
-    <p>Le haut-parleur coupe les bruitages. La note lance une musique douce : une sur la carte, une pendant qu'on programme, une pendant que le robot se déplace. La touche Échap ferme les fenêtres.</p>
-
-    <p style="color:var(--doux)">Sons et musiques : Pixabay (patrizioyoga, floraphonic, cryptologymedia, shidenbeatsmusic, freesound_community).</p>
-    <p class="licence" style="color:var(--doux)">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
-    <div class="pied-aide">
-      <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
-      <button type="button" class="fermer-texte" data-action="fermer-aide">Fermer</button>
-    </div>
-  </div>
-</div>
-
 <div class="voile" id="imprimer" role="dialog" aria-modal="true">
   <div class="fenetre fen-impr" id="impr-contenu"></div>
 </div>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.06</span></span>
-  <button class="rond" data-action="aide" title="À propos" aria-label="À propos">?</button>
+  <span>M. Guitton<span class="app-version"> – v2.07</span></span>
 </footer>
+
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Code en chemin</h2>
+    <p class="chapeau">Un jeu de programmation pour le cycle 3, du CM1 à la 6e : on écrit le programme d’un robot avec des blocs, puis on le lance.</p>
+
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Code en chemin initie les élèves à la programmation, au TBI avec toute la classe ou sur ordinateur en autonomie. Le robot doit ramasser toutes les gemmes puis rejoindre le drapeau. On ne le dirige pas directement : on écrit son programme avec des blocs, comme dans Scratch, puis on regarde s’il fait ce qu’on avait prévu. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
+
+    <h3>Compétences travaillées</h3>
+    <ul>
+      <li>Se repérer et se déplacer dans l’espace.</li>
+      <li>Coder et décoder un déplacement : écrire un programme, lire un programme, trouver l’erreur.</li>
+      <li>Utiliser une boucle « Répéter ».</li>
+      <li>Vocabulaire de l’orientation : gauche, droite, quart de tour, demi-tour, points cardinaux.</li>
+      <li>Mesurer des distances en pas, avec ou sans quadrillage.</li>
+    </ul>
+
+    <h3>Les huit mondes</h3>
+    <p>48 niveaux. Chaque monde apporte une nouveauté, puis la difficulté monte.</p>
+    <ul>
+      <li><b>Prés et rivières</b> (1 à 6) : les flèches haut, bas, gauche, droite.</li>
+      <li><b>Le désert</b> (7 à 12) : « Répéter ».</li>
+      <li><b>La grotte</b> (13 à 18) : avancer et pivoter, en se mettant à la place du robot.</li>
+      <li><b>La montagne</b> (19 à 24) : sauter ; « pivoter » devient « tourner de 90° ».</li>
+      <li><b>La forêt</b> (25 à 30) : reculer et le demi-tour.</li>
+      <li><b>La ville</b> (31 à 36) : les points cardinaux, les lieux à visiter dans l’ordre, puis « Avancer de … pas » sur le quadrillage.</li>
+      <li><b>L’espace</b> (37 à 42, niveau 6e) : sans quadrillage, on mesure les pas avec les graduations des bords.</li>
+      <li><b>L’usine</b> (43 à 48, niveau 6e) : un « Répéter » dans un autre « Répéter ».</li>
+    </ul>
+
+    <h3>Trois modes de jeu</h3>
+    <ul>
+      <li><b>Jeu libre</b> : tous les niveaux sont ouverts, sans étoiles.</li>
+      <li><b>Défi</b> : les niveaux se jouent dans l’ordre, et des étoiles récompensent le programme le plus court. L’ampoule dévoile une solution bloc par bloc.</li>
+      <li><b>Lire</b> : trois exercices pour lire un programme. Où arrive le robot ? Quel programme mène au drapeau ? Quel bloc est faux ?</li>
+    </ul>
+    <p>Chaque élève choisit son prénom et retrouve ses étoiles, sur cet ordinateur.</p>
+
+    <h3>En classe</h3>
+    <ul>
+      <li>Au TBI, avec toute la classe : on cherche ensemble, on prévoit le chemin, puis on lance.</li>
+      <li>Sur ordinateur, en autonomie, en mode Défi.</li>
+      <li>Pour l’écrit : « Imprimer » crée des fiches Word d’exercices sur quadrillage, avec leur corrigé.</li>
+      <li>« Créer un niveau » permet de dessiner ses propres défis et de les partager.</li>
+    </ul>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
+    <p class="licence">Sons et musiques : Pixabay (patrizioyoga, floraphonic, cryptologymedia, shidenbeatsmusic, freesound_community).</p>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
+</dialog>
 
 <script>
 "use strict";
@@ -2636,11 +2607,8 @@ document.addEventListener('click', e => {
     else document.exitFullscreen?.();
   }
   if (a === 'accueil'){ afficherAccueil(); }
-  if (a === 'aide') $('#aide').classList.add('visible');
-  if (a === 'fermer-aide') $('#aide').classList.remove('visible');
   if (a === 'fermer-joueurs') $('#joueurs').classList.remove('visible');
 });
-$('#aide').addEventListener('click', e => { if (e.target.id === 'aide') e.target.classList.remove('visible'); });
 $('#joueurs').addEventListener('click', e => { if (e.target.id === 'joueurs') e.target.classList.remove('visible'); });
 
 /* Fenêtres : la touche Échap ferme celle du dessus (sauf la victoire, qui attend un choix) ;

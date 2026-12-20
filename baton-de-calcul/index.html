@@ -277,14 +277,6 @@
      ========================================================= */
   .coin { position: fixed; right: 1vw; bottom: 0.8vh; display: flex; align-items: center; gap: 0.6vw; }
   #signature { font-size: clamp(11px, 0.9vw, 15px); font-weight: bold; color: var(--droite); }
-  /* Bouton « ? » : le même rond que dans les autres outils du portail, à droite de la signature */
-  #btnAPropos {
-    flex: none; width: 46px; height: 46px; border-radius: 50%;
-    background: var(--barre-acc, var(--gauche));   /* même couleur qu'Accueil */ border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
-    font-weight: bold; font-size: 26px; line-height: 1; color: #fff;
-  }
-  #btnAPropos:hover { filter: brightness(1.1); }
-  @media (max-width: 1100px) { #btnAPropos { width: 38px; height: 38px; font-size: 22px; } }
   .fenetre {
     position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10;
     display: none; place-items: center;
@@ -304,7 +296,6 @@
   .carte .fermer { margin-top: 2vh; }
   .carte .licence { margin-top: 2vh; font-size: 0.8em; color: var(--doux); }
   /* Bas de l'À propos : lien vers le portail à gauche, Fermer à droite */
-  .pied-apropos { display: flex; align-items: center; justify-content: space-between; gap: 2vw; flex-wrap: wrap; }
   .lien-portail { display: flex; align-items: center; gap: 0.5em; margin-top: 2vh; color: var(--encre); font-weight: bold; font-size: 0.85em; text-decoration: none; }
   .lien-portail img { width: 1.6em; height: 1.6em; border-radius: 22%; }
   .lien-portail b { color: #7048E8; }
@@ -441,36 +432,7 @@
 </footer>
 
 <div class="coin">
-  <span id="signature">M. Guitton<span class="app-version"> – v1.03</span></span>
-  <button id="btnAPropos" title="À propos" aria-label="À propos">?</button>
-</div>
-
-<!-- Fenêtre À propos -->
-<div class="fenetre" id="fenetreAPropos">
-  <div class="carte">
-    <h2>Bâton MultipliX</h2>
-    <p>Un bâton de calcul gradué pour construire, mémoriser et réviser les tables de multiplication, sur le principe du « number stick ».</p>
-
-    <h3>Pas à pas</h3>
-    <p>La table se construit résultat par résultat, dans un ordre qui s'appuie sur les relations entre les résultats : ×0, ×10, ×5 (la moitié de ×10), ×1, puis les doubles ×2, ×4, ×8, ensuite ×3, ×6, ×9 et enfin ×7. À chaque étape, l'aide écrit le calcul et une flèche relie le résultat de départ au nouveau résultat. Quand l'aide est masquée, la flèche disparaît aussi. Suivant et Précédent font avancer ou reculer d'une étape.</p>
-
-    <h3>Mémoriser</h3>
-    <p>On part de la table complète, que la classe récite. Les résultats sont ensuite retirés un par un (×2, ×4, ×3, ×6, ×5, ×9, ×8, ×7). À chaque retrait, la classe retrouve le résultat caché à partir de ceux qui restent. À la fin, seuls ×0, ×1 et ×10 restent visibles. L'aide est masquée au départ : le bouton Aide affiche l'indice si un élève bloque.</p>
-
-    <h3>Réviser</h3>
-    <p>« Cacher au hasard » cache le nombre de résultats choisi avec − et +. « Défi » pose une question tirée au hasard : trouver un résultat ou trouver le facteur, avec ou sans chrono (à choisir dans les réglages). Réponse montre la solution.</p>
-
-    <h3>Interroger la classe</h3>
-    <p>Dans tous les modes, un clic sur une case fait apparaître un « ? » : la classe cherche le résultat. Un nouveau clic montre la réponse. Un clic droit, ou un appui long sur écran tactile, cache la case sans « ? ».</p>
-
-    <h3>Autres boutons</h3>
-    <p>Repères montre d'un coup ×0, ×1, ×5 et ×10 (et ×2 si on le choisit dans les réglages). Tout montrer et Tout cacher agissent sur tout le bâton. Rangs affiche ou masque les libellés sous le bâton. Les réglages permettent de choisir les couleurs, l'affichage des résultats (dans les cases, au-dessus ou en dessous du bâton), la longueur du bâton, les libellés, les repères, l'ordre du pas à pas (classique ou personnalisé) et le défi. Ils sont gardés d'une séance à l'autre.</p>
-    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l'utiliser et le partager tel quel en citant l'auteur, sans usage commercial et sans modification.</p>
-    <div class="pied-apropos">
-      <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
-      <button class="btn fermer">Fermer</button>
-    </div>
-  </div>
+  <span id="signature">M. Guitton<span class="app-version"> – v1.04</span></span>
 </div>
 
 <!-- Fenêtre Réglages -->
@@ -490,6 +452,34 @@
     <button class="btn principal fermer">Fermer</button>
   </div>
 </div>
+
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Bâton MultipliX</h2>
+    <p class="chapeau">Un bâton de calcul gradué à projeter au tableau, pour construire, mémoriser et réviser les tables de multiplication, sur le principe du « number stick ».</p>
+
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Bâton MultipliX affiche au TBI ou au vidéoprojecteur un grand bâton gradué, case par case. On y construit une table devant la classe, en s’appuyant sur les résultats déjà connus, puis on cache des résultats pour les faire retrouver. Les élèves comprennent comment les résultats d’une table sont liés, au lieu de les apprendre par cœur un par un. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
+
+    <h3>Pas à pas</h3>
+    <p>La table se construit résultat par résultat, dans un ordre qui s’appuie sur les relations entre les résultats : ×0, ×10, ×5 (la moitié de ×10), ×1, puis les doubles ×2, ×4, ×8, ensuite ×3, ×6, ×9 et enfin ×7. À chaque étape, l’aide écrit le calcul et une flèche relie le résultat de départ au nouveau résultat.</p>
+
+    <h3>Mémoriser</h3>
+    <p>On part de la table complète, que la classe récite. Les résultats sont ensuite retirés un par un. À chaque retrait, la classe retrouve le résultat caché à partir de ceux qui restent. À la fin, seuls ×0, ×1 et ×10 restent visibles.</p>
+
+    <h3>Réviser</h3>
+    <p>« Cacher au hasard » cache quelques résultats. « Défi » pose une question tirée au hasard : trouver un résultat ou trouver le facteur, avec ou sans chrono.</p>
+
+    <h3>En classe</h3>
+    <ul>
+      <li>Pour découvrir une nouvelle table, avec le pas à pas.</li>
+      <li>En rituel de quelques minutes pour mémoriser, puis réviser les tables déjà vues.</li>
+      <li>Pour interroger la classe : un clic sur une case fait apparaître un « ? », un nouveau clic montre la réponse.</li>
+    </ul>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
+</dialog>
 
 <script>
 /* =========================================================
@@ -1279,7 +1269,6 @@ clic("btnAnnulerOrdre", annulerEnregistrement);
 clic("optAide", basculerAide);
 clic("optRangs", () => { reglages.rangs = !reglages.rangs; sauver(); afficher(); });
 clic("btnPleinEcran", basculerPleinEcran);
-clic("btnAPropos", () => ouvrir("fenetreAPropos"));
 clic("btnReglages", () => { remplirReglages(); ouvrir("fenetreReglages"); });
 clic("btnReinitialiser", () => {
   const table = reglages.table;

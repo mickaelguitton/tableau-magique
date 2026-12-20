@@ -36,6 +36,8 @@
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#1f3a5f;--barre-bord:#1f3a5f;--barre-h:50px;--barre-fs:20px}   /* la page est mise à l'échelle (zoom) : 50 px font la taille des autres boutons de la barre */
+#aPropos .puce{display:inline-block;width:24px;height:20px;vertical-align:-4px;border-radius:5px;margin:0 2px}
+.bouton-aide{bottom:12px!important;right:14px!important}   /* le « ? » en bas à droite, sous « Mot suivant » */
 </style>
 <style>
 :root{--lilas:#f6f3fe;--lilas-bord:#ddd5f5;--soleil-pale:#fff3cf;--soleil-pale-bord:#f0d68a;--soleil:#fde89f;--soleil-bord:#e8c55a;--marine:#1f3a5f;--bordure:#a9bfdc;--fond:#dbe7f6;--creme:#fffdf8;--bien:#2d6fdb;--mal:#f08a24;--abs:#e8e4da;--absc:#8a8576;--case:#cfc8b8}
@@ -121,8 +123,6 @@ body.inverse #colonne{right:auto;left:16px}
 a.bouton{text-decoration:none;display:inline-block}
 .bouton.picto{flex:none;width:50px;height:50px;padding:0;display:flex;align-items:center;justify-content:center}
 .bouton.picto svg{width:28px;height:28px}
-#aide{position:fixed;right:14px;bottom:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--marine);background:var(--marine);color:#fff;font-size:26px;font-weight:800;z-index:5}
-#aide:hover{background:#2c4e7c}
 #signature{position:fixed;right:68px;bottom:22px;font-size:15px;color:#4f6a92}
 
 /* Fenêtres */
@@ -166,20 +166,6 @@ a.bouton{text-decoration:none;display:inline-block}
 #message{color:#b3261e;font-weight:800;font-size:18px;min-height:22px}
 #reglages .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
 #reglages .bouton{font-size:22px}
-#fAide{width:1120px;padding:16px 28px}
-#fAide .sections{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}   /* deux colonnes : tout tient sans défiler */
-#fAide h2{font-size:30px;color:var(--marine)}
-#fAide h3{font-size:21px;color:var(--marine);margin:6px 0 2px}
-#fAide p,#fAide li{font-size:17px;line-height:1.3}
-#fAide ul{padding-left:22px}
-#fAide .petit{font-size:15px;color:#4f6a92;margin-top:8px}
-#fAide a{color:#2d6fdb}
-#fAide .puce{display:inline-block;width:26px;height:22px;vertical-align:-4px;border-radius:5px;margin-right:4px}
-#fAide .pied-aide{display:flex;align-items:center;gap:18px;margin-top:12px;padding-top:10px;border-top:2px solid #e6edf7}
-#fAide .lien-portail{margin-right:auto;display:flex;align-items:center;gap:8px;color:#2B3A67;font-weight:700;font-size:18px;text-decoration:none}
-#fAide .lien-portail img{width:32px;height:32px;border-radius:22%}
-#fAide .lien-portail b{color:#7048E8}
-#fAide .lien-portail:hover span{text-decoration:underline}
 #liste{width:680px}
 #liste h2{font-size:30px;color:var(--marine)}
 #liste p{font-size:19px;margin:6px 0;color:#34425d}
@@ -218,8 +204,7 @@ a.bouton{text-decoration:none;display:inline-block}
 </div>
 
 
-<button id="aide" title="À propos de l’outil">?</button>
-<div id="signature">M. Guitton<span class="app-version"> – v1.09</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.10</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
@@ -264,51 +249,6 @@ a.bouton{text-decoration:none;display:inline-block}
   <div class="actions"><button class="bouton" id="rAnnuler">Fermer</button><button class="bouton plein" id="rValider">Valider</button></div>
 </div></div>
 
-<!-- À propos -->
-<div class="voile" id="vAide"><div class="fenetre" id="fAide">
-  <h2>Lettre à lettre</h2>
-  <p>Un mot à deviner, lettre après lettre, à projeter en classe. Les équipes proposent un mot à tour de rôle.</p>
-  <div class="sections">
-  <div>
-  <h3>Le jeu</h3>
-  <ul>
-    <li>On tape un mot de la bonne longueur avec le clavier à l’écran ou celui de l’ordinateur, puis on valide avec OK ou Entrée. La première lettre est donnée, sauf si on la cache dans les réglages.</li>
-    <li><span class="puce" style="background:#2d6fdb"></span>Lettre bien placée. <span class="puce" style="background:#f08a24;border-radius:999px"></span>Lettre dans le mot, mais mal placée. <span class="puce" style="background:#e8e4da"></span>Lettre absente.</li>
-    <li>Les cases se retournent une à une, puis la ligne suivante apparaît. Un mot qui n’est pas dans le dictionnaire est refusé, sans perdre d’essai.</li>
-    <li>Le thème du mot est affiché en haut. Un clic dessus le cache ou le montre.</li>
-    <li>En cas de blocage, « Une lettre » donne la première lettre pas encore trouvée, en pointillés sur la ligne en cours seulement (jamais la dernière qui manque). « Définition » affiche la définition du mot.</li>
-    <li>« Réponse » montre le mot. À la fin de chaque mot, sa définition s’affiche. Le bilan de la partie reprend tous les mots avec leur définition.</li>
-  </ul>
-  <h3>Sons et affichage</h3>
-  <ul>
-    <li>Des sons accompagnent chaque essai. Une musique de fond peut être ajoutée dans les réglages. Le haut-parleur coupe tout.</li>
-    <li>Dans les réglages, le clavier à l’écran se place à gauche ou à droite (les boutons passent de l’autre côté), ou se masque. Le bouton en haut à droite passe en plein écran. Les réglages sont gardés d’une fois sur l’autre.</li>
-  </ul>
-  </div>
-  <div>
-  <h3>Les équipes</h3>
-  <ul>
-    <li>De 1 à 4 équipes, numérotées et chacune avec sa couleur. Le numéro à gauche de chaque ligne indique l’équipe qui joue.</li>
-    <li>Elles jouent à tour de rôle sur la même grille. L’équipe qui commence change à chaque mot.</li>
-    <li>L’équipe qui trouve le mot marque 1 point. Plus il y a d’équipes, plus la grille a de lignes.</li>
-  </ul>
-  <h3>Les mots</h3>
-  <ul>
-    <li>200 mots par niveau, du CP au CM2, avec leur thème, leur nature et leur définition. Un mot ne revient jamais dans une même série, et deux mots du même thème ne se suivent jamais.</li>
-    <li>Dans les réglages, on peut jouer sur un seul thème, par exemple la géographie, et choisir une ou plusieurs longueurs de mots, par exemple 5 et 6 lettres.</li>
-    <li>« Ma liste » permet d’ajouter ses propres mots, de 4 à 8 lettres. « Mots admis » choisit entre le dictionnaire et le jeu libre.</li>
-  </ul>
-  <p class="petit">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
-  <p class="petit">Liste de mots valides : <a href="http://www.lexique.org" target="_blank" rel="noopener">Lexique 3.83</a> (New, Pallier, Brysbaert, Ferrand), licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
-  <p class="petit">Sons : <a href="https://pixabay.com/fr/sound-effects/" target="_blank" rel="noopener">Pixabay</a> (licence de contenu Pixabay).</p>
-  </div>
-  </div>
-  <div class="pied-aide">
-    <a class="lien-portail" href="../"><img src="../images/icone-tableau.svg" alt=""><span>Le tableau <b>magique</b> · voir tous les outils</span></a>
-    <button class="bouton plein" id="aideFermer">Fermer</button>
-  </div>
-</div></div>
-
 <!-- Ma liste -->
 <div class="voile" id="vListe"><div class="fenetre" id="liste">
   <h2>Ma liste de mots</h2>
@@ -320,6 +260,44 @@ a.bouton{text-decoration:none;display:inline-block}
 </div></div>
 
 <script src="mots-valides.js"></script>
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Lettre à lettre</h2>
+    <p class="chapeau">Un mot à deviner lettre après lettre, à projeter en classe, du CP au CM2 : les équipes proposent un mot à tour de rôle.</p>
+
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Lettre à lettre affiche au TBI ou au vidéoprojecteur une grille où l’on cherche un mot, comme au jeu Motus. À chaque essai, les lettres se colorent : <span class="puce" style="background:#2d6fdb"></span> bien placée, <span class="puce" style="background:#f08a24;border-radius:999px"></span> dans le mot mais mal placée, <span class="puce" style="background:#e8e4da"></span> absente. Les élèves enrichissent leur vocabulaire et travaillent l’orthographe en jouant. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
+
+    <h3>Le jeu</h3>
+    <ul>
+      <li>La première lettre est donnée, sauf si on la cache dans les réglages. Un mot qui n’est pas dans le dictionnaire est refusé, sans perdre d’essai.</li>
+      <li>Le thème du mot est affiché en haut.</li>
+      <li>En cas de blocage, « Une lettre » donne une lettre de plus et « Définition » affiche la définition. « Réponse » montre le mot.</li>
+      <li>À la fin de chaque mot, sa définition s’affiche, et le bilan de la partie reprend tous les mots.</li>
+    </ul>
+
+    <h3>Les équipes</h3>
+    <p>De 1 à 4 équipes, chacune avec sa couleur, jouent à tour de rôle sur la même grille. L’équipe qui trouve le mot marque 1 point.</p>
+
+    <h3>Les mots</h3>
+    <ul>
+      <li>200 mots par niveau, du CP au CM2, avec leur thème, leur nature et leur définition.</li>
+      <li>On peut jouer sur un seul thème, par exemple la géographie, et choisir la longueur des mots, de 4 à 8 lettres.</li>
+      <li>« Ma liste » permet d’ajouter ses propres mots.</li>
+    </ul>
+
+    <h3>En classe</h3>
+    <ul>
+      <li>En rituel de vocabulaire ou d’orthographe, en début ou en fin de séance.</li>
+      <li>Pour revoir le vocabulaire d’une leçon, avec sa propre liste de mots.</li>
+      <li>En équipes : toute la classe cherche, une équipe propose.</li>
+    </ul>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
+    <p class="licence">Liste de mots valides : <a href="http://www.lexique.org" target="_blank" rel="noopener">Lexique 3.83</a> (New, Pallier, Brysbaert, Ferrand), licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Sons : <a href="https://pixabay.com/fr/sound-effects/" target="_blank" rel="noopener">Pixabay</a>.</p>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
+</dialog>
+
 <script>
 /* ========== Mots par niveau : mot | thème | nature | définition ========== */
 const MOTS_TEXTE = `#CP
@@ -1919,8 +1897,6 @@ function majPlein(){
 
 /* ========== Commandes ========== */
 $('bReglages').onclick = ouvrirReglages;
-$('aide').onclick = ()=>ouvrir('vAide');
-$('aideFermer').onclick = ()=>fermer('vAide');
 $('bBilanReglages').onclick = ()=>{ fermer('vBilan'); ouvrirReglages(); };
 $('rAnnuler').onclick = ()=>{ fermer('vReglages'); };
 $('rValider').onclick = validerReglages;
@@ -1960,7 +1936,7 @@ document.addEventListener('keydown', e=>{
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   const ouv = fenetreOuverte();
   if(ouv){
-    if(e.key==='Escape' && ['vAide','vReglages','vListe','vDef'].includes(ouv.id)) fermer(ouv.id);
+    if(e.key==='Escape' && ['vReglages','vListe','vDef'].includes(ouv.id)) fermer(ouv.id);
     if(ouv.id==='vDef' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); fermer('vDef'); }
     if(ouv.id==='vFin' && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); motSuivant(); }
     return;
@@ -1976,6 +1952,7 @@ document.addEventListener('keydown', e=>{
 function echelle(){
   const s = Math.min(innerWidth/1280, innerHeight/720);
   document.body.style.zoom = s;
+  const ap = document.getElementById('aPropos'); if(ap) ap.style.zoom = 1/s;   // la fenêtre À propos garde la taille commune à tous les outils
   document.body.style.width = (innerWidth/s)+'px';
   document.body.style.height = (innerHeight/s)+'px';
   if(J) serrerBarre();

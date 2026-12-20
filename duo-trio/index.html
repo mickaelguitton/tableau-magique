@@ -328,10 +328,8 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
    le bouton « ? » suit le jeu affiché (menthe ou lavande), « Duo » et « Trio » gardent chacun leur couleur (titre et rubriques), le reste est en ambre */
 body .bouton-aide{ background:var(--accent); }
 body .bouton-aide:focus-visible{ outline-color:var(--accent); }
-body #aPropos h2 .duo, body #aPropos h3.duo{ color:var(--duo); }
-body #aPropos h2 .trio, body #aPropos h3.trio{ color:var(--trio); }
-body #aPropos h3{ color:color-mix(in srgb, var(--hint) 72%, black); }
-body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white); color:color-mix(in srgb, var(--hint) 45%, black); }
+body #aPropos h2 .duo{ color:var(--duo); }
+body #aPropos h2 .trio{ color:var(--trio); }
 /* Petits écrans : l'intitulé au-dessus de ses boutons */
 @media (max-width:600px){
   .modal{ padding:20px 16px; border-radius:22px; }
@@ -393,7 +391,7 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.08</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.09</span></span>
     </div>
   </aside>
 </div>
@@ -452,22 +450,21 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
     <p class="chapeau">Un jeu de calcul mental à projeter au tableau, du CE2 au CM2 : on cherche dans une grille de nombres les cases qui donnent la cible.</p>
 
     <h3>À quoi sert cet outil ?</h3>
-    <p>Duo Trio affiche au TBI ou au vidéoprojecteur une grille de nombres et une cible. Les élèves proposent des cases, le calcul se vérifie tout seul, et les solutions se dévoilent une à une ou toutes ensemble. Les grilles et les solutions sont générées automatiquement, avec des réglages simples pour adapter la difficulté. C’est un outil gratuit, sans compte, sans publicité, qui fonctionne aussi sans connexion une fois installé.</p>
+    <p>Duo Trio affiche au TBI ou au vidéoprojecteur une grille de nombres et une cible. Les élèves proposent des cases, le calcul se vérifie tout seul, et les solutions se dévoilent une à une ou toutes ensemble. Les grilles et les solutions sont générées automatiquement, avec des réglages simples pour adapter la difficulté. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
 
     <h3 class="duo">Duo</h3>
     <p>Trouver deux nombres voisins (en ligne, en colonne ou en diagonale) dont la somme, la différence ou le produit donne la cible. Les opérations se choisissent dans les réglages.</p>
 
     <h3 class="trio">Trio</h3>
-    <p>Trouver trois nombres alignés qui se touchent (en ligne, en colonne ou en diagonale). On calcule avec les deux premiers (deux nombres voisins), puis avec le troisième pour obtenir la cible. Par défaut, on multiplie les deux premiers, puis on ajoute ou on soustrait le troisième. Exemple pour 37 : (6 × 5) + 7 ou (8 × 5) − 3. Dans les réglages, on coche les opérations permises pour chacun des deux calculs. Les calculs se font dans l’ordre : les parenthèses le rappellent quand il le faut, par exemple (4 + 3) × 2. Deux calculs différents avec les mêmes cases, comme 2 + 8 + 3 et (2 × 8) − 3, comptent comme deux solutions. Le même calcul lu dans les deux sens, comme 2 + 8 + 3 et 3 + 8 + 2, ne compte qu’une fois.</p>
+    <p>Trouver trois nombres alignés qui se touchent (en ligne, en colonne ou en diagonale). On calcule avec les deux premiers (deux nombres voisins), puis avec le troisième pour obtenir la cible. Par défaut, on multiplie les deux premiers, puis on ajoute ou on soustrait le troisième. Exemple pour 37 : (6 × 5) + 7 ou (8 × 5) − 3.</p>
 
     <h3>Au tableau</h3>
-    <p>Cliquer sur les cases proposées par un élève, dans l’ordre du calcul : en Trio, les deux premières cases cliquées forment le premier calcul. Le calcul se vérifie tout seul. Les cases d’un calcul juste restent colorées 2 secondes, et cliquer de nouveau sur la dernière case l’enlève. Après une réponse fausse, les cases restent rouges 3 secondes : pendant ce temps, cliquer sur la dernière case pour la changer, sur une autre case ou en dehors de la grille pour recommencer. Le calcul faux reste écrit sous la cible jusqu’au clic suivant. Le compteur indique combien de solutions existent pour la cible. Chaque solution trouvée est barrée d’un trait de la couleur du jeu, et chaque solution dévoilée d’un trait ambre. Les traits restent jusqu’à la prochaine cible ou grille.</p>
-    <p>Pour choisir la cible, cliquer dessus, taper le nombre puis appuyer sur Entrée. Si ce nombre ne peut pas être obtenu sur la grille, la cible devient rouge. Chaque clic sur « Montrer une solution » en dévoile une de plus, « Montrer toutes les solutions » les dévoile toutes d’un coup, et un clic sur une solution de la liste colore ses cases sur la grille.</p>
+    <p>On clique sur les cases proposées par un élève : le calcul se vérifie tout seul. On peut choisir la cible, et les solutions se dévoilent une à une ou toutes ensemble.</p>
 
     <h3>Réglages et fiches Word</h3>
     <ul>
       <li><b>Réglages :</b> taille de la grille, opérations (Duo), opérations des deux calculs et plus grande cible (Trio), multiplication par 1 autorisée ou non.</li>
-      <li><b>Solutions par cible :</b> une cible qui a peu de solutions (1 à 4) est plus difficile, une cible qui en a davantage (5 à 8, 9 à 12) est plus facile. Une cible n’a jamais plus de 12 solutions, pour que la classe puisse toutes les trouver. Un choix impossible avec les réglages du moment est grisé.</li>
+      <li><b>Solutions par cible :</b> une cible qui a peu de solutions (1 à 4) est plus difficile, une cible qui en a davantage (5 à 8, 9 à 12) est plus facile.</li>
       <li><b>Imprimer :</b> des fiches Word, feuilles A4 à imprimer, avec une ou plusieurs cibles par fiche, deux fiches identiques ou différentes par feuille, et le corrigé. Elles suivent les mêmes réglages.</li>
     </ul>
 

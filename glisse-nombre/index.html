@@ -67,6 +67,7 @@
 :root{--barre-acc:#ffd54a;--barre-bord:#133b35;--barre-acc-tx:#133b35;--barre-h:clamp(34px,4.7vh,42px);--barre-fs:clamp(13px,1.05vw,17px)}
 .barre-btn,.barre-accueil{padding:0 .85em!important}
 #bAffichage .niv{display:none}   /* le bouton dit seulement « Réglages » (le niveau se voit dans la fenêtre) */
+:root{--apropos-titre:#8a6a00}   /* titres de « À propos » : le jaune d'Accueil, foncé pour être lisible sur fond blanc */
 </style>
 <style>
 /* =========================================================
@@ -588,25 +589,24 @@ html.dans-portail .portail-accueil{display:grid !important}
     <p class="chapeau">Un glisse-nombre à projeter au tableau, du CE1 au CM2 : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier ou diviser par 10, 100 ou 1 000.</p>
 
     <h3>À quoi sert cet outil ?</h3>
-    <p>Le glisse-nombre affiche au TBI ou au vidéoprojecteur un tableau de numération et une bande de chiffres que l'on fait glisser. Un rang vers la gauche, chaque chiffre prend une valeur 10 fois plus grande. Un rang vers la droite, une valeur 10 fois plus petite. On voit pourquoi « ajouter un zéro » ne marche pas avec les nombres décimaux. C'est un outil gratuit, sans compte, sans publicité, qui fonctionne aussi sans connexion.</p>
+    <p>Le glisse-nombre affiche au TBI ou au vidéoprojecteur un tableau de numération et une bande de chiffres que l'on fait glisser. Un rang vers la gauche, chaque chiffre prend une valeur 10 fois plus grande. Un rang vers la droite, une valeur 10 fois plus petite. On voit pourquoi « ajouter un zéro » ne marche pas avec les nombres décimaux. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
 
     <h3>Au tableau</h3>
     <ul>
-      <li><b>Faire glisser la bande</b> au doigt, au stylet ou avec les flèches du clavier. Sous le tableau, une flèche « × 10 » ou « : 10 » apparaît pour chaque rang, avec le nombre de rangs parcourus.</li>
+      <li><b>Faire glisser la bande :</b> sous le tableau, une flèche « × 10 » ou « : 10 » apparaît pour chaque rang, avec le nombre de rangs parcourus.</li>
       <li><b>Un calcul :</b> choisir × ou :, puis 10, 100 ou 1 000. La réponse s'écrit dès que la bande est à la bonne place.</li>
       <li><b>Correction :</b> une fois le calcul choisi, la bande glisse toute seule d'un rang à la fois jusqu'à la bonne place, puis les zéros nécessaires s'écrivent et la réponse apparaît.</li>
-      <li><b>Le nombre :</b> le taper sur le clavier (bouton du nombre) ou le tirer au dé, selon le niveau.</li>
+      <li><b>Le nombre :</b> le taper ou le tirer au dé, selon le niveau.</li>
       <li><b>Les couleurs des rangs</b> se répondent autour des unités : dizaines et dixièmes en bleu, centaines et centièmes en corail, unités et millièmes en vert.</li>
       <li><b>Les zéros orange</b> sont ceux qu'il faut écrire pour que le nombre soit juste (3 150 ou 0,035).</li>
     </ul>
 
     <h3>Série de calculs</h3>
-    <p>6 ou 10 calculs du plus simple au plus difficile, à faire sur l'ardoise, avec un chrono. Toucher la carte « ? » d'un calcul montre son résultat. « Corriger avec le glisse-nombre » reprend les calculs un par un sur le tableau. « Voir les réponses » les affiche toutes.</p>
+    <p>6 ou 10 calculs du plus simple au plus difficile, à faire sur l'ardoise, avec un chrono. « Corriger avec le glisse-nombre » reprend les calculs un par un sur le tableau. « Voir les réponses » les affiche toutes.</p>
 
     <h3>Réglages et impression</h3>
     <ul>
       <li><b>Niveaux :</b> CE1, multiplier par 10 un entier inférieur à 100. CE2, multiplier un entier par 10 ou par 100. CM1, multiplier un entier par 10, 100, 1 000 et diviser un décimal par 10. CM2, multiplier et diviser un décimal par 10, 100, 1 000.</li>
-      <li><b>Réglages communs aux deux écrans :</b> calculs proposés, calculs à trous, nombre de calculs, partie décimale, ligne de départ.</li>
       <li><b>Imprimer :</b> un glisse-nombre en papier à fabriquer (trois par page, en couleur ou en noir et blanc), un tableau de numération (deux par page) et une fiche de calculs Word avec corrigé.</li>
     </ul>
 
@@ -619,7 +619,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.07</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.08</span></div>
 
 <script>
 /* =========================================================
