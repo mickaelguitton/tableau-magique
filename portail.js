@@ -245,6 +245,9 @@
       #aPropos{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px;padding:0!important;width:min(840px,94vw)!important;max-width:none!important;max-height:88vh;color:#222!important;background:#fff!important;
         box-shadow:0 10px 40px rgba(0,0,0,.25);font:16px/1.5 var(--police-outil);text-align:left}
       #aPropos article:focus,#aPropos:focus{outline:none}
+      #aPropos[open]{display:flex!important;flex-direction:column!important}   /* en colonne : le bas reste toujours visible */
+      #aPropos[open]>article{flex:1 1 auto!important;min-height:0!important;max-height:none!important}
+      #aPropos[open]>.bas,#aPropos[open]>.pied{flex:none!important}
       #aPropos::backdrop{background:rgba(0,0,0,.4)}
       #aPropos article{margin:0;border:none;background:none;box-shadow:none;padding:24px 30px 8px;overflow-y:auto;max-height:calc(88vh - 70px);box-sizing:border-box}
       #aPropos h2{margin:0 0 4px;color:var(--apropos-titre,var(--barre-acc,${c}));font-weight:700;font-size:27px;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0}
@@ -254,7 +257,9 @@
       #aPropos ul{margin:4px 0;padding-left:1.3em;list-style:disc}
       #aPropos b{color:#111}
       #aPropos .licence{margin-top:16px;font-size:15px;color:#666}
-      #aPropos .bas,#aPropos .pied{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:10px 22px 16px;border-top:2px solid #eee}
+      #aPropos>.bas,#aPropos>.pied{position:static!important;inset:auto!important;z-index:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;
+        display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;width:auto!important;
+        margin:0!important;padding:10px 22px 16px!important;border:none!important;border-top:2px solid #eee!important;background:#fff!important;box-shadow:none!important}
       #aPropos .lien-portail{margin-right:auto;display:flex;align-items:center;gap:8px;color:#2B3A67;font-weight:600;font-size:16px;text-decoration:none}
       #aPropos .lien-portail img{width:26px;height:26px;border-radius:22%}
       #aPropos .lien-portail b{color:#7048E8}
@@ -323,7 +328,7 @@
      Une case <input type="checkbox" data-oui-non> devient deux pastilles « Oui » « Non ».
      L'outil garde sa propre logique (ids, name, événements « change ») : rien d'autre à changer. */
   function brancherImprimer(liste) {
-    const fenetres = liste || document.querySelectorAll('dialog.impr');
+    const fenetres = (liste && liste.length !== undefined) ? liste : document.querySelectorAll('dialog.impr');
     if (!fenetres.length) return;
     if (!document.getElementById('style-impr')) {   // la mise en forme n'est ajoutée qu'une fois
     const dossier = location.pathname.replace(racine.pathname, '').split('/')[0];
@@ -337,6 +342,10 @@
         width:min(720px,94vw)!important;max-width:none!important;max-height:90vh;color:#222!important;background:#fff!important;box-shadow:0 10px 40px rgba(0,0,0,.25)!important;
         font:16px/1.4 var(--police-outil)!important;text-align:left;overflow:hidden}
       dialog.impr::backdrop{background:rgba(0,0,0,.4)}
+      dialog.impr[open]{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:0!important}   /* en colonne : le bas reste toujours visible */
+      dialog.impr[open]>article{flex:1 1 auto!important;min-height:0!important;max-height:none!important}
+      dialog.impr[open]>.bas{flex:none!important}
+      dialog.impr:not([open]){display:none!important}
       dialog.impr:focus,dialog.impr article:focus{outline:none}
       dialog.impr article{margin:0;padding:24px 30px 10px;overflow-y:auto;max-height:calc(90vh - 76px);box-sizing:border-box;background:none;border:none;box-shadow:none}
       dialog.impr h2{margin:0 0 4px;color:${titre};font-weight:700;font-size:27px;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0;text-align:left}
@@ -367,7 +376,9 @@
       dialog.impr .impr-choix .cache-oui-non{display:none!important}
       dialog.impr .impr-note{grid-column:2;font-size:14.5px;color:#666;white-space:pre-line}
       dialog.impr .impr-res{margin:10px 0 0;padding-top:10px;border-top:1px solid #eee;font-size:16px;color:#555}
-      dialog.impr .bas{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 22px 18px;border-top:2px solid #eee;background:#fff}
+      dialog.impr>.bas{position:static!important;inset:auto!important;z-index:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;
+        display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;width:auto!important;
+        margin:0!important;padding:12px 22px 18px!important;border:none!important;border-top:2px solid #eee!important;background:#fff!important;box-shadow:none!important}
       dialog.impr .bas button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;font-weight:700;border:2.5px solid ${titre};color:${titre};background:#fff}
       dialog.impr .bas button.impr-go{background:${acc};border-color:${acc};color:${tx}}
       dialog.impr .bas button:disabled{opacity:.4;cursor:not-allowed}
@@ -405,7 +416,7 @@
       fen.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });   // les touches ne pilotent pas l'outil
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherImprimer);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => brancherImprimer());   // sans argument : toutes les fenêtres
   else brancherImprimer();
 
   /* 3 quater. « Une erreur ? Une idée ? » : fenêtre commune pour écrire à l'auteur, sans afficher son adresse.
