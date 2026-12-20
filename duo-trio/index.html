@@ -350,7 +350,8 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
 .barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
-:root{--barre-acc:#7262d0;--barre-bord:#7262d0;--barre-h:40px;--barre-fs:16px}
+:root{--barre-acc:#7262d0;--barre-bord:#7262d0;--barre-h:clamp(32px,4.4vh,40px);--barre-fs:clamp(12px,0.95vw,16px)}
+.tools .barre-btn,.tools .barre-accueil{padding:0 .75em!important}
 </style>
 </head>
 <body>
@@ -359,11 +360,6 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
   <!-- Gauche : plein écran, choix du jeu (sert de titre), cible, calcul, boutons -->
   <aside class="side left">
     <div class="titlebar">
-      <button class="barre-picto round" id="btnFull" title="Plein écran" aria-label="Plein écran">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
-        </svg>
-      </button>
       <nav class="modes" id="modes">
         <button data-mode="duo">Duo</button>
         <button data-mode="trio">Trio</button>
@@ -389,6 +385,11 @@ body #aPropos .bas button{ background:color-mix(in srgb, var(--hint) 45%, white)
       <button class="barre-btn ghost" id="btnSettings">Réglages</button>
       <button class="barre-btn ghost" id="btnPrint" title="Fiches Word à imprimer">Imprimer</button>
       <button class="barre-accueil ghost portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+      <button class="barre-picto round" id="btnFull" title="Plein écran" aria-label="Plein écran">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+        </svg>
+      </button>
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">

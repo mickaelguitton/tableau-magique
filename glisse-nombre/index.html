@@ -64,7 +64,8 @@
 .barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
-:root{--barre-acc:#ffd54a;--barre-bord:#133b35;--barre-acc-tx:#133b35;--barre-h:42px;--barre-fs:17px}
+:root{--barre-acc:#ffd54a;--barre-bord:#133b35;--barre-acc-tx:#133b35;--barre-h:clamp(34px,4.7vh,42px);--barre-fs:clamp(13px,1.05vw,17px)}
+.barre-btn,.barre-accueil{padding:0 .85em!important}
 </style>
 <style>
 /* =========================================================
@@ -425,9 +426,6 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <!-- ===================== En-tête ===================== -->
 <header>
-  <button class="barre-picto picto" id="bPleinEcran" aria-label="Plein écran">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-  </button>
   <nav class="tabs">
     <span class="curseur" aria-hidden="true"></span>
     <button id="tGlisse" class="on">Glisse-nombre</button>
@@ -466,6 +464,9 @@ html.dans-portail .portail-accueil{display:grid !important}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
     </button>
     <button class="barre-accueil picto texte portail-accueil" id="bAccueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</button>
+    <button class="barre-picto picto" id="bPleinEcran" aria-label="Plein écran">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
   </div>
 </header>
 
