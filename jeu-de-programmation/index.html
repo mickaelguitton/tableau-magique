@@ -722,11 +722,11 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <h1 id="titre-anime">Code en chemin</h1>
     <span class="espace"></span>
 
-    <button class="barre-accueil gros-bouton portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</button>
     <button class="gros-bouton" id="acc-atelier"></button>
     <button class="gros-bouton" id="acc-imprimer"></button>
     <button class="rond" data-action="musique" title="Musique" aria-label="Musique"></button>
     <button class="rond" data-action="son" title="Son" aria-label="Son"></button>
+    <button class="barre-accueil gros-bouton portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</button>
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
   </header>
   <div class="barre-modes">
@@ -3080,8 +3080,8 @@ function afficherAccueil(){
   $('#titre-anime').innerHTML = 'Code en chemin'.split('').map((l, i) => l === ' ' ? ' ' : `<span style="animation-delay:${i*.12}s">${l}</span>`).join('');
   $('#logo-robot').innerHTML = unique(dessinRobot());
   orienterRobot($('#logo-robot'), -90);
-  $('#acc-atelier').innerHTML = `${ICONES.crayon}<span>Créer un niveau</span>`;
-  $('#acc-imprimer').innerHTML = `${ICONES.imprimante}<span>Imprimer</span>`;
+  $('#acc-atelier').innerHTML = `<span>Créer un niveau</span>`;   // sans picto, comme les autres applis
+  $('#acc-imprimer').innerHTML = `<span>Imprimer</span>`;   // sans picto, comme les autres applis
   if (!$('#carte-etapes')) $('#carte').innerHTML = dessinerFondCarte();
   $('#carte-etapes').innerHTML = dessinerEtapesCarte();
   // carte plus large que l'écran (téléphone debout) : on la fait défiler jusqu'à la prochaine étape

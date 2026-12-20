@@ -351,7 +351,9 @@ details.sec { display: block; }
 #map { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #map:active { cursor: grabbing; }
 .stage.picking #map { cursor: crosshair; }
-.tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tools { position: absolute; top: 58px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.haut-droite { position: absolute; top: 10px; right: 10px; display: flex; gap: 8px; align-items: center; z-index: 3; }
+.haut-droite .btn-accueil { position: static; }
 .tools .gap { height: 6px; }
 .tool { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .foot .sign { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
@@ -829,10 +831,15 @@ body.printing .lwarn { display: none; }
       <g id="zoom-layer"></g>
     </svg>
 
-    <button class="barre-accueil tool btn-accueil portail-accueil" type="button" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
     <button class="tool panel-btn" id="btn-panel" aria-pressed="true" title="Afficher ou masquer le panneau" aria-label="Afficher ou masquer le panneau">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="20"></line></svg>
     </button>
+
+    <!-- barre commune : Accueil puis plein écran, en haut à droite (les outils de la carte sont dessous) -->
+    <div class="haut-droite">
+      <button class="barre-accueil tool btn-accueil portail-accueil" type="button" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+      <button class="tool barre-picto" id="t-full" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path id="t-full-trace" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg></button>
+    </div>
 
     <div class="tools">
       <button class="tool" id="z-in" title="Zoomer" aria-label="Zoomer"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -844,7 +851,6 @@ body.printing .lwarn { display: none; }
       <button class="tool" id="t-ruler" aria-pressed="false" title="Mesurer une distance" aria-label="Mesurer une distance"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"></path><path d="M7 13l2 2M10 10l2 2M13 7l2 2"></path></svg></button>
       <button class="tool" id="t-clear" title="Effacer les couleurs et repères de cette carte (annulable)" aria-label="Effacer les couleurs et repères"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
       <button class="tool" id="t-print" hidden title="Imprimer la carte" aria-label="Imprimer la carte"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg></button>
-      <button class="tool" id="t-full" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path id="t-full-trace" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg></button>
     </div>
 
     <!-- Rose des vents (case « Rose des vents ») -->
