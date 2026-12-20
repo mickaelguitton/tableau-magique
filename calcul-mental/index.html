@@ -180,6 +180,11 @@ body.seq .actions #btnAns,body.seq .actions #btnNew{justify-self:center}
 
 /* ---------- IMPRESSION ---------- */
 .menu-right{position:absolute;top:2vh;right:3vw;z-index:2;display:flex;gap:.6rem;white-space:nowrap}
+/* barre commune : même hauteur pour tous les boutons du haut du menu ; Accueil plein, couleur de l'appli ; pictos ronds */
+#menu .fs-menu .btn,#menu .menu-right .btn{height:clamp(2.6rem,6vh,3.4rem);padding:0 1.15em;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+#menu .barre-accueil{background:var(--barre,var(--c4));color:#fff}
+#menu .barre-picto{width:clamp(2.6rem,6vh,3.4rem);min-width:clamp(2.6rem,6vh,3.4rem);padding:0}
+#menu .barre-picto svg{flex:0 0 auto;width:1.35em;height:1.35em}
 .grid.g6{grid-template-rows:repeat(3,minmax(0,1fr));gap:5.5vh 4vw;padding:1.5vh 3vw;--fs:clamp(1.4rem,min(4.2vw,8.5vh),5.5rem)}
 .pop{position:fixed;z-index:20;display:none;width:min(27rem,92vw);background:#fff;color:var(--ink);border:.2rem solid var(--c1);border-radius:1rem;padding:.8rem 1rem 1rem;font-size:clamp(.95rem,1.3vw,1.15rem);font-weight:500;line-height:1.35;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.25)}
 .pop .pt{font-weight:800;margin-bottom:.2rem}
@@ -218,10 +223,12 @@ body.gate .screen{display:none!important}
 </section>
 
 <section id="menu" class="screen active">
-  <div class="fs-menu leftbtns"><button class="btn small portail-accueil" onclick="location.href='../'">Accueil</button><button class="btn small fsbtn" aria-label="Plein écran"></button></div>
+  <!-- barre commune du portail : Accueil à gauche ; Réglages, Imprimer, plein écran à droite ; tous centrés sur le titre -->
+  <div class="fs-menu leftbtns"><button class="btn small portail-accueil barre-accueil" onclick="location.href='../'">Accueil</button></div>
   <div class="menu-right">
-    <button id="btnOpt" class="btn small" aria-haspopup="dialog" aria-expanded="false">Options</button>
+    <button id="btnOpt" class="btn small" aria-haspopup="dialog" aria-expanded="false">Réglages</button>
     <button id="btnPrint" class="btn small" aria-haspopup="dialog" aria-expanded="false">Imprimer</button>
+    <button class="btn small fsbtn barre-picto" aria-label="Plein écran"></button>
   </div>
   <header class="menu-head">
     <h1>Calculs en tête</h1>
@@ -279,8 +286,8 @@ body.gate .screen{display:none!important}
   <button id="ppgo" class="btn go">Créer le fichier Word</button>
 </div>
 
-<div id="op" class="pop" role="dialog" aria-label="Options de l'écran">
-  <div class="pt">Options</div>
+<div id="op" class="pop" role="dialog" aria-label="Réglages de l'écran">
+  <div class="pt">Réglages</div>
   <div class="psrc">Pour tous les niveaux, enregistrées automatiquement. Elles ne s'appliquent pas à l'impression.</div>
   <fieldset>
     <label><input type="checkbox" id="o-grad">Du plus simple au plus difficile</label>
@@ -1636,7 +1643,7 @@ const DOCX=(function(){
     setAnsBtn();
     lockStart();
   }
-  function toMenu(){stopTimer();stopSeq();play.classList.remove('active');menu.classList.add('active');}
+  function toMenu(){stopTimer();stopSeq();play.classList.remove('active');menu.classList.add('active');if(typeof alignerBarre==='function')alignerBarre();}
 
   /* ---------- 8. Chronomètre ---------- */
   let tId=null;
@@ -1759,6 +1766,18 @@ const DOCX=(function(){
 
 <script>
 /* Version, hors ligne et mise à jour : gérés par le portail (../portail.js). */
+
+/* Barre commune : les boutons du haut du menu sont centrés en hauteur sur le titre « Calculs en tête » */
+function alignerBarre(){
+  const h=document.querySelector('#menu .menu-head h1'); if(!h || !h.offsetParent) return;
+  const r=h.getBoundingClientRect(), milieu=r.top+r.height/2;
+  document.querySelectorAll('#menu .fs-menu, #menu .menu-right').forEach(g=>{
+    g.style.top=''; const b=g.getBoundingClientRect(), parent=g.offsetParent.getBoundingClientRect();
+    g.style.top=Math.round(milieu-b.height/2-parent.top)+'px';
+  });
+}
+addEventListener('resize',alignerBarre); addEventListener('load',alignerBarre);
+if(document.fonts) document.fonts.ready.then(alignerBarre);
 </script>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
