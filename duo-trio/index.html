@@ -328,8 +328,9 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
    le bouton « ? » suit le jeu affiché (menthe ou lavande), « Duo » et « Trio » gardent chacun leur couleur (titre et rubriques), le reste est en ambre */
 body .bouton-aide{ background:var(--accent); }
 body .bouton-aide:focus-visible{ outline-color:var(--accent); }
-body #aPropos h2 .duo{ color:var(--duo); }
-body #aPropos h2 .trio{ color:var(--trio); }
+body #aPropos h2 .duo, body #aPropos h3.duo{ color:var(--duo); }
+body #aPropos h2 .trio, body #aPropos h3.trio{ color:var(--trio); }
+#ovPrint{ --barre-acc:var(--accent); --barre-bord:var(--accent); }   /* fenêtre Imprimer : couleur du jeu choisi dans la fenêtre */
 /* Petits écrans : l'intitulé au-dessus de ses boutons */
 @media (max-width:600px){
   .modal{ padding:20px 16px; border-radius:22px; }
@@ -348,7 +349,8 @@ body #aPropos h2 .trio{ color:var(--trio); }
 .barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
-:root{--barre-acc:#7262d0;--barre-bord:#7262d0;--barre-h:clamp(32px,4.4vh,40px);--barre-fs:clamp(12px,0.95vw,16px)}
+body{--barre-acc:var(--accent);--barre-bord:var(--accent)}   /* barre, « ? » et À propos : couleur du jeu affiché (Duo ou Trio) */
+:root{--barre-h:clamp(32px,4.4vh,40px);--barre-fs:clamp(12px,0.95vw,16px)}
 .tools .barre-btn,.tools .barre-accueil{padding:0 .75em!important}
 </style>
 </head>
@@ -391,7 +393,7 @@ body #aPropos h2 .trio{ color:var(--trio); }
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.10</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.11</span></span>
     </div>
   </aside>
 </div>
@@ -1141,7 +1143,7 @@ function printNote(){
     + ({ 4:', cibles à 1 à 4 solutions', 8:', cibles à 5 à 8 solutions', 9:', cibles à 9 à 12 solutions' }[c.lim] ?? '');
   const n = P.layout==='diff' ? 2*P.n : P.n, pl = x => x>1 ? 's' : '';
   $('pN').textContent = P.n;
-  tint($('printModal'), P.mode);
+  tint($('ovPrint'), P.mode);
   $('pNote').textContent = `${P.n} feuille${pl(P.n)} A4, ${n} grille${pl(n)}${P.layout==='same' ? ' (chacune en 2 exemplaires)' : ''}${P.corr ? ', puis le corrigé' : ''}. `
     + `Grille ${c.size} × ${c.size}, ${extra} : comme dans les Réglages.`;
 }
