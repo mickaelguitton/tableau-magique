@@ -64,6 +64,12 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border
   filter:drop-shadow(0 .18rem 0 rgba(255,255,255,.85))}
 .subtitle{font-size:clamp(.95rem,min(2vw,3.2vh),1.6rem);font-weight:600;margin-top:-.1rem}
 .fs-menu{position:absolute;top:0;left:0;z-index:2}
+/* Barre commune du portail : Accueil plein à gauche ; Imprimer et plein écran à droite ; même hauteur, centrés sur le titre */
+.menu-right.barre-droite{display:flex;gap:.6rem}
+.menu-head .fs-menu .btn,.menu-head .barre-droite .btn{height:clamp(2.6rem,6vh,3.4rem);padding:0 1.15em;border-radius:999px}
+#menu .menu-head .btn.barre-accueil{background:var(--barre,var(--c4));color:#fff}
+.menu-head .barre-picto{width:clamp(2.6rem,6vh,3.4rem);min-width:clamp(2.6rem,6vh,3.4rem);padding:0}
+.menu-head .barre-picto svg{flex:0 0 auto}
 .menu-right{position:absolute;top:0;right:0;z-index:2}
 /* Fenêtre « Fiche à imprimer » */
 #fiche{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:30}
@@ -1182,8 +1188,8 @@ function renderMenu() {
   const card = (col, act, v, name, sub, extra = '') =>
     `<div class="skill ${col}${extra}"><button class="skgo" data-act="${act}" data-v="${v}"><span>${name}</span><span class="sub">${sub}</span></button></div>`;
   let h = `<div class="menu-head">
-    <div class="fs-menu leftbtns"><button class="btn small portail-accueil" onclick="location.href='../'">Accueil</button><button class="btn small fsbtn" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-    <button class="btn small menu-right" data-act="print">Imprimer</button>
+    <div class="fs-menu leftbtns"><button class="btn small portail-accueil barre-accueil" onclick="location.href='../'">Accueil</button></div>
+    <div class="menu-right barre-droite"><button class="btn small" data-act="print">Imprimer</button><button class="btn small fsbtn barre-picto" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     <h1>À parts égales</h1><div class="subtitle">Fractions et décimaux</div>
     <div class="levels">${Object.keys(CL).map(k => `<button class="lvbtn ${LEVEL_COL[k]} ${S.classe === k ? 'active' : ''}" data-act="classe" data-v="${k}">${k}</button>`).join('')}</div></div>
     <div id="acts"><div class="space"></div>
@@ -1196,6 +1202,7 @@ function renderMenu() {
           (subs.length ? `<button class="reglages" data-act="reglages" data-v="${k}" aria-expanded="${ouvert === k}">${nOn === subs.length ? 'tout' : nOn + ' sur ' + subs.length} ${ouvert === k ? '▴' : '▾'}</button><div class="tchips">${subs.map(([v, lab]) => `<button class="tchip ${subOn(k, v) ? 'on' : ''}" data-act="subchip" data-v="${k}:${v}" title="${k === 'ajouter' && v === 'comp' ? '3/10 + ? = 1' : SUB_EX[v] || ''}">${lab}</button>`).join('')}</div>` : '') + `</div>`; }).join('')}</div>
     </div>`;
   $('#menu').innerHTML = h;
+  alignerBarre();
   $('#menu .skill.ouvert .tchips')?.scrollIntoView({ block: 'nearest' });   // liste ouverte en bas d'écran : on la fait voir
 }
 
@@ -4066,6 +4073,18 @@ function creerZip(fichiers) {
 
 fitClass();
 render();
+
+/* Barre commune : les boutons du haut du menu sont centrés en hauteur sur le titre « À parts égales » */
+function alignerBarre(){
+  const h=document.querySelector('#menu .menu-head h1'); if(!h || !h.offsetParent) return;
+  const r=h.getBoundingClientRect(), milieu=r.top+r.height/2;
+  document.querySelectorAll('#menu .fs-menu, #menu .barre-droite').forEach(g=>{
+    g.style.top=''; const b=g.getBoundingClientRect();
+    g.style.top=Math.round(parseFloat(getComputedStyle(g).top)+milieu-(b.top+b.height/2))+'px';
+  });
+}
+addEventListener('resize',alignerBarre);
+if(document.fonts) document.fonts.ready.then(alignerBarre);
 </script>
 </body>
 </html>
