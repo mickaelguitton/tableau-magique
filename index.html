@@ -123,9 +123,9 @@
   /* Bouton « Installer l'application » discret, en haut à droite, quand on découvre en ligne */
   #installer-coin{display:none}
   html.en-ligne #installer-coin{
-    display:block;position:fixed;top:clamp(10px,2vh,22px);right:clamp(12px,2vw,28px);z-index:5;
-    font:600 15px "Fredoka",system-ui,sans-serif;color:#fff;cursor:pointer;
-    background:var(--violet);border:none;border-radius:999px;padding:.5em 1.2em;box-shadow:0 4px 0 #6A4BD1;
+    display:inline-flex;align-items:center;position:fixed;top:calc(var(--haut-boutons,16px) + 4px);right:calc(clamp(12px,2vw,28px) + 48px);z-index:5;   /* à gauche du plein écran */
+    height:28px;padding:0 13px;font:600 14px "Fredoka",system-ui,sans-serif;color:#fff;cursor:pointer;   /* même taille que « Choisir mes outils » */
+    background:var(--violet);border:2px solid var(--violet);border-radius:999px;box-shadow:0 3px 0 #6A4BD1;
   }
 
   /* ---------- Page d'accueil du site (classe « bienvenue » posée par portail.js) ----------
@@ -281,21 +281,32 @@
      Sur le site en ligne, le bouton ouvre seulement une fenêtre qui invite à installer l'appli. */
   #choisir{display:none}
   html.appli #choisir, html.en-ligne #choisir{
-    display:block;position:fixed;top:clamp(10px,2vh,22px);left:clamp(12px,2vw,28px);z-index:5;
-    font:600 15px "Fredoka",system-ui,sans-serif;color:#5B3FC4;cursor:pointer;
-    background:#fff;border:2px solid var(--violet);border-radius:999px;padding:.45em 1.1em;box-shadow:0 4px 0 rgba(106,75,209,.35);
+    display:inline-flex;align-items:center;position:fixed;top:calc(var(--haut-boutons,16px) + 4px);left:clamp(12px,2vw,28px);z-index:5;
+    height:28px;padding:0 12px;font:600 14px "Fredoka",system-ui,sans-serif;color:var(--violet);cursor:pointer;   /* comme « Données sur cet appareil » */
+    background:#fff;border:2px solid var(--violet);border-radius:999px;box-shadow:0 3px 0 rgba(106,75,209,.35);transition:transform .15s ease;
   }
-  html.choix-outils #choisir{background:var(--violet);color:#fff;box-shadow:0 4px 0 #6A4BD1}
+  html:not(.bienvenue) body{padding-top:3.5vh}   /* écran des outils : le titre remonte un peu */
+  /* Boutons du haut, centrés en hauteur sur le titre (voir centrerBoutons) */
+  #plein-portail{display:none}
+  html.appli #plein-portail, html.en-ligne #plein-portail{
+    display:grid;place-items:center;position:fixed;top:var(--haut-boutons,16px);right:clamp(12px,2vw,28px);z-index:5;
+    width:36px;height:36px;padding:0;border-radius:50%;cursor:pointer;color:var(--violet);
+    background:#fff;border:2px solid var(--violet);box-shadow:0 3px 0 rgba(106,75,209,.35);transition:transform .15s ease;
+  }
+  #plein-portail:hover,#plein-portail:focus-visible{transform:scale(1.06);outline:none}
+  #plein-portail svg{width:20px;height:20px}
+  #choisir:hover,#choisir:focus-visible{transform:scale(1.05);outline:none}
+  html.choix-outils #choisir{background:var(--violet);color:#fff;box-shadow:0 3px 0 #6A4BD1}
   #autres{display:none}
-  html.avec-favoris #autres{display:block;flex:none;width:min(1440px,100%);margin:2vh auto 1vh}
+  html.avec-favoris #autres{display:block;flex:none;width:min(1480px,100%);margin:2vh auto 1vh}
   html.avec-favoris main{flex:1}
   #autres h2{font:600 18px "Fredoka",system-ui,sans-serif;color:var(--encre-douce);margin:0 0 12px 4px;display:flex;align-items:center;gap:10px}
   #autres h2::after{content:"";flex:1;height:2px;background:rgba(91,103,133,.2)}
   .rang-mini{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
-  .mini{width:var(--lm,170px);display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 10px 6px 6px;
+  .mini{width:var(--lm,170px);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 10px 6px 6px;
     text-decoration:none;box-shadow:0 4px 0 var(--ombre);min-height:48px;position:relative;border:2px solid transparent;transition:transform .15s ease}
   .mini:hover,.mini:focus-visible{transform:translateY(-3px);border-color:var(--couleur);outline:none}
-  .mini img{width:56px;height:32px;object-fit:cover;border-radius:6px;flex:none}
+  .mini img{width:min(56px,calc(var(--lm,170px) * .3));aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:6px;flex:none}   /* étiquettes étroites : image plus petite, nom lisible */
   .mini span{font:600 14.5px/1.12 "Fredoka",system-ui,sans-serif;color:var(--couleur)}
   .nouveau{position:absolute;top:-12px;right:-10px;z-index:3;background:#F25C54;color:#fff;font:600 14px/1.5 "Fredoka",system-ui,sans-serif;
     border-radius:999px;padding:1px 11px;box-shadow:0 3px 0 #b63a33;pointer-events:none}
@@ -351,6 +362,7 @@
 <main id="tuiles"></main>
 <section id="autres" aria-label="Autres outils"></section>
 <button id="choisir" type="button">★ Choisir mes outils</button>
+<button id="plein-portail" type="button" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></button>
 <button id="installer-coin" type="button">Installer l’application</button>
 
 <!-- Page d'accueil du site : deux choix, puis l'aperçu des outils (fabriqué à partir de outils.js) -->
@@ -404,7 +416,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.19</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.20</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -478,7 +490,7 @@
     zone.querySelectorAll('.rang-mini').forEach(r => { r.before(...r.children); r.remove(); });
     if (!minis.length) return;
     const W = zone.clientWidth, n = minis.length;
-    const parRangee = Math.max(2, Math.min(9, Math.floor((W + 12) / (150 + 12))));
+    const parRangee = Math.max(2, Math.min(9, Math.floor((W + 12) / (140 + 12))));
     const lignes = Math.ceil(n / parRangee), base = Math.floor(n / lignes), courtes = lignes - n % lignes;
     const colonnes = Math.ceil(n / lignes);
     zone.style.setProperty('--lm', Math.min(176, Math.floor((W - 12 * (colonnes - 1)) / colonnes)) + 'px');
@@ -661,7 +673,17 @@
     }
     appliquer(meilleur.colonnes, meilleur.l);
   }
+  /* Plein écran, comme dans les outils */
+  document.getElementById('plein-portail').addEventListener('click', () => {
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  });
+  /* Boutons du haut centrés en hauteur sur le titre (le bouton rond de 36 px sert de référence) */
+  function centrerBoutons(){
+    const t = document.getElementById('titre').getBoundingClientRect();
+    html.style.setProperty('--haut-boutons', Math.max(6, Math.round(t.top + t.height / 2 - 18)) + 'px');
+  }
   function disposerTout(){
+    centrerBoutons();
     document.documentElement.classList.remove('defile-apercus', 'defile-tuiles');   // chaque zone se mesure sans défilement
     placerAutres();   // d'abord les autres outils : les outils choisis prennent la place qui reste
     const choisis = html.classList.contains('avec-favoris');
