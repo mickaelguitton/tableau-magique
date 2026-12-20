@@ -26,7 +26,7 @@ self.OUTILS = [
   {
     dossier: 'nature-des-mots',
     domaine: 'francais',
-    version: '2.03',
+    version: '2.04',
     nom: 'La gym des mots',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de la grammaire gym du blog Charivari à l’école. Les élèves identifient la nature de chaque mot de la phrase '
@@ -40,7 +40,7 @@ self.OUTILS = [
   {
     dossier: 'machine-conjugaison',
     domaine: 'francais',
-    version: '2.02',
+    version: '2.03',
     nom: 'Machine à conjuguer',
     niveau: 'cycles 2 et 3',
     texte: 'La machine tire au sort un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise puis on affiche '
@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.31',
+    version: '2.32',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'homophones-grammaticaux',
     domaine: 'francais',
-    version: '1.03',
+    version: '1.04',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
@@ -121,7 +121,7 @@ self.OUTILS = [
   {
     dossier: 'calcul-mental',
     domaine: 'maths',
-    version: '2.01',                             // numéro de CET outil : à changer quand on le modifie
+    version: '2.02',                             // numéro de CET outil : à changer quand on le modifie
     nom: 'Calculs en tête',
     niveau: 'calcul mental · du CP au CM2',
     texte: 'Compétences du programme. Projection de calculs au tableau. Les élèves répondent sur leur ardoise. '
@@ -148,7 +148,7 @@ self.OUTILS = [
   {
     dossier: 'le-compte-est-bon',
     domaine: 'maths',
-    version: '1.03',
+    version: '1.04',
     nom: 'Ciblo',
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '
@@ -174,7 +174,7 @@ self.OUTILS = [
   {
     dossier: 'baton-de-calcul',
     domaine: 'maths',
-    version: '1.02',
+    version: '1.03',
     nom: 'Bâton MultipliX',
     niveau: 'tables de multiplication · du CE1 au CM2',
     texte: 'Un bâton de calcul gradué à projeter pour apprendre les tables de multiplication. Pas à pas : la table se construit '
@@ -214,7 +214,7 @@ self.OUTILS = [
   {
     dossier: 'fractions',
     domaine: 'maths',
-    version: '2.01',
+    version: '2.02',
     nom: 'À parts égales',
     niveau: 'fractions et décimaux · du CE1 au CM2',
     texte: 'Les fractions et les décimaux à projeter : barres, disques et droites graduées qu’on partage et qu’on colorie, '
@@ -268,7 +268,7 @@ self.OUTILS = [
   {
     dossier: 'tirage-au-sort',
     domaine: 'classe',
-    version: '2.02',
+    version: '2.03',
     nom: 'À qui le tour ?',
     niveau: 'tous niveaux',
     texte: 'Une roue colorée tire au sort un élève de la liste de la classe, avec l’historique des tirages.',
@@ -279,7 +279,7 @@ self.OUTILS = [
   {
     dossier: 'minuteur-visuel',
     domaine: 'classe',
-    version: '2.01',
+    version: '2.02',
     nom: 'Le temps en couleur',
     niveau: 'minuteur visuel · tous niveaux',
     texte: 'Un minuteur visuel à projeter : le temps qui reste se voit sur un disque qui se vide, une barre ou un sablier. '
@@ -306,7 +306,7 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-revision',
     domaine: 'classe',
-    version: '2.04',
+    version: '2.05',
     nom: 'À la poursuite des diamants',
     niveau: 'jeu de révision · tous niveaux',
     texte: 'Jeu de révision en équipes. Trois ou quatre équipages de pirates tournent autour de l’île : une bonne réponse '
