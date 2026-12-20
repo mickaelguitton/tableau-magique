@@ -57,7 +57,7 @@
   html,body{margin:0; height:100%}
   body{
     font-family:var(--police); background:var(--fond); color:var(--noir);
-    display:grid; grid-template-columns:var(--colonne, 270px) 1fr; grid-template-rows:minmax(0,1fr) auto auto;
+    display:grid; grid-template-columns:var(--colonne, 270px) 1fr; grid-template-rows:minmax(0,1fr) auto;   /* la colonne descend jusqu'en bas */
     height:100vh; height:100dvh; overflow:hidden;    /* tout tient dans l'écran : seule la colonne défile si besoin */
   }
   button{font:inherit; font-weight:600; border:none; cursor:pointer}
@@ -65,8 +65,10 @@
   /* ===== Colonne de gauche : titre, classes, modes ===== */
   header{
     grid-column:1; grid-row:1; display:flex; flex-direction:column; gap:14px;
-    background:#fff; padding:16px 14px 8px; min-height:0; overflow-y:auto; scrollbar-width:thin;
+    background:#fff; padding:16px 14px 8px; min-height:0; overflow:hidden;
   }
+  /* Seule la partie sous les classes (CP … CM2) défile si besoin : titre et classes restent en place */
+  #modes{flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; margin-right:-8px; padding-right:8px}
   .titre{text-align:center}
   .titre h1{margin:4px 0 0; font-size:1.9rem; line-height:1.08; letter-spacing:.5px; color:var(--orange)}
   .sous-titre{margin:4px 0; font-size:.85rem; font-weight:600; color:var(--vert); line-height:1.3}
@@ -121,7 +123,7 @@
   #affichage button.actif{background:var(--violet); color:#fff}
 
   /* ===== Zone de la droite ===== */
-  main{grid-column:2; grid-row:1 / 3; display:flex; flex-direction:column; padding:16px; min-height:0}
+  main{grid-column:2; grid-row:1 / 3; display:flex; flex-direction:column; padding:16px 16px 10px; min-height:0}   /* boutons tout en bas */
   .scene{
     position:relative; flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;
     background:var(--carte); border-radius:28px; box-shadow:0 4px 18px rgba(0,0,0,.08); padding:10px 14px;
@@ -184,7 +186,7 @@
   #actions button.principal{background:var(--orange); color:#fff}
   #actions button.nouveau{background:var(--vert); color:#fff}
 
-  footer{grid-column:1 / 3; text-align:right; font-size:.7rem; color:var(--doux); padding:2px 20px 6px 0}
+  footer{position:fixed; right:20px; bottom:4px; font-size:.7rem; color:var(--doux)}   /* signature en bas à droite, sans prendre de place */
 
   /* ===== Petits écrans et vidéoprojecteurs de faible résolution ===== */
   @media (max-width:1100px){
@@ -210,8 +212,8 @@
   }
   @media (max-width:760px){                       /* téléphone, demi-écran : tout à la suite, la page défile */
     body{display:flex; flex-direction:column; height:auto; overflow:visible}
-    main{order:1} #reglages{order:2} footer{order:3}
-    header{overflow:visible}
+    main{order:1} #reglages{order:2} footer{order:3; position:static; text-align:right}
+    header{overflow:visible} #modes{overflow:visible}
     main{padding:8px; min-height:70vh}
     .scene{border-radius:18px; padding:8px 6px}
     #dessin{max-height:none}
@@ -313,7 +315,7 @@
   <p class="impr-res" id="ficheResume"></p>
 </article><div class="bas"><button type="button" id="ficheAnnuler" data-fermer-impr>Annuler</button><button type="button" id="ficheCreer" class="impr-go">Créer la fiche Word</button></div></dialog>
 
-<footer>M. Guitton<span class="app-version"> – v2.06</span></footer>
+<footer>M. Guitton<span class="app-version"> – v2.07</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
@@ -1082,8 +1084,11 @@ function rendre() {
 // Modes « Trouver le nombre » et « Placer le nombre »
 function rendreExercice() {
   const avecLettres = etat.mode === 'placer' && etat.lettres;
-  const exo = etat.exo, Y = avecLettres ? 240 : 205, xCible = xDe(exo.t, exo.n);
-  if (avecLettres) svg.setAttribute('viewBox', `0 0 ${L} 365`);   // place pour la rangée de lettres
+  // ECART : la droite descend un peu, loin de la consigne ; le même espace est ajouté au-dessus (voir fin de la fonction),
+  // pour que la consigne, au centre de la zone, reste à la même place à l'écran
+  const ECART = 34;
+  const exo = etat.exo, Y = (avecLettres ? 240 : 205) + ECART, xCible = xDe(exo.t, exo.n);
+  svg.setAttribute('viewBox', `0 0 ${L} ${(avecLettres ? 365 : 330) + ECART}`);   // place pour la rangée de lettres
   dessinerDroite(exo.n, Y, i => longueurTrait(exo, i));
   dessinerEtiquettes(exo.n, Y, i => etiquetteGraduation(exo, i), etat.voirGraduations);
 
@@ -1149,6 +1154,8 @@ function rendreExercice() {
     if (!etat.animerEtape) [...svg.children].slice(avantEtape).forEach(e => e.classList.add('fixe'));
   }
   etat.animerEtape = false;
+  const [vx, , vl, vh] = svg.getAttribute('viewBox').split(' ').map(Number);
+  svg.setAttribute('viewBox', `${vx} ${-ECART} ${vl} ${vh + ECART}`);   // espace au-dessus de la consigne
 }
 
 // Message après « Vérifier » en mode « Placer » : juste, faux ou pas de réponse

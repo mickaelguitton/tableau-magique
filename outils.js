@@ -201,7 +201,7 @@ self.OUTILS = [
   {
     dossier: 'droites-graduees',
     domaine: 'maths',
-    version: '2.06',
+    version: '2.07',
     nom: 'La route des nombres',
     niveau: 'droites graduées · du CP au CM2',
     texte: 'Des droites graduées à projeter, sur le modèle des évaluations nationales. Trouver le nombre montré par la flèche, '
