@@ -47,7 +47,7 @@
 @supports (height:1dvh){:root{--u:min(1dvh, 0.5625vw)}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--fond);color:var(--texte);font-family:"Segoe UI",Arial,Helvetica,sans-serif;overflow:hidden;user-select:none;display:flex;flex-direction:column}
+body{background:var(--fond);color:var(--texte);font-family:var(--police-outil,"Nunito","Segoe UI",Arial,sans-serif);overflow:hidden;user-select:none;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer;border:none}
 
 /* =====================================================================
@@ -309,7 +309,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.06</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.07</span></div>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
 <div class="voile" id="reglages">

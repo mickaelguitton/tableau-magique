@@ -45,7 +45,7 @@
 /* Sur téléphone et tablette : pas de zoom quand on tape vite deux fois sur une touche (double tape), le pincement reste possible */
 html,body,button,#clavier,#grille{touch-action:manipulation}
 button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-body{background:linear-gradient(160deg,#dfe2fa 0%,#ebe3f7 55%,#fbf0d6 100%);font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1b2433;display:flex;flex-direction:column;overflow:hidden}
+body{background:linear-gradient(160deg,#dfe2fa 0%,#ebe3f7 55%,#fbf0d6 100%);font-family:var(--police-outil,"Nunito","Segoe UI",Arial,sans-serif);color:#1b2433;display:flex;flex-direction:column;overflow:hidden}
 button{font-family:inherit;cursor:pointer}
 
 /* Barre du haut */
@@ -204,7 +204,7 @@ a.bouton{text-decoration:none;display:inline-block}
 </div>
 
 
-<div id="signature">M. Guitton<span class="app-version"> – v1.10</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.11</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">

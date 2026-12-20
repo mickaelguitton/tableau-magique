@@ -28,6 +28,30 @@
     prep: { c: '#7B3FB0', tx: '#ffffff', l: '#ECE0F5' },
     pp:   { c: '#9E1B32', tx: '#ffffff', l: '#F3D6D9' }
   };
+  /* 0 bis. La police commune des boutons, menus et fenêtres : Nunito (enregistrée avec le portail, donc la même
+     sur tous les ordinateurs, même sans connexion). Les textes lus par les élèves gardent la police choisie par chaque outil.
+     Hauteur de ligne ramenée à celle de Segoe UI (police d'avant sur Windows) : les boutons gardent leur taille. */
+  (function policeNunito() {
+    const fichier = n => new URL('fonts/' + n, racine).href;
+    const pre = document.createElement('link');                      // chargée tout de suite : pas de saut d'affichage
+    pre.rel = 'preload'; pre.as = 'font'; pre.type = 'font/woff2'; pre.crossOrigin = 'anonymous'; pre.href = fichier('nunito-latin.woff2');
+    document.head.prepend(pre);
+    const st = document.createElement('style');
+    st.textContent =
+      `@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:block;ascent-override:98.6%;descent-override:34.4%;line-gap-override:0%;src:url(${fichier('nunito-latin.woff2')}) format("woff2");` +
+      `unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}` +
+      `@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:block;ascent-override:98.6%;descent-override:34.4%;line-gap-override:0%;src:url(${fichier('nunito-latin-ext.woff2')}) format("woff2");` +
+      `unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}` +
+      `:root{--police-outil:"Nunito","Segoe UI",Arial,sans-serif}` +
+      // Arial et Georgia ne sont pas sur tous les appareils (tablettes, téléphones, Linux) : on fournit des polices
+      // aux mêmes mesures (Arimo pour Arial, Gelasio pour Georgia), pour un affichage identique partout.
+      ['Arial', 'Helvetica', 'Helvetica Neue'].map(n =>
+        `@font-face{font-family:"${n}";font-style:normal;font-weight:400 700;font-display:swap;src:url(${fichier('arimo.woff2')}) format("woff2")}` +
+        `@font-face{font-family:"${n}";font-style:italic;font-weight:400 700;font-display:swap;src:url(${fichier('arimo-italique.woff2')}) format("woff2")}`).join('') +
+      `@font-face{font-family:"Georgia";font-style:normal;font-weight:400 700;font-display:swap;src:url(${fichier('gelasio.woff2')}) format("woff2")}` +
+      `@font-face{font-family:"Georgia";font-style:italic;font-weight:400 700;font-display:swap;src:url(${fichier('gelasio-italique.woff2')}) format("woff2")}`;
+    document.head.prepend(st);
+  })();
   (function variablesNatures() {
     const st = document.createElement('style');
     st.textContent = ':root{' + Object.entries(self.NATURES_COULEURS)
@@ -215,7 +239,7 @@
     style.textContent = `
       .signature-bas{position:fixed;right:16px;bottom:5px;z-index:20;font:11px/1.3 "Segoe UI",Arial,sans-serif;text-align:right}
       #aPropos{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px;padding:0!important;width:min(840px,94vw)!important;max-width:none!important;max-height:88vh;color:#222!important;background:#fff!important;
-        box-shadow:0 10px 40px rgba(0,0,0,.25);font:16px/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;text-align:left}
+        box-shadow:0 10px 40px rgba(0,0,0,.25);font:16px/1.5 var(--police-outil);text-align:left}
       #aPropos article:focus,#aPropos:focus{outline:none}
       #aPropos::backdrop{background:rgba(0,0,0,.4)}
       #aPropos article{margin:0;border:none;background:none;box-shadow:none;padding:24px 30px 8px;overflow-y:auto;max-height:calc(88vh - 70px);box-sizing:border-box}
@@ -296,7 +320,7 @@
     style.textContent = `
       dialog.impr{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px!important;padding:0!important;
         width:min(720px,94vw)!important;max-width:none!important;max-height:90vh;color:#222!important;background:#fff!important;box-shadow:0 10px 40px rgba(0,0,0,.25)!important;
-        font:16px/1.4 "Segoe UI","Helvetica Neue",Arial,sans-serif!important;text-align:left;overflow:hidden}
+        font:16px/1.4 var(--police-outil)!important;text-align:left;overflow:hidden}
       dialog.impr::backdrop{background:rgba(0,0,0,.4)}
       dialog.impr:focus,dialog.impr article:focus{outline:none}
       dialog.impr article{margin:0;padding:24px 30px 10px;overflow-y:auto;max-height:calc(90vh - 76px);box-sizing:border-box;background:none;border:none;box-shadow:none}

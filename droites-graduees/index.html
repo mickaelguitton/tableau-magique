@@ -49,7 +49,7 @@
   :root{
     --noir:#1e1e24; --orange:#ff6b35; --vert:#2a9d8f; --violet:#9b5de5;
     --fond:#f5f3ef; --carte:#ffffff; --gris-clair:#efefed; --doux:#66666e; --gris:#b0b0b0;
-    --police:"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    --police:var(--police-outil,"Nunito","Segoe UI",Arial,sans-serif);
   }
 
   /* ===== Page : menu à gauche, droite à droite, signature en bas ===== */
@@ -313,7 +313,7 @@
   <p class="impr-res" id="ficheResume"></p>
 </article><div class="bas"><button type="button" id="ficheAnnuler" data-fermer-impr>Annuler</button><button type="button" id="ficheCreer" class="impr-go">Créer la fiche Word</button></div></dialog>
 
-<footer>M. Guitton<span class="app-version"> – v2.04</span></footer>
+<footer>M. Guitton<span class="app-version"> – v2.05</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->

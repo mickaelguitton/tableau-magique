@@ -16,7 +16,7 @@ for (let i = 0; i < texteListe.length; i++) empreinte = (empreinte * 31 + texteL
 const RESERVES = {
   [PREFIXE + 'liste-' + (empreinte >>> 0).toString(36)]: ['outils.js'],
   [PREFIXE + 'portail-' + self.APP_VERSION]: [
-    './', 'mentions-legales.html', 'version.js', 'portail.js', 'sauvegarde.js', 'manifest.webmanifest', 'fonts/fredoka.woff2',
+    './', 'mentions-legales.html', 'version.js', 'portail.js', 'sauvegarde.js', 'manifest.webmanifest', 'fonts/fredoka.woff2', 'fonts/nunito-latin.woff2', 'fonts/nunito-latin-ext.woff2', 'fonts/arimo.woff2', 'fonts/arimo-italique.woff2', 'fonts/gelasio.woff2', 'fonts/gelasio-italique.woff2',
     'icone-tbi-192.png', 'icone-tbi-512.png', 'icone-tbi-maskable-512.png', 'icone-tbi-apple.png', 'icone-tbi-favicon.png',
     'images/icone-tableau.svg'
   ]

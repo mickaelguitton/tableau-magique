@@ -26,7 +26,7 @@ self.OUTILS = [
   {
     dossier: 'nature-des-mots',
     domaine: 'francais',
-    version: '2.06',
+    version: '2.07',
     nom: 'La gym des mots',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de la grammaire gym du blog Charivari à l’école. Les élèves identifient la nature de chaque mot de la phrase '
@@ -52,7 +52,7 @@ self.OUTILS = [
   {
     dossier: 'copie-guidee',
     domaine: 'francais',
-    version: '1.52',
+    version: '1.53',
     nom: 'La copie guidée',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de l’outil Copilote de Mathilde Lollier, pour faciliter la copie d’un texte. '
@@ -67,7 +67,7 @@ self.OUTILS = [
   {
     dossier: 'syllabes-en-couleur',
     domaine: 'francais',
-    version: '2.04',
+    version: '2.05',
     nom: 'Syllabes en couleur',
     niveau: 'adapter un texte · dys',
     texte: 'Pour préparer des textes adaptés à la lecture des élèves avec des troubles d’apprentissage / dys. '
@@ -107,7 +107,7 @@ self.OUTILS = [
   {
     dossier: 'mot-a-deviner',
     domaine: 'francais',
-    version: '1.10',
+    version: '1.11',
     nom: 'Lettre à lettre',
     niveau: 'mot à deviner · en équipes',
     texte: 'Un mot à deviner, dans l’esprit de Motus ou de Wordle, à projeter au tableau. Une lettre bien placée devient bleue, une lettre mal placée orange. '
@@ -148,7 +148,7 @@ self.OUTILS = [
   {
     dossier: 'le-compte-est-bon',
     domaine: 'maths',
-    version: '1.06',
+    version: '1.07',
     nom: 'Ciblo',
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '
@@ -174,7 +174,7 @@ self.OUTILS = [
   {
     dossier: 'baton-de-calcul',
     domaine: 'maths',
-    version: '1.04',
+    version: '1.05',
     nom: 'Bâton MultipliX',
     niveau: 'tables de multiplication · du CE1 au CM2',
     texte: 'Un bâton de calcul gradué à projeter pour apprendre les tables de multiplication. Pas à pas : la table se construit '
@@ -187,7 +187,7 @@ self.OUTILS = [
   {
     dossier: 'geometrie',
     domaine: 'maths',
-    version: '3.02',
+    version: '3.03',
     nom: 'La fabrique à figures',
     niveau: 'cycle 3',
     texte: 'Un outil de géométrie plus simple et plus facile à utiliser au tableau interactif que GeoGebra. '
@@ -201,7 +201,7 @@ self.OUTILS = [
   {
     dossier: 'droites-graduees',
     domaine: 'maths',
-    version: '2.04',
+    version: '2.05',
     nom: 'La route des nombres',
     niveau: 'droites graduées · du CP au CM2',
     texte: 'Des droites graduées à projeter, sur le modèle des évaluations nationales. Trouver le nombre montré par la flèche, '
@@ -241,7 +241,7 @@ self.OUTILS = [
   {
     dossier: 'lire-l-heure',
     domaine: 'maths',
-    version: '2.03',
+    version: '2.04',
     nom: 'Les aiguilles du temps\u00a0· Tic\u2011Tac\u00a0Time',   // coupure seulement après « · »
     niveau: 'lire l’heure · français et anglais',
     texte: 'Une horloge à aiguilles à faire tourner au tableau pour apprendre à lire l’heure en français et en anglais, '
@@ -292,7 +292,7 @@ self.OUTILS = [
   {
     dossier: 'fonds-quadrillages-et-tableaux',
     domaine: 'classe',
-    version: '1.04',
+    version: '1.05',
     nom: 'Toile de fond',
     niveau: 'fonds · quadrillages · tableaux numération et conversion',
     texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '

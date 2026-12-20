@@ -65,7 +65,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:"Segoe UI","Trebuchet MS",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+body{font-family:var(--police-outil,"Nunito","Segoe UI",Arial,sans-serif);background:var(--bg);color:var(--ink)}
 button{font:inherit;color:inherit}
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 
@@ -198,7 +198,7 @@ button{font:inherit;color:inherit}
 .preview{flex:1;overflow:auto;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-content:flex-start;padding-bottom:20px}
 
 /* Feuille A4 (aperçu et impression) */
-.sheet{width:210mm;height:297mm;background:#fff;padding:12mm 13mm 10mm;display:flex;flex-direction:column;position:relative;box-shadow:0 4px 20px rgba(31,42,68,.15);color:#1f2a44;font-family:"Segoe UI","Trebuchet MS",sans-serif}
+.sheet{width:210mm;height:297mm;background:#fff;padding:12mm 13mm 10mm;display:flex;flex-direction:column;position:relative;box-shadow:0 4px 20px rgba(31,42,68,.15);color:#1f2a44;font-family:inherit}
 .sh-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f2a44;padding-bottom:3mm}
 .sh-title{font-size:22pt;font-weight:800;color:var(--primary)}
 .sh-name{font-size:12pt}
@@ -249,7 +249,7 @@ button{font:inherit;color:inherit}
 .face{fill:#fff}
 .tick{stroke:#a3abbc;stroke-width:2;stroke-linecap:round}
 .tick.h{stroke:var(--ink);stroke-width:4.5}
-.hnum{font-size:34px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-family:"Segoe UI","Trebuchet MS",sans-serif}
+.hnum{font-size:34px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-family:inherit}
 .n24{font-size:16px;font-weight:700;fill:var(--r24);text-anchor:middle;dominant-baseline:central;font-family:inherit}
 .mnum-bg{fill:#e8f0fd}
 .mnum{font-size:15px;font-weight:800;fill:var(--min);text-anchor:middle;dominant-baseline:central;font-family:inherit}
@@ -457,7 +457,7 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
       <button class="btn" id="hidePanel">Masquer les réglages</button>
     </aside>
   </main>
-  <div class="signature">M. Guitton<span class="app-version"> – v2.03</span></div>
+  <div class="signature">M. Guitton<span class="app-version"> – v2.04</span></div>
 </div>
 
 <div id="printOnly"></div>
