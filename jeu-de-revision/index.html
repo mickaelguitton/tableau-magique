@@ -55,7 +55,6 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 #app.app-fakefullscreen #controls select,#app.app-fakefullscreen #controls button{font-size:clamp(10px,1.6vh,13px);padding:clamp(2px,.5vh,4px) 6px}
 #app.app-fakefullscreen #controls select{padding:clamp(2px,.5vh,4px) 8px}
 #app.app-fakefullscreen #controls .lbl{display:none}
-#app.app-fakefullscreen #accueilbtn{display:none!important}   /* en plein écran, on sort d'abord du plein écran pour revenir à l'accueil */
 #app.app-fakefullscreen #hint{flex:0 0 auto}
 #app.app-fakefullscreen #game{flex:1 1 auto;min-height:0;align-items:stretch;justify-content:center}
 #app.app-fakefullscreen #mapwrap{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;flex:0 0 auto}
@@ -101,7 +100,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 #mutebtn,#fsbtn{font-size:16px;padding:0 10px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 #mutebtn.muted{opacity:.5}
 /* pictos son et plein écran : les mêmes que dans les autres outils du portail */
-.ico-son,.ico-pe{width:1.25em;height:1.25em;display:block}
+.ico-son,.ico-pe,.ico-q{width:1.25em;height:1.25em;display:block}
 /* bouton « Accueil » du portail (caché quand le fichier est ouvert seul) */
 #accueilbtn{padding:6px 10px;border-radius:6px;border:1px solid #8b6000;background:#c8a030;color:#2a1500;font-size:13px;font-weight:700;cursor:pointer;align-items:center}
 #accueilbtn:hover{background:#d8b040}
@@ -165,6 +164,30 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 #credits{margin-top:8px;font-family:Georgia,serif;font-size:10px;line-height:1.45;text-align:center;color:#e8d090;opacity:.65}
 #credits a{color:inherit;text-decoration:underline}
 #app.app-fakefullscreen #credits{flex:0 0 auto;margin-top:3px;font-size:clamp(8px,1.2vh,10px)}
+/* ===== Harmonisation avec les autres outils du portail =====
+   L'appli occupe toute la fenêtre. Colonne de gauche : Accueil, puis la partie (équipes, cases, nouvelle partie, annuler).
+   En haut à droite, au-dessus des équipes : pictos ronds (règles, questions, son, plein écran). Signature en bas à droite. */
+#app.app-fakefullscreen{--gauche:clamp(150px,13vw,230px);border-radius:0;z-index:1;   /* sous le bouton « ? » du portail */
+  padding:clamp(8px,1.4vh,16px) 66px clamp(6px,1vh,12px) clamp(10px,1.4vw,24px)}   /* 66 px à droite : place du bouton « ? » */
+#gauche{display:none}
+#app.app-fakefullscreen #gauche{display:flex;flex-direction:column;gap:clamp(14px,4vh,40px);position:absolute;z-index:3;
+  left:clamp(10px,1.4vw,24px);top:clamp(8px,1.4vh,16px);width:var(--gauche)}
+#app.app-fakefullscreen #game,#app.app-fakefullscreen #topbar{padding-left:var(--gauche)}
+#app.app-fakefullscreen #accueilbtn{align-self:flex-start;display:inline-flex;font:700 clamp(16px,2.3vh,22px) Georgia,serif;padding:.4em 1.15em;
+  border-radius:999px;border:3px solid #7a5000;background:#c8a030;color:#2a1500;box-shadow:0 4px 0 #7a5000,0 6px 14px rgba(0,0,0,.35)}
+#app.app-fakefullscreen #accueilbtn:hover{background:#d8b040}
+#app.app-fakefullscreen #partie{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,12px);margin-top:clamp(40px,9vh,100px)}
+#app.app-fakefullscreen #partie select,#app.app-fakefullscreen #partie button{width:100%;height:clamp(36px,5.6vh,54px);border-radius:999px;border:2px solid #8b6000;
+  font:700 clamp(14px,2.1vh,20px) Georgia,serif;padding:0 .9em;box-shadow:0 3px 0 rgba(0,0,0,.35);text-align:left}
+#app.app-fakefullscreen #partie .lbl{display:inline}
+#app.app-fakefullscreen #rbtn{background:#c8a030;color:#2a1500;border-color:#7a5000}
+#app.app-fakefullscreen #rbtn:hover{background:#d8b040}
+#app.app-fakefullscreen #controls{gap:clamp(6px,1vh,10px);align-items:center;flex-wrap:nowrap}
+#app.app-fakefullscreen #controls button{width:clamp(36px,5.6vh,54px);height:clamp(36px,5.6vh,54px);padding:0;border-radius:50%;border:2px solid #8b6000;
+  font-size:clamp(16px,2.5vh,24px);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#app.app-fakefullscreen #credits{display:flex;justify-content:flex-end;opacity:.75}
+#app.app-fakefullscreen #signature{order:2;margin:0;font-size:clamp(11px,1.5vh,14px);white-space:nowrap}
+#app.app-fakefullscreen #sidebar{width:clamp(190px,15vw,250px)}   /* écran 4/3 : les noms d'équipe ne sont pas coupés */
 
 /* carte de la question, sous les équipes (l'île reste entièrement visible) */
 #qcarte{display:none;box-sizing:border-box;width:100%;overflow:hidden;margin-top:2px;
@@ -216,13 +239,10 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 </head>
 <body>
 <div id="app">
-  <div id="topbar">
-    <div id="titlebanner"><span>⚓ À la poursuite des diamants ⚓</span></div>
-    <div id="controls">
-      <!-- ordre : accueil (seulement dans le portail), règles, questions, réglages de la partie, actions, son, plein écran -->
-      <button id="accueilbtn" class="portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
-      <button id="rulesbtn" onclick="openRules()" title="Règles du jeu et mode d'emploi" aria-haspopup="dialog">📜<span class="lbl"> Règles</span></button>
-      <button id="qbtn" onclick="ouvrirQuestions()" title="Questions affichées au tableau (facultatif)" aria-haspopup="dialog">❓<span class="lbl"> Questions</span></button>
+  <!-- colonne de gauche : accueil, puis la partie (équipes, cases, rejouer, annuler) -->
+  <div id="gauche">
+    <button id="accueilbtn" class="portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+    <div id="partie">
       <select id="eqsel" onchange="majMenuCases(); nouvellePartie()" title="Nombre d'équipes">
         <option value="3">3 équipes</option>
         <option value="4" selected>4 équipes</option>
@@ -233,8 +253,16 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
         <option value="24">24 cases</option>
         <option value="28">28 cases</option>
       </select>
-      <button id="rbtn" onclick="nouvellePartie()" title="Nouvelle partie (« Annuler » permet de revenir à la partie précédente)">↺<span class="lbl"> Rejouer</span></button>
+      <button id="rbtn" onclick="nouvellePartie()" title="Nouvelle partie (« Annuler » permet de revenir à la partie précédente)">↺<span class="lbl"> Nouvelle partie</span></button>
       <button id="undobtn" onclick="undoMove()" title="Annuler la dernière action (bateau, diamant, nouvelle partie)" disabled>↶<span class="lbl"> Annuler</span></button>
+    </div>
+  </div>
+  <div id="topbar">
+    <div id="titlebanner"><span>⚓ À la poursuite des diamants ⚓</span></div>
+    <div id="controls">
+      <!-- ordre : règles, questions, son, plein écran -->
+      <button id="rulesbtn" onclick="openRules()" title="Règles du jeu et mode d'emploi" aria-haspopup="dialog">📜<span class="lbl"> Règles</span></button>
+      <button id="qbtn" onclick="ouvrirQuestions()" title="Questions affichées au tableau (facultatif)" aria-haspopup="dialog"><svg class="ico-q" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7.6a2 2 0 1 1 2.8 1.8c-.6.3-.8.7-.8 1.3v.4" fill="none" stroke="#1E6FD9" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="13.2" r="1" fill="#1E6FD9"/></svg><span class="lbl"> Questions</span></button>
       <button id="mutebtn" onclick="toggleMute()" title="Couper le son" aria-label="Couper le son"></button>
       <button id="fsbtn" onclick="toggleFullscreen()" title="Plein écran" aria-label="Plein écran"></button>
     </div>
@@ -267,14 +295,11 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
 
   <div id="credits">
     <span id="signature">M. Guitton<span class="app-version"> – v2.01</span></span>
-    Inspiré du jeu « la course au trésor » sur monecole.fr
-    · Illustrations générées avec Canva (IA)
-    · Sons : <a href="https://pixabay.com" target="_blank" rel="noopener noreferrer">Pixabay</a>
   </div>
 
   <div id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qtitre" onclick="if(event.target===this)fermerQuestions()">
     <div id="qbox">
-      <div id="qhead"><h2 id="qtitre">❓ Questions</h2><button id="qx" onclick="fermerQuestions()" aria-label="Fermer">✕</button></div>
+      <div id="qhead"><h2 id="qtitre">Questions</h2><button id="qx" onclick="fermerQuestions()" aria-label="Fermer">✕</button></div>
       <div id="qcorps">
         <p class="qdeux"><b>Deux façons de jouer.</b> Soit tu poses toi-même, à l'oral, les questions que tu as préparées : il n'y a rien à remplir ici.
            Soit tu les enregistres ci-dessous, et l'application affiche au tableau la question de la case du bateau qui joue.
@@ -327,7 +352,7 @@ body{background:linear-gradient(rgba(20,10,4,.55),rgba(20,10,4,.55)),var(--bois)
           <li><b>Gérer les diamants.</b> Quand on fait avancer un bateau qui partage la case d’un bateau adverse (bonne réponse), c’est l’abordage : le bateau reste d’abord à côté de son rival et l’application propose « Prendre les diamants », qui les transfère en un clic, ou « Non ». Dans les deux cas, le bateau passe ensuite devant, sur la case suivante (« Annuler » à ce moment-là renonce au déplacement). On peut aussi cliquer sur un diamant de la colonne de droite pour l’allumer ou l’éteindre. Quand une équipe les a tous, la bannière de victoire s’affiche, avec des confettis et un son de victoire.</li>
           <li><b>Corriger une erreur.</b> « ↶ Annuler » défait la dernière action : déplacement d’un bateau, diamant allumé ou éteint, prise de diamants, et même « Rejouer » ou le changement du nombre d’équipes ou de cases.</li>
           <li><b>Reprendre une partie.</b> La partie est gardée au fur et à mesure : si la page se ferme ou se recharge, on la retrouve telle quelle.</li>
-          <li><b>Afficher les questions (facultatif).</b> Le bouton « ❓ Questions » ouvre une fenêtre où l’on colle la liste des questions, une par ligne, dans l’ordre des cases ; on peut ajouter la réponse en fin de ligne après « R : » ou « Réponse : ». En cochant « Afficher les questions au tableau », la question de la case du bateau qui a la main apparaît sous les équipes, dans la colonne de droite. En début de partie, le bouton « Hissez les voiles ! » fait apparaître la première question. Le bouton « Réponse » montre la solution : on clique dessus avant de déplacer le bateau, car la question change dès qu’il bouge. La liste est gardée pour les parties suivantes.</li>
+          <li><b>Afficher les questions (facultatif).</b> Le bouton « Questions » (la bulle) ouvre une fenêtre où l’on colle la liste des questions, une par ligne, dans l’ordre des cases ; on peut ajouter la réponse en fin de ligne après « R : » ou « Réponse : ». En cochant « Afficher les questions au tableau », la question de la case du bateau qui a la main apparaît sous les équipes, dans la colonne de droite. En début de partie, le bouton « Hissez les voiles ! » fait apparaître la première question. Le bouton « Réponse » montre la solution : on clique dessus avant de déplacer le bateau, car la question change dès qu’il bouge. La liste est gardée pour les parties suivantes.</li>
           <li><b>Confort de projection.</b> Le haut-parleur coupe ou rétablit les sons, et le bouton à quatre coins passe en plein écran (touche Échap pour en sortir).</li>
         </ol>
 
@@ -766,8 +791,7 @@ function currentNativeFsEl(){
   return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
 }
 function isFsActive(){
-  var el = document.getElementById('app');
-  return !!currentNativeFsEl() || (el && el.classList.contains('app-fakefullscreen'));
+  return !!currentNativeFsEl();
 }
 function setFsButtonState(){
   var btn = document.getElementById('fsbtn');
@@ -817,7 +841,7 @@ function fitFullscreenMap(){
     // 3. Carte : la plus grande possible dans la hauteur restante, sans empiéter sur la colonne des équipes.
     var h = wrap.clientHeight;
     if (h <= 0) return;
-    var maxW = game.clientWidth - sbRect.width - 10;
+    var maxW = game.clientWidth - (parseFloat(getComputedStyle(game).paddingLeft) || 0) - sbRect.width - 10;   // sans la colonne de gauche
     var useW = Math.min(h * W / H, maxW > 0 ? maxW : Infinity), useH = useW * H / W;
     svgEl.style.width = Math.floor(useW) + 'px';
     svgEl.style.height = Math.floor(useH) + 'px';
@@ -826,60 +850,35 @@ function fitFullscreenMap(){
     // 4. Titre : même largeur et même position que la carte (#game la centre), sur une seule ligne :
     //    sa taille diminue si la carte est étroite.
     title.style.width = Math.ceil(useW) + 'px';
-    title.style.marginLeft = Math.max(0, Math.round(wrap.getBoundingClientRect().left - game.getBoundingClientRect().left)) + 'px';
+    var debutBande = topbar.getBoundingClientRect().left + (parseFloat(getComputedStyle(topbar).paddingLeft) || 0);   // après la colonne de gauche
+    title.style.marginLeft = Math.max(0, Math.round(wrap.getBoundingClientRect().left - debutBande)) + 'px';
     titre.style.fontSize = Math.min(tailleTitre, (useW - 60) / 14.5).toFixed(1) + 'px';   // 60 px : clous et marges du bandeau
   }
 }
 window.addEventListener('resize', fitFullscreenMap);
 function toggleFullscreen(){
-  var el = document.getElementById('app');
-  if (isFsActive()) {
-    if (currentNativeFsEl()) {
-      var exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
-      if (exit) { try { exit.call(document); } catch(e){} }
-    }
-    el.classList.remove('app-fakefullscreen');
-    setFsButtonState();
-    fitFullscreenMap();
-    return;
-  }
-  // On applique toujours notre mise en page plein écran (même en plein écran natif),
-  // car le style par défaut du navigateur ne redimensionne pas forcément #app correctement
-  // (ce qui coupait le bas de l'île et les cases du bas).
-  el.classList.add('app-fakefullscreen');
-  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-  if (req) {
-    try {
-      var p = req.call(el);
-      if (p && typeof p.catch === 'function') {
-        p.catch(function(){ /* déjà en mode simulé, rien de plus à faire */ });
-      }
-    } catch(err) { /* déjà en mode simulé, rien de plus à faire */ }
+  // l'appli occupe toujours toute la fenêtre ; ce bouton ne fait qu'entrer ou sortir du plein écran du navigateur
+  if (currentNativeFsEl()) {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+    if (exit) { try { exit.call(document); } catch(e){} }
+  } else {
+    var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (req) { try { var pr = req.call(el); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
   }
   setTimeout(function(){ setFsButtonState(); fitFullscreenMap(); }, 50);
 }
 ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(evt){
   document.addEventListener(evt, function(){
-    if (!currentNativeFsEl()) {
-      var el = document.getElementById('app');
-      if (el) el.classList.remove('app-fakefullscreen');
-    }
     setFsButtonState();
     fitFullscreenMap();
   });
 });
-// Échap ferme d'abord la fenêtre ouverte (règles, questions ou abordage), sinon quitte le plein écran.
+// Échap ferme la fenêtre ouverte (règles, questions ou abordage). Le navigateur gère lui-même la sortie du plein écran.
 document.addEventListener('keydown', function(e){
   if (e.key !== 'Escape') return;
   if (rulesIsOpen()) { closeRules(); return; }
   if (questionsOuvertes()) { fermerQuestions(); return; }
   if (abordage) { fermerAbordage(); return; }
-  var el = document.getElementById('app');
-  if (el.classList.contains('app-fakefullscreen')) {
-    el.classList.remove('app-fakefullscreen');
-    setFsButtonState();
-    fitFullscreenMap();
-  }
 });
 
 // ===== SONS =====
@@ -1274,7 +1273,10 @@ function closeRules(){
     } catch(e) { init(); }
   }
   setMuteButtonState();
+  document.getElementById('app').classList.add('app-fakefullscreen');   // mise en page « tout l'écran », comme les autres outils
   setFsButtonState();
+  fitFullscreenMap(); setTimeout(fitFullscreenMap, 300);
+  if (document.fonts) document.fonts.ready.then(fitFullscreenMap);
   document.getElementById('qbtn').classList.toggle('actif', questions.afficher);
   majQuestion();
 })();
@@ -1301,13 +1303,13 @@ function closeRules(){
     <ul>
       <li>Trois ou quatre équipes, et une île de 16 à 28 cases selon la durée voulue.</li>
       <li>Les abordages et la prise des diamants se règlent d’un clic, avec des sons.</li>
-      <li>Un bouton pour annuler une erreur, et un autre pour rejouer.</li>
+      <li>Un bouton pour annuler une erreur, et un autre pour commencer une nouvelle partie.</li>
     </ul>
 
     <h3>En classe</h3>
     <p>Pour réviser avant une évaluation, en fin de séquence ou en fin de période, dans toutes les matières et à tous les niveaux. Chaque élève répond à son tour pour son équipe, sans aide de ses équipiers : tout le monde participe.</p>
 
-    <p>Le jeu est inspiré du jeu « la course au trésor » publié sur monecole.fr.</p>
+    <p>Le jeu est inspiré du jeu « la course au trésor » publié sur monecole.fr. Illustrations générées avec Canva (IA). Sons : <a href="https://pixabay.com" target="_blank" rel="noopener noreferrer">Pixabay</a>.</p>
     <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
   </article>
   <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
