@@ -195,8 +195,9 @@ body.seq .actions #btnAns,body.seq .actions #btnNew{justify-self:center}
 .pop .inl{display:flex;gap:1.2rem}
 .pop input{width:1.15em;height:1.15em;accent-color:var(--c4);margin:0}
 .pop .pnote{font-size:.85em;font-style:italic;opacity:.85;white-space:pre-line}
-.pop .pwarn{display:none;margin-top:.4rem;padding:.35rem .5rem;border-left:.25rem solid var(--c1);background:#fff7e6;font-size:.85em;border-radius:.3rem}
-.pop .pwarn label{padding:.25rem 0 0;font-weight:700}
+.impr .pwarn{grid-column:2}
+.pop .pwarn,.impr .pwarn{display:none;margin-top:.4rem;padding:.35rem .5rem;border-left:.25rem solid var(--c1);background:#fff7e6;font-size:.85em;border-radius:.3rem}
+.pop .pwarn label,.impr .pwarn label{padding:.25rem 0 0;font-weight:700}
 .pop .olink{display:block;margin:.8rem 0 0 auto;padding:0;background:none;border:0;font:inherit;font-size:.85em;color:var(--ink);opacity:.75;text-decoration:underline;cursor:pointer}
 .pop .olink:hover{opacity:1}
 .pop .go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
@@ -266,25 +267,25 @@ body.gate .screen{display:none!important}
 
 <div id="cd" aria-hidden="true"><span></span></div>
 
-<div id="pp" class="pop" role="dialog" aria-label="Imprimer des calculs">
-  <div class="pt">Imprimer des calculs (fichier Word)</div>
-  <div class="psrc" id="ppsrc"></div>
-  <fieldset id="ppfs-m"><legend>Présentation</legend>
-    <label><input type="radio" name="pm" value="sec" checked>Une série par compétence</label>
-    <label><input type="radio" name="pm" value="mix">Tous les calculs mélangés</label></fieldset>
-  <fieldset><legend>Nombre de calculs</legend>
-    <div class="inl"><label><input type="radio" name="pn" value="6">6</label><label><input type="radio" name="pn" value="10" checked>10</label><label><input type="radio" name="pn" value="20">20</label><label><input type="radio" name="pn" value="30">30</label></div>
-    <div class="pnote" id="ppnote"></div>
+<dialog id="pp" class="impr" aria-labelledby="ppTitre"><article>
+  <h2 id="ppTitre">Imprimer</h2>
+  <p class="chapeau" id="ppsrc"></p>
+  <div class="impr-ligne" id="ppfs-m"><span class="impr-lab">Présentation</span>
+    <div class="impr-choix"><label><input type="radio" name="pm" value="sec" checked>Une série par compétence</label><label><input type="radio" name="pm" value="mix">Tout mélangé</label></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Calculs</span>
+    <div class="impr-choix"><label><input type="radio" name="pn" value="6">6</label><label><input type="radio" name="pn" value="10" checked>10</label><label><input type="radio" name="pn" value="20">20</label><label><input type="radio" name="pn" value="30">30</label></div>
     <div class="pwarn" id="ppshort"><div id="ppshorttxt"></div>
-      <label><input type="checkbox" id="prep"><span id="prepl"></span></label></div></fieldset>
-  <fieldset><legend>Exemplaires par page A4</legend>
-    <div class="inl"><label><input type="radio" name="pc" value="1" checked>1</label><label><input type="radio" name="pc" value="2">2</label><label><input type="radio" name="pc" value="3">3</label></div>
-    <div class="pnote" id="ppc"></div>
-    <div class="pwarn" id="ppcw"></div></fieldset>
-  <fieldset><label><input type="checkbox" id="pname" checked>Ajouter le prénom et la date</label>
-    <label><input type="checkbox" id="pk" checked>Ajouter le corrigé (dernière page)</label></fieldset>
-  <button id="ppgo" class="btn go">Créer le fichier Word</button>
-</div>
+      <label><input type="checkbox" id="prep"><span id="prepl"></span></label></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Exemplaires par page</span>
+    <div class="impr-choix"><label><input type="radio" name="pc" value="1" checked>1</label><label><input type="radio" name="pc" value="2">2</label><label><input type="radio" name="pc" value="3">3</label></div>
+    <div class="impr-note" id="ppc"></div>
+    <div class="pwarn" id="ppcw"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Prénom et date</span>
+    <div class="impr-choix"><label><input type="checkbox" id="pname" data-oui-non checked>Prénom et date</label></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span>
+    <div class="impr-choix"><label><input type="checkbox" id="pk" data-oui-non checked>Corrigé</label></div></div>
+  <p class="impr-res" id="ppres"></p>
+</article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" id="ppgo" class="impr-go">Créer la fiche Word</button></div></dialog>
 
 <div id="op" class="pop" role="dialog" aria-label="Réglages de l'écran">
   <div class="pt">Réglages</div>
@@ -1385,16 +1386,18 @@ const DOCX=(function(){
   const pSkills=()=>{applySel();return skillsOf(level).filter(s=>sel.has(s.id)&&cpAvail(s));};
   function ppInfo(){
     const l=pSkills().length;
-    $('ppsrc').textContent=l?('Niveau '+level+' : '+l+' compétence'+(l>1?'s':'')+' cochée'+(l>1?'s':'')+'.'):'Coche au moins une compétence dans la liste pour imprimer.';
+    $('ppsrc').textContent=l?('Une fiche Word d’exercices, avec '+(l>1?'les '+l+' compétences cochées':'la compétence cochée')+' ('+level+'), puis le corrigé si on le souhaite.'):'Coche au moins une compétence dans la liste pour imprimer.';
     $('ppgo').disabled=!l;
     const one=l===1;                                   /* une seule compétence : pas de « mélangés » */
     $('ppfs-m').style.display=one?'none':'';if(one)pp.querySelector('input[name="pm"][value="sec"]').checked=true;
     const n=+pv('pn'),mx=n<=6?3:n<=10?3:n<=20?2:1;           /* une fiche répétée doit tenir dans sa part de page */
     pp.querySelectorAll('input[name="pc"]').forEach(e=>{e.disabled=+e.value>mx;if(e.checked&&+e.value>mx)pp.querySelector('input[name="pc"][value="'+mx+'"]').checked=true;});
-    $('ppc').textContent=mx===1?'Possible avec 6 ou 10 calculs (3 fiches) ou 20 calculs (2 fiches).':'Même fiche répétée, séparée par un trait de coupe.';
+    $('ppc').textContent=mx===1?'Possible avec 6 ou 10 calculs (3 fiches) ou 20 calculs (2 fiches).':'';
     ppFit(n);
     ppShort();
-    $('ppnote').textContent=(pv('pm')==='mix'?'au total.':'par compétence.')+'\n'+(pv('pn')==='6'?'6 calculs : 2 colonnes de 3.':pv('pn')==='10'?'3 séries de 10 tiennent sur une page A4':'');
+    /* Résumé de la fiche, sous les réglages */
+    const ser=(pv('pm')==='mix'&&l>1)?1:l,k=+pv('pc');
+    $('ppres').textContent=!l?'':(ser>1?ser+' séries de '+n+' calculs':n+' calculs')+(k>1?', '+k+' exemplaires par page':'')+($('pk').checked?', puis le corrigé.':'.');
   }
   /* Avertissement : plusieurs exemplaires par page. Chaque exemplaire contient une série par compétence (une seule si « mélangés ») ;
      on estime sa hauteur (en twips, comme le Word produit) et on prévient si les exemplaires ne tiennent pas sur une page A4. */
@@ -1427,16 +1430,13 @@ const DOCX=(function(){
     $('prepl').textContent='Répéter certains calculs pour obtenir '+n;
     box.style.display='block';
   }
-  function closePP(){pp.style.display='none';btnPrint.setAttribute('aria-expanded','false');}
+  function closePP(){if(pp.open)pp.close();btnPrint.setAttribute('aria-expanded','false');}
   function openPP(){
-    ppInfo();pp.style.display='block';btnPrint.setAttribute('aria-expanded','true');
-    const r=btnPrint.getBoundingClientRect(),w=pp.offsetWidth;
-    pp.style.left=Math.min(Math.max(8,r.right-w),innerWidth-w-8)+'px';pp.style.top=(r.bottom+8)+'px';
+    ppInfo();pp.showModal();btnPrint.setAttribute('aria-expanded','true');
   }
-  btnPrint.onclick=e=>{e.stopPropagation();closeTip();closeOP();pp.style.display==='block'?closePP():openPP();};
+  btnPrint.onclick=e=>{e.stopPropagation();closeTip();closeOP();pp.open?closePP():openPP();};
   pEls.forEach(e=>e.addEventListener('change',()=>{ppInfo();try{localStorage.setItem('rcm-print',JSON.stringify({n:+pv('pn'),m:pv('pm'),c:+pv('pc'),k:$('pk').checked,a:$('pname').checked}));}catch(x){}}));
-  document.addEventListener('click',e=>{if(pp.style.display==='block'&&!pp.contains(e.target)&&e.target!==btnPrint)closePP();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pp.style.display==='block'){closePP();e.stopPropagation();}},true);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pp.open){closePP();e.stopPropagation();}},true);
   $('ppgo').onclick=()=>{
     if(!pSkills().length)return;
     const n=+pv('pn'),mix=pv('pm')==='mix',key=$('pk').checked;

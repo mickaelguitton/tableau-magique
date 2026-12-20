@@ -250,6 +250,90 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherAPropos);
   else brancherAPropos();
 
+  /* 3 ter. Fenêtre « Imprimer » commune : <dialog class="impr">, aux couleurs d'Accueil.
+     Dans l'outil :
+       <dialog class="impr" id="…"><article>
+         <h2>Imprimer</h2><p class="chapeau">Ce qu'on obtient.</p>
+         <div class="impr-ligne"><span class="impr-lab">Réglage</span>
+           <div class="impr-choix"><label><input type="radio" name="…" value="…">Choix</label>…</div></div>
+         <p class="impr-res">Résumé de la fiche.</p>
+       </article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go">Créer la fiche Word</button></div></dialog>
+     Les cases à cocher et boutons radio deviennent des pastilles (la pastille choisie est remplie).
+     Une case <input type="checkbox" data-oui-non> devient deux pastilles « Oui » « Non ».
+     L'outil garde sa propre logique (ids, name, événements « change ») : rien d'autre à changer. */
+  function brancherImprimer() {
+    const fenetres = document.querySelectorAll('dialog.impr');
+    if (!fenetres.length) return;
+    const dossier = location.pathname.replace(racine.pathname, '').split('/')[0];
+    const outil = (self.OUTILS || []).find(o => o.dossier === dossier) || {};
+    const c = outil.couleur || '#6A4BD1';
+    const acc = `var(--barre-acc,${c})`, tx = 'var(--barre-acc-tx,#fff)', titre = `var(--apropos-titre,${acc})`;
+    const style = document.createElement('style');
+    style.textContent = `
+      dialog.impr{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px!important;padding:0!important;
+        width:min(720px,94vw)!important;max-width:none!important;max-height:90vh;color:#222!important;background:#fff!important;box-shadow:0 10px 40px rgba(0,0,0,.25)!important;
+        font:16px/1.4 "Segoe UI","Helvetica Neue",Arial,sans-serif!important;text-align:left;overflow:hidden}
+      dialog.impr::backdrop{background:rgba(0,0,0,.4)}
+      dialog.impr:focus,dialog.impr article:focus{outline:none}
+      dialog.impr article{margin:0;padding:24px 30px 10px;overflow-y:auto;max-height:calc(90vh - 76px);box-sizing:border-box;background:none;border:none;box-shadow:none}
+      dialog.impr h2{margin:0 0 4px;color:${titre};font-weight:700;font-size:27px;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0;text-align:left}
+      dialog.impr .chapeau{margin:0 0 14px;font-weight:600;color:#444;font-size:17px}
+      dialog.impr .impr-ligne{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:6px 14px;padding:9px 0;border-top:1px solid #eee}
+      dialog.impr .impr-lab{font-size:17px;font-weight:700;color:#222}
+      dialog.impr .impr-choix{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+      dialog.impr .impr-choix label,dialog.impr .impr-p{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:16px;font-weight:600;line-height:1.2;
+        padding:7px 16px;border-radius:999px;border:2px solid ${acc};color:${acc};background:#fff;user-select:none}
+      dialog.impr .impr-choix label:has(input:checked),dialog.impr .impr-p[aria-pressed="true"]{background:${acc};color:${tx}}
+      dialog.impr .impr-choix label:has(input:disabled){opacity:.35;cursor:not-allowed}
+      dialog.impr .impr-choix label:has(input:focus-visible),dialog.impr .impr-p:focus-visible{outline:3px solid ${acc};outline-offset:2px}
+      dialog.impr .impr-choix button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:600;line-height:1.2;
+        padding:7px 16px;min-width:44px;border-radius:999px;border:2px solid ${acc};color:${acc};background:#fff;user-select:none}
+      dialog.impr .impr-choix button.on,dialog.impr .impr-choix button[aria-pressed="true"]{background:${acc};color:${tx}}
+      dialog.impr .impr-choix button:disabled{opacity:.35;cursor:not-allowed}
+      dialog.impr .impr-choix button:focus-visible{outline:3px solid ${acc};outline-offset:2px}
+      dialog.impr .impr-choix button.impr-rond{width:36px;height:36px;min-width:0;padding:0;font-size:20px;font-weight:700}
+      dialog.impr .impr-choix .impr-val{font-size:20px;font-weight:700;min-width:1.6em;text-align:center;color:#222}
+      dialog.impr .impr-choix .impr-sous{font-size:15px;color:#666;font-weight:600}
+      dialog.impr .impr-choix button.impr-lien{border:none;padding:4px 0;background:none;color:${acc}}
+      dialog.impr .impr-choix button.impr-lien:hover{text-decoration:underline}
+      dialog.impr .impr-choix input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+      dialog.impr .impr-choix .cache-oui-non{display:none!important}
+      dialog.impr .impr-note{grid-column:2;font-size:14.5px;color:#666;white-space:pre-line}
+      dialog.impr .impr-res{margin:10px 0 0;padding-top:10px;border-top:1px solid #eee;font-size:16px;color:#555}
+      dialog.impr .bas{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 22px 18px;border-top:2px solid #eee;background:#fff}
+      dialog.impr .bas button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;font-weight:700;border:2.5px solid ${acc};color:${acc};background:#fff}
+      dialog.impr .bas button.impr-go{background:${acc};color:${tx}}
+      dialog.impr .bas button:disabled{opacity:.4;cursor:not-allowed}
+      dialog.impr .bas button:focus-visible{outline:3px solid ${acc};outline-offset:2px}
+      @media (max-width:640px){dialog.impr .impr-ligne{grid-template-columns:1fr}dialog.impr .impr-note{grid-column:1}}`;
+    document.head.appendChild(style);
+    fenetres.forEach(fen => {
+      // Cases « Oui / Non »
+      const synchros = [];
+      fen.querySelectorAll('input[type="checkbox"][data-oui-non]').forEach(cb => {
+        const lab = cb.closest('label') || cb;
+        const oui = document.createElement('button'), non = document.createElement('button');
+        oui.type = non.type = 'button'; oui.className = non.className = 'impr-p';
+        oui.textContent = 'Oui'; non.textContent = 'Non';
+        const maj = () => { oui.setAttribute('aria-pressed', cb.checked); non.setAttribute('aria-pressed', !cb.checked); oui.disabled = non.disabled = cb.disabled; };
+        const choisir = v => { if (cb.checked !== v) { cb.checked = v; cb.dispatchEvent(new Event('change', { bubbles: true })); cb.dispatchEvent(new Event('input', { bubbles: true })); } maj(); };
+        oui.onclick = () => choisir(true); non.onclick = () => choisir(false);
+        cb.addEventListener('change', maj);
+        lab.classList.add('cache-oui-non');
+        lab.after(oui, non); maj(); synchros.push(maj);
+      });
+      // À chaque ouverture, les pastilles « Oui / Non » suivent les cases (l'outil peut les avoir changées)
+      // À l'ouverture : le focus va sur la fenêtre elle-même (pas d'anneau sur la première pastille)
+      if (!fen.hasAttribute('tabindex')) fen.setAttribute('tabindex', '-1');
+      new MutationObserver(() => { if (fen.open) { synchros.forEach(f => f()); requestAnimationFrame(() => fen.focus({ preventScroll: true })); } }).observe(fen, { attributes: true, attributeFilter: ['open'] });
+      fen.querySelectorAll('[data-fermer-impr]').forEach(b => b.addEventListener('click', () => fen.close()));
+      fen.addEventListener('click', e => { if (e.target === fen) fen.close(); });   // clic à côté
+      fen.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });   // les touches ne pilotent pas l'outil
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherImprimer);
+  else brancherImprimer();
+
   /* 4. Statistiques anonymes (GoatCounter, tableau de bord : https://cartable-magique.goatcounter.com)
      Rien n'est affiché dans l'appli. Aucune donnée personnelle, aucun cookie, aucun identifiant :
      - « Installation »        : quelqu'un vient d'installer l'appli ;

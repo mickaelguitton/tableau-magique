@@ -268,6 +268,8 @@ button{font-family:inherit;cursor:pointer;border:none}
 .groupe{display:flex;gap:calc(var(--u)*0.8)}
 /* Choix du niveau dans les fenêtres */
 /* Fiches : un cadre par niveau (niveau et nombre de feuilles) */
+#fiches #etatFiches{text-align:left;color:#555;font-weight:400;min-height:0;margin:10px 0 0}
+#fiches .groupe-fiche{background:none;border:none;padding:0;margin:0}
 .groupe-fiche{background:var(--fond);border:calc(var(--u)*0.3) solid var(--bord);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.4) calc(var(--u)*2);margin-bottom:calc(var(--u)*1.4)}
 .groupe-fiche .ligne{margin-bottom:calc(var(--u)*1)}
 .groupe-fiche .ligne:last-child{margin-bottom:0}
@@ -325,19 +327,16 @@ button{font-family:inherit;cursor:pointer;border:none}
   </div>
 </div>
 
-<!-- ============ FENÊTRE DES FICHES ============ -->
-<div class="voile" id="fiches">
-  <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titreFiches">
-    <button class="fermer" aria-label="Fermer">×</button>
-    <h2 id="titreFiches">Fiches Word</h2>
-    <div id="fGroupes"></div>
-    <div class="ligne"><button class="btn-doux" id="fAjouter">+ Ajouter un niveau</button></div>
-    <div class="ligne"><span class="nom">Défis par feuille</span><span class="groupe" id="fParFeuille"></span></div>
-    <div class="ligne"><span class="nom">Correction</span><span class="groupe" id="fCorr"></span></div>
-    <div class="boutons-fenetre"><button class="choix on" id="creerFiches">Créer le fichier Word</button></div>
-    <div id="etatFiches"></div>
-  </div>
-</div>
+<!-- ============ FENÊTRE IMPRIMER (fenêtre commune du portail : dialog.impr) ============ -->
+<dialog class="impr" id="fiches" aria-labelledby="titreFiches"><article>
+  <h2 id="titreFiches">Imprimer</h2>
+  <p class="chapeau">Des feuilles A4 de défis, avec leur correction si on le souhaite. Jusqu’à 3 niveaux dans le même fichier, pour différencier.</p>
+  <div id="fGroupes"></div>
+  <div class="impr-ligne"><span class="impr-lab"></span><div class="impr-choix"><button type="button" class="impr-lien" id="fAjouter">+ Ajouter un niveau</button></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Défis par feuille</span><div class="impr-choix" id="fParFeuille"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Correction</span><div class="impr-choix" id="fCorr"></div></div>
+  <p class="impr-res" id="etatFiches"></p>
+</article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="creerFiches">Créer la fiche Word</button></div></dialog>
 
 <!-- ============ FENÊTRE « À PROPOS » ============ -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
@@ -1203,7 +1202,7 @@ document.addEventListener("keydown", e => {
     else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
   }
 });
-$("#ouvrirFiches").addEventListener("click", () => { afficherFiches(); ouvrir("#fiches"); });
+$("#ouvrirFiches").addEventListener("click", () => { afficherFiches(); $("#fiches").showModal(); });
 
 /* =====================================================================
    9. FICHES WORD (fichier .docx créé dans le navigateur, sans internet)
@@ -1217,14 +1216,14 @@ function resumeFiches(f) {
 function afficherFiches() {
   const f = reglages.fiche;
   $("#fGroupes").innerHTML = f.groupes.map((g, i) => `<div class="groupe-fiche" data-g="${i}">
-      <div class="ligne"><span class="nom">Niveau</span><span class="niveau">${choixNiveau(g.niv)}</span>
-        ${f.groupes.length > 1 ? `<button class="pm retirer" data-v="retirer" aria-label="Retirer ce niveau" title="Retirer ce niveau">×</button>` : ""}</div>
-      <div class="ligne"><span class="nom">Feuilles</span><span class="groupe">${boutonsChoix(FEUILLES, v => v === g.feuilles).replace(/data-v="/g, 'data-f="')}</span></div>
+      <div class="impr-ligne"><span class="impr-lab">Niveau${f.groupes.length > 1 ? " " + (i + 1) : ""}</span><div class="impr-choix">${choixNiveau(g.niv).replace(/class="pm"/g, 'type="button" class="impr-rond"').replace('class="val"', 'class="impr-val"').replace('class="classe"', 'class="impr-sous"')}
+        ${f.groupes.length > 1 ? `<button type="button" class="impr-lien" data-v="retirer" title="Retirer ce niveau">Retirer</button>` : ""}</div></div>
+      <div class="impr-ligne"><span class="impr-lab">Feuilles</span><div class="impr-choix">${boutonsChoix(FEUILLES, v => v === g.feuilles).replace(/data-v="/g, 'data-f="')}</div></div>
     </div>`).join("");
   $("#fAjouter").hidden = f.groupes.length >= 3;
   $("#fParFeuille").innerHTML = boutonsChoix([4, 6, 8], v => v === f.parFeuille);
   $("#fCorr").innerHTML = boutonsChoix(["Oui", "Non"], v => (v === "Oui") === f.corr);
-  $("#etatFiches").textContent = resumeFiches(f);
+  $("#etatFiches").textContent = resumeFiches(f) + (f.corr ? ", puis la correction." : ".");
 }
 const majFiche = fn => v => { fn(reglages.fiche, v); sauver(); afficherFiches(); };
 /* Cadres des niveaux : − et +, nombre de feuilles, retirer */
@@ -1263,7 +1262,7 @@ $("#creerFiches").addEventListener("click", () => {
       if (!(fichier instanceof Blob) || fichier.size === 0) throw new Error("fichier vide");
       const niveaux = [...new Set(f.groupes.map(g => g.niv))];
       telecharger(fichier, niveaux.length === 1 ? `ciblo-niveau-${niveaux[0]}.docx` : `ciblo-niveaux-${niveaux.join("-")}.docx`);
-      $("#etatFiches").textContent = "Le fichier Word est prêt.";
+      $("#fiches").close(); afficherFiches();
     } catch (e) {
       console.error(e);
       $("#etatFiches").textContent = "Le fichier Word n'a pas pu être créé. Réessayez.";

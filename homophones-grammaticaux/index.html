@@ -36,6 +36,11 @@
 .barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:var(--bleu);--barre-bord:var(--bleu)}
+#voileFiche .f-haut{align-items:start}
+#fPaires{display:flex;flex-direction:column;gap:8px}
+#fPaires .rang{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#fPaires .niv{min-width:2.6em;font-weight:700;color:#555}
+#voileFiche .impr-res.alerte{color:#a14b00;font-weight:700}
 </style>
 <!--
   Homophix : outil collectif projeté pour travailler les homophones grammaticaux (CE2 à CM2).
@@ -505,13 +510,6 @@ input,select{font-family:inherit}
 #edVerif .ko{color:var(--ko)}
 
 /* ---------- Fiche Word ---------- */
-#voileFiche{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;place-items:center;z-index:50}
-#voileFiche.on{display:grid}
-#voileFiche .carte{background:#fff;border-radius:20px;padding:3vh 3vw;max-width:min(1000px,94vw);font-size:clamp(15px,1.2vw,20px)}
-#voileFiche h3{margin:0 0 .5em;font-size:1.4em;color:var(--bleu-f,#075757)}   /* titre « Fiche à imprimer » en vert foncé */
-#voileFiche .f-ligne{display:flex;align-items:center;gap:1em;margin:.8em 0}
-#voileFiche .f-q{min-width:7em;font-weight:700}
-#voileFiche .bas{display:flex;justify-content:flex-end;gap:12px;margin-top:1.5em}
 .opt.mauvais.efface{background:#fff;color:var(--ko);border-color:var(--ko);box-shadow:none;opacity:.55}
 
 /* ---------- Menu : titre, puis les deux caméléons dessous ---------- */
@@ -571,14 +569,6 @@ input,select{font-family:inherit}
 .aide-ex{margin-top:.4em;color:var(--encre-2);line-height:1.4}
 .aide-ex b{color:var(--bleu)}
 #btnAstuce.on{background:#FFF6D8;border-color:#E9B800}
-#voileFiche .f-haut{align-items:flex-start}
-#voileFiche #fPaires{display:flex;flex-direction:column;gap:.4em;font-size:.9em}
-#voileFiche .btn-haut[disabled]{opacity:.4}
-#voileFiche .f-q{min-width:9.5em}
-#voileFiche .f-note{min-height:1.3em;margin:.4em 0 0;font-size:.9em;color:#4f6b6b}
-#voileFiche .f-note.alerte{color:#a14b00;font-weight:700}
-#voileFiche .puce.case::before{content:'';display:inline-block;width:.8em;height:.8em;margin-right:.45em;border:2px solid currentColor;border-radius:4px;vertical-align:-.05em}
-#voileFiche .puce.case.on::before{content:'✓';border-color:#fff;background:#fff;color:var(--bleu,#0E8A8A);font-size:.75em;line-height:1.05em;width:1.05em;height:1.05em;text-align:center;font-weight:900}
 
 /* caméléons : signature dans la barre du jeu, et sur l'écran de fin */
 .cam-barre{height:46px;width:auto;margin-left:8px;flex:none}
@@ -928,18 +918,18 @@ input,select{font-family:inherit}
 <canvas id="confettis"></canvas>
 
 <!-- ===================== FICHE WORD ===================== -->
-<div id="voileFiche"><div class="carte" role="dialog" aria-label="Fiche à imprimer">
-  <h3>Fiche à imprimer</h3>
-  <p>Un fichier Word avec des phrases à trous, à compléter avec le bon homophone.</p>
-  <div class="f-ligne"><span class="f-q">Classe</span><div class="puces" id="fNiveau"></div></div>
-  <div class="f-ligne f-haut"><span class="f-q">Homophones</span><div id="fPaires"></div></div>
-  <div class="f-ligne" id="fLignePres"><span class="f-q">Exercices</span><div class="puces" id="fPres"></div></div>
-  <div class="f-ligne"><span class="f-q" id="fQNombre">Phrases</span><div class="puces" id="fNombre"></div></div>
-  <div class="f-ligne"><span class="f-q">Exemplaires par page A4</span><div class="puces" id="fCopies"></div></div>
-  <div class="f-ligne"><span class="f-q">Ajouter</span><div class="puces" id="fAjouts"></div></div>
-  <p class="f-note" id="fNote"></p>
-  <div class="bas"><button class="btn-haut" id="fAnnuler">Annuler</button><button class="btn-haut bleu" id="fCreer">Créer la fiche Word</button></div>
-</div></div>
+<dialog id="voileFiche" class="impr" aria-labelledby="titreFiche"><article>
+  <h2 id="titreFiche">Imprimer</h2>
+  <p class="chapeau">Une fiche Word de phrases à trous, à compléter avec le bon homophone.</p>
+  <div class="impr-ligne"><span class="impr-lab">Classe</span><div class="impr-choix" id="fNiveau"></div></div>
+  <div class="impr-ligne f-haut"><span class="impr-lab">Homophones</span><div id="fPaires"></div></div>
+  <div class="impr-ligne" id="fLignePres"><span class="impr-lab">Exercices</span><div class="impr-choix" id="fPres"></div></div>
+  <div class="impr-ligne"><span class="impr-lab" id="fQNombre">Phrases</span><div class="impr-choix" id="fNombre"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Exemplaires par page</span><div class="impr-choix" id="fCopies"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Prénom et date</span><div class="impr-choix" id="fNom"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span><div class="impr-choix" id="fCorr"></div></div>
+  <p class="impr-res" id="fNote"></p>
+</article><div class="bas"><button type="button" id="fAnnuler" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="fCreer">Créer la fiche Word</button></div></dialog>
 
 <div class="signature">M. Guitton<span class="app-version"> – v1.05</span></div>
 
@@ -1562,7 +1552,7 @@ const ouEt = l => l.length<2 ? l.join('') : l.slice(0,-1).join(', ')+' ou '+l[l.
 
 function ouvrirFiche(){
   fiche.niveau = etat.niveau; fiche.paires = new Set(etat.paires);     // on part des choix du menu
-  dessinerFiche(); $('#voileFiche').classList.add('on');
+  dessinerFiche(); $('#voileFiche').showModal();
 }
 /* Exercices de la fiche : un par homophone, ou un seul tout mélangé (un seul homophone : son choix va dans la consigne) */
 function exercicesFiche(){
@@ -1587,7 +1577,7 @@ function hauteurExemplaire(ex){
 function dessinerFiche(){
   const puces = (id, liste, actif) => { $(id).innerHTML = liste.map(([v,t])=>'<button class="puce'+(String(v)===String(actif)?' on':'')+'" data-v="'+v+'">'+t+'</button>').join(''); };
   puces('#fNiveau', NIVEAUX.map(n=>[n.id,n.id]), fiche.niveau);
-  $('#fPaires').innerHTML = NIVEAUX.map(n=>'<div class="rang"><span class="niv">'+n.id+'</span>'+
+  $('#fPaires').innerHTML = NIVEAUX.map(n=>'<div class="rang impr-choix"><span class="niv">'+n.id+'</span>'+
     PAIRES.filter(p=>p.niv===n.id).map(p=>'<button class="paire'+(fiche.paires.has(p.id)?' on':'')+'" data-p="'+p.id+'">'+esc(p.mots.join(' / '))+'</button>').join('')+'</div>').join('');
   const plusieurs = fiche.paires.size>1;
   $('#fLignePres').style.display = plusieurs ? '' : 'none';
@@ -1595,7 +1585,8 @@ function dessinerFiche(){
   $('#fQNombre').textContent = plusieurs && fiche.separe ? 'Phrases par exercice' : 'Phrases';
   puces('#fNombre', [5,10,15,20].map(n=>[n,n]), fiche.nombre);
   puces('#fCopies', [1,2,3].map(n=>[n,n]), fiche.copies);
-  $('#fAjouts').innerHTML = '<button class="puce case'+(fiche.nom?' on':'')+'" data-a="nom">Prénom et date</button><button class="puce case'+(fiche.corrige?' on':'')+'" data-a="corrige">Corrigé (dernière page)</button>';
+  const ouiNon = a => '<button class="puce'+(fiche[a]?' on':'')+'" data-a="'+a+'" data-o="1">Oui</button><button class="puce'+(fiche[a]?'':' on')+'" data-a="'+a+'" data-o="0">Non</button>';
+  $('#fNom').innerHTML = ouiNon('nom'); $('#fCorr').innerHTML = ouiNon('corrige');
   // résumé, et alerte si les exemplaires risquent de ne pas tenir sur la page
   const note = $('#fNote'); note.classList.remove('alerte');
   if(!fiche.paires.size) note.textContent = 'Coche au moins un homophone.';
@@ -1604,7 +1595,7 @@ function dessinerFiche(){
     const place = (16838 - 2*(fiche.copies===1?850:567)) / fiche.copies - (fiche.copies>1?350:0);
     // un seul exemplaire peut continuer sur la page suivante : l'alerte ne concerne que 2 ou 3 exemplaires par page
     if(fiche.copies>1 && hauteurExemplaire(ex) > place){ note.classList.add('alerte'); note.textContent = n+' phrases par exemplaire : '+fiche.copies+' exemplaires risquent de ne pas tenir sur une page A4. Choisis moins de phrases ou moins d’exemplaires.'; }
-    else note.textContent = ex.length>1 ? ex.length+' exercices de '+fiche.nombre+' phrases.' : n+' phrases.';
+    else note.textContent = (ex.length>1 ? ex.length+' exercices de '+fiche.nombre+' phrases' : n+' phrases')+(fiche.corrige?', puis le corrigé.':'.');
   }
   $('#fCreer').disabled = fiche.paires.size===0;
 }
@@ -1689,7 +1680,7 @@ function creerFiche(){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
   a.download = 'homophones.docx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
-  $('#voileFiche').classList.remove('on');
+  $('#voileFiche').close();
 }
 
 /* ---------- CLICS ---------- */
@@ -1723,10 +1714,9 @@ document.addEventListener('click', e=>{
   if(b.matches('#fNombre .puce')){ fiche.nombre=+b.dataset.v; return dessinerFiche(); }
   if(b.matches('#fPres .puce')){ fiche.separe = b.dataset.v==='1'; return dessinerFiche(); }
   if(b.matches('#fCopies .puce')){ fiche.copies=+b.dataset.v; return dessinerFiche(); }
-  if(b.matches('#fAjouts .puce')){ fiche[b.dataset.a] = !fiche[b.dataset.a]; return dessinerFiche(); }
+  if(b.matches('#fNom .puce,#fCorr .puce')){ fiche[b.dataset.a] = b.dataset.o==='1'; return dessinerFiche(); }
   if(b.matches('#fNiveau .puce')){ fiche.niveau=b.dataset.v; fiche.paires=new Set(PAIRES.filter(p=>RANG[p.niv]<=RANG[b.dataset.v]).map(p=>p.id)); return dessinerFiche(); }
   if(b.matches('#fPaires .paire')){ const p=b.dataset.p; fiche.paires.has(p)?fiche.paires.delete(p):fiche.paires.add(p); return dessinerFiche(); }
-  if(b.id==='fAnnuler') return $('#voileFiche').classList.remove('on');
   if(b.id==='fCreer') return creerFiche();
 });
 $('#edTexte').addEventListener('input', verifierEditeur);
