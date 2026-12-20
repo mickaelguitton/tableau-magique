@@ -68,6 +68,14 @@ button{font-family:inherit;cursor:pointer;border:none}
 .btn-doux{background:var(--clair);color:var(--fonce);font-size:calc(var(--u)*2.6);padding:calc(var(--u)*0.9) calc(var(--u)*2.4);border-radius:999px;text-decoration:none;font-weight:600;justify-self:start}
 .btn-doux:hover{filter:brightness(0.96)}
 .picto{background:none;color:var(--texte);padding:0;display:flex}
+/* barre commune : même hauteur, centrés sur le logo ; Accueil plein (couleur foncée de la palette), les autres blancs bordés */
+.barre>.barre-accueil,.barre .droite{align-self:start;margin-top:calc(var(--u)*1.35)}
+.barre .barre-accueil,.barre .barre-btn{height:max(calc(var(--u)*6.3),34px);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  border-radius:999px;font-weight:700;font-size:max(calc(var(--u)*2.7),14px);padding:0 1.15em;box-shadow:0 calc(var(--u)*0.45) 0 var(--bord)}
+.barre .barre-accueil{background:var(--fonce);color:#fff;box-shadow:0 calc(var(--u)*0.45) 0 var(--principale-tx)}
+.barre .barre-btn{background:#fff;color:var(--fonce);border:2px solid var(--fonce);cursor:pointer}
+.barre .barre-picto{width:max(calc(var(--u)*6.3),34px);padding:0}
+.barre .barre-picto svg{width:52%;height:52%}
 .picto svg{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}
 
 /* Signature et bouton « ? » : mêmes tailles et même place que dans les autres outils du portail
@@ -279,12 +287,13 @@ button{font-family:inherit;cursor:pointer;border:none}
 
 <!-- ============ BARRE DU HAUT ============ -->
 <div class="barre">
-  <a class="btn-doux portail-accueil" href="../">Accueil</a>
+  <!-- barre commune du portail : Accueil à gauche ; Réglages, Imprimer, plein écran à droite ; centrés sur le logo -->
+  <a class="btn-doux portail-accueil barre-accueil" href="../">Accueil</a>
   <div class="titre"><div class="logo">Cibl<span class="o"></span></div><div class="sous-titre">Le compte est bon</div></div>
   <div class="droite">
-    <button class="btn-doux" id="ouvrirFiches">Fiches Word</button>
-    <button class="btn-doux" id="ouvrirReglages">Réglages</button>
-    <button class="picto" id="pleinEcran" aria-label="Plein écran" title="Plein écran"></button>
+    <button class="btn-doux barre-btn" id="ouvrirReglages">Réglages</button>
+    <button class="btn-doux barre-btn" id="ouvrirFiches" title="Fiches Word à imprimer">Imprimer</button>
+    <button class="picto barre-btn barre-picto" id="pleinEcran" aria-label="Plein écran" title="Plein écran"></button>
   </div>
 </div>
 
@@ -361,7 +370,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p>Dans un même tirage, les nombres sont tous différents. La colonne « Calculs » indique combien de calculs demande la solution la plus courte : par exemple, « 2 ou 3 » veut dire qu'on peut toujours atteindre la cible en 2 ou 3 calculs.</p>
 
     <h3>Fiches Word</h3>
-    <p>Le bouton « Fiches Word », en haut de l'écran, crée des feuilles A4 de 4, 6 ou 8 défis, avec une correction regroupée à la fin si on le souhaite. Pour différencier, on peut réunir jusqu'à 3 niveaux dans le même fichier, chacun avec son nombre de feuilles. Les fiches n'indiquent que le numéro du niveau, jamais la classe : un élève qui travaille sur un niveau plus facile ne le voit pas.</p>
+    <p>Le bouton « Imprimer », en haut de l'écran, crée des fiches Word : des feuilles A4 de 4, 6 ou 8 défis, avec une correction regroupée à la fin si on le souhaite. Pour différencier, on peut réunir jusqu'à 3 niveaux dans le même fichier, chacun avec son nombre de feuilles. Les fiches n'indiquent que le numéro du niveau, jamais la classe : un élève qui travaille sur un niveau plus facile ne le voit pas.</p>
 
     <h3>En classe</h3>
     <ul>
