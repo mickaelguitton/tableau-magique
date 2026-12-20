@@ -230,7 +230,7 @@
     document.body.appendChild(aide);
     style.textContent += `
       .bouton-aide{all:unset;box-sizing:border-box;position:fixed;bottom:46px;right:12px;z-index:25;width:46px;height:46px;border-radius:50%;cursor:pointer;
-        display:flex;align-items:center;justify-content:center;background:${c};color:#fff;font:700 26px/1 "Fredoka","Segoe UI",Arial,sans-serif;
+        display:flex;align-items:center;justify-content:center;background:var(--barre-acc,${c});color:var(--barre-acc-tx,#fff);font:700 26px/1 "Fredoka","Segoe UI",Arial,sans-serif;
         border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.28)}
       .bouton-aide:hover{filter:brightness(1.1)}
       .bouton-aide:focus-visible{outline:3px solid ${c};outline-offset:3px}

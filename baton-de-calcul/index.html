@@ -91,6 +91,7 @@
 
   /* Barre commune du portail : Accueil plein à gauche ; Réglages et plein écran blancs bordés à droite ;
      en pilule, centrés sur les lettres du titre (le trait gradué du dessous ne compte pas) */
+  :root { --barre-acc: var(--gauche); }   /* couleur d'Accueil, reprise par le « ? » */
   .haut .gauche, .haut .droite-haut { margin-bottom: calc(clamp(28px, 3.6vw, 60px) * 0.3); }
   .haut .btn-plein { height: clamp(40px, 5.4vh, 52px); font-size: clamp(16px, 2.1vh, 21px); border-radius: 999px; padding: 0 1.15em; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
   .haut .btn-plein.carre { width: clamp(40px, 5.4vh, 52px); padding: 0; }
@@ -279,7 +280,7 @@
   /* Bouton « ? » : le même rond que dans les autres outils du portail, à droite de la signature */
   #btnAPropos {
     flex: none; width: 46px; height: 46px; border-radius: 50%;
-    background: var(--droite); border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    background: var(--barre-acc, var(--gauche));   /* même couleur qu'Accueil */ border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
     font-weight: bold; font-size: 26px; line-height: 1; color: #fff;
   }
   #btnAPropos:hover { filter: brightness(1.1); }
