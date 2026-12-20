@@ -259,6 +259,10 @@
       #aPropos .lien-portail img{width:26px;height:26px;border-radius:22%}
       #aPropos .lien-portail b{color:#7048E8}
       #aPropos .lien-portail:hover span,#aPropos .lien-portail:focus-visible span{text-decoration:underline}
+      #aPropos .bas .lien-ecrire,#aPropos .pied .lien-ecrire{all:unset;cursor:pointer;padding:0;background:none;font-weight:700;font-size:16px;color:var(--apropos-titre,var(--barre-acc,${c}));margin-right:auto}
+      #aPropos .bas .lien-ecrire:hover,#aPropos .bas .lien-ecrire:focus-visible{text-decoration:underline}
+      #aPropos .lien-portail{margin-right:18px!important}
+      #aPropos .bas{flex-wrap:wrap}
       #aPropos .bas button,#aPropos .pied button{all:unset;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;background:var(--barre-acc,${c});color:var(--barre-acc-tx,#fff);font-weight:700}`;
     document.head.appendChild(style);
     // En bas de la fenêtre : lien vers le portail, pour les collègues arrivés directement sur un outil
@@ -270,6 +274,11 @@
       lien.innerHTML = '<img src="' + new URL('images/icone-tableau.svg', racine).href + '" alt="">'
         + '<span>Le tableau <b>magique</b> · voir tous les outils</span>';
       pied.prepend(lien);
+      // « Une erreur ? Une idée ? » : ouvre la fenêtre pour écrire à l'auteur, avec l'outil et sa version déjà remplis
+      const ecrire = document.createElement('button');
+      ecrire.type = 'button'; ecrire.className = 'lien-ecrire'; ecrire.textContent = 'Une erreur ? Une idée ?';
+      ecrire.addEventListener('click', () => { fenetre.close(); self.ecrireAuteur({ outil: dossier }); });
+      lien.after(ecrire);
     }
     // Le bouton rond « ? » en haut à droite, le même dans tous les outils : le lien de la signature est trop discret.
     // Il pulse doucement à la première visite de l'outil, puis plus jamais (marque gardée dans le navigateur).
@@ -313,14 +322,16 @@
      Les cases à cocher et boutons radio deviennent des pastilles (la pastille choisie est remplie).
      Une case <input type="checkbox" data-oui-non> devient deux pastilles « Oui » « Non ».
      L'outil garde sa propre logique (ids, name, événements « change ») : rien d'autre à changer. */
-  function brancherImprimer() {
-    const fenetres = document.querySelectorAll('dialog.impr');
+  function brancherImprimer(liste) {
+    const fenetres = liste || document.querySelectorAll('dialog.impr');
     if (!fenetres.length) return;
+    if (!document.getElementById('style-impr')) {   // la mise en forme n'est ajoutée qu'une fois
     const dossier = location.pathname.replace(racine.pathname, '').split('/')[0];
     const outil = (self.OUTILS || []).find(o => o.dossier === dossier) || {};
     const c = outil.couleur || '#6A4BD1';
     const acc = `var(--barre-acc,${c})`, tx = 'var(--barre-acc-tx,#fff)', titre = `var(--apropos-titre,${acc})`;
     const style = document.createElement('style');
+    style.id = 'style-impr';
     style.textContent = `
       dialog.impr{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content;border:none!important;border-radius:22px!important;padding:0!important;
         width:min(720px,94vw)!important;max-width:none!important;max-height:90vh;color:#222!important;background:#fff!important;box-shadow:0 10px 40px rgba(0,0,0,.25)!important;
@@ -361,8 +372,15 @@
       dialog.impr .bas button.impr-go{background:${acc};border-color:${acc};color:${tx}}
       dialog.impr .bas button:disabled{opacity:.4;cursor:not-allowed}
       dialog.impr .bas button:focus-visible{outline:3px solid ${acc};outline-offset:2px}
+      dialog.impr textarea,dialog.impr select,dialog.impr input.impr-champ{box-sizing:border-box;width:100%;font:17px/1.4 var(--police-outil);color:#222;
+        border:2px solid #cfcae6;border-radius:12px;padding:9px 12px;background:#fff}
+      dialog.impr textarea{min-height:150px;resize:vertical}
+      dialog.impr textarea:focus,dialog.impr select:focus,dialog.impr input.impr-champ:focus{outline:3px solid ${acc};outline-offset:1px;border-color:transparent}
+      dialog.impr .impr-res.ok{color:var(--juste-f,#157A41);font-weight:700}
+      dialog.impr .impr-res.ko{color:var(--faux-f,#A81C2F);font-weight:700}
       @media (max-width:640px){dialog.impr .impr-ligne{grid-template-columns:1fr}dialog.impr .impr-note{grid-column:1}}`;
     document.head.appendChild(style);
+    }
     fenetres.forEach(fen => {
       // Cases « Oui / Non »
       const synchros = [];
@@ -389,6 +407,79 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancherImprimer);
   else brancherImprimer();
+
+  /* 3 quater. « Une erreur ? Une idée ? » : fenêtre commune pour écrire à l'auteur, sans afficher son adresse.
+     Le message part par le service Web3Forms, qui le transmet par e-mail (la clé ci-dessous est publique :
+     elle permet seulement d'envoyer un message à l'auteur, elle ne révèle pas son adresse).
+     Ouverture : self.ecrireAuteur({ outil: 'dossier', type: 'erreur' | 'idee', texte: '…', apresEnvoi: fonction }). */
+  const CLE_WEB3FORMS = 'c067c9a0-a39d-4b08-bd42-2bf97fed75a0';
+  let fenEcrire = null, apresEnvoi = null;
+  function creerFenetreEcrire() {
+    const outils = (self.OUTILS || []).map(o => `<option value="${o.dossier}">${o.nom}</option>`).join('');
+    fenEcrire = document.createElement('dialog');
+    fenEcrire.className = 'impr'; fenEcrire.id = 'ecrireAuteur'; fenEcrire.setAttribute('aria-labelledby', 'ecrireTitre');
+    fenEcrire.innerHTML = `<article>
+        <h2 id="ecrireTitre">Une erreur ? Une idée ?</h2>
+        <p class="chapeau">Votre message arrive directement à M. Guitton, l’auteur du tableau magique.</p>
+        <div class="impr-ligne"><span class="impr-lab">C’est</span>
+          <div class="impr-choix"><label><input type="radio" name="ecrireType" value="Une erreur" checked>Une erreur</label><label><input type="radio" name="ecrireType" value="Une idée">Une idée</label><label><input type="radio" name="ecrireType" value="Autre chose">Autre chose</label></div></div>
+        <div class="impr-ligne"><span class="impr-lab">Outil</span><div><select id="ecrireOutil"><option value="">Le portail, ou tous les outils</option>${outils}</select></div></div>
+        <div class="impr-ligne"><span class="impr-lab">Message</span><div><textarea id="ecrireMessage" maxlength="5000" placeholder="Ce qui ne va pas, ou votre idée…"></textarea></div></div>
+        <div class="impr-ligne"><span class="impr-lab">Votre e-mail</span><div><input type="email" class="impr-champ" id="ecrireEmail" placeholder="Facultatif : pour recevoir une réponse"></div></div>
+        <input type="checkbox" name="botcheck" id="ecrireRobot" tabindex="-1" autocomplete="off" style="display:none">
+        <p class="impr-res" id="ecrireEtat" aria-live="polite"></p>
+      </article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="ecrireEnvoyer">Envoyer</button></div>`;
+    document.body.appendChild(fenEcrire);
+    brancherImprimer([fenEcrire]);
+    const $e = id => fenEcrire.querySelector('#' + id);
+    const etat = (txt, cls) => { const p = $e('ecrireEtat'); p.textContent = txt; p.className = 'impr-res' + (cls ? ' ' + cls : ''); };
+    const majBouton = () => { $e('ecrireEnvoyer').disabled = !$e('ecrireMessage').value.trim(); };
+    $e('ecrireMessage').addEventListener('input', majBouton);
+    $e('ecrireEnvoyer').addEventListener('click', async () => {
+      const message = $e('ecrireMessage').value.trim();
+      if (!message) return;
+      if (!navigator.onLine) { etat('Pas de connexion internet : votre message est gardé, réessayez plus tard.', 'ko'); return; }
+      const type = fenEcrire.querySelector('input[name="ecrireType"]:checked').value;
+      const outil = (self.OUTILS || []).find(o => o.dossier === $e('ecrireOutil').value);
+      const nomOutil = outil ? outil.nom + ' v' + outil.version : 'Le portail';
+      const donnees = {
+        access_key: CLE_WEB3FORMS,
+        subject: 'Le tableau magique : ' + type.toLowerCase() + ' · ' + nomOutil,
+        from_name: 'Le tableau magique',
+        'Type': type, 'Outil': nomOutil, 'Message': message,
+        'Portail': 'v' + (self.APP_VERSION || '?'), 'Page': location.href,
+        botcheck: $e('ecrireRobot').checked
+      };
+      const email = $e('ecrireEmail').value.trim();
+      if (email) donnees.email = email;
+      $e('ecrireEnvoyer').disabled = true; etat('Envoi en cours…');
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(donnees)
+        });
+        if (!r.ok) throw new Error(r.status);
+        etat('Merci ! Votre message est bien parti.', 'ok');
+        $e('ecrireMessage').value = '';
+        const suite = apresEnvoi; apresEnvoi = null;
+        setTimeout(() => { fenEcrire.close(); if (suite) suite(); }, 1600);
+      } catch (err) {
+        etat('L’envoi n’a pas marché : votre message est gardé, réessayez dans un moment.', 'ko');
+        majBouton();
+      }
+    });
+  }
+  self.ecrireAuteur = function (o = {}) {
+    if (!fenEcrire) creerFenetreEcrire();
+    const $e = id => fenEcrire.querySelector('#' + id);
+    const dossier = o.outil !== undefined ? o.outil : location.pathname.replace(racine.pathname, '').split('/')[0];
+    $e('ecrireOutil').value = (self.OUTILS || []).some(x => x.dossier === dossier) ? dossier : '';
+    const t = fenEcrire.querySelector(`input[name="ecrireType"][value="${o.type === 'idee' ? 'Une idée' : 'Une erreur'}"]`); if (t) t.checked = true;
+    if (o.texte) $e('ecrireMessage').value = o.texte;
+    apresEnvoi = o.apresEnvoi || null;
+    $e('ecrireEtat').textContent = ''; $e('ecrireEtat').className = 'impr-res';
+    $e('ecrireEnvoyer').disabled = !$e('ecrireMessage').value.trim();
+    fenEcrire.showModal();
+  };
 
   /* 4. Statistiques anonymes (GoatCounter, tableau de bord : https://cartable-magique.goatcounter.com)
      Rien n'est affiché dans l'appli. Aucune donnée personnelle, aucun cookie, aucun identifiant :

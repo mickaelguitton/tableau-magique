@@ -91,9 +91,6 @@ input,select{font-family:inherit}
 #dSignal::backdrop{background:rgba(0,0,0,.4)}
 #dSignal h3{margin:0 0 6px}
 #dSignal #signalEnvoyer{font:inherit;font-weight:700;padding:6px 14px;line-height:normal}
-#signalAdresse{margin:6px 0 0;padding:2px 10px;border-radius:999px;background:#FFE08A;color:#5b3a00;border:2px solid #5b3a00;font-weight:700;font-size:14px;line-height:1.35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:fit-content;max-width:100%}
-#signalAdresse[hidden]{display:none}
-#signalAdresse button{font:inherit;font-size:12px;padding:0 8px;border-radius:999px;border:2px solid #5b3a00;background:#fff;color:#5b3a00;cursor:pointer}
 #dSignal textarea{width:100%;height:210px;font:15px/1.4 system-ui,sans-serif;box-sizing:border-box;margin:8px 0}
 #dSignal .bt{display:flex;gap:8px;justify-content:flex-end}
 #dSignal .bt button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}
@@ -656,10 +653,9 @@ input,select{font-family:inherit}
   </div>
   <div class="signal"><button id="btnSignal" title="Cette phrase n'a pas de sens : la garder de côté pour la faire corriger">⚑ Signaler</button><button id="btnSignalListe" hidden></button></div>
   <dialog id="dSignal"><h3>Phrases signalées</h3>
-    <div>Copie cette liste et envoie-la pour faire corriger l'outil.</div>
-    <div id="signalAdresse" hidden><span id="signalAdresseTxt"></span> <button id="signalAdresseCopier" type="button">Copier l'adresse</button></div>
+    <div id="signalInfo">Envoie cette liste pour faire corriger l'outil.</div>
     <textarea id="signalTexte" readonly></textarea>
-    <div class="bt"><button id="signalEnvoyer">Envoyer par e-mail</button><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
+    <div class="bt"><button id="signalEnvoyer">Envoyer</button><button id="signalCopier">Copier</button><button id="signalVider">Vider la liste</button><button id="signalFermer">Fermer</button></div>
   </dialog>
 </section>
 
@@ -729,7 +725,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v2.36</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.37</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -6465,15 +6461,12 @@ function initSignalement(){
     try{ localStorage.setItem(SIGNAL_CLE,JSON.stringify(liste.slice(-200))); }catch(e){}
     b.textContent='Signalée, merci'; setTimeout(()=>{ b.textContent='⚑ Signaler'; },1400); maj();
   };
-  l.onclick=()=>{ t.value=lireSignaux().map(x=>'[niv '+x.n+(x.l?' · banque ligne '+x.l:'')+'] '+x.t).join('\n'); $('signalAdresse').hidden=true; $('signalAdresseCopier').textContent='Copier l\'adresse'; d.showModal(); };
-  // l'adresse n'est jamais écrite en entier dans la page : elle est reconstituée au clic (comme la bulle de contact du portail)
+  l.onclick=()=>{ t.value=lireSignaux().map(x=>'[niv '+x.n+(x.l?' · banque ligne '+x.l:'')+'] '+x.t).join('\n'); $('signalInfo').textContent='Envoie cette liste pour faire corriger l\'outil.'; d.showModal(); };
+  // « Envoyer » : la liste part par la fenêtre commune « Une erreur ? Une idée ? » (portail.js), sans afficher d'adresse
   $('signalEnvoyer').onclick=()=>{
-    const adr=['mickael','guitton'].join('.')+String.fromCharCode(64)+['yahoo','com'].join('.');
-    const corps='Phrases à corriger (Accords parfaits v'+(document.querySelector('.app-version')||{textContent:''}).textContent.replace(/[^0-9.]/g,'')+') :\n\n'+t.value;
-    // si aucune messagerie n'est configurée, rien ne s'ouvre : l'adresse est donc aussi affichée, avec un bouton pour la copier
-    $('signalAdresseTxt').textContent=adr; $('signalAdresse').hidden=false;
-    $('signalAdresseCopier').onclick=()=>{ try{ navigator.clipboard.writeText(adr); }catch(e){ const r=document.createRange(); r.selectNodeContents($('signalAdresseTxt')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); } $('signalAdresseCopier').textContent='Adresse copiée'; };
-    location.href='mailto:'+adr+'?subject='+encodeURIComponent('Accords parfaits : phrases à corriger')+'&body='+encodeURIComponent(corps.slice(0,1500));
+    d.close();
+    self.ecrireAuteur({ outil:'accords-parfaits', type:'erreur', texte:'Phrases à corriger :\n\n'+t.value,
+      apresEnvoi:()=>{ $('signalInfo').textContent='Liste bien envoyée, merci ! Vous pouvez maintenant la vider.'; d.showModal(); } });
   };
   $('signalFermer').onclick=()=>d.close();
   $('signalVider').onclick=()=>{ try{ localStorage.removeItem(SIGNAL_CLE); }catch(e){} t.value=''; maj(); d.close(); };
