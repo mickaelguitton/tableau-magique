@@ -258,14 +258,25 @@
   #fenetreFiche .boutons{display:flex; justify-content:flex-end; gap:10px; margin-top:22px}
   #fenetreFiche .boutons button.creer{background:var(--vert); color:#fff; padding:10px 18px}
 
+/* ===== Barre commune du portail (même forme dans toutes les applis) =====
+   Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
+   Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
+.barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
+  height:var(--barre-h,clamp(40px,5.6vh,52px))!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:var(--barre-fs,clamp(16px,2.1vh,21px))!important;
+  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+.barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+.barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
+.barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
+.barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
+:root{--barre-acc:#9b5de5;--barre-bord:#9b5de5;--barre-h:40px;--barre-fs:16px}
 </style>
 </head>
 <body>
 
 <header>
   <div class="haut-colonne">
-    <a id="accueil" class="picto" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</a>
-    <button id="pleinEcran" class="picto" title="Plein écran" aria-label="Plein écran"></button>
+    <a id="accueil" class="barre-accueil picto" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</a>
+    <button id="pleinEcran" class="barre-picto picto" title="Plein écran" aria-label="Plein écran"></button>
   </div>
   <div class="titre">
     <h1>La route<br>des nombres</h1>

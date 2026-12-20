@@ -25,7 +25,18 @@
 <script src="../version.js"></script>
 <script src="../outils.js"></script>
 <script src="../portail.js"></script>
-<style>#bAccueil{display:none}html.dans-portail #bAccueil{display:inline-block}</style>
+<style>#bAccueil{display:none}html.dans-portail #bAccueil{display:inline-block}/* ===== Barre commune du portail (même forme dans toutes les applis) =====
+   Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
+   Couleurs propres à l'appli : --barre-acc (fond d'Accueil), --barre-acc-tx (texte d'Accueil), --barre-bord (contour et texte des autres). */
+.barre-accueil,.barre-btn,.barre-picto{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.35em;
+  height:var(--barre-h,clamp(40px,5.6vh,52px))!important;border-radius:999px!important;font-family:inherit!important;font-weight:700!important;font-size:var(--barre-fs,clamp(16px,2.1vh,21px))!important;
+  padding:0 1.15em!important;margin:0!important;cursor:pointer;white-space:nowrap;text-decoration:none!important;line-height:1!important}
+.barre-accueil{background:var(--barre-acc)!important;color:var(--barre-acc-tx,#fff)!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+.barre-btn,.barre-picto{background:var(--barre-fond,#fff)!important;color:var(--barre-bord)!important;border:2.5px solid var(--barre-bord)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)!important}
+.barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
+.barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
+:root{--barre-acc:#1f3a5f;--barre-bord:#1f3a5f;--barre-h:50px;--barre-fs:20px}   /* la page est mise à l'échelle (zoom) : 50 px font la taille des autres boutons de la barre */
+</style>
 <style>
 :root{--lilas:#f6f3fe;--lilas-bord:#ddd5f5;--soleil-pale:#fff3cf;--soleil-pale-bord:#f0d68a;--soleil:#fde89f;--soleil-bord:#e8c55a;--marine:#1f3a5f;--bordure:#a9bfdc;--fond:#dbe7f6;--creme:#fffdf8;--bien:#2d6fdb;--mal:#f08a24;--abs:#e8e4da;--absc:#8a8576;--case:#cfc8b8}
 *{box-sizing:border-box;margin:0}
@@ -184,8 +195,8 @@ a.bouton{text-decoration:none;display:inline-block}
   <div id="equipes"></div>
   <button id="theme" class="pastille" title="Montrer ou cacher le thème"></button>
   <div id="compteur" class="pastille"></div>
-  <button class="bouton picto" id="bSon" title="Couper le son" aria-label="Couper le son"></button>
-  <button class="bouton picto" id="bPlein" title="Plein écran" aria-label="Plein écran"></button>
+  <button class="barre-picto bouton picto" id="bSon" title="Couper le son" aria-label="Couper le son"></button>
+  <button class="barre-picto bouton picto" id="bPlein" title="Plein écran" aria-label="Plein écran"></button>
 </div>
 
 <div id="zone">
@@ -194,7 +205,7 @@ a.bouton{text-decoration:none;display:inline-block}
   <!-- Colonne de droite : réglages en haut, commandes de jeu en bas (près du clavier) -->
   <div id="colonne">
     <div class="groupe">
-      <a class="bouton" id="bAccueil" href="../">Accueil</a>
+      <a class="barre-accueil bouton" id="bAccueil" href="../">Accueil</a>
       <button class="bouton" id="bReglages">Réglages</button>
     </div>
     <div class="groupe">
