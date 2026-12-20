@@ -391,7 +391,7 @@ body #aPropos h2 .trio{ color:var(--trio); }
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.09</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.10</span></span>
     </div>
   </aside>
 </div>
@@ -421,26 +421,20 @@ body #aPropos h2 .trio{ color:var(--trio); }
 </div>
 
 <!-- Fenêtre : fiches Word -->
-<div class="overlay" id="ovPrint">
-  <div class="modal" id="printModal" role="dialog" aria-modal="true" aria-label="Fiches Word">
-    <h2>Fiches Word</h2>
-    <div class="row"><span>Jeu</span><div class="seg" data-print="mode" data-vals="duo,trio" data-labels="Duo,Trio"></div></div>
-    <div class="row"><span>Sur chaque feuille A4</span><div class="seg" data-print="layout" data-vals="same,diff" data-labels="2 fiches identiques,2 fiches différentes"></div></div>
-    <div class="row"><span>Nombre de feuilles</span>
-      <div class="stepper"><button data-step="-1">−</button><output id="pN"></output><button data-step="1">+</button></div>
-    </div>
-    <div class="row printCalcRow"><span>Les deux premiers</span><div class="seg" id="printFirst" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
-    <div class="row printCalcRow"><span>Puis le troisième</span><div class="seg" id="printThen" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
-    <div class="row" id="printOpsRow"><span>Opérations</span><div class="seg" id="printOps" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
-    <div class="row"><span>Cibles par fiche</span><div class="seg" data-print="k" data-vals="1,4,6,8" data-labels="1,4,6,8"></div></div>
-    <div class="row"><span>Corrigé</span><div class="seg" data-print="corr" data-vals="1,0" data-labels="oui,non"></div></div>
-    <p class="note" id="pNote"></p>
-    <div class="modal-foot">
-      <button class="btn" data-close>Annuler</button>
-      <button class="btn primary" id="btnDoPrint">Télécharger la fiche Word</button>
-    </div>
-  </div>
-</div>
+<dialog class="impr" id="ovPrint" aria-labelledby="titrePrint"><article id="printModal">
+  <h2 id="titrePrint">Imprimer</h2>
+  <p class="chapeau">Des fiches Word à imprimer, deux par feuille A4, avec leur corrigé si on le souhaite.</p>
+  <div class="impr-ligne"><span class="impr-lab">Jeu</span><div class="impr-choix" data-print="mode" data-vals="duo,trio" data-labels="Duo,Trio"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Sur chaque feuille</span><div class="impr-choix" data-print="layout" data-vals="same,diff" data-labels="2 fiches identiques,2 fiches différentes"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Feuilles</span>
+    <div class="impr-choix"><button type="button" class="impr-rond" data-step="-1" aria-label="Une feuille de moins">−</button><output class="impr-val" id="pN"></output><button type="button" class="impr-rond" data-step="1" aria-label="Une feuille de plus">+</button></div></div>
+  <div class="impr-ligne printCalcRow"><span class="impr-lab">Les deux premiers</span><div class="impr-choix" id="printFirst" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
+  <div class="impr-ligne printCalcRow"><span class="impr-lab">Puis le troisième</span><div class="impr-choix" id="printThen" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
+  <div class="impr-ligne" id="printOpsRow"><span class="impr-lab">Opérations</span><div class="impr-choix" id="printOps" data-vals="add,sub,mul" data-labels="addition,soustraction,multiplication"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Cibles par fiche</span><div class="impr-choix" data-print="k" data-vals="1,4,6,8" data-labels="1,4,6,8"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span><div class="impr-choix" data-print="corr" data-vals="1,0" data-labels="Oui,Non"></div></div>
+  <p class="impr-res" id="pNote"></p>
+</article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="btnDoPrint">Créer la fiche Word</button></div></dialog>
 
 <!-- Présentation de l'outil, dans la forme commune à tous les outils du portail (mise en page, bouton « ? » et ouverture : voir ../portail.js).
      Lisible par les collègues et par les moteurs de recherche. -->
@@ -1078,7 +1072,7 @@ const refreshers = [];
 const refreshAll = () => refreshers.forEach(f => f());
 function buildSeg(seg, isOn, choose){
   const vals = seg.dataset.vals.split(','), labels = seg.dataset.labels.split(',');
-  seg.innerHTML = vals.map((v,i) => `<button data-v="${v}">${labels[i]}</button>`).join('');
+  seg.innerHTML = vals.map((v,i) => `<button type="button" data-v="${v}">${labels[i]}</button>`).join('');
   const refresh = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', isOn(b.dataset.v)));
   seg.addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
@@ -1148,8 +1142,8 @@ function printNote(){
   const n = P.layout==='diff' ? 2*P.n : P.n, pl = x => x>1 ? 's' : '';
   $('pN').textContent = P.n;
   tint($('printModal'), P.mode);
-  $('pNote').textContent = `Grille ${c.size} × ${c.size}, ${extra} (voir Réglages). `
-    + `${P.n} feuille${pl(P.n)} A4, ${n} grille${pl(n)}${P.layout==='same' ? ' (chacune en 2 exemplaires)' : ''}${P.corr ? ', avec le corrigé' : ''}.`;
+  $('pNote').textContent = `${P.n} feuille${pl(P.n)} A4, ${n} grille${pl(n)}${P.layout==='same' ? ' (chacune en 2 exemplaires)' : ''}${P.corr ? ', puis le corrigé' : ''}. `
+    + `Grille ${c.size} × ${c.size}, ${extra} : comme dans les Réglages.`;
 }
 
 /* =========================================================
@@ -1374,7 +1368,7 @@ $('btnAll').addEventListener('click', showAll);
 $('btnSettings').addEventListener('click', () => { SG.game = S.mode; refreshAll(); openOv('ovSettings'); });   // ouverte sur le jeu affiché
 $('btnPrint').addEventListener('click', () => {
   Object.assign(P, { mode:S.mode, ops:[...settings.duo.ops], first:[...settings.trio.first], then:[...settings.trio.then] });
-  refreshAll(); openOv('ovPrint');
+  refreshAll(); $('ovPrint').showModal();
 });
 $('btnDoPrint').addEventListener('click', () => {
   const btn = $('btnDoPrint'), label = btn.textContent;
@@ -1382,7 +1376,7 @@ $('btnDoPrint').addEventListener('click', () => {
   setTimeout(() => {                                     // laisse le bouton s'afficher avant le calcul
     downloadDocx();
     btn.textContent = label; btn.disabled = false;
-    closeOv($('ovPrint'));
+    $('ovPrint').close();
   }, 30);
 });
 $('btnFull').addEventListener('click', () => {

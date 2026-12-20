@@ -278,31 +278,35 @@
       dialog.impr article{margin:0;padding:24px 30px 10px;overflow-y:auto;max-height:calc(90vh - 76px);box-sizing:border-box;background:none;border:none;box-shadow:none}
       dialog.impr h2{margin:0 0 4px;color:${titre};font-weight:700;font-size:27px;line-height:1.25;font-family:inherit;text-shadow:none;letter-spacing:0;text-align:left}
       dialog.impr .chapeau{margin:0 0 14px;font-weight:600;color:#444;font-size:17px}
-      dialog.impr .impr-ligne{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:6px 14px;padding:9px 0;border-top:1px solid #eee}
-      dialog.impr .impr-lab{font-size:17px;font-weight:700;color:#222}
+      dialog.impr .impr-ligne{display:grid;grid-template-columns:190px 1fr;align-items:start;gap:6px 14px;padding:9px 0;border-top:1px solid #eee}
+      dialog.impr .impr-lab{font-size:17px;font-weight:700;color:#222;padding-top:7px}
       dialog.impr .impr-choix{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
       dialog.impr .impr-choix label,dialog.impr .impr-p{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:16px;font-weight:600;line-height:1.2;
-        padding:7px 16px;border-radius:999px;border:2px solid ${acc};color:${acc};background:#fff;user-select:none}
-      dialog.impr .impr-choix label:has(input:checked),dialog.impr .impr-p[aria-pressed="true"]{background:${acc};color:${tx}}
+        padding:7px 16px;border-radius:999px;border:2px solid ${titre};color:${titre};background:#fff;user-select:none}
+      dialog.impr .impr-choix label:has(input:checked),dialog.impr .impr-p[aria-pressed="true"]{background:${acc};border-color:${acc};color:${tx}}
       dialog.impr .impr-choix label:has(input:disabled){opacity:.35;cursor:not-allowed}
       dialog.impr .impr-choix label:has(input:focus-visible),dialog.impr .impr-p:focus-visible{outline:3px solid ${acc};outline-offset:2px}
       dialog.impr .impr-choix button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;font-weight:600;line-height:1.2;
-        padding:7px 16px;min-width:44px;border-radius:999px;border:2px solid ${acc};color:${acc};background:#fff;user-select:none}
-      dialog.impr .impr-choix button.on,dialog.impr .impr-choix button[aria-pressed="true"]{background:${acc};color:${tx}}
+        padding:7px 16px;min-width:44px;border-radius:999px;border:2px solid ${titre};color:${titre};background:#fff;user-select:none}
+      dialog.impr .impr-choix button.on,dialog.impr .impr-choix button.actif,dialog.impr .impr-choix button[aria-pressed="true"]{background:${acc};border-color:${acc};color:${tx}}
       dialog.impr .impr-choix button:disabled{opacity:.35;cursor:not-allowed}
       dialog.impr .impr-choix button:focus-visible{outline:3px solid ${acc};outline-offset:2px}
+      dialog.impr .impr-choix button.off{opacity:.35;cursor:not-allowed}
+      dialog.impr .impr-info{margin:4px 0 0;font-size:14.5px;color:#666}
+      dialog.impr .impr-erreur{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fdecec;color:#a12222;font-weight:700}
+      dialog.impr .impr-erreur[hidden]{display:none}
       dialog.impr .impr-choix button.impr-rond{width:36px;height:36px;min-width:0;padding:0;font-size:20px;font-weight:700}
       dialog.impr .impr-choix .impr-val{font-size:20px;font-weight:700;min-width:1.6em;text-align:center;color:#222}
       dialog.impr .impr-choix .impr-sous{font-size:15px;color:#666;font-weight:600}
-      dialog.impr .impr-choix button.impr-lien{border:none;padding:4px 0;background:none;color:${acc}}
+      dialog.impr .impr-choix button.impr-lien{border:none;padding:4px 0;background:none;color:${titre}}
       dialog.impr .impr-choix button.impr-lien:hover{text-decoration:underline}
       dialog.impr .impr-choix input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
       dialog.impr .impr-choix .cache-oui-non{display:none!important}
       dialog.impr .impr-note{grid-column:2;font-size:14.5px;color:#666;white-space:pre-line}
       dialog.impr .impr-res{margin:10px 0 0;padding-top:10px;border-top:1px solid #eee;font-size:16px;color:#555}
       dialog.impr .bas{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 22px 18px;border-top:2px solid #eee;background:#fff}
-      dialog.impr .bas button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;font-weight:700;border:2.5px solid ${acc};color:${acc};background:#fff}
-      dialog.impr .bas button.impr-go{background:${acc};color:${tx}}
+      dialog.impr .bas button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:10px 24px;font-size:17px;font-weight:700;border:2.5px solid ${titre};color:${titre};background:#fff}
+      dialog.impr .bas button.impr-go{background:${acc};border-color:${acc};color:${tx}}
       dialog.impr .bas button:disabled{opacity:.4;cursor:not-allowed}
       dialog.impr .bas button:focus-visible{outline:3px solid ${acc};outline-offset:2px}
       @media (max-width:640px){dialog.impr .impr-ligne{grid-template-columns:1fr}dialog.impr .impr-note{grid-column:1}}`;

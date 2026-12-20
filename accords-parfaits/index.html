@@ -709,19 +709,18 @@ input,select{font-family:inherit}
   <textarea id="edTexteLong" rows="9" placeholder="Colle ici ton texte."></textarea>
   <div class="bas"><button class="btn clair" id="edTexteAnnuler">Annuler</button><button class="btn" id="edTexteOk">Découper en phrases</button></div>
 </div></div>
-<div class="voile" id="voileFiche"><div class="carte carte-fiche" role="dialog" aria-label="Fiche à imprimer">
-  <h3>Fiche à imprimer</h3>
-  <p class="e-aide f-intro">Un fichier Word, avec des exercices sur les accords : choisis la classe, les accords et les défis.</p>
-  <div class="f-ligne"><span class="f-q">Classe</span><div class="puces" id="fNiveaux"></div></div>
-  <div class="f-ligne"><span class="f-q">Accords</span><div class="puces" id="fAccords"></div></div>
-  <div class="f-ligne"><span class="f-q">Défis</span><div class="puces" id="fDefis"></div></div>
-  <div class="f-ligne"><span class="f-q">Prénom</span><div class="puces" id="fPrenom"></div></div>
-  <div class="f-ligne"><span class="f-q">Corrigé</span><div class="puces" id="fCorrige"></div></div>
-  <p class="e-aide" id="fOptions"></p>
-  <p class="e-aide" id="fNombre"></p>
-  <div id="fErreur" class="f-erreur" role="alert" hidden></div>
-  <div class="bas"><button class="btn clair" id="fAnnuler">Annuler</button><button class="btn vert" id="fCreer">Créer la fiche Word</button></div>
-</div></div>
+<dialog id="voileFiche" class="impr" aria-labelledby="titreFiche"><article>
+  <h2 id="titreFiche">Imprimer</h2>
+  <p class="chapeau">Une fiche Word d’exercices sur les accords : on choisit la classe, les accords et les défis.</p>
+  <div class="impr-ligne"><span class="impr-lab">Classe</span><div class="impr-choix" id="fNiveaux"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Accords</span><div class="impr-choix" id="fAccords"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Défis</span><div class="impr-choix" id="fDefis"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Prénom</span><div class="impr-choix" id="fPrenom"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span><div class="impr-choix" id="fCorrige"></div></div>
+  <p class="impr-res" id="fNombre"></p>
+  <p class="impr-info" id="fOptions"></p>
+  <div id="fErreur" class="impr-erreur" role="alert" hidden></div>
+</article><div class="bas"><button type="button" id="fAnnuler" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="fCreer">Créer la fiche Word</button></div></dialog>
 <div class="voile" id="voileRegle"><div class="carte"><h3 id="regleTitre">La règle</h3><div id="regleCorps"></div><div class="bas"><button class="btn vert" id="btnRegleOk">C'est parti</button></div></div></div>
 <div id="fin"><div class="fin-box">
   <div class="logo" data-logo="Bravo !"></div>
@@ -729,7 +728,7 @@ input,select{font-family:inherit}
   <div><button class="btn clair" id="btnRejouer">Rejouer</button><button class="btn" id="btnFinMenu">Menu</button></div>
 </div></div>
 <canvas id="feu"></canvas>
-<div class="signature">M. Guitton<span class="app-version"> – v2.33</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v2.34</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (bouton « ? ») et par les moteurs de recherche.
      Mise en forme et ouverture : portail.js -->
@@ -7730,7 +7729,7 @@ let FICHE=null;
 function ouvrirFiche(){
   FICHE={niv:REGLAGES.niv, doms:Object.assign({},REGLAGES.doms), defis:new Set(DEFIS_PAPIER().map(m=>m.id)),
     prenom:REGLAGES.fichePrenom!==false, corrige:REGLAGES.ficheCorrige!==false};   // ligne « Prénom » et corrigé : on retient le dernier choix
-  $('fErreur').hidden=true; dessinerFiche(); $('voileFiche').classList.add('on');
+  $('fErreur').hidden=true; dessinerFiche(); $('voileFiche').showModal();
 }
 function dessinerFiche(){
   const ch=FICHE, niv=ch.niv;
@@ -7752,7 +7751,7 @@ function dessinerFiche(){
 function brancherFiche(){
   $('btnImprimer').onclick=ouvrirFiche;
   $('voileFiche').addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b || b.classList.contains('off')) return;
+    const b=e.target.closest('.impr-choix button'); if(!b || b.classList.contains('off')) return;
     if(b.dataset.i!==undefined) FICHE.niv=+b.dataset.i;
     else if(b.dataset.d){ const d=b.dataset.d; FICHE.doms[d]=!FICHE.doms[d]; }
     else if(b.dataset.p){ FICHE.prenom=b.dataset.p==='true'; REGLAGES.fichePrenom=FICHE.prenom; sauver(); }
@@ -7761,10 +7760,9 @@ function brancherFiche(){
     else return;
     dessinerFiche();
   });
-  $('fAnnuler').onclick=()=>$('voileFiche').classList.remove('on');
   $('fCreer').onclick=()=>{
     $('fErreur').hidden=true;
-    try{ creerFiche(FICHE); $('voileFiche').classList.remove('on'); }
+    try{ creerFiche(FICHE); $('voileFiche').close(); }
     catch(err){   // la fenêtre reste ouverte, avec le même message que dans les autres outils
       console.warn(err);
       $('fErreur').textContent="La fiche n'a pas pu être créée. Réessaie, ou choisis moins de défis. Si le problème revient, essaie avec un autre navigateur (Chrome, Firefox, Edge).";

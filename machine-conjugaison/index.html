@@ -307,6 +307,7 @@ body:not(.light) .col:nth-child(3) .label{color:#ff6b5e}
 .pop .inl{display:flex;gap:1.2rem}
 .pop input{width:1.1em;height:1.1em;accent-color:var(--accent);margin:0}
 .pop .pnote{font-size:.82em;font-style:italic;color:var(--muted)}
+.impr .pwarn{grid-column:2;display:none;margin-top:.4rem;padding:.35rem .55rem;border-left:.25rem solid var(--orange);background:rgba(244,121,32,.14);font-size:14.5px;border-radius:.3rem;color:#5a3300}
 .pop .pwarn{display:none;margin-top:.4rem;padding:.35rem .55rem;border-left:.25rem solid var(--orange);background:rgba(244,121,32,.14);font-size:.85em;border-radius:.3rem}
 .pop .go{display:block;margin:.9rem 0 0 auto;font-family:inherit;font-weight:900;cursor:pointer;border:0;border-radius:50px;
   background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--brown);font-size:1rem;padding:.5rem 1.2rem}
@@ -353,7 +354,8 @@ body.light .answer .end{color:#fff}
 body.light .answer .iss{background:rgba(23,58,58,.12)}
 body.light #msg{background:var(--panel);color:var(--fg);border-color:var(--accent)}
 body.light .pop,body.light #drawer{border-color:var(--accent);box-shadow:0 10px 40px rgba(15,80,75,.3)}
-body.light .pop .pwarn{border-left-color:#c24f00;background:rgba(194,79,0,.1)}
+body.light .impr .pwarn{grid-column:2;display:none;margin-top:.4rem;padding:.35rem .55rem;border-left:.25rem solid var(--orange);background:rgba(244,121,32,.14);font-size:14.5px;border-radius:.3rem;color:#5a3300}
+.pop .pwarn{border-left-color:#c24f00;background:rgba(194,79,0,.1)}
 
 body.fs .topbar{opacity:.25}
 body.fs .topbar:hover{opacity:1}
@@ -424,25 +426,25 @@ body.fs .topbar:hover{opacity:1}
   <div class="d-body" id="opts"></div>
 </aside>
 
-<div id="pp" class="pop" role="dialog" aria-label="Imprimer des exercices">
-  <div class="pt">🖨️ Imprimer des exercices (fichier Word)</div>
-  <div class="psrc" id="ppsrc"></div>
-  <fieldset><legend>Présentation</legend>
-    <label><input type="radio" name="pm" value="mix" checked>Tous les temps mélangés</label>
-    <label><input type="radio" name="pm" value="sec">Une série par temps</label>
-    <div class="pnote" id="ppm"></div></fieldset>
-  <fieldset><legend>Nombre de verbes à conjuguer</legend>
-    <div class="inl"><label><input type="radio" name="pn" value="5">5</label><label><input type="radio" name="pn" value="10" checked>10</label><label><input type="radio" name="pn" value="15">15</label><label><input type="radio" name="pn" value="20">20</label></div>
-    <div class="pnote" id="ppnote"></div>
-    <div class="pwarn" id="ppshort"></div></fieldset>
-  <fieldset><legend>Exemplaires par page A4</legend>
-    <div class="inl"><label><input type="radio" name="pc" value="1" checked>1</label><label><input type="radio" name="pc" value="2">2</label><label><input type="radio" name="pc" value="3">3</label></div>
-    <div class="pnote" id="ppc"></div>
-    <div class="pwarn" id="ppcw"></div></fieldset>
-  <fieldset><label><input type="checkbox" id="pname" checked>Ajouter le prénom et la date</label>
-    <label><input type="checkbox" id="pk" checked>Ajouter le corrigé (dernière page)</label></fieldset>
-  <button id="ppgo" class="go">Créer le fichier Word</button>
-</div>
+<dialog id="pp" class="impr" aria-labelledby="ppTitre"><article>
+  <h2 id="ppTitre">Imprimer</h2>
+  <p class="chapeau" id="ppsrc"></p>
+  <div class="impr-ligne"><span class="impr-lab">Présentation</span>
+    <div class="impr-choix"><label><input type="radio" name="pm" value="mix" checked>Tous les temps mélangés</label><label><input type="radio" name="pm" value="sec">Une série par temps</label></div>
+    <div class="impr-note" id="ppm"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Verbes à conjuguer</span>
+    <div class="impr-choix"><label><input type="radio" name="pn" value="5">5</label><label><input type="radio" name="pn" value="10" checked>10</label><label><input type="radio" name="pn" value="15">15</label><label><input type="radio" name="pn" value="20">20</label></div>
+    <div class="pwarn" id="ppshort"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Exemplaires par page</span>
+    <div class="impr-choix"><label><input type="radio" name="pc" value="1" checked>1</label><label><input type="radio" name="pc" value="2">2</label><label><input type="radio" name="pc" value="3">3</label></div>
+    <div class="impr-note" id="ppc"></div>
+    <div class="pwarn" id="ppcw"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Prénom et date</span>
+    <div class="impr-choix"><label><input type="checkbox" id="pname" data-oui-non checked>Prénom et date</label></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span>
+    <div class="impr-choix"><label><input type="checkbox" id="pk" data-oui-non checked>Corrigé</label></div></div>
+  <p class="impr-res" id="ppres"></p>
+</article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" id="ppgo" class="impr-go">Créer la fiche Word</button></div></dialog>
 
 <script>
 /* Machine à conjuguer — créée par M. Guitton, avec l'aide de Claude AI */
@@ -1662,7 +1664,7 @@ const DOCX = (function(){
 const pp = document.getElementById('pp'), btnPrint = document.getElementById('btnPrint');
 const PKEY = 'machine-conjugaison-print';
 const pv = n => { const e = pp.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : null; };
-const printOpen = () => pp.style.display==='block';
+const printOpen = () => pp.open;
 try{                                                   /* réglages de la dernière fiche */
   const o = JSON.parse(localStorage.getItem(PKEY)||'null');
   if(o){
@@ -1684,7 +1686,7 @@ function ppInfo(){
   const nS = [...DATA.pronoms.map(x=>x.id),'gn','multi'].filter(id=>isOn('pron',id)).length, nV = verbsOn().length, nT = tensesOn().length;
   document.getElementById('ppsrc').textContent = prob
     ? prob
-    : 'Les exercices suivent les Réglages : '+nT+' temps, '+nV+' verbe'+(nV>1?'s':'')+' et '+nS+' case'+(nS>1?'s':'')+' de sujets cochés.';
+    : 'Une fiche Word d’exercices de conjugaison, d’après les Réglages : '+nT+' temps, '+nV+' verbe'+(nV>1?'s':'')+' et '+nS+' case'+(nS>1?'s':'')+' de sujets cochés.';
   go.disabled = !!prob;
   const n = +pv('pn'), mx = n<=5 ? 3 : n<=10 ? 2 : 1;      /* une fiche répétée doit tenir dans sa part de page */
   /* un seul temps coché : pas de séries par temps, le temps est écrit dans la consigne */
@@ -1695,8 +1697,11 @@ function ppInfo(){
     e.disabled = +e.value > mx;
     if(e.checked && +e.value > mx) pp.querySelector('input[name="pc"][value="'+mx+'"]').checked = true;
   });
-  document.getElementById('ppc').textContent = mx===1 ? 'Possible avec 5 verbes (3 fiches) ou 10 verbes (2 fiches).' : 'Même fiche répétée, séparée par un trait de coupe.';
-  document.getElementById('ppnote').textContent = (pv('pm')==='mix' || oneT) ? 'au total.' : 'par temps coché.';
+  document.getElementById('ppc').textContent = mx===1 ? 'Possible avec 5 verbes (3 fiches) ou 10 verbes (2 fiches).' : '';
+  /* Résumé de la fiche, sous les réglages */
+  const nSer = (pv('pm')==='mix' || oneT) ? 1 : printTenses().length, k = +pv('pc');
+  document.getElementById('ppres').textContent = prob ? '' : (nSer>1 ? nSer+' séries de '+n+' verbes' : n+' verbes')
+    + (k>1 ? ', '+k+' exemplaires par page' : '') + (document.getElementById('pk').checked ? ', puis le corrigé.' : '.');
   ppShort(n, prob);
   ppFit(n, prob);
 }
@@ -1726,17 +1731,13 @@ function ppFit(n, prob){
     : nS+' série'+(nS>1?'s':'')+' par exemplaire : '+k+' exemplaires risquent de ne pas tenir sur une page A4. Choisis moins de temps, moins de verbes ou moins d’exemplaires.';
   box.style.display = 'block';
 }
-function closePP(){ pp.style.display = 'none'; btnPrint.setAttribute('aria-expanded','false'); }
+function closePP(){ if(pp.open) pp.close(); btnPrint.setAttribute('aria-expanded','false'); }
 function openPP(){
   closeDrawer(); ppInfo();
-  pp.style.display = 'block'; btnPrint.setAttribute('aria-expanded','true');
-  const r = btnPrint.getBoundingClientRect(), w = pp.offsetWidth;
-  pp.style.left = Math.min(Math.max(8, r.right-w), innerWidth-w-8)+'px';
-  pp.style.top = (r.bottom+8)+'px';
+  pp.showModal(); btnPrint.setAttribute('aria-expanded','true');
 }
 btnPrint.onclick = e => { e.stopPropagation(); printOpen() ? closePP() : openPP(); };
 pp.querySelectorAll('input').forEach(e => e.addEventListener('change', ()=>{ ppInfo(); savePrint(); }));
-document.addEventListener('click', e => { if(printOpen() && !pp.contains(e.target) && e.target!==btnPrint) closePP(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape' && printOpen()){ closePP(); e.stopPropagation(); } }, true);
 /* Création et téléchargement du fichier Word */
 document.getElementById('ppgo').onclick = ()=>{
@@ -1751,7 +1752,7 @@ document.getElementById('ppgo').onclick = ()=>{
 
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.04</span></div>
+<div class="signature-bas" style="color:#9aa3b8">M. Guitton<span class="app-version"> – v2.05</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">

@@ -182,7 +182,7 @@ dialog .fermer{ float:right; }
       </div>
     </div>
     <div class="groupe droite" id="coinDroit">
-      <button class="btn" id="fiche" data-pour="num dec conv" title="2 tableaux sur une page A4">Fiche Word</button>
+      <button class="btn" id="fiche" data-pour="num dec conv" title="Une fiche Word : 2 tableaux sur une page A4">Imprimer</button>
       <button class="btn icone" id="cacherBarre" title="Masquer la barre">
         <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
       </button>
@@ -195,17 +195,14 @@ dialog .fermer{ float:right; }
 <div id="zone" hidden><div id="grille"></div></div>
 
 <!-- ===================== Aide et fenêtres ===================== -->
-<div id="signature">M. Guitton<span class="app-version"> – v1.03</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.04</span></div>
 
-<dialog id="fenetreFiche">
-  <button class="btn fermer" data-fermer>Fermer</button>
-  <h2>Fiche Word</h2>
-  <p>Le tableau affiché, en 2 exemplaires sur une page A4.</p>
-  <p class="choix-fiche">
-    <button class="btn grand" data-fiche="couleur">En couleur</button>
-    <button class="btn grand" data-fiche="nb">En noir et blanc</button>
-  </p>
-</dialog>
+<dialog id="fenetreFiche" class="impr" aria-labelledby="titreFiche"><article>
+  <h2 id="titreFiche">Imprimer</h2>
+  <p class="chapeau">Une fiche Word avec le tableau affiché, en 2 exemplaires sur une page A4, à découper pour 2 élèves.</p>
+  <div class="impr-ligne"><span class="impr-lab">Couleurs</span>
+    <div class="impr-choix"><label><input type="radio" name="ficheCouleur" value="couleur" checked>En couleur</label><label><input type="radio" name="ficheCouleur" value="nb">En noir et blanc</label></div></div>
+</article><div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="ficheCreer">Créer la fiche Word</button></div></dialog>
 
 
 <dialog id="aPropos" aria-labelledby="titreAPropos">
@@ -528,9 +525,10 @@ $('largeur').onchange = e => {
   if (v >= 30 && v <= 600) changer(() => { etat.largeur = v; });
 };
 $('fiche').onclick = () => $('fenetreFiche').showModal();
-document.querySelectorAll('[data-fiche]').forEach(b => {
-  b.onclick = () => { telechargerFiche(b.dataset.fiche === 'couleur'); $('fenetreFiche').close(); };
-});
+$('ficheCreer').onclick = () => {
+  telechargerFiche(document.querySelector('input[name="ficheCouleur"]:checked').value === 'couleur');
+  $('fenetreFiche').close();
+};
 
 /* =========================================================
    7. Fiche Word (.docx) : 2 exemplaires du tableau sur une page A4

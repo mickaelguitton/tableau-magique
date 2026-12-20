@@ -73,15 +73,6 @@ button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border
 .menu-head .barre-picto svg{flex:0 0 auto}
 .menu-right{position:absolute;top:0;right:0;z-index:2}
 /* Fenêtre « Fiche à imprimer » */
-#fiche{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:30}
-#fiche[hidden]{display:none}
-#fiche .panneau{background:#fff;border-radius:1.6rem;border:.3rem solid var(--c3);box-shadow:0 .4rem 0 var(--c3);padding:1.1rem 1.5rem;width:min(760px,94vw);max-height:94vh;overflow:auto}
-#fiche h2{margin:0 0 .3rem;color:var(--c3)}
-#fiche .etiquette{margin:.7rem 0 .3rem;font-weight:700}
-#fiche .choix{display:flex;flex-wrap:wrap;gap:.35rem}
-#fiche .choix button{border-radius:999px;padding:.3rem .8rem;background:#f1ece3;font-weight:600}
-#fiche .choix button.on{background:var(--c3);color:#fff}
-#fiche .boutons{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.9rem}
 .levels{display:flex;justify-content:center;flex-wrap:wrap;gap:1vw;margin:1.2vh 0 .6vh}
 .lvbtn{border:.25rem solid var(--col);background:#fff;border-radius:999px;padding:.1rem 1.4rem;
   font-size:clamp(1rem,min(2.2vw,3.6vh),1.8rem);font-weight:700;box-shadow:0 .25rem 0 var(--col);transition:transform .15s}
@@ -373,15 +364,14 @@ svg{user-select:none;-webkit-user-select:none}
   <div class="panel" id="panel"><div id="stage"></div></div>
   <div class="tools" id="tools"></div>
 </div>
-<div id="fiche" hidden><div class="panneau">
-  <h2>Fiche à imprimer</h2>
-  <div>Un fichier Word, avec les défis de la classe : choisis la difficulté, ou « 1 → 3 » pour aller du plus simple au plus difficile.</div>
+<dialog id="fiche" class="impr" aria-labelledby="titreFiche"><article>
+  <h2 id="titreFiche">Imprimer</h2>
+  <p class="chapeau">Une fiche Word avec les défis de la classe, du plus simple au plus difficile si on le souhaite.</p>
   <div id="ficheCorps"></div>
-  <div id="ficheErreur" class="erreur" role="alert" hidden></div>
-  <div class="boutons"><button class="btn small" data-act="fclose">Annuler</button><button class="btn green" id="ficheCreer" data-act="fcreate">Créer la fiche Word</button></div>
-</div></div>
+  <div id="ficheErreur" class="impr-erreur" role="alert" hidden></div>
+</article><div class="bas"><button type="button" data-act="fclose">Annuler</button><button type="button" class="impr-go" id="ficheCreer" data-act="fcreate">Créer la fiche Word</button></div></dialog>
 <div id="tip" class="pop" hidden></div>
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.03</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.04</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
@@ -3406,7 +3396,7 @@ const ACT = {
   menu() { S.screen = 'menu'; render(); },
   print() { ouvrirFiche(); },
   niveau(v) { S.niveau = +v; save('niveau', S.niveau); renderMenu(); },   // difficulté des défis (et, par défaut, de la fiche)
-  fclose() { $('#fiche').hidden = true; },
+  fclose() { $('#fiche').close(); },
   fcreate() { creerFicheWord(); },
   fcomp(v) { FICHE.choix.has(v) ? FICHE.choix.delete(v) : FICHE.choix.add(v); majFiche(); },
   fnb(v) { FICHE.parComp = +v; majFiche(); },
@@ -3606,7 +3596,7 @@ document.addEventListener('keydown', e => {
   // une carte à retourner (div role="button") : Entrée ou Espace la retourne, comme un vrai bouton
   const el = document.activeElement;
   if ((e.key === 'Enter' || e.key === ' ') && el && el.matches('[role="button"][data-act]')) { e.preventDefault(); el.click(); return; }
-  if (S.screen !== 'game' || S.mode !== 'defis' || !$('#fiche').hidden) return;
+  if (S.screen !== 'game' || S.mode !== 'defis' || $('#fiche').open) return;
   // raccourcis des défis seulement quand rien n'est sélectionné au clavier : sinon Entrée ou Espace activent le bouton choisi (Vérifier…)
   if (el && el !== document.body && el.matches('button, a, input, select, textarea, [tabindex], [role="button"]')) return;
   if (e.key === 'ArrowRight' || e.key === 'Enter') ACT.dnext();
@@ -3622,25 +3612,22 @@ const FICHE = { parComp: 1, prenom: true, corrige: true, choix: null, niveau: 0 
 function ouvrirFiche() {
   FICHE.choix = new Set(S.defis.only ? [S.defis.only] : C().defis.filter(defiOn));
   FICHE.niveau = S.niveau;   // par défaut, la difficulté choisie pour les défis
-  $('#ficheErreur').hidden = true; majFiche(); $('#fiche').hidden = false;
+  $('#ficheErreur').hidden = true; majFiche(); $('#fiche').showModal();
 }
 
 function majFiche() {
-  const pill = (act, v, on, txt) => `<button class="${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${txt}</button>`;
+  const pill = (act, v, on, txt) => `<button type="button" class="${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${txt}</button>`;
   // les nombres décimaux comptent un exercice par sous-compétence allumée, une seule fois
   const allumees = new Set(subPick('decimales', DECI_PAPIER.map(x => x[0])));
   const nb = [...FICHE.choix].reduce((s, k) => s + (k === 'decimales' ? DECI_PAPIER.filter(x => allumees.has(x[0])).length : FICHE.parComp), 0);
-  $('#ficheCorps').innerHTML = `
-    <div class="etiquette">Compétences (${S.classe})</div>
-    <div class="choix">${C().defis.map(k => pill('fcomp', k, FICHE.choix.has(k), DEFIS[k])).join('')}</div>
-    <div class="etiquette">Difficulté</div>
-    <div class="choix">${[1, 2, 3].map(n => pill('fniv', n, FICHE.niveau === n, n)).join('')}${pill('fniv', 0, FICHE.niveau === 0, '1 → 3')}</div>
-    <div class="etiquette">Exercices par compétence${nb ? ` (soit ${nb} exercice${nb > 1 ? 's' : ''})` : ''}</div>
-    <div class="choix">${[1, 2, 3].map(n => pill('fnb', n, FICHE.parComp === n, n)).join('')}</div>
-    <div class="etiquette">Ligne pour le prénom</div>
-    <div class="choix">${pill('fpre', 1, FICHE.prenom, 'Oui')}${pill('fpre', 0, !FICHE.prenom, 'Non')}</div>
-    <div class="etiquette">Corrigé (sur une nouvelle page)</div>
-    <div class="choix">${pill('fcor', 1, FICHE.corrige, 'Oui')}${pill('fcor', 0, !FICHE.corrige, 'Non')}</div>`;
+  const ligne = (lab, choix) => `<div class="impr-ligne"><span class="impr-lab">${lab}</span><div class="impr-choix">${choix}</div></div>`;
+  $('#ficheCorps').innerHTML =
+    ligne(`Compétences (${S.classe})`, C().defis.map(k => pill('fcomp', k, FICHE.choix.has(k), DEFIS[k])).join(''))
+    + ligne('Difficulté', [1, 2, 3].map(n => pill('fniv', n, FICHE.niveau === n, n)).join('') + pill('fniv', 0, FICHE.niveau === 0, '1 → 3'))
+    + ligne('Exercices par compétence', [1, 2, 3].map(n => pill('fnb', n, FICHE.parComp === n, n)).join(''))
+    + ligne('Prénom', pill('fpre', 1, FICHE.prenom, 'Oui') + pill('fpre', 0, !FICHE.prenom, 'Non'))
+    + ligne('Corrigé', pill('fcor', 1, FICHE.corrige, 'Oui') + pill('fcor', 0, !FICHE.corrige, 'Non'))
+    + `<p class="impr-res">${nb ? nb + ' exercice' + (nb > 1 ? 's' : '') + (FICHE.corrige ? ', puis le corrigé sur une nouvelle page.' : '.') : 'Choisis au moins une compétence.'}</p>`;
   $('#ficheCreer').disabled = !FICHE.choix.size;
 }
 
@@ -4028,7 +4015,7 @@ async function creerFicheWord() {
     a.download = `a-parts-egales-${S.classe}.docx`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    $('#fiche').hidden = true;
+    $('#fiche').close();
   } catch (err) {
     console.warn(err);
     $('#ficheErreur').textContent = "La fiche n'a pas pu être créée. Réessaie, ou choisis moins de compétences ou d'exercices. Si le problème revient, essaie avec un autre navigateur (Chrome, Firefox, Edge).";

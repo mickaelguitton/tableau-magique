@@ -244,19 +244,6 @@
   @keyframes trace{to{stroke-dashoffset:0}}
   @keyframes apparait{from{opacity:0} to{opacity:1}}
 
-  /* ===== Fenêtre « Fiche à imprimer » ===== */
-  #fenetreFiche{position:fixed; inset:0; background:rgba(0,0,0,.35); display:grid; place-items:center; z-index:10}
-  #fenetreFiche[hidden]{display:none}
-  #fenetreFiche .panneau{background:#fff; border-radius:22px; padding:22px 26px; width:min(440px,92vw); box-shadow:0 10px 40px rgba(0,0,0,.2)}
-  #fenetreFiche h2{margin:0 0 6px; color:var(--orange); font-size:1.4rem}
-  #fenetreFiche .etiquette{margin:14px 0 6px; font-weight:700}
-  #fenetreFiche .resume{margin:0; font-weight:600; color:var(--vert)}
-  #fenetreFiche .aide{margin:4px 0 0; font-size:.85rem; color:var(--doux)}
-  #fenetreFiche .choix{display:flex; flex-wrap:wrap; gap:6px}
-  #fenetreFiche button{border-radius:999px; padding:7px 14px; background:var(--gris-clair); color:var(--noir)}
-  #fenetreFiche .choix button.actif{background:var(--violet); color:#fff}
-  #fenetreFiche .boutons{display:flex; justify-content:flex-end; gap:10px; margin-top:22px}
-  #fenetreFiche .boutons button.creer{background:var(--vert); color:#fff; padding:10px 18px}
 
 /* ===== Barre commune du portail (même forme dans toutes les applis) =====
    Accueil plein à gauche ; Réglages, Imprimer, son, plein écran à droite, blancs bordés ; même hauteur, en pilule.
@@ -317,25 +304,16 @@
   <div id="actions"></div>
 </main>
 
-<div id="fenetreFiche" hidden>
-  <div class="panneau">
-    <h2>Fiche à imprimer</h2>
-    <p id="ficheResume" class="resume"></p>
-    <p class="aide">La fiche reprend ce qui est choisi dans le menu de gauche.</p>
-    <p class="etiquette">Nombre de droites (sur une page)</p>
-    <div id="ficheNombre" class="choix"></div>
-    <p class="etiquette">Ligne « Prénom »</p>
-    <div id="fichePrenom" class="choix"></div>
-    <p class="etiquette">Corrigé (page suivante)</p>
-    <div id="ficheCorrige" class="choix"></div>
-    <div class="boutons">
-      <button id="ficheAnnuler">Annuler</button>
-      <button id="ficheCreer" class="creer">Créer la fiche Word</button>
-    </div>
-  </div>
-</div>
+<dialog id="fenetreFiche" class="impr" aria-labelledby="titreFiche"><article>
+  <h2 id="titreFiche">Imprimer</h2>
+  <p class="chapeau">Une fiche Word de droites graduées, avec ce qui est choisi dans le menu de gauche.</p>
+  <div class="impr-ligne"><span class="impr-lab">Droites</span><div id="ficheNombre" class="impr-choix"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Prénom</span><div id="fichePrenom" class="impr-choix"></div></div>
+  <div class="impr-ligne"><span class="impr-lab">Corrigé</span><div id="ficheCorrige" class="impr-choix"></div></div>
+  <p class="impr-res" id="ficheResume"></p>
+</article><div class="bas"><button type="button" id="ficheAnnuler" data-fermer-impr>Annuler</button><button type="button" id="ficheCreer" class="impr-go">Créer la fiche Word</button></div></dialog>
 
-<footer>M. Guitton<span class="app-version"> – v2.03</span></footer>
+<footer>M. Guitton<span class="app-version"> – v2.04</span></footer>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
@@ -1353,6 +1331,7 @@ function basculer(cle) { etat[cle] = !etat[cle]; rendre(); }
 // Bouton de pastille (texte, actif, action), ajouté dans « parent »
 function pastille(parent, texte, actif, action) {
   const b = document.createElement('button');
+  b.type = 'button';
   b.textContent = texte;
   b.classList.toggle('actif', actif);
   b.onclick = action;
@@ -1481,7 +1460,7 @@ document.querySelectorAll('#types > button').forEach(b => b.onclick = () => {
 
 // Clavier : Espace = réponse, flèche droite = nouvelle droite (sauf en « Explorer » et fenêtre ouverte)
 document.addEventListener('keydown', e => {
-  if (etat.mode === 'explorer' || !fenetreFiche.hidden) return;
+  if (etat.mode === 'explorer' || fenetreFiche.open) return;
   if (e.code === 'Space') { e.preventDefault(); basculer('voirReponse'); }
   if (e.code === 'ArrowRight') nouvelleDroite();
 });
@@ -1788,16 +1767,14 @@ async function creerFicheWord() {
     lien.click();
     lien.remove();
     setTimeout(() => URL.revokeObjectURL(lien.href), 10000);
-    fenetreFiche.hidden = true;
+    fenetreFiche.close();
   } finally {
     bouton.disabled = false; bouton.textContent = 'Créer la fiche Word';
   }
 }
 
-document.getElementById('imprimer').onclick = () => { majFenetreFiche(); fenetreFiche.hidden = false; };
-document.getElementById('ficheAnnuler').onclick = () => { fenetreFiche.hidden = true; };
+document.getElementById('imprimer').onclick = () => { majFenetreFiche(); fenetreFiche.showModal(); };
 document.getElementById('ficheCreer').onclick = creerFicheWord;
-fenetreFiche.addEventListener('click', e => { if (e.target === fenetreFiche) fenetreFiche.hidden = true; });
 
 /* =====================================================================
    9. VÉRIFICATION AUTOMATIQUE

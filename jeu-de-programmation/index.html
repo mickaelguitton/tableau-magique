@@ -692,8 +692,6 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .choix-impr{font:inherit;font-weight:800;font-size:1.15rem;border:.18rem solid #c7d6ee;border-radius:.9rem;background:#f6f9ff;color:#244b91;padding:.35rem .8rem;cursor:pointer}
 .choix-impr.choisi{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .nb-pages{font-size:1.5rem;min-width:1.8rem;text-align:center}
-.pied-impr{display:flex;justify-content:flex-end;margin-top:.8rem}
-#btn-creer-word{font-size:1.35rem;padding:.55rem 1rem}
 .fumee{animation:fumee 7s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes fumee{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(60px,-170px) scale(1.6);opacity:0}}
 .gyro{animation:lueur 1s steps(2) infinite}
@@ -852,11 +850,10 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 <div class="voile" id="info-monde" role="dialog" aria-modal="true">
   <div class="fenetre info-monde" id="info-monde-contenu"></div>
 </div>
-<div class="voile" id="imprimer" role="dialog" aria-modal="true">
-  <div class="fenetre fen-impr" id="impr-contenu"></div>
-</div>
+<dialog class="impr" id="imprimer" aria-labelledby="titreImpr"><article id="impr-contenu"></article>
+  <div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="btn-creer-word">Créer la fiche Word</button></div></dialog>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.07</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.08</span></span>
 </footer>
 
 <dialog id="aPropos" aria-labelledby="titreAPropos">
@@ -4901,23 +4898,24 @@ async function enregistrerFichier(nom, blob){
 function ouvrirImpression(){
   const choix = (cle, valeur, texte, multiple) => {
     const actif = multiple ? IMPR[cle].includes(valeur) : IMPR[cle] === valeur;
-    return `<button class="choix-impr${actif ? ' choisi' : ''}" data-cle="${cle}" data-valeur="${valeur}"${multiple ? ' data-multiple="1"' : ''}>${texte}</button>`;
+    return `<button type="button" class="choix-impr${actif ? ' on' : ''}" data-cle="${cle}" data-valeur="${valeur}"${multiple ? ' data-multiple="1"' : ''}>${texte}</button>`;
   };
-  $('#impr-contenu').innerHTML = `<button class="rond fermer" data-fermer-impr title="Fermer" aria-label="Fermer">${ICONES.fermer}</button>
-    <h2>Fiches d'exercices</h2>
-    <div class="ligne-impr"><span>Codage</span>${choix('codage','abs','Flèches')}${choix('codage','rel','Avancer et tourner')}${choix('codage','card','Points cardinaux')}</div>
-    <div class="ligne-impr"><span>Exercices</span>${choix('types','suivre','Suivre un programme',1)}${choix('types','ecrire','Écrire le programme',1)}${choix('types','erreur',"Trouver l'erreur",1)}</div>
-    <div class="ligne-impr"><span>Combien</span><button class="choix-impr" data-nombre="-1">−</button><b class="nb-pages">${IMPR.nombre}</b><button class="choix-impr" data-nombre="1">+</button><span class="petit">de chaque exercice choisi (${IMPR.nombre * IMPR.types.length} en tout)</span></div>
-    <div class="ligne-impr"><span>Difficulté</span>${choix('difficulte','facile','Facile')}${choix('difficulte','moyen','Moyen')}${choix('difficulte','difficile','Difficile')}</div>
-    <div class="ligne-impr"><span>Quadrillage</span>${choix('taille','petit','6 × 6')}${choix('taille','moyen','8 × 6')}${choix('taille','grand','10 × 8')}</div>
-    <div class="ligne-impr"><span>Prénom, date</span>${choix('nom', true, 'Oui')}${choix('nom', false, 'Non')}</div>
-    <div class="ligne-impr"><span>Corrigé</span>${choix('corrige', true, 'Oui')}${choix('corrige', false, 'Non')}</div>
-    <div class="pied-impr"><button class="gros-bouton" id="btn-creer-word">${ICONES.exporter}<span>Créer le fichier Word</span></button></div>`;
-  $('#imprimer').classList.add('visible');
+  const ligne = (lab, contenu) => `<div class="impr-ligne"><span class="impr-lab">${lab}</span><div class="impr-choix">${contenu}</div></div>`;
+  const total = IMPR.nombre * IMPR.types.length;
+  $('#impr-contenu').innerHTML = `<h2 id="titreImpr">Imprimer</h2>
+    <p class="chapeau">Une fiche Word d’exercices sur quadrillage, pour l’écrit. Les exercices changent à chaque fois.</p>
+    ${ligne('Codage', choix('codage','abs','Flèches') + choix('codage','rel','Avancer et tourner') + choix('codage','card','Points cardinaux'))}
+    ${ligne('Exercices', choix('types','suivre','Suivre un programme',1) + choix('types','ecrire','Écrire le programme',1) + choix('types','erreur',"Trouver l'erreur",1))}
+    ${ligne('De chaque exercice', `<button type="button" class="impr-rond" data-nombre="-1" aria-label="Un de moins">−</button><span class="impr-val">${IMPR.nombre}</span><button type="button" class="impr-rond" data-nombre="1" aria-label="Un de plus">+</button>`)}
+    ${ligne('Difficulté', choix('difficulte','facile','Facile') + choix('difficulte','moyen','Moyen') + choix('difficulte','difficile','Difficile'))}
+    ${ligne('Quadrillage', choix('taille','petit','6 × 6') + choix('taille','moyen','8 × 6') + choix('taille','grand','10 × 8'))}
+    ${ligne('Prénom et date', choix('nom', true, 'Oui') + choix('nom', false, 'Non'))}
+    ${ligne('Corrigé', choix('corrige', true, 'Oui') + choix('corrige', false, 'Non'))}
+    <p class="impr-res">${total} exercice${total > 1 ? 's' : ''}${IMPR.corrige ? ', puis le corrigé.' : '.'}</p>`;
+  if (!$('#imprimer').open) $('#imprimer').showModal();
 }
 $('#imprimer').addEventListener('click', e => {
-  if (e.target.id === 'imprimer' || e.target.closest('[data-fermer-impr]')) return $('#imprimer').classList.remove('visible');
-  const b = e.target.closest('.choix-impr');
+  const b = e.target.closest('.choix-impr,[data-nombre]');
   if (b && b.dataset.nombre){ IMPR.nombre = Math.max(1, Math.min(5, IMPR.nombre + +b.dataset.nombre)); SONS.clic(); return ouvrirImpression(); }
   if (b){
     const cle = b.dataset.cle; let v = b.dataset.valeur;
@@ -4931,6 +4929,7 @@ $('#imprimer').addEventListener('click', e => {
   if (e.target.closest('#btn-creer-word')){
     SONS.clic();
     enregistrerFichier('fiches-codage.docx', creerWord());
+    $('#imprimer').close();
   }
 });
 

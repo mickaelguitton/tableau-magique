@@ -353,9 +353,21 @@ select.btn{appearance:none;-webkit-appearance:none}
 .icarte .pp fieldset{margin:0 0 6px}
 .icarte .pp label{padding:1px 0}
 .icarte .pp .inl{gap:1.1rem}
+/* Fiche de calculs : les choix en pastilles, comme dans la fenêtre « Imprimer » des autres outils */
+.icarte .pp fieldset>label,.icarte .pp .inl{display:flex;flex-wrap:wrap;gap:6px}
+#wfsM{display:flex;flex-wrap:wrap;gap:6px}
+.icarte .pp legend{width:100%}
+.icarte .pp label{display:inline-flex!important;padding:5px 13px!important;border-radius:999px;border:2px solid var(--apropos-titre);color:var(--apropos-titre);font-weight:600;background:#fff;margin:0 6px 6px 0}
+.icarte .pp label:has(input:checked){background:var(--barre-acc);border-color:var(--barre-acc);color:var(--barre-acc-tx)}
+.icarte .pp label:has(input:disabled){opacity:.35}
+.icarte .pp input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .icarte .pnote{font-size:13px}
 .impression > .ligne{margin-top:12px}
 .impression #fabFermer{font-size:17px;padding:7px 22px;border-radius:12px}
+/* Comme la fenêtre « Imprimer » commune des autres outils : titre de la couleur d'Accueil (foncée), boutons « Créer » pleins, « Fermer » bordé */
+.impression h2{color:var(--apropos-titre);font-size:27px;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:700}
+.icarte .creer{background:var(--barre-acc)!important;color:var(--barre-acc-tx)!important;border:none!important;border-radius:999px!important;font-weight:700;padding:10px 24px!important}
+.impression #fabFermer{background:#fff!important;color:var(--apropos-titre)!important;border:2.5px solid var(--apropos-titre)!important;border-radius:999px!important;font-weight:700;padding:10px 24px!important}
 @media (max-width:900px){ .impr{grid-template-columns:minmax(0,1fr)} }
 /* Signature, bouton « ? » et fenêtre « À propos » : forme commune aux outils du portail (../portail.js),
    recopiée ici pour que l'outil ouvert seul ait exactement le même rendu. Couleurs de l'outil : jaune et vert foncé. */
@@ -537,7 +549,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div class="voile" id="fFabriquer">
   <div class="fenetre impression">
-    <h2>Impression</h2>
+    <h2>Imprimer</h2>
     <!-- Trois cartes de même structure : titre, explication, choix, option, bouton « Créer » en bas -->
     <div class="impr">
       <section class="icarte">
@@ -573,10 +585,10 @@ html.dans-portail .portail-accueil{display:grid !important}
             <label><input type="checkbox" id="wCor">Corrigé (dernière page)</label></fieldset>
         </div>
         <div class="message" id="wWarn" style="text-align:left;min-height:0;margin:4px 0 0"></div>
-        <button class="btn plein creer" id="wGo">Créer le fichier Word</button>
+        <button class="btn plein creer" id="wGo">Créer la fiche Word</button>
       </section>
     </div>
-    <div class="ligne"><button class="btn plein" id="fabFermer">Fermer</button></div>
+    <div class="ligne"><button class="btn" id="fabFermer">Fermer</button></div>
   </div>
 </div>
 
@@ -619,7 +631,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.08</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.09</span></div>
 
 <script>
 /* =========================================================

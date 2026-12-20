@@ -40,7 +40,7 @@ self.OUTILS = [
   {
     dossier: 'machine-conjugaison',
     domaine: 'francais',
-    version: '2.04',
+    version: '2.05',
     nom: 'Machine à conjuguer',
     niveau: 'cycles 2 et 3',
     texte: 'La machine tire au sort un sujet, un verbe et un temps. Les élèves conjuguent sur l’ardoise puis on affiche '
@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.33',
+    version: '2.34',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
@@ -94,7 +94,7 @@ self.OUTILS = [
   {
     dossier: 'homophones-grammaticaux',
     domaine: 'francais',
-    version: '1.05',
+    version: '1.06',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
@@ -121,7 +121,7 @@ self.OUTILS = [
   {
     dossier: 'calcul-mental',
     domaine: 'maths',
-    version: '2.03',                             // numéro de CET outil : à changer quand on le modifie
+    version: '2.04',                             // numéro de CET outil : à changer quand on le modifie
     nom: 'Calculs en tête',
     niveau: 'calcul mental · du CP au CM2',
     texte: 'Compétences du programme. Projection de calculs au tableau. Les élèves répondent sur leur ardoise. '
@@ -133,7 +133,7 @@ self.OUTILS = [
   {
     dossier: 'duo-trio',
     domaine: 'maths',
-    version: '2.09',
+    version: '2.10',
     nom: 'Duo Trio',
     niveau: 'calcul mental · du CE2 au CM2',
     texte: 'Un jeu de calcul mental à projeter au tableau, sur une grille de nombres. En Duo, on cherche deux nombres voisins '
@@ -148,7 +148,7 @@ self.OUTILS = [
   {
     dossier: 'le-compte-est-bon',
     domaine: 'maths',
-    version: '1.05',
+    version: '1.06',
     nom: 'Ciblo',
     niveau: 'le compte est bon · du CP à la 6e',
     texte: 'Le compte est bon à projeter : atteindre la cible en combinant des nombres avec les opérations permises. '
@@ -161,7 +161,7 @@ self.OUTILS = [
   {
     dossier: 'glisse-nombre',
     domaine: 'maths',
-    version: '2.08',
+    version: '2.09',
     nom: 'Le glisse-nombre',
     niveau: 'calcul mental · du CE1 au CM2',
     texte: 'Un glisse-nombre interactif à projeter au tableau : la virgule reste fixe, ce sont les chiffres qui glissent pour multiplier '
@@ -201,7 +201,7 @@ self.OUTILS = [
   {
     dossier: 'droites-graduees',
     domaine: 'maths',
-    version: '2.03',
+    version: '2.04',
     nom: 'La route des nombres',
     niveau: 'droites graduées · du CP au CM2',
     texte: 'Des droites graduées à projeter, sur le modèle des évaluations nationales. Trouver le nombre montré par la flèche, '
@@ -214,7 +214,7 @@ self.OUTILS = [
   {
     dossier: 'fractions',
     domaine: 'maths',
-    version: '2.03',
+    version: '2.04',
     nom: 'À parts égales',
     niveau: 'fractions et décimaux · du CE1 au CM2',
     texte: 'Les fractions et les décimaux à projeter : barres, disques et droites graduées qu’on partage et qu’on colorie, '
@@ -227,7 +227,7 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-programmation',
     domaine: 'maths',
-    version: '2.07',
+    version: '2.08',
     nom: 'Code en chemin',
     niveau: 'programmation · cycle 3',
     texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
@@ -292,7 +292,7 @@ self.OUTILS = [
   {
     dossier: 'fonds-quadrillages-et-tableaux',
     domaine: 'classe',
-    version: '1.03',
+    version: '1.04',
     nom: 'Toile de fond',
     niveau: 'fonds · quadrillages · tableaux numération et conversion',
     texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '
