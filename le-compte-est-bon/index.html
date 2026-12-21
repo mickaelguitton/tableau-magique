@@ -414,17 +414,17 @@ const NIVEAUX = [null,
   /* 14 */ { ops: OPS3, cible: [70, 120],  minOps: 3, maxOps: 4, plusieurs: true, tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
   /* 15 */ { ops: OPS3, cible: [80, 130],  minOps: 3, maxOps: 4, plusieurs: true, tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
   /* CM1 */
-  /* 16 */ { ops: OPS4, cible: [80, 140],  minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
-  /* 17 */ { ops: OPS4, cible: [90, 150],  minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
-  /* 18 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 19 */ { ops: OPS4, cible: [110, 190], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 20 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, unique: true, division: 0.5, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 16 */ { ops: OPS4, cible: [80, 140],  minOps: 3, maxOps: 4, plusieurs: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
+  /* 17 */ { ops: OPS4, cible: [90, 150],  minOps: 3, maxOps: 4, plusieurs: true, division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
+  /* 18 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, plusieurs: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 19 */ { ops: OPS4, cible: [110, 190], minOps: 3, maxOps: 4, plusieurs: true, division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 20 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, plusieurs: true, division: 0.5, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
   /* CM2 */
-  /* 21 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 22 */ { ops: OPS4, cible: [180, 320], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 24 */ { ops: OPS4, cible: [220, 420], minOps: 3, maxOps: 4, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 21 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, plusieurs: true, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 22 */ { ops: OPS4, cible: [180, 320], minOps: 3, maxOps: 4, plusieurs: true, division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, plusieurs: true, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 24 */ { ops: OPS4, cible: [220, 420], minOps: 3, maxOps: 4, plusieurs: true, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 5, plusieurs: true, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 6e */
   /* 26 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 27 */ { ops: OPS4, cible: [350, 750], minOps: 3, maxOps: 5, division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
@@ -622,10 +622,10 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
 }
 
 /* Nombre de solutions permis pour une cible (formes déjà sans doublon d'ordre) :
-   - niveaux 1 à 15 (CP, CE1, CE2), sauf le 3 : au moins deux solutions, pour que les élèves trouvent plus facilement
-     et comparent leurs façons de faire (avec les mêmes limites que les niveaux 21 à 30) ;
-   - niveau 3 (4 nombres, additions seulement, 2 calculs au moins : deux solutions sont impossibles) et niveaux 16 à 20 : une seule solution ;
-   - niveaux 21 à 30 : au plus LIMITE.courtes solutions en un minimum de calculs et LIMITE.toutes en tout,
+   - niveaux 1 à 25 (du CP au CM2), sauf le 3 : au moins deux solutions, pour que les élèves trouvent plus facilement
+     et comparent leurs façons de faire ;
+   - niveau 3 (4 nombres, additions seulement, 2 calculs au moins : deux solutions sont impossibles) : une seule solution ;
+   - tous les niveaux sauf le 3 : au plus LIMITE.courtes solutions en un minimum de calculs et LIMITE.toutes en tout,
      pour que les propositions des élèves restent rapides à corriger */
 const LIMITE = { courtes: 4, toutes: 10 };
 function peuDeSolutions(N, formes) {
