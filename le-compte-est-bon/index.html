@@ -350,7 +350,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p>Cliquer sur un nombre, sur une opération, puis sur un deuxième nombre. Le résultat s'affiche sous les nombres du tirage et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
     <p>Une soustraction doit donner un nombre plus grand que zéro et une division doit tomber juste : sinon, le nombre passe en rouge. Quand le compte est bon, la cible passe au vert.</p>
     <ul>
-      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic. « Autre solution » en montre ensuite une différente, tant qu’il en reste.</li>
+      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic. « Autre solution » en montre ensuite une différente, jusqu’à 7 en tout.</li>
     </ul>
 
     <h3>Réglages</h3>
@@ -603,8 +603,23 @@ const calculsDe = f => f.t === "n" ? [] : [...calculsDe(f.pas[0]), ...calculsDe(
    (cela arrive quand un résultat a la même valeur qu'un des nombres du tirage) */
 const signature = calculs => calculs.map(c => c.join(" ")).sort().join(";");
 
-/* Écrit les calculs des formes d'une cible (seulement quand on en a besoin : c'est long) */
-const ecrites = formes => new Map([...formes.values()].map(f => { const c = calculsDe(f); return [signature(c), c]; }));
+/* Solution artificielle : un calcul redonne un de ses deux nombres (2 − 1 = 1), ou bien elle fabrique
+   un nombre qu'on avait déjà et qu'elle laisse de côté (4 + 5 = 9 alors qu'un 9 reste inutilisé) */
+function artificielle(calculs, plaques) {
+  const libres = plaques.slice(), resultats = [];          // plaques pas encore prises, résultats pas encore repris
+  for (const [a, , b, r] of calculs) {
+    if (r === a || r === b) return true;
+    for (const v of [a, b]) {                              // on reprend d'abord un résultat, sinon une plaque
+      const i = resultats.indexOf(v);
+      if (i >= 0) resultats.splice(i, 1); else libres.splice(libres.indexOf(v), 1);
+    }
+    resultats.push(r);
+  }
+  return calculs.slice(0, -1).some(c => libres.includes(c[3]));
+}
+/* Écrit les calculs des formes d'une cible (seulement quand on en a besoin : c'est long), sans les solutions artificielles */
+const ecrites = (formes, plaques) => new Map([...formes.values()].map(calculsDe)
+  .filter(c => !artificielle(c, plaques)).map(c => [signature(c), c]));
 
 /* valeur -> (clé -> forme) */
 function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000) {
@@ -681,7 +696,7 @@ function creerDefi(niv) {
     /* Le décompte des solutions est long : on ne le fait que s'il reste des cibles possibles */
     if (candidats.length) {
       const toutes = toutesLesSolutions(plaques, ops, N.sol[1], 2000);   // calculs d'élève : pas au-delà de 2000
-      candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, ecrites(toutes.get(v))));
+      candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, ecrites(toutes.get(v), plaques)));
     }
     if (candidats.length) {
       /* À partir du CM1, une fois sur deux (CM1) ou trois (au-delà) environ, quand c'est possible, on choisit une cible dont la solution la plus courte
@@ -946,10 +961,11 @@ const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.liste[d.r
 
 /* Toutes les solutions d'un défi, calculées à la première demande : d'abord celle prévue au tirage, puis les autres,
    des plus courtes aux plus longues */
+const SOLUTIONS_MONTREES = 7;                              // au-delà, « Masquer »
 function solutionsDe(d) {
-  const toutes = ecrites(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible));
+  const toutes = ecrites(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible), d.plaques);
   toutes.delete(signature(d.solution));                    // la première n'est pas montrée deux fois
-  return [d.solution, ...[...toutes.values()].sort((a, b) => a.length - b.length)];
+  return [d.solution, ...[...toutes.values()].sort((a, b) => a.length - b.length)].slice(0, SOLUTIONS_MONTREES);
 }
 
 function htmlDefi(d, i) {
