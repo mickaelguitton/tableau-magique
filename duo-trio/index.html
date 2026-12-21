@@ -393,7 +393,7 @@ body{--barre-acc:var(--accent);--barre-bord:var(--accent)}   /* barre, « ? » e
     </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.12</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.13</span></span>
     </div>
   </aside>
 </div>
@@ -606,11 +606,11 @@ function makeGrid(mode, cfg){
 //   parts : morceaux du calcul (sans « = cible », écrite en grand au-dessus)   calc : le même en texte
 function solve(grid, N, mode, cfg){
   const map = new Map();
-  const add = (r, key, cells, roles, parts) => {
+  const add = (r, key, cells, roles, parts, ck) => {
     if(!map.has(r)) map.set(r, []);
     const list = map.get(r);
     if(list.some(s => s.key===key)) return;
-    list.push({ key, cells, roles, parts, calc:partsText(parts) });
+    list.push({ key, cells, roles, parts, calc:partsText(parts), ck: ck ?? key });
   };
   const len = mode==='trio' ? 3 : 2;
   for(let i=0;i<N*N;i++){
@@ -636,14 +636,18 @@ function solve(grid, N, mode, cfg){
               if(t==='mul' && !cfg.one && (c===1 || trioPair(f,a,b)===1)) continue;
               const res = trioResult(f, a, b, t, c);
               if(res<1 || res>cfg.max) continue;
+              // ck : le calcul sans la position des cases (la première opération ne dépend pas de l'ordre de ses deux nombres)
+              const ck = trioSame(f,t) ? 'S' + f + [a,b,c].sort((x,y)=>x-y).join(',') : f + t + [a,b].sort((x,y)=>x-y).join(',') + '|' + c;
               add(res, trioSame(f,t) ? trioAll(cells, f) + '@' + res : trioKey(cells[p], cells[q], cells[s], f, t, res), cells,
-                {[cells[p]]:'pair', [cells[q]]:'pair', [cells[s]]:'third'}, trioParts(f, a, b, t, c));
+                {[cells[p]]:'pair', [cells[q]]:'pair', [cells[s]]:'third'}, trioParts(f, a, b, t, c), ck);
             }
           }
         }
       }else{
         const [a,b] = v, roles = {[cells[0]]:'pair', [cells[1]]:'pair'};
-        const duo = (r, x, op, y) => add(r, duoKey(cells,op,r), cells, roles, [{v:x,c:'pair'},{t:op},{v:y,c:'pair'}]);
+        // ck : le calcul sans la position des cases (4 × 7 et 7 × 4 sont le même calcul ; 7 − 4 et 4 − 7 ne le sont pas)
+        const duo = (r, x, op, y) => add(r, duoKey(cells,op,r), cells, roles, [{v:x,c:'pair'},{t:op},{v:y,c:'pair'}],
+          op==='−' ? op+x+','+y : op+[x,y].sort((p,q)=>p-q).join(','));
         if(cfg.ops.includes('add')) duo(a+b, a, '+', b);
         if(cfg.ops.includes('sub') && a!==b) duo(Math.abs(a-b), Math.max(a,b), '−', Math.min(a,b));   // le plus grand moins le plus petit
         if(cfg.ops.includes('mul') && (cfg.one || (a!==1 && b!==1))) duo(a*b, a, '×', b);
@@ -658,14 +662,18 @@ const TRANCHES = { 4:[1,4], 8:[5,8], 9:[9,12] };
 const MAX_SOLUTIONS = 12;                                          // jamais plus de solutions pour une cible
 const inTranche = (n, lim) => { const [a,b] = TRANCHES[lim] ?? TRANCHES[8]; return n>=a && n<=b; };
 // Cibles dont le nombre de solutions est dans la tranche choisie (cfg.lim)
-const limitedTargets = (sols, cfg) => [...sols.keys()].filter(t => inTranche(sols.get(t).length, cfg.lim));
+// Une cible n'est gardée que si elle a au moins deux calculs différents (Duo et Trio) : sinon les élèves trouvent vite le calcul (28 = 4 × 7 seulement)
+const variee = list => new Set(list.map(s => s.ck)).size >= 2;
+const limitedTargets = (sols, cfg) => [...sols.keys()].filter(t => inTranche(sols.get(t).length, cfg.lim) && variee(sols.get(t)));
 // Cibles qui peuvent être tirées : celles de la tranche ; s'il n'y en a aucune, celles qui ont au plus 12 solutions
 // (le bouton de la tranche est alors grisé dans Réglages, voir tranchesPossibles)
 function targetPool(sols, cfg){
   const ok = limitedTargets(sols, cfg);
   if(ok.length) return ok;
-  const pas_trop = [...sols.keys()].filter(t => sols.get(t).length <= MAX_SOLUTIONS);
-  return pas_trop.length ? pas_trop : [...sols.keys()];
+  const pas_trop = [...sols.keys()].filter(t => sols.get(t).length <= MAX_SOLUTIONS && variee(sols.get(t)));
+  if(pas_trop.length) return pas_trop;
+  const variees = [...sols.keys()].filter(t => variee(sols.get(t)));
+  return variees.length ? variees : [...sols.keys()];
 }
 
 // Tranches réellement possibles avec les réglages d'un jeu (hors tranche choisie) : on essaie
@@ -675,7 +683,7 @@ function tranchesPossibles(mode){
   const { lim, ...cfg } = settings[mode], key = mode + JSON.stringify(cfg);
   if(!tranchesCache.has(key)){
     const counts = new Set();
-    for(let k=0;k<60;k++) solve(makeGrid(mode, cfg), cfg.size, mode, cfg).forEach(l => counts.add(l.length));
+    for(let k=0;k<60;k++) solve(makeGrid(mode, cfg), cfg.size, mode, cfg).forEach(l => { if(variee(l)) counts.add(l.length); });
     tranchesCache.set(key, Object.keys(TRANCHES).filter(k => [...counts].some(n => inTranche(n, +k))));
   }
   return tranchesCache.get(key);
