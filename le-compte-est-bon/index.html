@@ -356,7 +356,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <h3>Réglages</h3>
     <ul>
       <li><b>Nombre de défis :</b> 1, 2 ou 3 défis côte à côte, chacun avec son niveau et sa couleur, pour différencier.</li>
-      <li><b>Niveau :</b> de 1 à 40, du CP à la 6e, dix niveaux par groupe d’opérations (+ ; + − ; + − × ; les quatre), avec les boutons − et +. Chaque défi a son propre niveau.</li>
+      <li><b>Niveau :</b> de 1 à 40, du CP à la 6e, 5 pour le CP (+), 10 pour le CE1 (+ −), le CE2 (+ − ×) et le CM (les quatre opérations), 5 pour la 6e, avec les boutons − et +. Chaque défi a son propre niveau.</li>
       <li><b>Minuteur :</b> sans, 2, 3, 4 ou 5 minutes. Un anneau autour de chaque cible se vide pendant la recherche, puis un son doux annonce la fin. Il s'arrête quand le défi est trouvé.</li>
       <li><b>Couleurs :</b> trois palettes au choix, Océan, Pastel et Bonbon.</li>
     </ul>
@@ -393,57 +393,58 @@ const avec = (n, grandsPossibles) => () => [...petits(n, 1, 10), auHasard(grands
 const unGrand = n => () => [...petits(n, 1, 10), ...grands(1)];
 const OPS1 = ["+"], OPS2 = ["+", "-"], OPS3 = ["+", "-", "*"], OPS4 = ["+", "-", "*", "/"];
 const NIVEAUX = [null,
-  /* 10 niveaux par palier d'opérations, de difficulté croissante : les réglages ont été choisis en mesurant la réussite
-     d'un élève simulé sur de nombreux tirages (nombres, cibles et nombre de solutions jouent ensemble) */
+  /* 5 niveaux pour le CP, 10 pour le CE1, le CE2 et le CM (CM1 puis CM2), 5 pour la 6e, de difficulté croissante :
+     les réglages ont été choisis en mesurant la réussite d'un élève simulé sur de nombreux tirages
+     (nombres, cibles et nombre de solutions jouent ensemble) */
   /* CP : additions */
   /*  1 */ { ops: OPS1, cible: [5, 12], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4, 7), desc: "4 nombres de 1 à 7" },
-  /*  2 */ { ops: OPS1, cible: [7, 14], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4), desc: "4 nombres de 1 à 10" },
-  /*  3 */ { ops: OPS1, cible: [11, 19], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4), desc: "4 nombres de 1 à 10" },
-  /*  4 */ { ops: OPS1, cible: [9, 16], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /*  5 */ { ops: OPS1, cible: [14, 23], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /*  6 */ { ops: OPS1, cible: [17, 27], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /*  7 */ { ops: OPS1, cible: [23, 33], minOps: 2, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /*  8 */ { ops: OPS1, cible: [20, 30], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
-  /*  9 */ { ops: OPS1, cible: [24, 36], minOps: 2, maxOps: 4, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
-  /* 10 */ { ops: OPS1, cible: [28, 40], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
+  /*  2 */ { ops: OPS1, cible: [9, 17], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4), desc: "4 nombres de 1 à 10" },
+  /*  3 */ { ops: OPS1, cible: [9, 16], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  4 */ { ops: OPS1, cible: [14, 23], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  5 */ { ops: OPS1, cible: [20, 30], minOps: 2, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
   /* CE1 : additions et soustractions */
-  /* 11 */ { ops: OPS2, cible: [12, 22], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 12 */ { ops: OPS2, cible: [18, 30], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 13 */ { ops: OPS2, cible: [25, 45], minOps: 2, maxOps: 3, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 14 */ { ops: OPS2, cible: [35, 55], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 15 */ { ops: OPS2, cible: [45, 70], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 16 */ { ops: OPS2, cible: [55, 85], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 17 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 18 */ { ops: OPS2, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 19 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 20 */ { ops: OPS2, cible: [70, 130], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /*  6 */ { ops: OPS2, cible: [12, 22], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  7 */ { ops: OPS2, cible: [18, 30], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  8 */ { ops: OPS2, cible: [25, 45], minOps: 2, maxOps: 3, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /*  9 */ { ops: OPS2, cible: [35, 55], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 10 */ { ops: OPS2, cible: [45, 70], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 11 */ { ops: OPS2, cible: [55, 85], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 12 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 13 */ { ops: OPS2, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 14 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 15 */ { ops: OPS2, cible: [70, 130], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* CE2 : avec la multiplication */
-  /* 21 */ { ops: OPS3, cible: [20, 40], minOps: 3, maxOps: 4, sol: [2, 15], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 22 */ { ops: OPS3, cible: [30, 55], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 23 */ { ops: OPS3, cible: [40, 70], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 24 */ { ops: OPS3, cible: [30, 60], minOps: 3, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 25 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 9], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 26 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 10], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 27 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 28 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 29 */ { ops: OPS3, cible: [70, 110], minOps: 3, maxOps: 4, sol: [2, 10], tirer: P(5), desc: "5 nombres de 1 à 10" },
-  /* 30 */ { ops: OPS3, cible: [100, 160], minOps: 3, maxOps: 4, sol: [2, 7], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 16 */ { ops: OPS3, cible: [20, 40], minOps: 3, maxOps: 4, sol: [2, 15], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 17 */ { ops: OPS3, cible: [30, 55], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 18 */ { ops: OPS3, cible: [40, 70], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 19 */ { ops: OPS3, cible: [30, 60], minOps: 3, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 20 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 9], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 21 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 10], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 22 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 23 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 24 */ { ops: OPS3, cible: [70, 110], minOps: 3, maxOps: 4, sol: [2, 10], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 25 */ { ops: OPS3, cible: [100, 160], minOps: 3, maxOps: 4, sol: [2, 7], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
   /* CM1 : les quatre opérations */
-  /* 31 */ { ops: OPS4, cible: [70, 120], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 32 */ { ops: OPS4, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
-  /* 33 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 34 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, sol: [2, 6], division: 0.5, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 26 */ { ops: OPS4, cible: [50, 90], minOps: 3, maxOps: 4, sol: [2, 10], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 27 */ { ops: OPS4, cible: [70, 120], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 28 */ { ops: OPS4, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 29 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 30 */ { ops: OPS4, cible: [130, 220], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.4, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
   /* CM2 */
-  /* 35 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 36 */ { ops: OPS4, cible: [200, 350], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 37 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 31 */ { ops: OPS4, cible: [160, 280], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.4, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 32 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, sol: [2, 6], division: 0.5, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 33 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 34 */ { ops: OPS4, cible: [250, 450], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 35 */ { ops: OPS4, cible: [300, 600], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
   /* 6e */
+  /* 36 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 37 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 38 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 39 */ { ops: OPS4, cible: [400, 850], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 40 */ { ops: OPS4, cible: [600, 999], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: () => [...grands(2), ...petits(4, 1, 10)], desc: "4 nombres de 1 à 10, et 2 grands nombres" }
 ];
 const NB_NIVEAUX = 40;
-const classeDuNiveau = n => n <= 10 ? "CP" : n <= 20 ? "CE1" : n <= 30 ? "CE2" : n <= 34 ? "CM1" : n <= 37 ? "CM2" : "6e";
+const classeDuNiveau = n => n <= 5 ? "CP" : n <= 15 ? "CE1" : n <= 25 ? "CE2" : n <= 30 ? "CM1" : n <= 35 ? "CM2" : "6e";
 /* « 2 », « 2 ou 3 », « 3 à 5 » */
 const texteCalculs = N => N.minOps === N.maxOps ? String(N.minOps) : N.maxOps - N.minOps === 1 ? `${N.minOps} ou ${N.maxOps}` : `${N.minOps} à ${N.maxOps}`;
 const AFFICHE = { "+": "+", "-": "−", "*": "×", "/": ":" };
@@ -602,7 +603,10 @@ const calculsDe = f => f.t === "n" ? [] : [...calculsDe(f.pas[0]), ...calculsDe(
    (cela arrive quand un résultat a la même valeur qu'un des nombres du tirage) */
 const signature = calculs => calculs.map(c => c.join(" ")).sort().join(";");
 
-/* valeur -> (signature -> calculs) */
+/* Écrit les calculs des formes d'une cible (seulement quand on en a besoin : c'est long) */
+const ecrites = formes => new Map([...formes.values()].map(f => { const c = calculsDe(f); return [signature(c), c]; }));
+
+/* valeur -> (clé -> forme) */
 function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000) {
   const n = nombres.length, parMasque = new Map();   // groupe de jetons -> (valeur -> (forme -> forme))
   for (let i = 0; i < n; i++) parMasque.set(1 << i, new Map([[nombres[i], new Map([[String(nombres[i]), feuille(nombres[i])]])]]));
@@ -641,7 +645,7 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
     for (const [v, formes] of res) {
       if (!formes.size) continue;
       if (!total.has(v)) total.set(v, new Map());
-      for (const f of formes.values()) { const c = calculsDe(f); total.get(v).set(signature(c), c); }
+      for (const [cle, f] of formes) total.get(v).set(cle, f);
     }
   }
   return total;
@@ -677,7 +681,7 @@ function creerDefi(niv) {
     /* Le décompte des solutions est long : on ne le fait que s'il reste des cibles possibles */
     if (candidats.length) {
       const toutes = toutesLesSolutions(plaques, ops, N.sol[1], 2000);   // calculs d'élève : pas au-delà de 2000
-      candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, toutes.get(v)));
+      candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, ecrites(toutes.get(v))));
     }
     if (candidats.length) {
       /* À partir du CM1, une fois sur deux (CM1) ou trois (au-delà) environ, quand c'est possible, on choisit une cible dont la solution la plus courte
@@ -695,15 +699,18 @@ function creerDefi(niv) {
    4. RÉGLAGES MÉMORISÉS
    ===================================================================== */
 const CLE = "ciblo.reglages";
-const DEFAUT = { v: 2, nb: 1, niv: [35, 31, 21], minuteur: 0, palette: "ocean", tirages: "ensemble",
-                fiche: { groupes: [{ niv: 35, feuilles: 1 }], parFeuille: 6, corr: true } };   // groupes : 1 à 3 niveaux
+const DEFAUT = { v: 2, nb: 1, niv: [31, 26, 16], minuteur: 0, palette: "ocean", tirages: "ensemble",
+                fiche: { groupes: [{ niv: 31, feuilles: 1 }], parFeuille: 6, corr: true } };   // groupes : 1 à 3 niveaux
 const copie = o => JSON.parse(JSON.stringify(o));
 /* Lecture des réglages mémorisés : chaque valeur est vérifiée une par une, et toute valeur absente
    ou incorrecte reprend sa valeur par défaut (les réglages d'anciennes versions restent ainsi utilisables) */
-const ANCIENS = { CP: 5, CE1: 15, CE2: 25, CM1: 33, CM2: 36 };      // très anciens réglages par classe
+const ANCIENS = { CP: 3, CE1: 10, CE2: 20, CM1: 28, CM2: 33 };      // très anciens réglages par classe
 /* Numéro d'un niveau de la version à 30 niveaux -> numéro équivalent parmi les 40 */
 const depuis30 = n => !Number.isInteger(n) || n < 1 || n > 30 ? n
-  : n <= 15 ? (Math.ceil(n / 5) - 1) * 10 + 2 * ((n - 1) % 5 + 1) : 30 + Math.ceil((n - 15) * 2 / 3);
+  : n <= 5 ? n                        // CP
+  : n <= 10 ? 5 + 2 * (n - 5)                                       // CE1 : 5 anciens niveaux sur 10
+  : n <= 15 ? 15 + 2 * (n - 10)                                     // CE2 : de même
+  : n + 10;                                                         // CM1, CM2 et 6e
 function niveauValide(n, defaut, ancien) {
   n = ANCIENS[n] || (ancien ? depuis30(n) : n);
   return Number.isInteger(n) && n >= 1 && n <= NB_NIVEAUX ? n : defaut;
@@ -728,7 +735,7 @@ function lireReglages() {
       /* anciens réglages : un seul niveau (f.niv, f.feuilles) devient un seul groupe */
       groupes:    (Array.isArray(f.groupes) ? f.groupes : [{ niv: f.niv, feuilles: f.feuilles }]).slice(0, 3)
                     .filter(g => g && typeof g === "object")
-                    .map(g => ({ niv: niveauValide(g.niv, 35, ancien), feuilles: parmi(g.feuilles, FEUILLES, 1) })),
+                    .map(g => ({ niv: niveauValide(g.niv, 31, ancien), feuilles: parmi(g.feuilles, FEUILLES, 1) })),
       parFeuille: parmi(f.parFeuille, [4, 6, 8], DEFAUT.fiche.parFeuille),
       corr:       typeof f.corr === "boolean" ? f.corr : DEFAUT.fiche.corr,
     },
@@ -940,7 +947,7 @@ const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.liste[d.r
 /* Toutes les solutions d'un défi, calculées à la première demande : d'abord celle prévue au tirage, puis les autres,
    des plus courtes aux plus longues */
 function solutionsDe(d) {
-  const toutes = new Map(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible));
+  const toutes = ecrites(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible));
   toutes.delete(signature(d.solution));                    // la première n'est pas montrée deux fois
   return [d.solution, ...[...toutes.values()].sort((a, b) => a.length - b.length)];
 }
