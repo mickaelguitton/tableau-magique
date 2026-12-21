@@ -11,7 +11,7 @@
 <title data-court="Ciblo">Ciblo : le compte est bon différencié en classe, du CP à la 6e</title>
 <meta name="author" content="Mickaël Guitton">
 <meta name="license" content="CC BY-NC-ND 4.0">
-<meta name="description" content="Le compte est bon à projeter, du CP à la 6e : 30 niveaux, jusqu’à 3 défis différenciés au tableau, solution pas à pas, fiches Word avec correction.">
+<meta name="description" content="Le compte est bon à projeter, du CP à la 6e : 40 niveaux, jusqu’à 3 défis différenciés au tableau, solutions pas à pas, fiches Word avec correction.">
 <meta name="keywords" content="le compte est bon, compte est bon en ligne, jeu de calcul mental, calcul mental, cible, nombres, opérations, défi mathématique, TBI, CP CE1 CE2 CM1 CM2 6e, fiches à imprimer">
 <!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
 <link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/le-compte-est-bon/">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Le tableau magique">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Ciblo : le compte est bon à projeter en classe – Le tableau magique">
-<meta property="og:description" content="Le compte est bon au tableau, du CP à la 6e : 30 niveaux, jusqu'à 3 défis de niveaux différents pour différencier, solution pas à pas et fiches Word. Gratuit, sans compte, sans pub.">
+<meta property="og:description" content="Le compte est bon au tableau, du CP à la 6e : 40 niveaux, jusqu'à 3 défis de niveaux différents pour différencier, solution pas à pas et fiches Word. Gratuit, sans compte, sans pub.">
 <meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/le-compte-est-bon/">
 <meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-le-compte-est-bon.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -308,7 +308,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.11</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.20</span></div>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
 <div class="voile" id="reglages">
@@ -350,13 +350,13 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p>Cliquer sur un nombre, sur une opération, puis sur un deuxième nombre. Le résultat s'affiche sous les nombres du tirage et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
     <p>Une soustraction doit donner un nombre plus grand que zéro et une division doit tomber juste : sinon, le nombre passe en rouge. Quand le compte est bon, la cible passe au vert.</p>
     <ul>
-      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic.</li>
+      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic. « Autre solution » en montre ensuite une différente, tant qu’il en reste.</li>
     </ul>
 
     <h3>Réglages</h3>
     <ul>
       <li><b>Nombre de défis :</b> 1, 2 ou 3 défis côte à côte, chacun avec son niveau et sa couleur, pour différencier.</li>
-      <li><b>Niveau :</b> de 1 à 30, cinq niveaux par classe du CP à la 6e, avec les boutons − et +. Chaque défi a son propre niveau.</li>
+      <li><b>Niveau :</b> de 1 à 40, du CP à la 6e, dix niveaux par groupe d’opérations (+ ; + − ; + − × ; les quatre), avec les boutons − et +. Chaque défi a son propre niveau.</li>
       <li><b>Minuteur :</b> sans, 2, 3, 4 ou 5 minutes. Un anneau autour de chaque cible se vide pendant la recherche, puis un son doux annonce la fin. Il s'arrête quand le défi est trouvé.</li>
       <li><b>Couleurs :</b> trois palettes au choix, Océan, Pastel et Bonbon.</li>
     </ul>
@@ -383,61 +383,67 @@ button{font-family:inherit;cursor:pointer;border:none}
 /* =====================================================================
    1. RÉGLAGES DES NIVEAUX
    ===================================================================== */
-/* 30 niveaux, 5 par classe du CP à la 6e. Petits jetons de 1 à 10, grands nombres 25, 50, 75 et 100.
+/* 40 niveaux, du CP à la 6e. Petits jetons de 1 à 10, grands nombres 25, 50, 75 et 100.
    desc : la valeur des jetons, écrite dans la fenêtre « ? »
    minOps / maxOps : nombre de calculs de la solution la plus courte
-   sol : [mini, maxi] nombre de solutions de la cible. Plus il y a de solutions, plus c'est facile : le maximum baisse
-         doucement d'un niveau à l'autre, pour une difficulté qui monte sans à-coups (mesures : voir les tests)
+   sol : [mini, maxi] nombre de solutions de la cible : au moins 2 partout, pour pouvoir en montrer une autre
    division : part des tirages dont la solution passe par une division */
 const P = (n, max = 10) => () => petits(n, 1, max);                          // n petits jetons
 const avec = (n, grandsPossibles) => () => [...petits(n, 1, 10), auHasard(grandsPossibles)];
 const unGrand = n => () => [...petits(n, 1, 10), ...grands(1)];
 const OPS1 = ["+"], OPS2 = ["+", "-"], OPS3 = ["+", "-", "*"], OPS4 = ["+", "-", "*", "/"];
 const NIVEAUX = [null,
-  /* Chaque niveau est au moins aussi difficile que le précédent : jamais moins de nombres ni de calculs, moins de solutions
-     possibles d'un niveau à l'autre, cibles de plus en plus grandes. Exception : au CE2, la multiplication et les 3 calculs
-     arrivent ensemble, alors les cibles repartent plus bas pour adoucir la marche. */
-  /* CP */
-  /*  1 */ { ops: OPS1, cible: [5, 13],    minOps: 1, maxOps: 2, sol: [2, 10], tirer: P(4, 7),            desc: "4 nombres de 1 à 7" },
-  /*  2 */ { ops: OPS1, cible: [8, 18],    minOps: 1, maxOps: 2, sol: [2, 10], tirer: P(4),               desc: "4 nombres de 1 à 10" },
-  /*  3 */ { ops: OPS1, cible: [12, 24],   minOps: 2, maxOps: 3, sol: [1, 1],  tirer: P(4),               desc: "4 nombres de 1 à 10" },   // 4 nombres, additions, 2 calculs : une seule solution possible
-  /*  4 */ { ops: OPS1, cible: [15, 30],   minOps: 2, maxOps: 3, sol: [2, 10], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /*  5 */ { ops: OPS1, cible: [20, 35],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /* CE1 */
-  /*  6 */ { ops: OPS2, cible: [20, 40],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /*  7 */ { ops: OPS2, cible: [25, 50],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /*  8 */ { ops: OPS2, cible: [30, 60],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
-  /*  9 */ { ops: OPS2, cible: [40, 70],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
-  /* 10 */ { ops: OPS2, cible: [50, 80],   minOps: 2, maxOps: 4, sol: [2, 10], tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* CE2 */
-  /* 11 */ { ops: OPS3, cible: [30, 60],   minOps: 3, maxOps: 4, sol: [3, 12], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /* 12 */ { ops: OPS3, cible: [40, 75],  minOps: 3, maxOps: 4, sol: [3, 12], tirer: P(5),               desc: "5 nombres de 1 à 10" },
-  /* 13 */ { ops: OPS3, cible: [50, 90],  minOps: 3, maxOps: 4, sol: [2, 10], tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
-  /* 14 */ { ops: OPS3, cible: [60, 100],  minOps: 3, maxOps: 4, sol: [2, 10], tirer: avec(4, [25]),      desc: "4 nombres de 1 à 10, et 25" },
-  /* 15 */ { ops: OPS3, cible: [70, 110],  minOps: 3, maxOps: 4, sol: [2, 9], tirer: avec(4, [25, 50]),  desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* CM1 */
-  /* 16 */ { ops: OPS4, cible: [80, 140],  minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
-  /* 17 */ { ops: OPS4, cible: [90, 150],  minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]),     desc: "4 nombres de 1 à 10, et 25" },
-  /* 18 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 19 */ { ops: OPS4, cible: [110, 190], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
-  /* 20 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, sol: [2, 6], division: 0.5, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 10 niveaux par palier d'opérations, de difficulté croissante : les réglages ont été choisis en mesurant la réussite
+     d'un élève simulé sur de nombreux tirages (nombres, cibles et nombre de solutions jouent ensemble) */
+  /* CP : additions */
+  /*  1 */ { ops: OPS1, cible: [5, 12], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4, 7), desc: "4 nombres de 1 à 7" },
+  /*  2 */ { ops: OPS1, cible: [7, 14], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4), desc: "4 nombres de 1 à 10" },
+  /*  3 */ { ops: OPS1, cible: [11, 19], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(4), desc: "4 nombres de 1 à 10" },
+  /*  4 */ { ops: OPS1, cible: [9, 16], minOps: 1, maxOps: 2, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  5 */ { ops: OPS1, cible: [14, 23], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  6 */ { ops: OPS1, cible: [17, 27], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  7 */ { ops: OPS1, cible: [23, 33], minOps: 2, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /*  8 */ { ops: OPS1, cible: [20, 30], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
+  /*  9 */ { ops: OPS1, cible: [24, 36], minOps: 2, maxOps: 4, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
+  /* 10 */ { ops: OPS1, cible: [28, 40], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(6), desc: "6 nombres de 1 à 10" },
+  /* CE1 : additions et soustractions */
+  /* 11 */ { ops: OPS2, cible: [12, 22], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 12 */ { ops: OPS2, cible: [18, 30], minOps: 2, maxOps: 3, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 13 */ { ops: OPS2, cible: [25, 45], minOps: 2, maxOps: 3, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 14 */ { ops: OPS2, cible: [35, 55], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 15 */ { ops: OPS2, cible: [45, 70], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 16 */ { ops: OPS2, cible: [55, 85], minOps: 2, maxOps: 4, sol: [2, 12], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 17 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 18 */ { ops: OPS2, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 19 */ { ops: OPS2, cible: [60, 110], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 20 */ { ops: OPS2, cible: [70, 130], minOps: 3, maxOps: 4, sol: [2, 12], tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* CE2 : avec la multiplication */
+  /* 21 */ { ops: OPS3, cible: [20, 40], minOps: 3, maxOps: 4, sol: [2, 15], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 22 */ { ops: OPS3, cible: [30, 55], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 23 */ { ops: OPS3, cible: [40, 70], minOps: 3, maxOps: 4, sol: [2, 12], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 24 */ { ops: OPS3, cible: [30, 60], minOps: 3, maxOps: 4, sol: [2, 12], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 25 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 9], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 26 */ { ops: OPS3, cible: [60, 100], minOps: 3, maxOps: 4, sol: [2, 10], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 27 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 28 */ { ops: OPS3, cible: [80, 130], minOps: 3, maxOps: 4, sol: [2, 8], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 29 */ { ops: OPS3, cible: [70, 110], minOps: 3, maxOps: 4, sol: [2, 10], tirer: P(5), desc: "5 nombres de 1 à 10" },
+  /* 30 */ { ops: OPS3, cible: [100, 160], minOps: 3, maxOps: 4, sol: [2, 7], tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* CM1 : les quatre opérations */
+  /* 31 */ { ops: OPS4, cible: [70, 120], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 32 */ { ops: OPS4, cible: [90, 150], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.5, tirer: avec(4, [25]), desc: "4 nombres de 1 à 10, et 25" },
+  /* 33 */ { ops: OPS4, cible: [100, 170], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.5, tirer: avec(4, [25, 50]), desc: "4 nombres de 1 à 10, et 25 ou 50" },
+  /* 34 */ { ops: OPS4, cible: [120, 200], minOps: 3, maxOps: 4, sol: [2, 6], division: 0.5, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
   /* CM2 */
-  /* 21 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 22 */ { ops: OPS4, cible: [180, 320], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4),        desc: "4 nombres de 1 à 10, et 1 grand nombre" },
-  /* 23 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 24 */ { ops: OPS4, cible: [220, 420], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 25 */ { ops: OPS4, cible: [250, 500], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 35 */ { ops: OPS4, cible: [150, 260], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 36 */ { ops: OPS4, cible: [200, 350], minOps: 3, maxOps: 4, sol: [2, 7], division: 0.3, tirer: unGrand(4), desc: "4 nombres de 1 à 10, et 1 grand nombre" },
+  /* 37 */ { ops: OPS4, cible: [200, 400], minOps: 3, maxOps: 4, sol: [2, 8], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
   /* 6e */
-  /* 26 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 27 */ { ops: OPS4, cible: [350, 750], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 28 */ { ops: OPS4, cible: [400, 850], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5),        desc: "5 nombres de 1 à 10, et 1 grand nombre" },
-  /* 29 */ { ops: OPS4, cible: [400, 999], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3,
-             tirer: () => { const g = Math.random() < 0.5 ? 1 : 2; return [...grands(g), ...petits(6 - g, 1, 10)]; },
-             desc: "4 ou 5 nombres de 1 à 10, et 1 ou 2 grands nombres" },
-  /* 30 */ { ops: OPS4, cible: [600, 999], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: () => [...grands(2), ...petits(4, 1, 10)], desc: "4 nombres de 1 à 10, et 2 grands nombres" }
+  /* 38 */ { ops: OPS4, cible: [300, 650], minOps: 3, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 39 */ { ops: OPS4, cible: [400, 850], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: unGrand(5), desc: "5 nombres de 1 à 10, et 1 grand nombre" },
+  /* 40 */ { ops: OPS4, cible: [600, 999], minOps: 4, maxOps: 5, sol: [2, 6], division: 0.3, tirer: () => [...grands(2), ...petits(4, 1, 10)], desc: "4 nombres de 1 à 10, et 2 grands nombres" }
 ];
-const NB_NIVEAUX = 30;
-const classeDuNiveau = n => ["CP", "CE1", "CE2", "CM1", "CM2", "6e"][Math.ceil(n / 5) - 1];
+const NB_NIVEAUX = 40;
+const classeDuNiveau = n => n <= 10 ? "CP" : n <= 20 ? "CE1" : n <= 30 ? "CE2" : n <= 34 ? "CM1" : n <= 37 ? "CM2" : "6e";
 /* « 2 », « 2 ou 3 », « 3 à 5 » */
 const texteCalculs = N => N.minOps === N.maxOps ? String(N.minOps) : N.maxOps - N.minOps === 1 ? `${N.minOps} ou ${N.maxOps}` : `${N.minOps} à ${N.maxOps}`;
 const AFFICHE = { "+": "+", "-": "−", "*": "×", "/": ":" };
@@ -558,7 +564,7 @@ function resoudre(nombres, ops) {
 }
 
 /* =====================================================================
-   COMPTAGE DES SOLUTIONS (une seule aux niveaux 1 à 20, peu au-delà)
+   COMPTAGE DES SOLUTIONS ET ÉCRITURE DE LEURS CALCULS
    Deux calculs qui ne diffèrent que par l'ordre comptent pour une seule solution :
    2 + 3 + 4 = 4 + 3 + 2, et (5 + 7) − 2 = (5 − 2) + 7.
    Pour cela, chaque calcul est écrit sous une forme « rangée » :
@@ -568,22 +574,37 @@ function resoudre(nombres, ops) {
    ===================================================================== */
 /* plafond (facultatif) : au-delà de ce nombre de formes pour une même valeur, on arrête de compter
    (il suffit de savoir qu'il y en a « trop »), ce qui rend le calcul bien plus rapide avec 6 jetons */
+const feuille = v => ({ t: "n", v, cle: String(v) });
+const termes = (e, t) => e.t === t ? [e.p, e.m] : [[e], []];   // e vu comme somme (ou produit) : [plus, moins]
+function assembler(t, v, p, m) {
+  const cle = t + "(" + p.map(x => x.cle).sort().join(",") + "|" + m.map(x => x.cle).sort().join(",") + ")";
+  return { t, v, p, m, cle };
+}
+function combiner(a, b, op, v) {             // a op b = v, avec a ≥ b comme le fait l'élève
+  if (op === "+" || op === "-") {
+    const [ap, am] = termes(a, "s"), [bp, bm] = termes(b, "s");
+    return op === "+" ? assembler("s", v, [...ap, ...bp], [...am, ...bm]) : assembler("s", v, [...ap, ...bm], [...am, ...bp]);
+  }
+  const [ap, am] = termes(a, "p"), [bp, bm] = termes(b, "p");
+  return op === "*" ? assembler("p", v, [...ap, ...bp], [...am, ...bm]) : assembler("p", v, [...ap, ...bm], [...am, ...bp]);
+}
+/* Détour inutile : on ajoute puis on retire la même chose (ou × puis : ), par exemple + 8 puis − (2 × 4) */
+function detour(f) {
+  const valeurs = (liste, somme) => liste.reduce((t, x) => t.concat(t.map(y => somme ? y + x.v : y * x.v)), [somme ? 0 : 1]).slice(1);
+  if (!f.m.length) return false;
+  const somme = f.t === "s", moins = new Set(valeurs(f.m, somme));
+  return valeurs(f.p, somme).some(v => moins.has(v));
+}
+/* Les calculs d'une forme, dans l'ordre où on les fait au tableau */
+const calculsDe = f => f.t === "n" ? [] : [...calculsDe(f.pas[0]), ...calculsDe(f.pas[1]), f.pas.slice(2)];
+
+/* Deux solutions sont les mêmes si on écrit les mêmes calculs au tableau, quel que soit leur ordre
+   (cela arrive quand un résultat a la même valeur qu'un des nombres du tirage) */
+const signature = calculs => calculs.map(c => c.join(" ")).sort().join(";");
+
+/* valeur -> (signature -> calculs) */
 function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000) {
   const n = nombres.length, parMasque = new Map();   // groupe de jetons -> (valeur -> (forme -> forme))
-  const feuille = v => ({ t: "n", v, cle: String(v) });
-  const termes = (e, t) => e.t === t ? [e.p, e.m] : [[e], []];   // e vu comme somme (ou produit) : [plus, moins]
-  function assembler(t, p, m) {
-    const cle = t + "(" + p.map(x => x.cle).sort().join(",") + "|" + m.map(x => x.cle).sort().join(",") + ")";
-    return { t, p, m, cle };
-  }
-  function combiner(a, b, op) {               // a op b, avec a ≥ b comme le fait l'élève
-    if (op === "+" || op === "-") {
-      const [ap, am] = termes(a, "s"), [bp, bm] = termes(b, "s");
-      return op === "+" ? assembler("s", [...ap, ...bp], [...am, ...bm]) : assembler("s", [...ap, ...bm], [...am, ...bp]);
-    }
-    const [ap, am] = termes(a, "p"), [bp, bm] = termes(b, "p");
-    return op === "*" ? assembler("p", [...ap, ...bp], [...am, ...bm]) : assembler("p", [...ap, ...bm], [...am, ...bp]);
-  }
   for (let i = 0; i < n; i++) parMasque.set(1 << i, new Map([[nombres[i], new Map([[String(nombres[i]), feuille(nombres[i])]])]]));
   for (let masque = 1; masque < (1 << n); masque++) {
     if (parMasque.has(masque)) continue;
@@ -603,7 +624,9 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
           const formes = res.get(r);
           for (const x of gf.values()) for (const y of pf.values()) {
             if (formes.size > plafond) break;
-            const f = combiner(x, y, op);
+            const f = combiner(x, y, op, r);
+            if (formes.has(f.cle) || detour(f)) continue;
+            f.pas = [x, y, grand, op, petit, r];
             formes.set(f.cle, f);
           }
         }
@@ -616,8 +639,9 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
   for (const [masque, res] of parMasque) {
     if ((masque & (masque - 1)) === 0) continue;   // un jeton seul n'est pas une solution
     for (const [v, formes] of res) {
-      if (!total.has(v)) total.set(v, new Set());
-      for (const cle of formes.keys()) total.get(v).add(cle);
+      if (!formes.size) continue;
+      if (!total.has(v)) total.set(v, new Map());
+      for (const f of formes.values()) { const c = calculsDe(f); total.get(v).set(signature(c), c); }
     }
   }
   return total;
@@ -628,7 +652,7 @@ function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000
 const LIMITE = { courtes: 4 };
 function peuDeSolutions(N, formes) {
   if (formes.size < N.sol[0] || formes.size > N.sol[1]) return false;
-  const calculs = [...formes].map(cle => cle.match(/\d+/g).length - 1);   // nombre de jetons utilisés − 1
+  const calculs = [...formes.values()].map(c => c.length);
   const mini = Math.min(...calculs);
   return calculs.filter(c => c === mini).length <= LIMITE.courtes;
 }
@@ -671,13 +695,19 @@ function creerDefi(niv) {
    4. RÉGLAGES MÉMORISÉS
    ===================================================================== */
 const CLE = "ciblo.reglages";
-const DEFAUT = { nb: 1, niv: [21, 16, 11], minuteur: 0, palette: "ocean", tirages: "ensemble",
-                fiche: { groupes: [{ niv: 21, feuilles: 1 }], parFeuille: 6, corr: true } };   // groupes : 1 à 3 niveaux
+const DEFAUT = { v: 2, nb: 1, niv: [35, 31, 21], minuteur: 0, palette: "ocean", tirages: "ensemble",
+                fiche: { groupes: [{ niv: 35, feuilles: 1 }], parFeuille: 6, corr: true } };   // groupes : 1 à 3 niveaux
 const copie = o => JSON.parse(JSON.stringify(o));
 /* Lecture des réglages mémorisés : chaque valeur est vérifiée une par une, et toute valeur absente
    ou incorrecte reprend sa valeur par défaut (les réglages d'anciennes versions restent ainsi utilisables) */
-const ANCIENS = { CP: 3, CE1: 8, CE2: 13, CM1: 18, CM2: 22 };          // anciens réglages par classe
-function niveauValide(n, defaut) { n = ANCIENS[n] || n; return Number.isInteger(n) && n >= 1 && n <= NB_NIVEAUX ? n : defaut; }
+const ANCIENS = { CP: 5, CE1: 15, CE2: 25, CM1: 33, CM2: 36 };      // très anciens réglages par classe
+/* Numéro d'un niveau de la version à 30 niveaux -> numéro équivalent parmi les 40 */
+const depuis30 = n => !Number.isInteger(n) || n < 1 || n > 30 ? n
+  : n <= 15 ? (Math.ceil(n / 5) - 1) * 10 + 2 * ((n - 1) % 5 + 1) : 30 + Math.ceil((n - 15) * 2 / 3);
+function niveauValide(n, defaut, ancien) {
+  n = ANCIENS[n] || (ancien ? depuis30(n) : n);
+  return Number.isInteger(n) && n >= 1 && n <= NB_NIVEAUX ? n : defaut;
+}
 const FEUILLES = [1, 2, 3, 5, 10];                                   // choix du nombre de feuilles
 const parmi = (v, liste, defaut) => liste.includes(v) ? v : defaut;
 function lireReglages() {
@@ -686,9 +716,11 @@ function lireReglages() {
   if (!s || typeof s !== "object") return copie(DEFAUT);
   const f = s.fiche && typeof s.fiche === "object" ? s.fiche : {};
   const niv = Array.isArray(s.niv) ? s.niv : [];
+  const ancien = s.v !== 2;
   return {
+    v: 2,
     nb:       parmi(s.nb, [1, 2, 3], DEFAUT.nb),
-    niv:      DEFAUT.niv.map((d, i) => niveauValide(niv[i], d)),
+    niv:      DEFAUT.niv.map((d, i) => niveauValide(niv[i], d, ancien)),
     minuteur: parmi(s.minuteur, [0, 2, 3, 4, 5], DEFAUT.minuteur),
     palette:  PALETTES[s.palette] ? s.palette : DEFAUT.palette,
     tirages:  parmi(s.tirages, ["ensemble", "separes"], DEFAUT.tirages),
@@ -696,7 +728,7 @@ function lireReglages() {
       /* anciens réglages : un seul niveau (f.niv, f.feuilles) devient un seul groupe */
       groupes:    (Array.isArray(f.groupes) ? f.groupes : [{ niv: f.niv, feuilles: f.feuilles }]).slice(0, 3)
                     .filter(g => g && typeof g === "object")
-                    .map(g => ({ niv: niveauValide(g.niv, 21), feuilles: parmi(g.feuilles, FEUILLES, 1) })),
+                    .map(g => ({ niv: niveauValide(g.niv, 35, ancien), feuilles: parmi(g.feuilles, FEUILLES, 1) })),
       parFeuille: parmi(f.parFeuille, [4, 6, 8], DEFAUT.fiche.parFeuille),
       corr:       typeof f.corr === "boolean" ? f.corr : DEFAUT.fiche.corr,
     },
@@ -902,7 +934,16 @@ const ligneCalcul = (n, a, op, b, r, gagnant = false) =>
   `<div${gagnant ? ' class="gagnant"' : ""}><span class="puce">${n + 1}</span>${a} ${AFFICHE[op]} ${b} = ${r}</div>`;
 
 /* Texte du bouton de solution : on la découvre calcul par calcul */
-const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.solution.length ? "Calcul suivant" : "Masquer";
+const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.liste[d.rang].length ? "Calcul suivant"
+  : d.rang < d.liste.length - 1 ? "Autre solution" : "Masquer";
+
+/* Toutes les solutions d'un défi, calculées à la première demande : d'abord celle prévue au tirage, puis les autres,
+   des plus courtes aux plus longues */
+function solutionsDe(d) {
+  const toutes = new Map(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible));
+  toutes.delete(signature(d.solution));                    // la première n'est pas montrée deux fois
+  return [d.solution, ...[...toutes.values()].sort((a, b) => a.length - b.length)];
+}
 
 function htmlDefi(d, i) {
   const seul = defis.length === 1;
@@ -926,7 +967,7 @@ function htmlDefi(d, i) {
   let lignes, classeCalc = "calc";
   if (d.voirSol) {
     classeCalc += " sol";
-    lignes = d.solution.slice(0, d.voirSol).map((e, n) => ligneCalcul(n, e[0], e[1], e[2], e[3])).join("");
+    lignes = d.liste[d.rang].slice(0, d.voirSol).map((e, n) => ligneCalcul(n, e[0], e[1], e[2], e[3])).join("");
   } else {
     lignes = d.etapes.map((e, n) => {
       const gagnant = d.etat === "gagne" && n === d.etapes.length - 1;
@@ -1107,9 +1148,12 @@ function surClic(e) {
   const sec = b.closest(".defi");
   const d = defis[sec ? +sec.dataset.i : +b.dataset.i];
 
-  /* « Une solution » : chaque clic montre le calcul suivant, le dernier clic masque tout */
-  if (act === "sol") { d.voirSol = d.voirSol < d.solution.length ? d.voirSol + 1 : 0; dessinerJeu(); return; }
-  if (act === "annuler") { annuler(d); dessinerJeu(); return; }
+  /* « Une solution » : chaque clic montre le calcul suivant, puis les autres solutions, le dernier clic masque tout */
+  if (act === "sol") { avancerSolution(d); dessinerJeu(); return; }
+  if (act === "annuler") {                       // solution affichée : « Annuler » la masque seulement
+    if (d.voirSol) d.voirSol = d.rang = 0; else annuler(d);
+    dessinerJeu(); return;
+  }
   if (d.etat === "gagne" || d.voirSol) return;
 
   if (act === "plaque") {
@@ -1136,6 +1180,12 @@ function surClic(e) {
     d.op = d.op === b.dataset.o ? null : b.dataset.o;
   }
   dessinerJeu();
+}
+function avancerSolution(d) {
+  if (!d.voirSol) { d.liste = d.liste || solutionsDe(d); d.rang = 0; d.voirSol = 1; }
+  else if (d.voirSol < d.liste[d.rang].length) d.voirSol++;
+  else if (d.rang < d.liste.length - 1) { d.rang++; d.voirSol = 1; }
+  else d.voirSol = d.rang = 0;
 }
 function verifier(d) {
   const libres = d.cases.map((c, k) => ({ c, k })).filter(x => !x.c.utilisee);
