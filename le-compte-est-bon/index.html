@@ -220,6 +220,9 @@ button{font-family:inherit;cursor:pointer;border:none}
 
 /* Boutons d'un défi et du bas */
 .actions{display:flex;gap:calc(var(--u)*1.2);margin-top:auto}
+/* Bouton de solution : largeur fixe, pour que rien ne se décale quand son texte change */
+button[data-act="sol"]{display:inline-flex;align-items:center;justify-content:space-between;gap:.6em;min-width:12.4em;white-space:nowrap}
+.compte{min-width:2.6em;text-align:center;font-weight:800;line-height:1.35;background:var(--fond);border-radius:999px;padding:0 .45em}
 .actions button{background:var(--b);color:var(--bt);font-size:calc(var(--u)*2.3);padding:calc(var(--u)*0.8) calc(var(--u)*2.2);border-radius:999px;font-weight:600}
 .bas{display:flex;justify-content:center;gap:calc(var(--u)*1.8);padding:calc(var(--u)*1) 0 calc(var(--u)*1.8);flex:0 0 auto;position:relative;z-index:4}
 .bas button{font-size:calc(var(--u)*2.6)}
@@ -308,7 +311,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div class="niveau-ecran" id="niveauEcran" hidden>
   <button data-v="-1" aria-label="Niveau plus facile">−</button><span class="val"></span><button data-v="1" aria-label="Niveau plus difficile">+</button>
 </div>
-<div class="signature">M. Guitton<span class="app-version"> – v1.20</span></div>
+<div class="signature">M. Guitton<span class="app-version"> – v1.21</span></div>
 
 <!-- ============ FENÊTRE DES RÉGLAGES ============ -->
 <div class="voile" id="reglages">
@@ -350,7 +353,7 @@ button{font-family:inherit;cursor:pointer;border:none}
     <p>Cliquer sur un nombre, sur une opération, puis sur un deuxième nombre. Le résultat s'affiche sous les nombres du tirage et peut servir à son tour. Une fois utilisé, il disparaît. Les calculs faits s'écrivent sous les opérations, numérotés et à lire ligne par ligne.</p>
     <p>Une soustraction doit donner un nombre plus grand que zéro et une division doit tomber juste : sinon, le nombre passe en rouge. Quand le compte est bon, la cible passe au vert.</p>
     <ul>
-      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic. « Autre solution » en montre ensuite une différente, jusqu’à 7 en tout.</li>
+      <li><b>Une solution :</b> montre une des solutions les plus courtes, un calcul à chaque clic. Le bouton annonce dès le tirage combien il y en a. « Autre solution » en montre ensuite une différente, jusqu’à 7 en tout.</li>
     </ul>
 
     <h3>Réglages</h3>
@@ -621,6 +624,28 @@ function artificielle(calculs, plaques) {
 const ecrites = (formes, plaques) => new Map([...formes.values()].map(calculsDe)
   .filter(c => !artificielle(c, plaques)).map(c => [signature(c), c]));
 
+/* Forme(s) d'une solution déjà écrite : on rejoue ses calculs (deux choix quand deux nombres ont la même valeur) */
+function formesDe(calculs, plaques) {
+  const cles = new Set();
+  const rejouer = (k, dispo) => {
+    if (k === calculs.length) { cles.add(dispo[dispo.length - 1].cle); return; }
+    const [a, op, b, r] = calculs[k];
+    dispo.forEach((x, i) => dispo.forEach((y, j) => {
+      if (i !== j && x.v === a && y.v === b) rejouer(k + 1, [...dispo.filter((_, n) => n !== i && n !== j), combiner(x, y, op, r)]);
+    }));
+  };
+  rejouer(0, plaques.map(feuille));
+  return cles;
+}
+/* La liste des solutions d'une cible : d'abord celle prévue au tirage, puis les autres, des plus courtes aux plus longues.
+   La première n'est pas reprise, même écrite dans un autre ordre */
+function listeSolutions(premiere, formes, plaques) {
+  const deja = formesDe(premiere, plaques);
+  const autres = ecrites(new Map([...formes].filter(([cle]) => !deja.has(cle))), plaques);
+  autres.delete(signature(premiere));
+  return [premiere, ...[...autres.values()].sort((a, b) => a.length - b.length)];
+}
+
 /* valeur -> (clé -> forme) */
 function toutesLesSolutions(nombres, ops, plafond = Infinity, valeurMax = 100000) {
   const n = nombres.length, parMasque = new Map();   // groupe de jetons -> (valeur -> (forme -> forme))
@@ -694,8 +719,9 @@ function creerDefi(niv) {
           && !(seulementPlus && v === somme)) candidats.push(v);     // pas « on additionne tout »
     }
     /* Le décompte des solutions est long : on ne le fait que s'il reste des cibles possibles */
+    let toutes;
     if (candidats.length) {
-      const toutes = toutesLesSolutions(plaques, ops, N.sol[1], 2000);   // calculs d'élève : pas au-delà de 2000
+      toutes = toutesLesSolutions(plaques, ops, N.sol[1], 2000);   // calculs d'élève : pas au-delà de 2000
       candidats = candidats.filter(v => toutes.has(v) && peuDeSolutions(N, ecrites(toutes.get(v), plaques)));
     }
     if (candidats.length) {
@@ -704,7 +730,9 @@ function creerDefi(niv) {
       const avecDivision = candidats.filter(v => sol.get(v).some(e => e[1] === "/"));
       const cible = auHasard(N.division && avecDivision.length && Math.random() < N.division ? avecDivision : candidats);
       essaisDernierDefi = essai;
-      return { niv, ops, plaques, cible, solution: sol.get(cible) };
+      /* nombre de solutions, annoncé dès le tirage dans le bouton (« Une solution  4 ») */
+      const nbSolutions = Math.min(SOLUTIONS_MONTREES, listeSolutions(sol.get(cible), toutes.get(cible), plaques).length);
+      return { niv, ops, plaques, cible, solution: sol.get(cible), nbSolutions };
     }
   }
   throw new Error(`Niveau ${niv} : aucun tirage ne respecte les règles du niveau (réglages à revoir)`);
@@ -956,16 +984,20 @@ const ligneCalcul = (n, a, op, b, r, gagnant = false) =>
   `<div${gagnant ? ' class="gagnant"' : ""}><span class="puce">${n + 1}</span>${a} ${AFFICHE[op]} ${b} = ${r}</div>`;
 
 /* Texte du bouton de solution : on la découvre calcul par calcul */
-const texteSolution = d => !d.voirSol ? "Une solution" : d.voirSol < d.liste[d.rang].length ? "Calcul suivant"
-  : d.rang < d.liste.length - 1 ? "Autre solution" : "Masquer";
+const texteSolution = d => {
+  const texte = !d.voirSol ? "Une solution" : d.voirSol < d.liste[d.rang].length ? "Calcul suivant"
+    : d.rang < d.liste.length - 1 ? "Autre solution" : "Masquer";
+  /* compteur : le nombre de solutions, puis « 2/7 » quand on les montre */
+  const compte = d.voirSol ? `${d.rang + 1}/${d.liste.length}` : d.nbSolutions;
+  return `${texte}<span class="compte">${compte}</span>`;
+};
 
 /* Toutes les solutions d'un défi, calculées à la première demande : d'abord celle prévue au tirage, puis les autres,
    des plus courtes aux plus longues */
 const SOLUTIONS_MONTREES = 7;                              // au-delà, « Masquer »
 function solutionsDe(d) {
-  const toutes = ecrites(toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible), d.plaques);
-  toutes.delete(signature(d.solution));                    // la première n'est pas montrée deux fois
-  return [d.solution, ...[...toutes.values()].sort((a, b) => a.length - b.length)].slice(0, SOLUTIONS_MONTREES);
+  const formes = toutesLesSolutions(d.plaques, d.ops, 30, 2000).get(d.cible);
+  return listeSolutions(d.solution, formes, d.plaques).slice(0, SOLUTIONS_MONTREES);
 }
 
 function htmlDefi(d, i) {
