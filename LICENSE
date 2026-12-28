@@ -25,3 +25,5 @@ Le fichier nature-des-mots/lexique.js (dictionnaire des natures des mots) contie
 Lexique 3.83 (B. New, C. Pallier et al., www.lexique.org), sous licence CC BY-SA 4.0 :
 ce fichier de données reste sous licence CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/deed.fr).
+Il en va de même du dictionnaire des mots acceptés des fichiers mot-a-deviner/mots-valides.js
+et le-mot-le-plus-long/donnees.js, tiré lui aussi de Lexique 3.83.

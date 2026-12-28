@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-court="Grandimot">Grandimot : le mot le plus long à projeter en classe</title>
+<meta name="author" content="Mickaël Guitton">
+<meta name="license" content="CC BY-NC-ND 4.0">
+<meta name="description" content="Le mot le plus long à projeter au tableau, du CP au CM2. Équipes, indices, mode escalier, mots du répertoire des enfants. Gratuit, sans compte.">
+<meta name="keywords" content="le mot le plus long, mot le plus long en classe, jeu de lettres, des chiffres et des lettres, jeu pour le TBI, vocabulaire, orthographe, anagramme, CP CE1 CE2 CM1 CM2">
+<!-- Référencement et aperçu du lien quand on le partage (messagerie, réseaux sociaux) -->
+<link rel="canonical" href="https://mickaelguitton.github.io/tableau-magique/le-mot-le-plus-long/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Le tableau magique">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Grandimot : le mot le plus long à projeter en classe – Le tableau magique">
+<meta property="og:description" content="Des lettres tirées au sort, un mot long toujours possible. En équipes sur l'ardoise, en classique ou en escalier, du CP au CM2. Gratuit, sans compte, sans pub.">
+<meta property="og:url" content="https://mickaelguitton.github.io/tableau-magique/le-mot-le-plus-long/">
+<meta property="og:image" content="https://mickaelguitton.github.io/tableau-magique/images/partage-le-mot-le-plus-long.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icone-tbi-favicon.png">
+<link rel="apple-touch-icon" href="../icone-tbi-apple.png">
+<script src="../version.js"></script>
+<script src="../outils.js"></script>
+<script src="../portail.js"></script>
+<style>
+/* Police du titre (Nunito est fournie par portail.js) */
+@font-face{font-family:"Fredoka";font-weight:300 700;font-display:swap;src:url(../fonts/fredoka.woff2) format("woff2")}
+:root{--barre-acc:#5B34B0;--barre-bord:#5B34B0}   /* couleur d'Accueil, reprise par « ? » et l'À propos */
+
+/* =====================================================================
+   BASE (la scène mesure 1280 × 720 et s'agrandit à la taille de l'écran)
+   ===================================================================== */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#EDE7FB;color:#2B1B57;font-family:Nunito,"Segoe UI",Arial,sans-serif;user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit;touch-action:manipulation;border:0;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:4px solid #FF8A00;outline-offset:3px}
+[hidden]{display:none!important}
+#scene{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+
+/* =====================================================================
+   BARRE DU HAUT
+   ===================================================================== */
+.haut{position:absolute;top:15px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+#accueil{left:17px;width:110px;background:#5B34B0;color:#fff;text-decoration:none;box-shadow:0 4px 0 #3B1F7A}
+.blanc{background:#fff;color:#5B34B0;border:2px solid #5B34B0;box-shadow:0 4px 0 #CFC2F0}
+#ouvrirReglages{right:75px;width:133px}
+#pleinEcran{right:17px;width:46px}
+#pleinEcran svg{width:24px;height:24px}
+/* Étoiles : à droite, sous les boutons, lisibles du fond de la classe */
+#objectifs{position:absolute;right:17px;top:462px;width:172px;padding:10px 6px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;color:#5B34B0;font-size:28px;font-weight:800}
+#objectifs span{padding:2px 10px;border-radius:18px;white-space:nowrap}
+#objectifs span.atteint{background:#FFD43B;color:#2B1B57}
+#jeu{position:absolute;top:15px;right:218px;width:236px;height:46px;display:flex;gap:2px;padding:2px;background:#fff;border:2px solid #5B34B0;border-radius:23px}
+#jeu button{flex:1;border-radius:20px;background:#fff;color:#5B34B0;font-size:19px;font-weight:800}
+#jeu button[aria-pressed="true"]{background:#5B34B0;color:#fff}
+.titre{position:absolute;left:calc(50% - 300px);top:4px;width:400px;text-align:center;color:#2F1B6B;pointer-events:none}
+.titre h1{margin:0;font-family:Fredoka,Nunito,sans-serif;font-size:64px;font-weight:700;line-height:70px}
+/* « mot » en prune, comme les boules claires */
+.titre h1 span{color:#9C36B5}
+.titre p{margin:0;font-size:22px;font-weight:600}
+
+/* =====================================================================
+   ÉQUIPES ET PARTIE (à gauche)
+   ===================================================================== */
+/* L’équipe 1 est alignée avec le bouton « Réponse » */
+#gauche{position:absolute;left:17px;top:213px;height:407px;width:172px;display:flex;flex-direction:column;gap:18px}
+#chrono{flex:none;height:46px;border-radius:23px;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+#chrono:not([hidden]){margin:-83px 0 19px}   /* le chrono s’aligne avec « Indice » sans déplacer les équipes */
+#chrono.fini{background:#C2255C;border-color:#C2255C;color:#fff;font-size:20px}
+#equipes{display:flex;flex-direction:column;gap:12px}
+.equipe{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 12px;border-radius:14px;color:#fff;font-size:19px;font-weight:800;text-align:left}
+.equipe .score{font-size:40px}
+.equipe small{display:block;font-size:17px}
+.equipe:disabled{color:#fff;opacity:1}
+/* « Nouveau tirage » et « Nouvelle partie » restent en bas, au niveau du cadre des étoiles */
+#tirage{flex:none;margin-top:auto;height:46px;border-radius:23px;background:#B7A5E6;font-size:19px;font-weight:800}
+#nouvellePartie{flex:none;margin-top:10px;height:46px;border-radius:23px;background:#fff;border:2px solid #5B34B0;color:#5B34B0;font-size:18px;font-weight:800}
+#nouvellePartie.confirmer{background:#5B34B0;color:#fff}
+#equipes.attente .equipe{box-shadow:0 0 0 4px #fff,0 0 0 8px #FFD43B}
+
+/* =====================================================================
+   LETTRES ET MOT (au centre)
+   ===================================================================== */
+#centre{position:absolute;left:calc(50% - 403px);top:128px;width:806px;height:586px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}   /* la place libre est répartie */
+.rangee{display:flex;justify-content:center;gap:18px}
+#lettres{display:flex;flex-direction:column;gap:18px}
+.jeton{width:106px;height:106px;border-radius:50%;font-size:62px;font-weight:900;color:#fff}
+.jeton:disabled{background:#D8CFF2!important;color:#6A5C99}
+#lettres:has(span.jeton){justify-content:center}
+span.jeton{display:flex;align-items:center;justify-content:center}   /* jetons de la victoire */
+#mot{display:flex;gap:10px}
+/* Mots déjà trouvés : deux lignes au plus, entre les lettres et les cases */
+#trouves{width:100%;height:114px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px 10px;overflow:hidden}
+#trouves span{height:50px;padding:0 16px;border-radius:25px;background:#fff;border:3px solid #2B7A3B;color:#2B7A3B;font-size:30px;font-weight:900;display:flex;align-items:center}
+#trouves span.meilleur{background:#2B7A3B;color:#fff}
+#trouves span.reste{border-style:dashed}
+.escalier #trouves{display:none}
+.case{height:122px;border-radius:18px;background:#fff;font-size:80px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.case.vide{background:none;border:4px dashed #B7A5E6}
+.case.vide.indice{color:#5B34B0;border-color:#5B34B0;background:#DCD2F6}
+.vol,.gain{position:absolute;z-index:6;pointer-events:none;display:flex;align-items:center;justify-content:center;font-weight:900}
+.vol{border-radius:50%;color:#fff}
+.gain{width:110px;height:64px;border-radius:32px;background:#FFD43B;color:#2B1B57;font-size:40px}
+#mot.juste .case:not(.vide){background:#2B7A3B;color:#fff}
+#mot.faux .case:not(.vide){background:#C62828;color:#fff}
+#message{min-height:70px;width:680px;text-align:center;font-size:29px;font-weight:700;line-height:1.2}
+#message b{color:#5B34B0;font-weight:900}
+
+/* Mode « escalier » : lettres sur une ligne, puis les marches à remplir */
+.escalier .rangee{gap:10px}
+.escalier .jeton{width:80px;height:80px;font-size:48px}
+.escalier #mot{gap:8px;width:600px;min-height:74px;justify-content:center;align-items:center;border-bottom:4px dashed #B7A5E6}
+.escalier .case{height:66px;font-size:46px;border-radius:14px}
+.escalier .case.vide{display:none}
+#marches{display:flex;flex-direction:column;gap:7px;align-self:center}
+.marche{display:flex;gap:7px}
+.marche span{width:62px;height:62px;border-radius:12px;background:#fff;border:3px solid #B7A5E6;font-size:42px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.marche span.indice{background:#DCD2F6;border-color:#5B34B0;color:#5B34B0}
+.marche.pleine span{background:#2B7A3B;border-color:#2B7A3B;color:#fff}
+.marche.montree span{background:#FFD43B;border-color:#FFD43B}
+.escalier #message{min-height:60px;font-size:25px}
+
+/* =====================================================================
+   BOUTONS DE JEU (à droite)
+   ===================================================================== */
+#actions{position:absolute;right:17px;top:130px;width:172px;display:flex;flex-direction:column;gap:12px}
+#actions button{font-weight:800}
+.aide{height:46px;border-radius:23px;background:#DCD2F6;font-size:20px}
+#actions button:disabled{opacity:.45}
+/* Même écart (37px avec celui de la colonne) entre les boutons de droite et le cadre des étoiles */
+#reponse,#effacer,#verifier{margin-top:25px}
+#effacer{align-self:center;width:104px;height:46px;border-radius:23px;background:#fff;border:2px solid #5B34B0;color:#5B34B0;font-size:28px;line-height:1}
+#verifier{height:46px;border-radius:23px;background:#5B34B0;color:#fff!important;font-size:20px}
+
+/* =====================================================================
+   ÉCRAN LARGE (fenêtre non agrandie) : colonnes sur les bords, centre plus aéré
+   ===================================================================== */
+.large #message{width:860px}
+.large .escalier #message{width:806px}
+
+/* =====================================================================
+   SIGNATURE, « ? » ET FENÊTRE RÉGLAGES (À propos : mise en forme commune de portail.js)
+   ===================================================================== */
+.signature{position:fixed;right:68px;bottom:22px;font-size:15px;color:#5B34B0}
+.bouton-aide{bottom:12px!important;right:14px!important}
+#reglages{border:0;border-radius:24px;padding:0;width:min(660px,94vw);max-height:92vh;color:#2B1B57;box-shadow:0 20px 60px rgba(43,27,87,.35)}
+#reglages::backdrop{background:rgba(43,27,87,.45)}
+#reglages form{display:flex;flex-direction:column;max-height:92vh}
+#reglages .contenu{overflow:auto;padding:20px 28px;font-size:17px;line-height:1.45}
+#reglages h2{margin:0 0 12px;color:#5B34B0;font-size:28px}
+#reglages .bas{display:flex;justify-content:flex-end;gap:12px;padding:12px 28px 18px;border-top:2px solid #EDE7FB}
+#reglages .bas button,.choix label span{height:44px;padding:0 20px;border-radius:22px;font-size:18px;font-weight:800}
+#reglages .bas button{background:#5B34B0;color:#fff}
+#reglages .bas button.second{background:#EDE7FB;color:#2B1B57}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:800;font-size:18px;padding:0 0 6px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label span{display:inline-flex;align-items:center;border:2px solid #5B34B0;color:#5B34B0;cursor:pointer}
+.choix input:checked+span{background:#5B34B0;color:#fff}
+.choix input:focus-visible+span{outline:4px solid #FF8A00;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="scene">
+  <a id="accueil" class="haut" href="../">Accueil</a>
+  <div id="objectifs" aria-label="Objectifs en nombre de lettres"></div>
+  <div class="titre"><h1>Grandi<span>mot</span></h1><p id="sousTitre">Le mot le plus long</p></div>
+  <div id="jeu" role="group" aria-label="Choix du jeu">
+    <button type="button" data-jeu="classique">Classique</button>
+    <button type="button" data-jeu="escalier">Escalier</button>
+  </div>
+  <button id="ouvrirReglages" class="haut blanc">Réglages</button>
+  <button id="pleinEcran" class="haut blanc"></button>
+
+  <div id="gauche">
+    <button id="chrono" class="blanc" title="Lancer ou mettre en pause" hidden></button>
+    <div id="equipes"></div>
+    <button id="tirage">Nouveau tirage</button>
+    <button id="nouvellePartie">Nouvelle partie</button>
+  </div>
+
+  <main id="centre">
+    <div id="lettres"></div>
+    <div id="trouves" aria-label="Mots trouvés"></div>
+    <div id="mot" aria-live="polite"></div>
+    <div id="marches" hidden></div>
+    <div id="message" aria-live="polite"></div>
+  </main>
+
+  <div id="actions">
+    <button class="aide" id="indice">Indice</button>
+    <button class="aide" id="reponse">Réponse</button>
+    <button id="effacer" aria-label="Effacer la dernière lettre" title="Effacer la dernière lettre">⌫</button>
+    <button id="verifier">Vérifier</button>
+  </div>
+</div>
+
+<div class="signature">M. Guitton<span class="app-version"> – v1.00</span></div>
+
+<dialog id="reglages" aria-labelledby="titreReglages">
+  <form method="dialog">
+    <div class="contenu">
+      <h2 id="titreReglages">Réglages</h2>
+      <div id="champs"></div>
+    </div>
+    <div class="bas"><button value="annuler" class="second">Annuler</button><button value="ok">Valider</button></div>
+  </form>
+</dialog>
+
+<dialog id="aPropos" aria-labelledby="titreAPropos">
+  <article>
+    <h2 id="titreAPropos">Grandimot</h2>
+    <p class="chapeau">Le mot le plus long à projeter au tableau, du CP au CM2 : toute la classe cherche avec les mêmes lettres.</p>
+
+    <h3>À quoi sert cet outil ?</h3>
+    <p>Grandimot tire des lettres au sort : les élèves cherchent le mot le plus long possible, chaque lettre ne servant qu’une fois. Un mot long connu des enfants est toujours possible, et une lettre est en trop. C’est un outil gratuit, sans inscription ni publicité, qui fonctionne aussi sans connexion une fois installé.</p>
+
+    <h3>Au tableau</h3>
+    <ul>
+      <li>Toucher les lettres pour écrire un mot, puis « Vérifier ». « ⌫ » retire la dernière lettre, et toucher une case retire sa lettre. Le clavier fonctionne aussi.</li>
+      <li>Un mot qui existe passe au vert, sinon au rouge. Pluriels et verbes conjugués sont acceptés, les accents ne comptent pas.</li>
+      <li>« Indice » aide en trois temps : le thème, la première lettre, puis la définition. « Réponse » montre la solution.</li>
+      <li>« Nouveau tirage » propose d’autres lettres.</li>
+    </ul>
+
+    <h3>Deux jeux</h3>
+    <ul>
+      <li><b>Classique :</b> chercher le mot le plus long. Les mots trouvés restent affichés, et trois étoiles donnent des objectifs à la portée de chacun.</li>
+      <li><b>Escalier :</b> remplir les marches avec des mots de plus en plus longs, dans l’ordre que l’on veut. « Indice » et « Réponse » portent sur une marche à la fois.</li>
+    </ul>
+
+    <h3>Les équipes</h3>
+    <ul>
+      <li>Après un mot juste, toucher l’équipe qui l’a trouvé : un point par lettre, et 2 de plus pour un mot aussi long que le mot caché. Toucher à nouveau annule.</li>
+      <li>En classique, seul le meilleur mot du tirage compte. En escalier, chaque marche rapporte des points.</li>
+      <li>Réglage « Seul » : les points s’ajoutent tout seuls. « Nouvelle partie », touché deux fois, remet les scores à zéro.</li>
+    </ul>
+
+    <h3>Les réglages</h3>
+    <p>Niveau du CP au CM2, jeu seul ou de 2 à 4 équipes, chrono de 2, 3, 5 ou 10 minutes. Le chrono se lance et se met en pause en le touchant.</p>
+
+    <h3>En classe</h3>
+    <ul>
+      <li>En rituel de vocabulaire ou d’orthographe.</li>
+      <li>Chacun écrit son mot sur l’ardoise ; au signal, on lève les ardoises et un élève vient composer le mot au tableau.</li>
+    </ul>
+    <p class="licence">Outil créé par Mickaël Guitton, enseignant en CM2, gratuit et partagé sous licence CC BY-NC-ND 4.0 : on peut l’utiliser et le partager tel quel en citant l’auteur, sans usage commercial et sans modification.</p>
+    <p class="licence">Dictionnaire des mots acceptés : <a href="http://www.lexique.org" target="_blank" rel="noopener">Lexique 3.83</a> (New, Pallier, Brysbaert, Ferrand), licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  </article>
+  <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
+</dialog>
+
+<script src="donnees.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   1. CONSTANTES
+   ===================================================================== */
+// objectifs ★ ★★ ★★★ de chaque niveau, en nombre de lettres
+const BUTS = { CP: [2, 3, 4], CE1: [3, 4, 5], CE2: [3, 5, 6], CM1: [4, 5, 7], CM2: [4, 6, 8] };
+const MARCHES = { CP: [2, 3, 4], CE1: [3, 4, 5], CE2: [3, 4, 5, 6], CM1: [3, 4, 5, 6, 7], CM2: [4, 5, 6, 7, 8] };
+const COULEURS_LETTRES = ["#2F1B6B", "#9C36B5"];   // deux violets qui alternent
+const COULEURS_EQUIPES = ["#C2255C", "#1864AB", "#2B7A3B", "#A84300"];
+const INTRUSES = "EEEEAAAIIISSSNNNRRRTTTOOOLLLUUCDMPBGFV";   // lettres en trop, les plus courantes plus souvent
+const BONUS = 2;
+const DUREE_ROUGE = 2500;                // un mot refusé s'efface après 2,5 secondes
+const DUREE_VERT = 4000;                // en classique, un mot juste quitte les cases après 4 secondes
+const DUREE_MARCHE = 3000;              // en escalier, après 3 secondes (il reste affiché sur sa ligne)
+const SOLO = 4;                         // case du score quand on joue seul (0 à 3 : les équipes)
+const ECART_THEMES = 4;                 // un thème ne revient pas avant 4 autres tirages
+const NB_INDICES = 3;                   // thème, première lettre, définition
+
+const MOTS = new Set(DONNEES.base.split(" "));
+const CONJUGUES = new Set(DONNEES.conj.split(" "));
+const FREQUENTS = DONNEES.frequents.split(" ");             // du plus courant au moins courant
+
+const $ = s => document.querySelector(s);
+const sansAccents = m => m.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+const FICHES = Object.values(DONNEES.listes).flat();         // [mot, thème, classe, définition]
+const MOTS_DES_LISTES = FICHES.map(x => sansAccents(x[0]));
+/* Écriture avec accents d'un mot validé. « marche » existe sans accent : on le laisse tel quel,
+   sauf quand c'est le mot défini à l'écran (« marché ») */
+const ACCENTS = new Map(DONNEES.accents.split(" ").map(m => [sansAccents(m), m.toUpperCase()]));
+const DEFINIS = new Map();                                   // orthographe des mots qui ont une définition
+for (const [mot] of [...FICHES, ...DONNEES.courts]) {
+  const cle = sansAccents(mot), ecrit = mot.toUpperCase().replace(/Œ/g, "OE");
+  if (ecrit === cle) continue;
+  DEFINIS.set(cle, ecrit);
+  if (ACCENTS.has(cle)) ACCENTS.set(cle, ecrit);             // « pêche » plutôt que « péché »
+}
+const ecrire = mot => ACCENTS.get(mot) ?? mot;
+const ecrireDefini = mot => DEFINIS.get(mot) ?? ecrire(mot);
+/* Définitions connues, pour les indices de l'escalier : mot sans accent → [thème, définition] */
+const DEFINITIONS = new Map();
+for (const [mot, theme, , definition] of FICHES) DEFINITIONS.set(sansAccents(mot), [theme, definition]);
+for (const [mot, theme, definition] of DONNEES.courts) DEFINITIONS.set(sansAccents(mot), [theme, definition]);
+
+const hasard = n => Math.floor(Math.random() * n);
+const melanger = t => { for (let i = t.length - 1; i > 0; i--) { const j = hasard(i + 1); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+
+/* =====================================================================
+   2. MÉMOIRE (réglages, scores, mots déjà sortis)
+   ===================================================================== */
+const lire = (cle, defaut) => { try { const v = JSON.parse(localStorage.getItem("grandimot." + cle)); return v ?? defaut; } catch (e) { return defaut; } };
+const garder = (cle, v) => { try { localStorage.setItem("grandimot." + cle, JSON.stringify(v)); } catch (e) {} };
+
+const reglages = Object.assign({ equipes: 2 }, lire("reglages", {}),
+  { niveau: "CE2", jeu: "classique", chrono: 0 });   // à chaque lancement ; seul le choix des équipes est retenu
+reglages.equipes ||= 1;                  // l'ancien choix « Sans » devient « Seul » : le score reste visible
+const scoresVides = () => [0, 0, 0, 0, 0];   // quatre équipes et le joueur seul
+let scores = scoresVides();             // chaque lancement repart de zéro
+let sortis = lire("sortis", {});
+let themesRecents = lire("themes", []);
+
+/* État du tirage en cours */
+let t = null;
+const enEscalier = () => reglages.jeu === "escalier";
+const escalierComplet = () => MARCHES[reglages.niveau].every(n => t.marches[n]);
+
+/* =====================================================================
+   3. TIRAGE
+   ===================================================================== */
+const contient = (lettres, mot) => {
+  const reste = [...lettres];
+  return [...mot].every(c => { const i = reste.indexOf(c); if (i < 0) return false; reste.splice(i, 1); return true; });
+};
+
+/* Vrai si le tirage permet au moins un mot courant de n lettres */
+const existeMot = (n, lettres) => {
+  const faisable = m => m.length === n && contient(lettres, m);
+  return MOTS_DES_LISTES.some(faisable) || FREQUENTS.some(faisable);
+};
+
+// « cieux » et non « ciels » ; les autres pluriels sont trop rares pour des élèves
+const SANS_PLURIEL = new Set(["CIEL", "MIEL", "GEL", "SOMMEIL", "NOEL", "VAL"]);
+
+/* Mot visé par les indices et la réponse sur une marche : un mot défini, sinon son pluriel (ou rien) */
+function guideDe(n, lettres) {
+  for (const mot of DEFINITIONS.keys()) if (mot.length === n && contient(lettres, mot)) return mot;
+  for (const [mot, [theme, definition]] of DEFINITIONS) {
+    const pluriel = mot + "S";
+    if (mot.length === n - 1 && n > 3 && MOTS.has(pluriel) && !SANS_PLURIEL.has(mot) && contient(lettres, pluriel)) {
+      DEFINITIONS.set(pluriel, [theme, definition + " (au pluriel)"]);
+      return pluriel;
+    }
+  }
+}
+
+function choisirMot(niveau) {
+  const liste = DONNEES.listes[niveau];
+  const autreTheme = x => !themesRecents.includes(x[1]);
+  let deja = sortis[niveau] || [];
+  let libres = liste.filter(x => !deja.includes(x[0]) && autreTheme(x));
+  if (!libres.length) { deja = []; libres = liste.filter(autreTheme); }   // tous sortis : on recommence
+  const x = libres[hasard(libres.length)];
+  sortis[niveau] = [...deja, x[0]];
+  garder("sortis", sortis);
+  return x;
+}
+
+/* Le mot caché doit être le plus long possible : on refuse un tirage dont toutes les lettres
+   forment un mot (pluriel ou verbe conjugué compris) */
+const signature = m => [...m].sort().join("");
+const signatures = {};                    // par longueur, calculées à la première demande
+function motAvecToutes(lettres) {
+  const n = lettres.length;
+  signatures[n] ??= new Set([...MOTS, ...CONJUGUES].filter(m => m.length === n).map(signature));
+  return signatures[n].has(signature(lettres));
+}
+
+/* Lettre en trop : on les essaie toutes (les plus courantes ont plus de chances de passer en premier)
+   jusqu'à trouver un tirage qui permet aussi des mots plus courts.
+   En escalier, chaque marche doit avoir un mot défini, pour les indices */
+function tirerLettres(niveau, cible) {
+  const tailles = (enEscalier() ? MARCHES[niveau] : BUTS[niveau].slice(0, 2)).filter(n => n < cible.length);
+  const possible = enEscalier() ? guideDe : existeMot;
+  for (const intruse of new Set(melanger([...INTRUSES]))) {
+    const lettres = melanger([...cible, intruse]);
+    if (lettres.join("").startsWith(cible)) lettres.reverse();   // le mot ne doit pas se lire tout seul
+    if (!motAvecToutes(lettres) && tailles.every(n => possible(n, lettres))) return lettres;
+  }
+  return null;
+}
+
+function nouveauTirage() {
+  const niveau = reglages.niveau;
+  let fiche, cible, lettres = null;
+  while (!lettres) {                       // certains mots ne conviennent à aucune lettre en trop
+    fiche = choisirMot(niveau);
+    cible = sansAccents(fiche[0]);
+    lettres = tirerLettres(niveau, cible);
+  }
+  themesRecents = [fiche[1], ...themesRecents].slice(0, ECART_THEMES);
+  garder("themes", themesRecents);
+  t = {
+    fiche, cible, lettres,
+    choix: [], etat: "",                     // rangs des lettres posées ; "", "juste" ou "faux"
+    dernier: null, meilleur: 0,              // mot à attribuer ; plus grande longueur trouvée
+    victoire: false,
+    trouves: [], points: {},
+    indices: 0, etape: 0, repondu: false,    // étape : marche sur laquelle portent les indices
+    marches: {}, montrees: {}, guides: {},   // escalier : mots trouvés, montrés, visés
+    montree: 0                               // escalier : dernière ligne montrée par « Réponse »
+  };
+  if (enEscalier())
+    for (const n of MARCHES[niveau]) t.guides[n] = n === cible.length ? cible : guideDe(n, lettres);
+  arreterChrono();
+  afficher();
+  animerTirage();
+}
+
+/* =====================================================================
+   4. AFFICHAGE
+   ===================================================================== */
+/* Mot avec sa ligature, pour l'écrire correctement : oeuf → œuf */
+const joli = m => m.replace(/^(c|s)?oeu/, (_, d) => (d || "") + "œu");
+
+function afficher() {
+  $("#centre").classList.toggle("escalier", enEscalier());
+  // Le sous-titre suit le mode de jeu
+  $("#sousTitre").textContent = enEscalier() ? "L’escalier des mots" : "Le mot le plus long";
+  for (const b of $("#jeu").children) b.setAttribute("aria-pressed", b.dataset.jeu === reglages.jeu);
+  afficherObjectifs();
+  afficherLettres();
+  afficherMot();
+  afficherMarches();
+  afficherTrouves();
+  afficherMessage();
+  afficherEquipes();
+  afficherBoutonIndice();
+  $("#reponse").disabled = t.repondu || marcheAAider() === undefined;
+}
+
+/* Étoiles : en classique seulement, l'escalier montre déjà la progression */
+function afficherObjectifs() {
+  $("#objectifs").hidden = enEscalier();
+  $("#objectifs").innerHTML = BUTS[reglages.niveau].map((b, i) =>
+    `<span class="${t.meilleur >= b ? "atteint" : ""}">${"★".repeat(i + 1)} ${b}</span>`).join("");
+}
+
+function afficherLettres() {
+  $("#lettres").style.minHeight = "";      // hauteur figée pendant la victoire seulement
+  // en mode classique, deux lignes dès 6 lettres
+  const n = t.lettres.length, parLigne = enEscalier() || n <= 5 ? n : Math.ceil(n / 2);
+  let html = "";
+  for (let debut = 0; debut < n; debut += parLigne) {
+    html += '<div class="rangee">' + t.lettres.slice(debut, debut + parLigne).map((c, k) => {
+      const i = debut + k, pris = t.choix.includes(i) && t.etat !== "juste";
+      return `<button class="jeton" data-i="${i}" style="background:${COULEURS_LETTRES[i % 2]}" ${pris ? "disabled" : ""}>${c}</button>`;
+    }).join("") + "</div>";
+  }
+  $("#lettres").innerHTML = html;
+}
+
+function afficherMot() {
+  const n = t.cible.length;                // une case par lettre du mot le plus long
+  const [max, ecart] = enEscalier() ? [76, 8] : [$("#scene").classList.contains("large") ? 120 : 100, 10];
+  const largeur = Math.min(max, Math.floor((806 - ecart * (n - 1)) / n));
+  const aide = enEscalier() ? "" : lettresDonnees();
+  // mot juste ou réponse montrée : on l'écrit avec ses accents
+  const saisi = t.choix.map(i => t.lettres[i]).join("");
+  const ecrit = t.etat !== "juste" && !t.repondu ? null : saisi === t.cible ? ecrireDefini(saisi) : ecrire(saisi);
+  $("#mot").className = t.etat;
+  $("#mot").innerHTML = Array.from({ length: n }, (_, k) => {
+    const i = t.choix[k];
+    return i === undefined
+      ? `<div class="case vide ${aide[k] ? "indice" : ""}" style="width:${largeur}px">${aide[k] || ""}</div>`
+      : `<button class="case" data-k="${k}" style="width:${largeur}px">${ecrit?.[k] ?? t.lettres[i]}</button>`;
+  }).join("");
+}
+
+/* Du plus long au plus court ; s'il n'y a plus de place, les plus courts ne sont pas montrés */
+function afficherTrouves() {
+  const zone = $("#trouves");
+  const mots = [...t.trouves].sort((a, b) => b.length - a.length);
+  const record = mots[0]?.length;          // les mots les plus longs sont mis en évidence
+  zone.innerHTML = mots.map(m => `<span class="${m.length === record ? "meilleur" : ""}">${ecrire(m)}</span>`).join("");
+  if (zone.scrollHeight <= zone.clientHeight) return;
+  // trop de mots : on retire les plus courts, « +3 » dit combien il en reste
+  zone.insertAdjacentHTML("beforeend", `<span class="reste"></span>`);
+  const reste = zone.lastChild;
+  let caches = 0;
+  while (reste.previousSibling && (!caches || zone.scrollHeight > zone.clientHeight)) {
+    reste.previousSibling.remove();
+    reste.textContent = "+" + ++caches;
+  }
+}
+
+function afficherMarches() {
+  $("#marches").hidden = !enEscalier();
+  if (!enEscalier()) return;
+  $("#marches").innerHTML = MARCHES[reglages.niveau].map(n => {
+    const mot = t.marches[n] ? ecrire(t.marches[n]) : ecrireDefini(t.montrees[n] || "");
+    const classe = t.marches[n] ? "pleine" : mot ? "montree" : "";
+    const aide = !mot && n === t.etape ? lettresDonnees() : "";
+    return `<div class="marche ${classe}">` + Array.from({ length: n }, (_, k) =>
+      `<span class="${aide[k] ? "indice" : ""}">${mot[k] || aide[k] || ""}</span>`).join("") + "</div>";
+  }).join("");
+}
+
+/* En escalier, « Indice » et « Réponse » portent sur la première marche ni trouvée ni montrée ;
+   en classique, sur le mot caché */
+const marcheAAider = () => enEscalier() ? MARCHES[reglages.niveau].find(n => !t.marches[n] && !t.montrees[n]) : t.cible.length;
+const majuscule = s => s[0].toUpperCase() + s.slice(1);
+
+/* Thème et définition du mot visé sur une ligne de n lettres */
+const connuDe = n => n === t.cible.length ? [t.fiche[1], t.fiche[3]] : DEFINITIONS.get(t.guides[n]);
+
+/* Le bouton montre où l'on en est : « Indice 1/3 », « Indice 2/3 »… */
+function afficherBoutonIndice() {
+  const marche = marcheAAider();
+  const commence = marche !== undefined && !(enEscalier() && t.etape !== marche) && t.indices > 0;
+  $("#indice").textContent = commence ? `Indice ${t.indices}/${NB_INDICES}` : "Indice";
+  $("#indice").disabled = indicesEpuises();
+}
+
+/* Plus d'indice possible : réponse montrée, escalier complet ou tous les indices donnés */
+function indicesEpuises() {
+  const marche = marcheAAider();
+  if (t.repondu || marche === undefined) return true;
+  const nouvelleMarche = enEscalier() && t.etape !== marche;
+  return !nouvelleMarche && t.indices >= NB_INDICES;
+}
+
+function indiceEnCours() {
+  const escalier = enEscalier(), n = escalier ? t.etape : t.cible.length;
+  if (!t.indices || t.repondu || (escalier && n !== marcheAAider())) return null;
+  return { n, mot: escalier ? t.guides[n] : t.cible };
+}
+
+/* La première lettre se pose dans la case à partir du 2e indice */
+function lettresDonnees() {
+  const i = indiceEnCours();
+  return i && t.indices >= 2 ? ecrireDefini(i.mot)[0] : "";
+}
+
+function texteIndice() {
+  const i = indiceEnCours();
+  if (!i) return "";
+  const debut = enEscalier() ? `${i.n} lettres.  ` : "";
+  const [theme, definition] = connuDe(i.n);
+  return t.indices < 3 ? `${debut}Thème : <b>${theme}</b>` : `${debut}<b>${majuscule(theme)}.</b> ${definition}`;
+}
+
+/* Sous le jeu : la réponse (classique), sinon l'indice en cours ou la dernière ligne montrée */
+function afficherMessage() {
+  const reponse = (mot, definition) => `<b>${joli(ecrireDefini(sansAccents(mot)).toLowerCase()).toUpperCase()}</b> ${definition}`;
+  let texte = texteIndice();
+  if (t.repondu) texte = reponse(t.fiche[0], t.fiche[3]);
+  else if (!texte && t.montree) {
+    const n = t.montree, mot = n === t.cible.length ? t.fiche[0] : t.guides[n];
+    texte = reponse(mot, connuDe(n)[1]);
+  }
+  $("#message").innerHTML = texte;
+}
+
+/* Bouton d'une équipe (ou du joueur seul), avec les points gagnés sur ce tirage */
+function boutonEquipe(e) {
+  const seul = e === SOLO;
+  const gain = Object.entries(t.points).filter(([cle]) => cle.startsWith(e + ":")).reduce((s, [, p]) => s + p.pts, 0);
+  return `<button class="equipe" data-e="${e}" style="background:${COULEURS_EQUIPES[e % SOLO]}" ${seul ? "disabled" : ""}>
+    <span>${seul ? "Score" : "Équipe " + (e + 1)}${gain ? `<small>+${gain}</small>` : ""}</span><span class="score">${scores[e]}</span></button>`;
+}
+
+function afficherNouvellePartie() {
+  const attente = !!attenteConfirmation;
+  $("#nouvellePartie").classList.toggle("confirmer", attente);
+  $("#nouvellePartie").textContent = attente ? "Confirmer ?" : "Nouvelle partie";
+}
+
+function afficherEquipes() {
+  const zone = $("#equipes"), seul = reglages.equipes === 1;
+  zone.classList.toggle("attente", !!t.dernier && !seul);     // seul, les points s'ajoutent d'eux-mêmes
+  const numeros = seul ? [SOLO] : Array.from({ length: reglages.equipes }, (_, e) => e);
+  zone.innerHTML = numeros.map(boutonEquipe).join("");
+  afficherNouvellePartie();
+}
+
+/* Nouvelle partie : un second clic (dans les 3 secondes) évite d'effacer les scores par erreur */
+let attenteConfirmation = 0;
+function nouvellePartie() {
+  const confirme = !!attenteConfirmation;
+  clearTimeout(attenteConfirmation);
+  attenteConfirmation = 0;
+  if (confirme) {
+    viderScores();
+    nouveauTirage();
+    return;
+  }
+  attenteConfirmation = setTimeout(() => { attenteConfirmation = 0; afficherEquipes(); }, 3000);
+  afficherEquipes();
+}
+
+function viderScores() {
+  scores = scoresVides();
+  t.points = {};
+}
+
+/* =====================================================================
+   5. ANIMATIONS (courtes)
+   ===================================================================== */
+function animer(element, etapes, options) {
+  if (element) element.animate(etapes, options);
+}
+
+/* Position d'un élément dans la scène (qui est agrandie à la taille de l'écran) */
+function place(element) {
+  const s = $("#scene").getBoundingClientRect(), r = element.getBoundingClientRect(), k = s.width / $("#scene").offsetWidth;
+  return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, l: r.width / k, h: r.height / k };
+}
+
+/* Élément provisoire qui va d'un point à un autre puis disparaît */
+function envoler(classe, texte, depart, arrivee, duree, style = {}) {
+  const v = document.createElement("div");
+  v.className = classe;
+  v.textContent = texte;
+  Object.assign(v.style, { left: depart.x + "px", top: depart.y + "px" }, style);
+  $("#scene").append(v);
+  v.animate([{ transform: "none" }, { transform: `translate(${arrivee.x - depart.x}px, ${arrivee.y - depart.y}px)` }],
+    { duration: duree, easing: "ease-in-out", fill: "forwards" }).onfinish = () => v.remove();
+}
+
+/* Les lettres tombent l'une après l'autre */
+function animerTirage() {
+  document.querySelectorAll(".jeton").forEach((j, i) => animer(j,
+    [{ transform: "translateY(-160px)", opacity: 0 }, { transform: "translateY(12px)", opacity: 1, offset: .75 }, { transform: "none" }],
+    { duration: 420, delay: i * 60, easing: "ease-in", fill: "backwards" }));
+}
+
+/* La lettre touchée vole de son rond jusqu'à sa case */
+function animerLettre(jeton, k) {
+  const arrivee = $("#mot").children[k];
+  if (!jeton || !arrivee) return;
+  const a = place(arrivee), d = jeton.place;
+  envoler("vol", jeton.lettre, d, { x: a.x + (a.l - d.l) / 2, y: a.y + (a.h - d.h) / 2 }, 280,
+    { width: d.l + "px", height: d.h + "px", background: jeton.couleur, fontSize: d.h * .6 + "px" });
+  animer(arrivee, [{ opacity: 0 }, { opacity: 0, offset: .9 }, { opacity: 1 }], { duration: 290 });
+}
+
+/* Mot juste : les cases deviennent vertes (la vague est réservée à la victoire).
+   Mot refusé : elles tremblent puis s'effacent. */
+function animerVerification() {
+  const cases = [...document.querySelectorAll("#mot button.case")], duree = dureeAffichage();
+  if (t.etat === "faux")
+    animer($("#mot"), [0, -18, 16, -12, 8, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 420 });
+  if (duree) cases.forEach(c => animer(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: duree - 300, fill: "forwards" }));
+}
+
+/* Les étoiles qui viennent d'être atteintes grossissent en tournant */
+function animerEtoiles(avant) {
+  BUTS[reglages.niveau].forEach((but, i) => {
+    if (avant < but && t.meilleur >= but) animer($("#objectifs").children[i],
+      [{ transform: "none" }, { transform: "scale(1.5) rotateY(180deg)" }, { transform: "rotateY(360deg)" }],
+      { duration: 700, delay: i * 120 });
+  });
+}
+
+/* Escalier complet : les marches s'allument une à une */
+function animerEscalierComplet() {
+  document.querySelectorAll(".marche").forEach((m, i) => animer(m,
+    [{ transform: "none", filter: "none" }, { transform: "scale(1.12)", filter: "brightness(1.5)" }, { transform: "none", filter: "none" }],
+    { duration: 380, delay: 300 + i * 110 }));
+}
+
+/* Les jetons se retournent et écrivent BRAVO,
+   pendant que les lettres du mot gagnant font la ola */
+const DUREE_VICTOIRE = 7000;
+let finVictoire = 0;
+function celebrer() {
+  const tirage = t, zone = $("#lettres");
+  zone.style.minHeight = zone.offsetHeight + "px";             // le reste de l'écran ne bouge pas
+  zone.innerHTML = '<div class="rangee">' + [..."BRAVO"].map((c, i) =>          // une seule ligne, cinq jetons
+    `<span class="jeton" style="background:${COULEURS_LETTRES[i % 2]}">${c}</span>`).join("") + "</div>";
+  zone.querySelectorAll(".jeton").forEach((j, i) => {
+    animer(j, [{ transform: "rotateY(90deg)" }, { transform: "rotateY(0) scale(1.12)", offset: .7 }, { transform: "none" }],
+      { duration: 450, delay: i * 130, fill: "backwards" });
+    animer(j, [{ transform: "none" }, { transform: "rotateY(360deg) scale(1.12)" }],   // second tour
+      { duration: 700, delay: 3200 + i * 130 });
+  });
+  const saut = enEscalier() ? -28 : -44;                       // en escalier, les jetons sont tout près
+  document.querySelectorAll("#mot .case").forEach((c, k) => animer(c,
+    [{ transform: "none" }, { transform: `translateY(${saut}px) scale(1.08)`, offset: .3 }, { transform: "none", offset: .6 }, { transform: "none" }],
+    { duration: 1100, delay: 300 + k * 110, iterations: 5 }));
+  clearTimeout(finVictoire);
+  finVictoire = setTimeout(() => { zone.style.minHeight = ""; if (t === tirage) afficherLettres(); }, DUREE_VICTOIRE);
+}
+
+/* Les points gagnés montent du mot vers le score */
+let gains = [];
+function animerGains() {
+  for (const { e, pts } of gains) {
+    const score = document.querySelector(`.equipe[data-e="${e}"] .score`);
+    if (!score) continue;
+    const a = place(score), m = place($("#mot"));
+    envoler("gain", "+" + pts, { x: m.x + m.l / 2 - 55, y: m.y - 30 }, { x: a.x + a.l / 2 - 55, y: a.y + a.h / 2 - 32 }, 750);
+  }
+  gains = [];
+}
+
+/* =====================================================================
+   6. ACTIONS DU JEU
+   ===================================================================== */
+/* Toute modification du mot annule son verdict et son attribution à une équipe */
+function modifierMot(choix) {
+  t.choix = choix;
+  t.etat = ""; t.dernier = null;
+  afficher();
+}
+
+/* Après un mot vérifié ou la réponse, la première lettre touchée commence un nouveau mot */
+function prendre(i) {
+  if (t.etat === "juste" || t.repondu && t.etat === "") t.choix = [];
+  if (t.choix.includes(i) || t.choix.length >= t.cible.length) return;
+  const rond = document.querySelector(`.jeton[data-i="${i}"]`);   // relevé avant que le rond soit grisé
+  const jeton = rond && { place: place(rond), lettre: t.lettres[i], couleur: rond.style.background };
+  modifierMot([...t.choix, i]);
+  animerLettre(jeton, t.choix.length - 1);
+}
+
+const retirer = k => { const reste = [...t.choix]; reste.splice(k, 1); modifierMot(reste); };
+const retirerDerniere = () => retirer(t.choix.length - 1);
+
+const estAccepte = mot => MOTS.has(mot) || CONJUGUES.has(mot) || mot === t.cible;
+
+/* Mot juste : étoiles, liste des mots trouvés, points du joueur seul, marche de l'escalier */
+function compter(mot) {
+  t.meilleur = Math.max(t.meilleur, mot.length);
+  if (enEscalier() && t.montrees[mot.length]) return;     // ligne montrée : ni points ni remplissage
+  if (!t.repondu) {                          // après la réponse, plus de liste ni de points
+    t.dernier = mot;
+    if (!t.trouves.includes(mot)) t.trouves.push(mot);
+    if (reglages.equipes === 1) meilleurMot(SOLO, mot);
+  }
+  if (enEscalier() && MARCHES[reglages.niveau].includes(mot.length)) t.marches[mot.length] = mot;
+}
+
+/* Temps avant que le mot vérifié quitte les cases */
+const dureeAffichage = () => t.etat === "faux" ? DUREE_ROUGE : t.victoire ? DUREE_VICTOIRE : enEscalier() ? DUREE_MARCHE : DUREE_VERT;
+let effaceur = 0;
+
+/* Vide les cases sans toucher à l'attribution : on peut encore donner les points à une équipe */
+function viderCases() {
+  t.choix = []; t.etat = "";
+  afficher();
+}
+
+function verifier() {
+  const mot = t.choix.map(i => t.lettres[i]).join("");
+  if (mot.length < 2) return;
+  const existe = estAccepte(mot), meilleurAvant = t.meilleur, completAvant = escalierComplet();
+  t.etat = existe ? "juste" : "faux";
+  t.dernier = null;
+  if (existe) compter(mot);
+  // victoire : mot le plus long trouvé, ou escalier entièrement rempli par les élèves
+  t.victoire = enEscalier()
+    ? !completAvant && escalierComplet() && !Object.keys(t.montrees).length
+    : existe && meilleurAvant < t.cible.length && mot.length >= t.cible.length;
+  afficher();
+  animerVerification();
+  animerGains();
+  animerEtoiles(meilleurAvant);
+  if (enEscalier() && !completAvant && escalierComplet()) animerEscalierComplet();
+  if (t.victoire) celebrer();
+  clearTimeout(effaceur);
+  const duree = dureeAffichage();
+  if (duree) {
+    const tirage = t, etat = t.etat;     // ne rien effacer si l'on est passé à autre chose entre-temps
+    effaceur = setTimeout(() => { if (t === tirage && t.etat === etat) viderCases(); }, duree);
+  }
+}
+
+/* Points : un par lettre, plus un bonus pour un mot aussi long que le mot caché.
+   Seul le meilleur mot de chaque équipe compte (un par marche en mode escalier). */
+const clePoints = (e, mot) => e + ":" + (enEscalier() ? mot.length : "");
+const valeur = mot => mot.length + (mot.length >= t.cible.length ? BONUS : 0);
+
+function noterPoints(e, mot) {             // remplace la réponse précédente ; mot vide : on annule
+  const cle = clePoints(e, mot || t.dernier);
+  const avant = scores[e];
+  scores[e] -= t.points[cle]?.pts ?? 0;
+  // on garde la réponse remplacée : une annulation la rétablit
+  const nouvelle = mot ? { mot, pts: valeur(mot), precedente: t.points[cle] } : t.points[cle]?.precedente;
+  delete t.points[cle];
+  if (nouvelle) { t.points[cle] = nouvelle; scores[e] += nouvelle.pts; }
+  if (scores[e] > avant) gains.push({ e, pts: scores[e] - avant });
+}
+
+function meilleurMot(e, mot) {             // un mot plus court n'efface pas un plus long
+  if (valeur(mot) > (t.points[clePoints(e, mot)]?.pts ?? 0)) noterPoints(e, mot);
+}
+
+function donnerPoints(e) {                 // à plusieurs : on touche l'équipe (deux fois pour annuler)
+  if (!t.dernier) return;
+  if (t.points[clePoints(e, t.dernier)]?.mot === t.dernier) noterPoints(e, "");
+  else meilleurMot(e, t.dernier);
+  afficherEquipes();
+  animerGains();
+}
+
+function donnerIndice() {
+  const marche = marcheAAider();
+  if (enEscalier() && t.etape !== marche) { t.etape = marche; t.indices = 0; }   // nouvelle marche
+  if (t.indices < NB_INDICES) t.indices++;
+  afficher();
+}
+
+function montrerReponse() {
+  if (enEscalier()) montrerLigne();
+  else montrerMotCache();
+}
+
+function montrerMotCache() {
+  t.repondu = true; t.dernier = null;
+  const libres = t.lettres.map((c, i) => i);
+  t.choix = [...t.cible].map(c => libres.splice(libres.findIndex(i => t.lettres[i] === c), 1)[0]);
+  t.etat = "";
+  arreterChrono();
+  afficher();
+}
+
+/* Escalier : une seule ligne à chaque clic ; le jeu et le chrono continuent */
+function montrerLigne() {
+  const n = marcheAAider();
+  if (n === undefined) return;
+  t.montrees[n] = t.guides[n];
+  t.montree = n;
+  t.indices = 0; t.etape = 0;              // les indices repartent sur la ligne suivante
+  modifierMot([]);
+}
+
+/* =====================================================================
+   7. CHRONO
+   ===================================================================== */
+let chrono = { reste: 0, id: 0, fin: 0 };
+
+function ecrireChrono() {
+  const s = Math.ceil(chrono.reste / 1000);
+  const temps = (chrono.id ? "❚❚ " : "▶ ") + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  $("#chrono").textContent = s ? temps : "Temps écoulé !";
+  $("#chrono").classList.toggle("fini", s === 0);
+}
+
+function arreterChrono() {
+  clearInterval(chrono.id);
+  chrono = { reste: reglages.chrono * 60000, id: 0, fin: 0 };
+  $("#chrono").hidden = !reglages.chrono;
+  ecrireChrono();
+}
+
+function suspendreChrono() {
+  clearInterval(chrono.id);
+  chrono.id = 0;
+  chrono.reste = Math.max(0, chrono.fin - Date.now());
+}
+
+function avancerChrono() {
+  chrono.reste = Math.max(0, chrono.fin - Date.now());
+  if (!chrono.reste) {                     // temps écoulé : le bouton l'annonce et clignote, sans son
+    clearInterval(chrono.id); chrono.id = 0;
+    animer($("#chrono"), [{ opacity: 1 }, { opacity: .15 }, { opacity: 1 }], { duration: 600, iterations: 5 });
+  }
+  ecrireChrono();
+}
+
+function basculerChrono() {
+  if (chrono.id) suspendreChrono();
+  else {
+    chrono.fin = Date.now() + (chrono.reste || reglages.chrono * 60000);
+    chrono.reste = chrono.fin - Date.now();
+    chrono.id = setInterval(avancerChrono, 200);
+  }
+  ecrireChrono();
+}
+
+/* =====================================================================
+   8. FENÊTRES, PLEIN ÉCRAN, TAILLE DE LA SCÈNE
+   ===================================================================== */
+const CHAMPS = [
+  ["niveau", "Niveau", Object.keys(BUTS).map(n => [n, n])],
+  ["equipes", "Équipes", [[1, "Seul"], [2, "2"], [3, "3"], [4, "4"]]],
+  ["chrono", "Chrono", [[0, "Sans"], [2, "2 min"], [3, "3 min"], [5, "5 min"], [10, "10 min"]]]
+];
+
+function ouvrirReglages() {
+  $("#champs").innerHTML = CHAMPS.map(([cle, titre, options]) =>
+    `<fieldset><legend>${titre}</legend><div class="choix">` + options.map(([v, nom]) =>
+      `<label><input type="radio" name="${cle}" value="${v}" ${String(reglages[cle]) === String(v) ? "checked" : ""}><span>${nom}</span></label>`).join("") +
+    "</div></fieldset>").join("");
+  $("#reglages").returnValue = "";
+  $("#reglages").showModal();
+}
+
+$("#reglages").addEventListener("close", () => {
+  if ($("#reglages").returnValue !== "ok") return;
+  const avant = { ...reglages };
+  for (const [cle, , options] of CHAMPS) {
+    const coche = $(`#champs input[name="${cle}"]:checked`);
+    if (coche) reglages[cle] = options.find(([v]) => String(v) === coche.value)[0];
+  }
+  garder("reglages", reglages);
+  if (avant.niveau !== reglages.niveau) nouveauTirage();
+  else { if (avant.chrono !== reglages.chrono) arreterChrono(); afficher(); }
+});
+
+/* Classique ou escalier : changer de jeu lance un nouveau tirage, les scores sont gardés */
+function choisirJeu(jeu) {
+  if (jeu === reglages.jeu) return;
+  reglages.jeu = jeu;
+  garder("reglages", reglages);
+  nouveauTirage();
+}
+
+function majPleinEcran() {
+  const dedans = !!document.fullscreenElement, b = $("#pleinEcran");
+  const trace = dedans ? "M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5" : "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5";
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="${trace}"/></svg>`;
+  b.title = b.ariaLabel = dedans ? "Quitter le plein écran" : "Plein écran";
+}
+
+/* La scène garde 720 de haut et s'élargit avec la fenêtre (de 1280, format 16/9, à 1640) */
+function ajuster() {
+  const scene = $("#scene");
+  const largeur = Math.max(1280, Math.min(1640, Math.round(720 * innerWidth / innerHeight)));
+  scene.style.width = largeur + "px";
+  scene.style.transform = `scale(${Math.min(innerWidth / largeur, innerHeight / 720)}) translate(-50%,-50%)`;
+  scene.classList.toggle("large", largeur >= 1480);
+  if (t) afficher();                       // la largeur des cases dépend de la place
+}
+
+/* =====================================================================
+   9. BRANCHEMENTS ET DÉMARRAGE
+   ===================================================================== */
+const auClic = (selecteur, action) => $(selecteur).addEventListener("click", action);
+/* Pour les zones dont les boutons sont redessinés : on écoute la zone entière */
+const auClicSur = (zone, selecteur, action) =>
+  auClic(zone, e => { const b = e.target.closest(selecteur); if (b) action(b); });
+
+function basculerPleinEcran() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+
+auClicSur("#lettres", ".jeton", b => prendre(+b.dataset.i));
+auClicSur("#mot", "button.case", b => retirer(+b.dataset.k));
+auClicSur("#equipes", "button", b => donnerPoints(+b.dataset.e));
+auClic("#nouvellePartie", nouvellePartie);
+auClicSur("#jeu", "button", b => choisirJeu(b.dataset.jeu));
+auClic("#indice", donnerIndice);
+auClic("#reponse", montrerReponse);
+auClic("#effacer", retirerDerniere);
+auClic("#verifier", verifier);
+auClic("#tirage", nouveauTirage);
+auClic("#chrono", basculerChrono);
+auClic("#ouvrirReglages", ouvrirReglages);
+auClic("#pleinEcran", basculerPleinEcran);
+document.addEventListener("fullscreenchange", majPleinEcran);
+addEventListener("resize", ajuster);
+
+/* Clavier : lettres, Retour arrière, Entrée */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+  if (e.key === "Backspace") { e.preventDefault(); retirerDerniere(); }
+  else if (e.key === "Enter") { e.preventDefault(); verifier(); }
+  else if (e.key.length === 1) {
+    const c = sansAccents(e.key);
+    const i = t.lettres.findIndex((l, k) => l === c && (t.etat === "juste" || !t.choix.includes(k)));
+    if (i >= 0) prendre(i);
+  }
+});
+
+/* Après un clic, le clavier revient au jeu (sinon Entrée rejouerait le dernier bouton) */
+$("#scene").addEventListener("click", e => { if (e.detail && !document.querySelector("dialog[open]")) document.activeElement.blur(); });
+
+ajuster();
+majPleinEcran();
+nouveauTirage();
+</script>
+</body>
+</html>

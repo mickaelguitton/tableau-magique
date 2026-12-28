@@ -119,6 +119,19 @@ self.OUTILS = [
   },
 
   {
+    dossier: 'le-mot-le-plus-long',
+    domaine: 'francais',
+    version: '1.00',
+    nom: 'Grandimot',
+    niveau: 'le mot le plus long · en équipes',
+    texte: 'Le mot le plus long à projeter au tableau : des lettres tirées au sort et un mot long toujours possible. '
+            + 'Classique ou escalier de mots, indices en trois temps, équipes et chrono. Du CP au CM2.',
+    donnees: ['grandimot.'],
+    couleur: '#5B34B0', ombre: '#D8CFF2',
+    fichiers: ['donnees.js']                    // listes de mots et dictionnaire, à garder pour le hors ligne
+  },
+
+  {
     dossier: 'calcul-mental',
     domaine: 'maths',
     version: '2.04',                             // numéro de CET outil : à changer quand on le modifie
