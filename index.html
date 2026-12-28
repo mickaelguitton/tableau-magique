@@ -416,7 +416,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.21</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.22</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -443,19 +443,28 @@
   if (!html.classList.contains('bienvenue') && !html.classList.contains('en-ligne')) html.classList.add('appli');
   const CLE_FAVORIS = 'tableau-favoris';
   const DOSSIERS = OUTILS.map(o => o.dossier);
+  const ANNONCES = OUTILS.filter(o => o.annonce).map(o => o.dossier);
   function lireFavoris(){
     let f = null;
     try { f = JSON.parse(localStorage.getItem(CLE_FAVORIS)); } catch(e) {}
     if (!f || !Array.isArray(f.choisis)) return null;
     const garder = l => (Array.isArray(l) ? l : []).filter(d => DOSSIERS.includes(d));   // outils retirés du portail : oubliés
     const arrivees = f.arrivees && typeof f.arrivees === 'object' ? f.arrivees : {};
-    f = { choisis: garder(f.choisis), connus: garder(f.connus), nouveaux: garder(f.nouveaux), arrivees };
+    f = { choisis: garder(f.choisis), connus: garder(f.connus), nouveaux: garder(f.nouveaux), arrivees, annonces: garder(f.annonces) };
     const maintenant = Date.now(), TRENTE_JOURS = 30 * 24 * 3600 * 1000;
     let change = false;
-    const arrives = DOSSIERS.filter(d => !f.connus.includes(d));
+    // à mettre en avant : les outils jamais vus, et ceux à annoncer une fois (« annonce » dans outils.js)
+    const arrives = DOSSIERS.filter(d => !f.connus.includes(d) || (ANNONCES.includes(d) && !f.annonces.includes(d)));
     if (arrives.length) {
-      if (f.choisis.length) { f.choisis.push(...arrives); f.nouveaux.push(...arrives); arrives.forEach(d => { f.arrivees[d] = maintenant; }); }   // aucun outil choisi : rien à mettre en avant
-      f.connus.push(...arrives);
+      if (f.choisis.length) {                                  // aucun outil choisi : rien à mettre en avant
+        arrives.forEach(d => {
+          if (!f.choisis.includes(d)) f.choisis.push(d);
+          if (!f.nouveaux.includes(d)) f.nouveaux.push(d);
+          f.arrivees[d] = maintenant;
+        });
+      }
+      f.connus = DOSSIERS.slice();
+      f.annonces = ANNONCES.slice();
       change = true;
     }
     const encore = f.nouveaux.filter(d => maintenant - (f.arrivees[d] || maintenant) < TRENTE_JOURS);   // « Nouveau » pendant 30 jours au plus
@@ -522,7 +531,7 @@
   const boutonChoisir = document.getElementById('choisir');
   function terminerChoix(){
     const choisis = [...document.querySelectorAll('#tuiles .tuile.choisi')].map(t => t.dataset.dossier);
-    favoris = { choisis, connus: DOSSIERS.slice(), nouveaux: [], arrivees: {} };
+    favoris = { choisis, connus: DOSSIERS.slice(), nouveaux: [], arrivees: {}, annonces: ANNONCES.slice() };
     ecrireFavoris(favoris);
     html.classList.remove('choix-outils');
     boutonChoisir.textContent = '★ Choisir mes outils';

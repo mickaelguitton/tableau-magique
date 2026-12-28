@@ -93,6 +93,7 @@ self.OUTILS = [
 
   {
     dossier: 'homophones-grammaticaux',
+    annonce: true,                              // mis en avant une fois chez ceux qui ont choisi leurs outils
     domaine: 'francais',
     version: '1.08',
     nom: 'Homophix',
