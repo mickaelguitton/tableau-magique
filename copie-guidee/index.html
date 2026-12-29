@@ -100,8 +100,9 @@ body{
 #teacherPanel{ display:flex; flex-direction:column; min-height:100vh; font-family:var(--ui-font); }
 
 /* barre du haut */
-.tp-top{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:12px 28px; background:var(--paper-dark); border-bottom:3px double var(--margin); }
-.tp-logo{ margin:0; font-family:var(--title-font); font-style:italic; font-size:28px; color:var(--ink); }
+.tp-top{ display:flex; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:nowrap; padding:12px 28px; background:var(--paper-dark); border-bottom:3px double var(--margin); }
+.tp-logo{ margin:0; font-family:var(--title-font); font-style:italic; font-size:28px; color:var(--ink); white-space:nowrap; }
+html.dans-portail .tp-top .tp-logo{ margin-left:24px; }   /* titre à distance d'Accueil */
 /* bouton « Accueil » du portail (caché quand le fichier est ouvert seul) */
 .tp-accueil{ align-items:center; font:600 15px var(--ui-font); color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:10px; padding:6px 16px; cursor:pointer; }
 .tp-accueil:hover{ background:var(--paper); }
@@ -365,8 +366,8 @@ body.edit-mode #text{ margin-top:96px; }
 
   <!-- ===== Barre du haut : titre ===== -->
   <header class="tp-top">
-    <h1 class="tp-logo">La copie guidée</h1>
     <button class="barre-accueil tp-accueil portail-accueil" type="button" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+    <h1 class="tp-logo">La copie guidée</h1>
   </header>
 
   <div class="tp-main">
@@ -500,7 +501,7 @@ body.edit-mode #text{ margin-top:96px; }
     </aside>
   </div>
 
-  <footer id="appCredit">M. Guitton<span class="app-version"> – v1.53</span><br><span class="credit-src">Inspiré de l'outil Copilote de Mathilde Lollier</span></footer>
+  <footer id="appCredit">M. Guitton<span class="app-version"> – v1.54</span><br><span class="credit-src">Inspiré de l'outil Copilote de Mathilde Lollier</span></footer>
 
 </div>
 
