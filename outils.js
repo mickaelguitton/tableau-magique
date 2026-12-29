@@ -81,7 +81,7 @@ self.OUTILS = [
   {
     dossier: 'accords-parfaits',
     domaine: 'francais',
-    version: '2.37',
+    version: '2.38',
     nom: 'Accords parfaits',
     niveau: 'les accords · du CP au CM2',
     texte: 'Pour travailler les accords en français : groupe nominal, sujet et verbe, participe passé. '
@@ -95,7 +95,7 @@ self.OUTILS = [
     dossier: 'homophones-grammaticaux',
     annonce: true,                              // mis en avant une fois chez ceux qui ont choisi leurs outils
     domaine: 'francais',
-    version: '1.08',
+    version: '1.09',
     nom: 'Homophix',
     niveau: 'les homophones · du CE2 au CM2',
     texte: 'Pour travailler les homophones grammaticaux : a/à, et/est, son/sont, ces/ses, c’est/s’est, leur/leurs… '
