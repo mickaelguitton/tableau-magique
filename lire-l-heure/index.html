@@ -305,6 +305,14 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
   #printOnly .sheet:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Barre du haut : Accueil à gauche, tout sur une ligne */
+.topbar > .portail-accueil{margin-right:14px}
+.topbar{gap:9px}
+.topbar .brand{font-size:1.7rem}
+@media (max-width:1440px){ .topbar .brand{font-size:1.5rem} }
+@media (max-width:1180px) and (min-width:981px){ .topbar .brand{font-size:1.3rem;max-width:150px} }
+.topbar > *:not(.spacer){flex:none;white-space:nowrap}
+@media (orientation:landscape), (min-width:821px){ .topbar{flex-wrap:nowrap} }
 </style>
 </head>
 <body>
@@ -316,6 +324,7 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
 
 <div class="app" id="app">
   <header class="topbar">
+    <a class="barre-accueil icon-btn portail-accueil" id="homeBtn" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</a>
     <div class="brand" id="brand"></div>
     <div class="flags" id="lang">
       <button data-lang="fr" title="Heure en français" aria-label="Français">
@@ -340,7 +349,6 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
     <div class="spacer"></div>
     <button class="barre-btn settings-btn" id="printTab" data-mode="imprimer">Imprimer</button>
     <!-- Bouton « Accueil » : visible seulement dans le portail « Le tableau magique » -->
-    <a class="barre-accueil icon-btn portail-accueil" id="homeBtn" href="../" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</a>
     <button class="barre-picto icon-btn" id="fsBtn" title="Plein écran" aria-label="Plein écran">
       <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
     </button>
@@ -457,7 +465,7 @@ svg.paper .rim{fill:#fff;stroke:#1f2a44;stroke-width:4}
       <button class="btn" id="hidePanel">Masquer les réglages</button>
     </aside>
   </main>
-  <div class="signature">M. Guitton<span class="app-version"> – v2.05</span></div>
+  <div class="signature">M. Guitton<span class="app-version"> – v2.06</span></div>
 </div>
 
 <div id="printOnly"></div>
@@ -1733,6 +1741,20 @@ clockMain.setTotal(S.h24 ? 8 * 60 + 30 : 3 * 60 + 15, true);
 setHidden(false);
 updateHorloge();
 newLire(); newPlacer(); newPrint();
+
+// --- Barre du haut sur une seule ligne, jusqu'au smartphone : réduite d'un bloc si la place manque ---
+(function(){
+  const h = document.querySelector('.topbar');
+  function caler(){
+    h.style.zoom = '';
+    if (matchMedia('(orientation:portrait) and (max-width:820px)').matches || !h.clientWidth) return;
+    const besoin = h.querySelector('#fsBtn').getBoundingClientRect().right - h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).paddingRight);
+    if (besoin > h.clientWidth + 1) h.style.zoom = Math.floor(h.clientWidth / besoin * 1000) / 1000;
+  }
+  new ResizeObserver(() => requestAnimationFrame(caler)).observe(h);
+  window.addEventListener('resize', caler);
+  document.fonts.ready.then(caler);
+})();
 </script>
 </body>
 </html>

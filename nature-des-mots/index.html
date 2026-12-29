@@ -265,7 +265,8 @@ h1,h2,p{margin:0}
 #menu #play{border:none!important;border-radius:999px!important;font-size:1.35rem!important;padding:.5em 1.4em!important;background:linear-gradient(135deg,#ff6a9c,#ff4f8b)!important;box-shadow:0 6px 0 #c9306a,0 10px 24px rgba(255,79,139,.35)!important}
 
 /* Bouton Accueil : même taille que dans les autres applis du portail */
-#menu .btn.small.portail-accueil{font-size:1.45rem!important;padding:.4em 1.15em!important;border-radius:999px!important}
+#menu .btn.small.portail-accueil, #menu #play{box-sizing:border-box;height:clamp(44px,6.4vh,56px)!important;min-width:clamp(128px,18vh,164px);justify-content:center;
+  font-size:clamp(19px,2.7vh,24px)!important;padding:0 1em!important;border-radius:999px!important}
 /* ---------- Mes phrases : éditeur et liste ---------- */
 #delRow{display:none!important}   /* la suppression se fait dans la liste */
 #mineBar{margin-top:2px}
@@ -298,7 +299,7 @@ h1,h2,p{margin:0}
 .barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#12a596}
-#menu .btn.small.barre-accueil{background:var(--barre-acc)!important;color:#fff!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important;font-size:clamp(16px,2.1vh,21px)!important;padding:0 1.15em!important;height:clamp(40px,5.6vh,52px)!important}
+#menu .btn.small.barre-accueil{background:var(--barre-acc)!important;color:#fff!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
 </style>
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -414,7 +415,7 @@ h1,h2,p{margin:0}
       <button class="btn small" type="button" id="sndTest">Écouter</button></div>
   </section>
   </div>
-  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.07</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
+  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.08</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
 </main>
 
 <!-- ======================= JEU ======================= -->

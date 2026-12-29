@@ -26,7 +26,7 @@ self.OUTILS = [
   {
     dossier: 'nature-des-mots',
     domaine: 'francais',
-    version: '2.07',
+    version: '2.08',
     nom: 'La gym des mots',
     niveau: 'cycles 2 et 3',
     texte: 'Application inspirée de la grammaire gym du blog Charivari à l’école. Les élèves identifient la nature de chaque mot de la phrase '
@@ -241,7 +241,7 @@ self.OUTILS = [
   {
     dossier: 'jeu-de-programmation',
     domaine: 'maths',
-    version: '2.09',
+    version: '2.10',
     nom: 'Code en chemin',
     niveau: 'programmation · cycle 3',
     texte: 'Un jeu de programmation à projeter au tableau : on guide un robot avec des blocs (avancer, pivoter, répéter, sauter) '
@@ -255,7 +255,7 @@ self.OUTILS = [
   {
     dossier: 'lire-l-heure',
     domaine: 'maths',
-    version: '2.05',
+    version: '2.06',
     nom: 'Les aiguilles du temps\u00a0· Tic\u2011Tac\u00a0Time',   // coupure seulement après « · »
     niveau: 'lire l’heure · français et anglais',
     texte: 'Une horloge à aiguilles à faire tourner au tableau pour apprendre à lire l’heure en français et en anglais, '
@@ -306,7 +306,7 @@ self.OUTILS = [
   {
     dossier: 'fonds-quadrillages-et-tableaux',
     domaine: 'classe',
-    version: '1.05',
+    version: '1.06',
     nom: 'Toile de fond',
     niveau: 'fonds · quadrillages · tableaux numération et conversion',
     texte: 'Des fonds et des tableaux vides à projeter, pour écrire dessus au feutre directement au tableau. '

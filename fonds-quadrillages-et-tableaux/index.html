@@ -52,9 +52,13 @@ html,body{ margin:0; height:100%; overflow:hidden; font-family:"Segoe UI", Arial
    ========================================================= */
 #barre{ position:fixed; top:0; left:0; right:0; z-index:10; display:flex; flex-direction:column; gap:4px;
   padding:6px 10px 6px 102px; background:var(--barre); color:#fff; font-size:15px; transition:transform .25s; }
+/* Dans le portail : Accueil à gauche, puis le nom, à distance */
+#accueil{ position:absolute; left:10px; top:7px; }      /* aligné avec « Imprimer » */
+html.dans-portail #barre{ padding-left:259px; }
+html.dans-portail #nom{ left:119px; top:4px; bottom:4px; width:132px; font-size:34px; }
 /* Nom de l'outil : pastille sur les deux rangées de la barre */
 #nom{ position:absolute; left:10px; top:6px; bottom:6px; width:84px; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  background:#fff; color:var(--barre); border-radius:10px; font-weight:800; font-size:21px; line-height:1.08; text-align:center; }
+  color:#fff; font-weight:900; font-size:21px; line-height:1.08; text-align:center; }
 body.barre-cachee #barre{ transform:translateY(-105%); }
 .rangee{ display:flex; align-items:center; gap:8px; height:36px; position:relative; }
 .groupe{ display:flex; align-items:center; gap:4px; }
@@ -83,6 +87,7 @@ svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.2; 
 @media (max-width:1040px){
   #barre{ padding-left:78px; font-size:13px; }
   #nom{ width:62px; font-size:16px; }
+  html.dans-portail #barre{ padding-left:193px; }
   .rangee{ height:auto; min-height:32px; flex-wrap:wrap; row-gap:4px; gap:6px; }
   .btn{ padding:5px 8px; }
   .btn.icone{ padding:4px 6px; }
@@ -126,6 +131,14 @@ dialog .fermer{ float:right; }
 .pied-aide .lien-portail img{ width:32px; height:32px; border-radius:22%; }
 .pied-aide .lien-portail b{ color:#7048E8; }
 .pied-aide .lien-portail:hover span{ text-decoration:underline; }
+/* Smartphone et petite tablette : on resserre pour que « Imprimer » et le plein écran restent à l'écran */
+@media (max-width:1180px){
+  html.dans-portail #barre{ padding-left:213px; }
+  html.dans-portail #nom{ left:112px; width:95px; font-size:24px; }
+  .rangee{ gap:5px; }
+  .btn{ padding-left:7px; padding-right:7px; }
+  .pastille{ width:22px; height:22px; }
+}
 </style>
 </head>
 <body>
@@ -134,13 +147,14 @@ dialog .fermer{ float:right; }
 
 <!-- ===================== Barre d'outils ===================== -->
 <div id="barre">
+  <a id="accueil" class="barre-accueil btn" href="../">Accueil</a>
   <div id="nom">Toile<br>de fond</div>
   <!-- Rangée 1 : modes et couleur du fond ; à droite, accueil et plein écran -->
   <div class="rangee">
     <div class="groupe" id="modes"></div>
     <div class="groupe" id="pastilles" title="Couleur du fond"></div>
     <div class="groupe droite">
-      <a id="accueil" class="barre-accueil btn" href="../">Accueil</a>
+      <button class="barre-btn btn" id="fiche" data-pour="num dec conv" title="Une fiche Word : 2 tableaux sur une page A4">Imprimer</button>
       <button class="barre-picto btn icone" id="pleinEcran" title="Plein écran">
         <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
       </button>
@@ -182,7 +196,6 @@ dialog .fermer{ float:right; }
       </div>
     </div>
     <div class="groupe droite" id="coinDroit">
-      <button class="btn" id="fiche" data-pour="num dec conv" title="Une fiche Word : 2 tableaux sur une page A4">Imprimer</button>
       <button class="btn icone" id="cacherBarre" title="Masquer la barre">
         <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
       </button>
@@ -195,7 +208,7 @@ dialog .fermer{ float:right; }
 <div id="zone" hidden><div id="grille"></div></div>
 
 <!-- ===================== Aide et fenêtres ===================== -->
-<div id="signature">M. Guitton<span class="app-version"> – v1.05</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.06</span></div>
 
 <dialog id="fenetreFiche" class="impr" aria-labelledby="titreFiche"><article>
   <h2 id="titreFiche">Imprimer</h2>
