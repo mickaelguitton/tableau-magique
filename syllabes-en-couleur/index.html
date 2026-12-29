@@ -91,7 +91,8 @@
   header { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
            padding:10px 20px; background:var(--fond-haut); border-bottom:3px solid #f3c9c9;
            box-shadow:0 2px 10px rgba(30,80,140,.10); }
-  h1 { margin:0 4px 0 0; font-size:30px; letter-spacing:.5px; }
+  h1 { margin:0 4px 0 0; font-size:30px; letter-spacing:.5px; white-space:nowrap; }
+  html.dans-portail header h1 { margin-left:14px; }      /* titre à distance d'Accueil */
   h1 .b { color:var(--bleu-titre); }
   h1 .r { color:var(--rouge-titre); }
   header label { display:flex; align-items:center; gap:5px; white-space:nowrap; font-size:13px; font-weight:bold; color:var(--rouge-titre); }
@@ -99,7 +100,11 @@
   header select, header input { font:inherit; font-size:13px; font-weight:normal; color:var(--texte);
                                 padding:3px 4px; border:1px solid var(--bord); border-radius:6px; background:#f7fbff; }
   header input { width:52px; }
-  .boutons { display:flex; flex-wrap:wrap; gap:8px; margin-left:auto; }
+  .boutons { display:flex; gap:8px; margin-left:auto; }
+  /* La barre tient sur une ligne : si la place manque, calerBarre() la réduit d'un bloc */
+  header > * { flex:none; }
+  header button { white-space:nowrap; }
+  @media (orientation:landscape), (min-width:821px) { header { flex-wrap:nowrap; } }
 
   /* ---------- Boutons : tous bleus, chacun sa nuance ---------- */
   button { font:inherit; font-size:13px; padding:7px 14px; border:1px solid #a9c8ea; border-radius:8px;
@@ -178,6 +183,7 @@
 <body>
 
 <header>
+  <button id="btn-accueil" class="barre-accueil portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
   <h1><span class="b">Sylla</span><span class="r">bes</span> en <span class="b">cou</span><span class="r">leur</span></h1>
   <button id="btn-polices" title="Enregistre les polices OpenDyslexic pour les installer sur l'ordinateur (Word, LibreOffice)">polices OpenDyslexic</button>
   <label>Police
@@ -189,9 +195,8 @@
   </label>
   <div class="boutons">
     <button id="btn-effacer">Effacer</button>
-    <button id="btn-copier" title="Copie le résultat pour le coller dans Word ou LibreOffice">Copier pour Word</button>
+    <button class="barre-btn" id="btn-copier" title="Copie le résultat pour le coller dans Word ou LibreOffice">Copier pour Word</button>
     <button class="barre-btn" id="btn-imprimer">Imprimer</button>
-    <button id="btn-accueil" class="barre-accueil portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
     <button class="barre-picto" id="btn-plein" title="Afficher le résultat en plein écran (Échap pour en sortir)" aria-label="Afficher le résultat en plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   </div>
 </header>
@@ -207,7 +212,7 @@
 </main>
 
 <footer>
-  M. Guitton<span class="app-version"> – v2.05</span><br>
+  M. Guitton<span class="app-version"> – v2.06</span><br>
   <small>Inspiré par LireCouleur · listes de mots : Lexique 3.83 (lexique.org), CC BY-SA 4.0 · police OpenDyslexic © Abelardo Gonzalez, CC BY 3.0</small>
 </footer>
 
@@ -1164,6 +1169,19 @@ $('btn-fermer-aide').addEventListener('click', () => $('aide-polices').close());
 chargerPolices();
 chargerReglages();
 miseAJour();
+
+// --- Barre du haut sur une seule ligne, jusqu'au smartphone ---
+function calerBarre(){
+  const h = document.querySelector('header');
+  h.style.zoom = '';
+  if (matchMedia('(orientation:portrait) and (max-width:820px)').matches) return;   // « Tourne ton téléphone »
+  // largeur nécessaire = bord droit du dernier bouton + marge intérieure de la barre
+  const besoin = h.querySelector('.boutons').getBoundingClientRect().right - h.getBoundingClientRect().left + parseFloat(getComputedStyle(h).paddingRight);
+  if (besoin > h.clientWidth + 1) h.style.zoom = Math.floor(h.clientWidth / besoin * 1000) / 1000;
+}
+window.addEventListener('resize', calerBarre);
+document.fonts.ready.then(calerBarre);
+calerBarre();
 </script>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
