@@ -272,38 +272,25 @@
     position: absolute; left: 10px; bottom: 10px; z-index: 36; max-width: min(420px, 80%);
     background: #fff4e5; border: 2px solid #ef7d00; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600;
   }
+  /* Barre du haut commune : Accueil à gauche, titre, consigne, puis les boutons à droite */
+  #app{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  #barre{ grid-column:1 / -1; height:64px; gap:14px; flex-wrap:nowrap; }
+  #outils, #zone{ min-height:0; }
+  #barre #titre{ display:block; margin:0 10px; font-size:clamp(28px,2.66vw,34px); font-weight:900; line-height:1; white-space:nowrap; }
+  @media (max-width:1100px){ #barre{ gap:8px; } #barre #titre{ font-size:25px; margin:0 4px; } }
+  #consigne{ flex:1; min-width:0; }
+  @media (max-width:700px){
+    #app{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; }
+    #zone{ grid-row:2; } #outils{ grid-row:3; } #barre{ height:auto; } #barre #titre{ display:none; }
+  }
 </style>
 </head>
 <body>
 <div id="app">
 
-  <aside id="outils">
-    <h1 id="titre">La fabrique<br>à figures</h1>
-    <button data-outil="point">Point</button>
-    <button data-outil="segment">Segment</button>
-    <button data-outil="droite">Droite</button>
-    <button data-outil="cercle">Cercle</button>
-    <button data-outil="arc">Arc de cercle</button>
-    <button data-outil="report" title="Reporter une longueur au compas">Reporter longueur</button>
-    <div class="sep"></div>
-    <button data-outil="perp">Perpendiculaire</button>
-    <button data-outil="para">Parallèle</button>
-    <button data-outil="milieu">Milieu</button>
-    <button data-outil="sym">Symétrique</button>
-    <div class="sep"></div>
-    <button data-outil="nommer">Nommer</button>
-    <button data-outil="deplacer">Déplacer/prolonger</button>
-    <button data-outil="gomme">Gomme</button>
-    <div class="sep"></div>
-    <button id="btnAnnuler">Annuler</button>
-    <button id="btnRetablir">Rétablir</button>
-    <button id="btnEffacer">Tout effacer</button>
-    <div class="sep"></div>
-    <button id="btnFichier" title="Enregistrer la figure en image, la copier, ou charger une image enregistrée">Enregistrer / Charger</button>
-  </aside>
-
-  <div id="zone">
     <header id="barre">
+      <button id="btnAccueil" class="barre-accueil portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+      <h1 id="titre">La fabrique à figures</h1>
       <div id="consigne"></div>
       <button id="btnToutSym" hidden>Toute la figure</button>
       <div class="groupe" id="modesGomme" hidden>
@@ -329,9 +316,34 @@
       </div>
       </div>
       <!-- barre commune : Accueil puis plein écran, tout à droite -->
-      <button id="btnAccueil" class="barre-accueil portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
       <button class="barre-picto" id="btnPleinEcran" title="Plein écran" aria-label="Plein écran"></button>
     </header>
+
+  <aside id="outils">
+    <button data-outil="point">Point</button>
+    <button data-outil="segment">Segment</button>
+    <button data-outil="droite">Droite</button>
+    <button data-outil="cercle">Cercle</button>
+    <button data-outil="arc">Arc de cercle</button>
+    <button data-outil="report" title="Reporter une longueur au compas">Reporter longueur</button>
+    <div class="sep"></div>
+    <button data-outil="perp">Perpendiculaire</button>
+    <button data-outil="para">Parallèle</button>
+    <button data-outil="milieu">Milieu</button>
+    <button data-outil="sym">Symétrique</button>
+    <div class="sep"></div>
+    <button data-outil="nommer">Nommer</button>
+    <button data-outil="deplacer">Déplacer/prolonger</button>
+    <button data-outil="gomme">Gomme</button>
+    <div class="sep"></div>
+    <button id="btnAnnuler">Annuler</button>
+    <button id="btnRetablir">Rétablir</button>
+    <button id="btnEffacer">Tout effacer</button>
+    <div class="sep"></div>
+    <button id="btnFichier" title="Enregistrer la figure en image, la copier, ou charger une image enregistrée">Enregistrer / Charger</button>
+  </aside>
+
+  <div id="zone">
     <div id="cadre">
       <canvas id="feuille"></canvas>
       <div id="alerte" hidden>
