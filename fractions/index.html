@@ -345,6 +345,13 @@ svg{user-select:none;-webkit-user-select:none}
   .tools .barre-r{border-left:none;margin-left:0;padding-left:0}   /* les réglages passent à la ligne : pas de trait de séparation */
   .signature-bas{position:static!important;display:block;text-align:right;margin:.4rem 1rem .6rem}
 }
+/* Écran d'exercices : « Menu » à gauche, présenté comme « Accueil » du menu ; plein écran tout à droite */
+.topbar .barre-accueil,.topbar .barre-picto{height:clamp(2.6rem,6vh,3.4rem);display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.topbar .barre-accueil{padding:0 1.15em;background:var(--barre,var(--c4));color:#fff}
+.topbar .barre-picto{flex:none;width:clamp(2.6rem,6vh,3.4rem);min-width:clamp(2.6rem,6vh,3.4rem);padding:0}
+.topbar .barre-picto svg{flex:0 0 auto;width:1.35em;height:1.35em}
+.topbar .droite{display:flex!important;justify-content:flex-end}
+@media (max-width:900px){.topbar{grid-template-columns:auto 1fr auto}}
 </style>
 </head>
 <body>
@@ -354,12 +361,10 @@ svg{user-select:none;-webkit-user-select:none}
 <div id="game" class="screen">
   <div class="topbar">
     <div class="leftbtns">
-      <button class="btn small portail-accueil" onclick="location.href='../'">Accueil</button>
-      <button class="btn small" data-act="menu">Menu</button>
-      <button class="btn small fsbtn" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="btn small barre-accueil" data-act="menu">Menu</button>
     </div>
     <div class="titlebox" id="titlebox"></div>
-    <div></div>
+    <div class="droite"><button class="btn small fsbtn barre-picto" data-act="fs" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   </div>
   <div class="panel" id="panel"><div id="stage"></div></div>
   <div class="tools" id="tools"></div>
@@ -371,7 +376,7 @@ svg{user-select:none;-webkit-user-select:none}
   <div id="ficheErreur" class="impr-erreur" role="alert" hidden></div>
 </article><div class="bas"><button type="button" data-act="fclose">Annuler</button><button type="button" class="impr-go" id="ficheCreer" data-act="fcreate">Créer la fiche Word</button></div></dialog>
 <div id="tip" class="pop" hidden></div>
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.05</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.06</span></div>
 
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->

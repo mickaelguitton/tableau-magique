@@ -135,7 +135,7 @@ self.OUTILS = [
   {
     dossier: 'calcul-mental',
     domaine: 'maths',
-    version: '2.04',                             // numéro de CET outil : à changer quand on le modifie
+    version: '2.05',                             // numéro de CET outil : à changer quand on le modifie
     nom: 'Calculs en tête',
     niveau: 'calcul mental · du CP au CM2',
     texte: 'Compétences du programme. Projection de calculs au tableau. Les élèves répondent sur leur ardoise. '
@@ -228,7 +228,7 @@ self.OUTILS = [
   {
     dossier: 'fractions',
     domaine: 'maths',
-    version: '2.05',
+    version: '2.06',
     nom: 'À parts égales',
     niveau: 'fractions et décimaux · du CE1 au CM2',
     texte: 'Les fractions et les décimaux à projeter : barres, disques et droites graduées qu’on partage et qu’on colorie, '
