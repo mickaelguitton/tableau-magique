@@ -56,14 +56,15 @@ button{font-family:inherit;cursor:pointer}
 #barre #bAccueil{margin-right:16px}
 /* 4 équipes : un peu moins de place pour chacun */
 #barre:has(.equipe:nth-child(4)){gap:8px}
-#barre:has(.equipe:nth-child(4)) #nom{font-size:43px}
+#barre:has(.equipe:nth-child(4)) #nom{font-size:40px}
+#barre:has(.equipe:nth-child(4)) #bReglages{padding:0 .8em!important}
 #barre:has(.equipe:nth-child(4)) #bAccueil{margin-right:8px}
 /* Thème et numéro du mot : cadres blancs en haut de la colonne de droite */
 .pastille{width:100%;min-height:46px;border:0;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(31,58,95,.2);color:var(--marine);font-family:inherit;font-weight:800;font-size:23px;line-height:1.2;text-align:center;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
-#equipes{display:flex;gap:10px;justify-content:center}
+#equipes{display:flex;gap:16px;justify-content:center}
 #barre>#equipes{flex:1 1 auto}   /* prend la place entre le titre et « Réglages », noms centrés */
-.equipe{color:#fff;font-weight:800;font-size:24px;border-radius:12px;padding:0 14px;height:50px;opacity:.6;display:flex;gap:10px;align-items:center}
-.equipe b{background:#fff;border-radius:8px;padding:0 9px;font-size:25px}
+.equipe{color:#fff;font-weight:800;font-size:19px;border-radius:12px;padding:0 6px;min-width:124px;height:50px;opacity:.6;display:flex;gap:5px;justify-content:center;align-items:center}
+.equipe b{background:#fff;border-radius:8px;padding:0 5px;font-size:21px}
 .equipe.actif{opacity:1;outline:3px solid var(--marine);outline-offset:1px}
 #barre>*,#equipes>*{flex:none;white-space:nowrap}
 #theme{min-height:128px;font-size:28px}
@@ -116,7 +117,7 @@ body.inverse #colonne{right:auto;left:16px}
 .bouton.plein{background:var(--bien);border-color:var(--bien);color:#fff}
 #colonne{position:absolute;right:16px;top:8px;bottom:8px;width:196px;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:4px 0}
 #infos{display:flex;flex-direction:column;gap:8px}
-#colonne .groupe{display:flex;flex-direction:column;gap:12px}
+#colonne .groupe{display:flex;flex-direction:column;gap:24px}
 #colonne .bouton{width:100%;text-align:center;font-size:20px;padding:5px 4px;box-shadow:0 3px 0 rgba(31,58,95,.22)}
 /* Couleurs : lilas pâle pour le son et le plein écran, lilas en dégradé pour les trois aides (de la plus légère à la réponse), jaune pour « Mot suivant » */
 #barre .bouton.picto{background:var(--lilas);border-color:var(--lilas-bord)}
@@ -210,7 +211,7 @@ body.inverse #colonne{right:auto;left:16px}
 </div>
 
 
-<div id="signature">M. Guitton<span class="app-version"> – v1.15</span></div>
+<div id="signature">M. Guitton<span class="app-version"> – v1.16</span></div>
 
 <!-- Fin d'un mot -->
 <div class="voile" id="vFin"><div class="fenetre" id="fin">
