@@ -117,6 +117,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px
 .tabs #tGlisse{font-size:38px;padding:0 24px;letter-spacing:.4px;color:var(--ink)}      /* le titre reste noir sur les deux écrans */
 .tabs #tSerie{font-size:20px;padding:5px 14px}
 .droite{display:flex;gap:10px;margin-left:auto}
+header>#bAccueil{margin-right:18px}      /* Accueil en haut à gauche, à distance du titre */
 /* Outils du glisse-nombre dans la ligne du haut, au centre ; masqués sur l'écran « Série de calculs » */
 header .barre{padding:0;margin:0 auto;flex-wrap:nowrap}
 header .dock,#vSerie .dock{background:transparent;border:none;padding:0;flex-wrap:nowrap}
@@ -149,8 +150,17 @@ body.vue-serie #barreGlisse{display:none}
   header .seg{border-radius:10px}
   header .seg button{height:36px;font-size:19px;min-width:46px;padding:0 9px}
 }
-/* Très petit écran seulement : les outils passent sur une deuxième ligne */
-@media (max-width:1240px){ header .barre{order:3;flex-basis:100%;justify-content:center} }
+/* TBI en 1280 : un peu plus serré encore, pour garder Accueil, le titre et les boutons sur une ligne */
+@media (min-width:1241px) and (max-width:1360px){
+  .tabs #tGlisse{font-size:25px;padding:0 9px}
+  .tabs #tSerie{font-size:14px;padding:4px 7px}
+  header .btn.nombre{min-width:74px;padding:2px 8px}
+  header .seg button{min-width:40px;padding:0 6px}
+  header .dock{gap:5px}
+}
+/* La barre du haut tient toujours sur une ligne : si la place manque, calerBarre() la réduit d'un bloc (téléphone, tablette) */
+header>*{flex:none}
+@media (orientation:landscape), (min-width:821px){ header{flex-wrap:nowrap} }
 
 /* =========================================================
    3. Barre d'outils, boutons, contrôles segmentés
@@ -440,6 +450,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <!-- ===================== En-tête ===================== -->
 <header>
+  <button class="barre-accueil picto texte portail-accueil" id="bAccueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</button>
   <nav class="tabs">
     <span class="curseur" aria-hidden="true"></span>
     <button id="tGlisse" class="on">Glisse-nombre</button>
@@ -477,7 +488,6 @@ html.dans-portail .portail-accueil{display:grid !important}
     <button class="barre-picto picto" id="bSon" aria-label="Son">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
     </button>
-    <button class="barre-accueil picto texte portail-accueil" id="bAccueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique" aria-label="Accueil">Accueil</button>
     <button class="barre-picto picto" id="bPleinEcran" aria-label="Plein écran">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
   </button>
@@ -631,7 +641,7 @@ html.dans-portail .portail-accueil{display:grid !important}
 
 <div id="decompte" aria-hidden="true"><span></span></div>
 
-<div class="signature-bas">M. Guitton<span class="app-version"> – v2.10</span></div>
+<div class="signature-bas">M. Guitton<span class="app-version"> – v2.11</span></div>
 
 <script>
 /* =========================================================
@@ -1219,6 +1229,7 @@ function afficherSerie(){
   });
   $('#bReponses').classList.toggle('verif', etat.reponses);
   ajusterSerie();
+  requestAnimationFrame(calerBarre);
 }
 // Même méthode que « Calculs en tête » : on écrit toutes les réponses pour mesurer le cas le plus long,
 // puis on réduit la taille du texte jusqu'à ce que chaque calcul tienne dans son cadre.
@@ -1322,6 +1333,40 @@ function arreterChrono(){ arreterDecompte(); if(mId){ cancelAnimationFrame(mId);
 try{ const i = DUREES.indexOf(+localStorage.getItem('gn-chrono')); if(i>=0) mTr.value = i; }catch(e){}
 mTr.oninput = () => { montrerDuree(); try{ localStorage.setItem('gn-chrono', secondes()); }catch(e){} };
 $('#mGo').onclick = lancerChrono;
+/* Écran « Série » : le bouton du chrono se place juste au-dessus des numéros de la colonne de droite (4, 5, 6).
+   La bande raccourcit si elle approche trop de « Réglages ». Sans effet quand la série est sur une colonne. */
+function calerBarre(){
+  const h = $('header');
+  h.style.zoom = ''; calerChrono();
+  if(matchMedia('(orientation:portrait) and (max-width:820px)').matches) return;   // portrait : « Tourne ton téléphone »
+  if(h.scrollWidth > h.clientWidth + 1){
+    minuteur.style.margin = ''; $('header .droite').style.marginLeft = '';
+    h.style.zoom = Math.floor(h.clientWidth / h.scrollWidth * 1000) / 1000;
+    calerChrono();
+  }
+}
+const veilleBarre = new ResizeObserver(() => requestAnimationFrame(calerBarre));
+[document.body, ...$('header').children].forEach(e => veilleBarre.observe(e));
+function calerChrono(){
+  const droite = $('header .droite');
+  const defaire = () => { minuteur.style.margin = ''; droite.style.marginLeft = ''; };
+  defaire(); minuteur.style.removeProperty('--bw');
+  if(!document.body.classList.contains('vue-serie')) return;
+  const cases = [...$('#serie').querySelectorAll('.calc')];
+  if(!cases.length) return;
+  const droite2 = cases.find(c => c.getBoundingClientRect().left > cases[0].getBoundingClientRect().right);
+  if(!droite2) return;
+  const num = droite2.querySelector('.num').getBoundingClientRect(), outils = droite.getBoundingClientRect();
+  minuteur.style.margin = '0'; droite.style.marginLeft = 'auto';      // « Réglages » et la suite restent au bord droit
+  const m = minuteur.getBoundingClientRect(), go = $('#mGo').getBoundingClientRect();
+  const decal = num.left + num.width/2 - (go.left + go.width/2);
+  if(decal < 0 || Math.abs((outils.top + outils.height/2) - (m.top + m.height/2)) > 30){ defaire(); return; }
+  const k = +$('header').style.zoom || 1;      // barre réduite : les marges se comptent avant réduction
+  minuteur.style.marginLeft = decal / k + 'px';
+  const bande = $('.mtrw').getBoundingClientRect();
+  if(bande.right > outils.left - 28) minuteur.style.setProperty('--bw', Math.max(90, (outils.left - 28 - bande.left) / k) + 'px');
+}
+new ResizeObserver(calerBarre).observe($('#serie'));
 mDisp.onclick = arreterChrono;
 
 /* =========================================================
