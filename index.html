@@ -88,7 +88,8 @@
     gap:var(--ecart,32px);padding:0 var(--bord,0px);
   }
   .tuile{
-    width:var(--largeur,400px);position:relative;
+    /* jamais plus large que sa part de la rangée : une tuile ne peut pas passer seule à la ligne, quelle que soit la fenêtre */
+    width:min(var(--largeur,400px), calc((100% - (var(--par-rangee,1) - 1) * var(--ecart,32px)) / var(--par-rangee,1) - 1px));min-width:0;position:relative;
     display:flex;flex-direction:column;
     text-decoration:none;color:var(--encre);
     background:#fff;border-radius:calc(var(--largeur,400px) * .06);
@@ -180,7 +181,7 @@
   .pastille-beta{position:absolute;top:calc(var(--police,16px) * .6);right:calc(var(--police,16px) * .6);z-index:2;padding:.12em .7em;border-radius:999px;
     background:#FFE08A;color:#5b3a00;border:2px solid #5b3a00;font-weight:700;font-size:calc(var(--police,16px) * .62);line-height:1.5;letter-spacing:.02em;pointer-events:none}
   .apercu{
-    width:var(--largeur,300px);position:relative;cursor:pointer;
+    width:min(var(--largeur,300px), calc((100% - (var(--par-rangee,1) - 1) * var(--ecart,24px)) / var(--par-rangee,1) - 1px));min-width:0;position:relative;cursor:pointer;
     background:#fff;border:3px solid transparent;border-radius:calc(var(--largeur,300px) * .06);
     padding:8px 8px 6px;text-align:center;font:inherit;color:var(--encre);
     box-shadow:0 7px 0 var(--ombre), 0 12px 22px rgba(31,42,68,.07);
@@ -416,7 +417,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.24</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.25</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -611,8 +612,8 @@
     // Applique une disposition : largeur des cartes, marges sur les côtés (chaque rangée contient
     // exactement « colonnes » cartes) et rangées équilibrées, les plus courtes en haut (7 outils = 3 + 4).
     const appliquer = (colonnes, l) => {
-      const rangee = colonnes * l + (colonnes - 1) * ecart;
-      zone.style.setProperty('--bord', Math.max(0, Math.floor((W - rangee) / 2) - 1) + 'px');
+      // les rangées sont fixées par les sauts : pas de marges calculées sur les côtés (elles deviennent fausses si la fenêtre change)
+      zone.style.setProperty('--par-rangee', parDomaine(colonnes) ? Math.max(...groupes) : Math.ceil(n / Math.ceil(n / colonnes)));
       zone.style.setProperty('--largeur', l + 'px');
       zone.style.setProperty('--ecart', ecart + 'px');
       zone.style.setProperty('--police', Math.max(12, Math.min(34, l * (maxL === Infinity ? 0.065 : 0.085))) + 'px');   // outils choisis : nom plus grand   // police plus petite sur téléphone : le nom reste entier
