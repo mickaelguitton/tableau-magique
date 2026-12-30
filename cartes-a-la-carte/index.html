@@ -351,7 +351,7 @@ details.sec { display: block; }
 #map { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #map:active { cursor: grabbing; }
 .stage.picking #map { cursor: crosshair; }
-.tools { position: absolute; top: 58px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tools { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
 .haut-droite { position: absolute; top: 10px; right: 10px; display: flex; gap: 8px; align-items: center; z-index: 3; }
 .haut-droite .btn-accueil { position: static; }
 .tools .gap { height: 6px; }
@@ -512,7 +512,7 @@ details.sec { display: block; }
 .sws button.none { background: transparent; position: relative; }
 .sws button.none::after { content: ""; position: absolute; inset: 10px 2px; background: var(--muted); transform: rotate(-45deg); }
 
-.rose { position: absolute; top: 58px; left: 10px; pointer-events: none; }
+.rose { position: absolute; top: 62px; left: 10px; pointer-events: none; }
 .rose.beside-insets { left: 172px; }   /* carte de France : à droite des encarts de l'outre-mer */
 .rose svg { display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
 .rose-ring { fill: color-mix(in srgb, var(--panel) 75%, transparent); stroke: var(--muted); stroke-width: 1; }
@@ -606,7 +606,7 @@ details.sec { display: block; }
 /* Mise en page d'impression : appliquée juste avant d'imprimer (--pw, --ph = taille de la carte sur la feuille) */
 body.printing { overflow: visible; padding: 10mm; margin: 0; background: #fff; }
 body.printing .app { display: block; width: var(--pw); height: auto; }
-body.printing .panel, body.printing .tools, body.printing .panel-btn, body.printing .btn-accueil, body.printing .card,
+body.printing .topbar, body.printing .panel, body.printing .tools, body.printing .panel-btn, body.printing .card,
 body.printing .hint, body.printing .legend-show, body.printing .banner, body.printing .quickbar, body.printing .err, body.printing .toast, body.printing .stepbar { display: none !important; }
 body.print-nolegend .legend { display: none !important; }
 body.printing .print-head .consigne { flex-basis: 100%; font-size: 14.5px; font-weight: 700; }
@@ -657,6 +657,21 @@ body.printing .lwarn { display: none; }
 .barre-picto{width:var(--barre-h,clamp(40px,5.6vh,52px))!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#2e6b5e;--barre-bord:#2e6b5e;--barre-h:40px;--barre-fs:16px}
+
+/* ---------- 10. Barre du haut (une seule ligne) et niveaux ---------- */
+body { margin: 0; padding-left: max(6px, env(safe-area-inset-left, 0px)); padding-right: max(6px, env(safe-area-inset-right, 0px)); padding-block: 4px; }
+.app { grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; white-space: nowrap; }
+.topbar [hidden] { display: none !important; }
+.topbar button { --barre-h: 40px; --barre-fs: 17px; --barre-bord: #3d5a80; flex: none; }
+.topbar h1 { font-family: var(--f-title); font-weight: 800; font-size: 30px; line-height: 1; margin: 0 6px 0 12px; color: var(--title); }
+.topbar .views { display: flex; gap: 6px; margin: 0 auto; padding: 0; }
+.topbar .views button { height: 40px; padding: 0 18px; border: 2px solid var(--line); border-radius: 999px; font-size: 18px; }
+.topbar .tool { width: 40px; height: 40px; }
+#prog-levels { display: flex; flex-wrap: nowrap; gap: 4px; }
+.prog #prog-levels button { flex: 1; min-width: 0; height: 36px; padding: 0; font-weight: 700; }
+@media (max-width: 1100px) { .topbar h1 { font-size: 25px; margin: 0 2px; } .topbar .views { gap: 4px; } .topbar .views button { padding: 0 10px; font-size: 16px; } }
+@media (max-width: 760px) { .topbar { gap: 4px; padding: 0 4px; } .topbar h1 { display: none; } .topbar .views button { padding: 0 8px; font-size: 14px; } }
 </style>
 
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
@@ -677,12 +692,22 @@ body.printing .lwarn { display: none; }
     <p id="print-consigne" class="consigne" hidden></p>
   </header>
 
+  <!-- ========== Barre du haut : Accueil, titre, choix de la carte, Imprimer, plein écran ========== -->
+  <header class="topbar">
+    <button class="barre-accueil portail-accueil" type="button" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
+    <h1>Cartes à la carte</h1>
+    <nav class="views" role="tablist" aria-label="Choix de la carte">
+      <button role="tab" data-view="france">France</button>
+      <button role="tab" data-view="europe">Europe</button>
+      <button role="tab" data-view="ue" title="Union européenne">UE</button>
+      <button role="tab" data-view="monde">Monde</button>
+    </nav>
+    <button class="barre-btn" type="button" id="t-print" hidden title="Imprimer la carte">Imprimer</button>
+    <button class="tool barre-picto" id="t-full" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path id="t-full-trace" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg></button>
+  </header>
+
   <!-- ========== Panneau de réglages ========== -->
   <aside class="panel" id="panel" aria-label="Réglages de la carte">
-    <header class="brand">
-      <h1>Cartes à la carte</h1>
-    </header>
-
     <section class="sec prog" aria-label="Programme de géographie">
       <h2>Programme de géographie</h2>
       <div class="chips" id="prog-levels"></div>
@@ -690,12 +715,6 @@ body.printing .lwarn { display: none; }
       <div id="prog-reperes" hidden></div>
     </section>
 
-    <nav class="views" role="tablist" aria-label="Choix de la carte">
-      <button role="tab" data-view="france">France</button>
-      <button role="tab" data-view="europe">Europe</button>
-      <button role="tab" data-view="monde">Monde</button>
-      <button role="tab" data-view="ue" title="Union européenne">UE</button>
-    </nav>
 
     <section class="sec">
       <h2>Coloration</h2>
@@ -831,15 +850,10 @@ body.printing .lwarn { display: none; }
       <g id="zoom-layer"></g>
     </svg>
 
-    <button class="tool panel-btn" id="btn-panel" aria-pressed="true" title="Afficher ou masquer le panneau" aria-label="Afficher ou masquer le panneau">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="9" y1="4" x2="9" y2="20"></line></svg>
+    <button class="tool panel-btn" id="btn-panel" aria-pressed="true" title="Rabattre la colonne" aria-label="Rabattre la colonne">
+      <svg viewBox="0 0 24 24"><path id="btn-panel-trace" d="M12 6l-6 6 6 6M19 6l-6 6 6 6"></path></svg>
     </button>
 
-    <!-- barre commune : Accueil puis plein écran, en haut à droite (les outils de la carte sont dessous) -->
-    <div class="haut-droite">
-      <button class="barre-accueil tool btn-accueil portail-accueil" type="button" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
-      <button class="tool barre-picto" id="t-full" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path id="t-full-trace" d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg></button>
-    </div>
 
     <div class="tools">
       <button class="tool" id="z-in" title="Zoomer" aria-label="Zoomer"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
@@ -850,7 +864,6 @@ body.printing .lwarn { display: none; }
       <button class="tool" id="t-pin" aria-pressed="false" title="Placer un repère" aria-label="Placer un repère"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></button>
       <button class="tool" id="t-ruler" aria-pressed="false" title="Mesurer une distance" aria-label="Mesurer une distance"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"></path><path d="M7 13l2 2M10 10l2 2M13 7l2 2"></path></svg></button>
       <button class="tool" id="t-clear" title="Effacer les couleurs et repères de cette carte (annulable)" aria-label="Effacer les couleurs et repères"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
-      <button class="tool" id="t-print" hidden title="Imprimer la carte" aria-label="Imprimer la carte"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg></button>
     </div>
 
     <!-- Rose des vents (case « Rose des vents ») -->
@@ -3429,7 +3442,7 @@ $('print-box').addEventListener('click', e => {
 function buildProgramme() {
   const lvl = PROGRAMME[state.progLevel] ? state.progLevel : 'CM2', L = PROGRAMME[lvl];
   const chips = c => Object.keys(PROGRAMME).filter(l => PROGRAMME[l].cycle === c).map(l => `<button aria-pressed="${l === lvl}" data-lvl="${l}">${l}</button>`).join('');
-  $('prog-levels').innerHTML = `<span class="cyc">Cycle 2</span>${chips(2)}<span class="cyc">Cycle 3</span>${chips(3)}`;
+  $('prog-levels').innerHTML = chips(2) + chips(3);
   $('prog-themes').innerHTML = `<p class="prog-title">${L.titre}</p>` + L.themes.map((t, i) => {
     const num = lvl === '6e' ? (i === 0 ? 'Intro.' : 'Thème ' + i) : 'Thème ' + (i + 1);
     return `<button class="theme${state.preset === t.id ? ' on' : ''}" data-preset="${t.id}"><span class="tn">${num}</span>${t.nom}</button>`;
@@ -3818,6 +3831,10 @@ $('t-full').onclick = () => {
 function setPanel(visible) {
   $('app').classList.toggle('panel-off', !visible);
   $('btn-panel').setAttribute('aria-pressed', visible);
+  // la flèche montre le sens : « vers la gauche » pour rabattre, « vers la droite » pour rouvrir
+  $('btn-panel-trace').setAttribute('d', visible ? 'M12 6l-6 6 6 6M19 6l-6 6 6 6' : 'M5 6l6 6-6 6M12 6l6 6-6 6');
+  $('btn-panel').title = visible ? 'Rabattre la colonne' : 'Afficher la colonne';
+  $('btn-panel').setAttribute('aria-label', $('btn-panel').title);
 }
 $('btn-panel').onclick = () => setPanel($('app').classList.contains('panel-off'));
 document.addEventListener('keydown', e => {
@@ -4439,7 +4456,7 @@ new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout((
 </script>
 
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#5b6b70">M. Guitton<span class="app-version"> – v2.04</span></div>
+<div class="signature-bas" style="color:#5b6b70">M. Guitton<span class="app-version"> – v2.05</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
