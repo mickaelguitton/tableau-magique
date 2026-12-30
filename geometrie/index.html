@@ -291,6 +291,16 @@
 #btnReglages{--barre-bord:#2f6fde}
 #btnReglages[aria-expanded="true"]{background:#2f6fde!important;color:#fff!important}
 @media not all and (max-width:1450px){ #btnReglages{display:none!important} }</style>
+<style>/* Barre du haut : boutons plus étroits (mêmes textes) pour laisser la place aux consignes, qui ne dépassent jamais de la barre */
+@media (min-width:701px){
+  #barre{gap:8px!important;padding:0 8px!important}
+  #barre #titre{margin:0 4px!important}
+  #reglages{gap:6px!important}
+  #barre .groupe{gap:3px;padding:3px}
+  #barre .groupe button{padding-left:7px;padding-right:7px}
+  #menuCouleur button{padding-left:8px!important;padding-right:8px!important}
+  #consigne{display:block!important;top:0!important;font-size:16px;line-height:1.12!important}
+}</style>
 </head>
 <body>
 <div id="app">
@@ -384,7 +394,7 @@
         </div>
       </div>
       <div id="info" hidden></div>
-      <div id="signature">M. Guitton<span class="app-version"> – v3.06</span></div>
+      <div id="signature">M. Guitton<span class="app-version"> – v3.07</span></div>
     </div>
   </div>
 
@@ -421,7 +431,7 @@ const CONSIGNES = {
   segment:  ['Place la première extrémité du segment.', 'Place la deuxième extrémité.'],
   droite:   ['Place un premier point de la droite.', 'Place un deuxième point de la droite.'],
   arc:      ['Pique la pointe du compas sur le centre.',
-             'Écarte le compas jusqu\u2019à la bonne longueur, là où passe l\u2019arc (ou touche un point pour prendre son écartement).',
+             'Écarte le compas jusqu\u2019où passe l\u2019arc (ou touche un point).',
              'Touche l\u2019endroit où tracer l\u2019arc.'],
   report:   ['Touche le segment dont tu veux reporter la longueur (ou touche deux points).',
              'Touche l’autre extrémité de la longueur à reporter.',
@@ -3791,5 +3801,21 @@ redimensionner();
   </article>
   <div class="bas"><button type="button" data-fermer-a-propos>Fermer</button></div>
 </dialog>
+<script>
+/* Consigne longue : on diminue un peu le texte jusqu'à ce qu'il tienne dans la hauteur de la barre */
+(() => {
+  const c = document.getElementById('consigne'), barre = document.getElementById('barre');
+  function ajuster() {
+    c.style.fontSize = '';
+    if (!c.clientWidth || innerWidth <= 700) return;
+    let t = parseFloat(getComputedStyle(c).fontSize);
+    while (c.scrollHeight > barre.clientHeight - 2 && t > 11) c.style.fontSize = (t -= 0.5) + 'px';
+  }
+  new MutationObserver(ajuster).observe(c, { childList: true, characterData: true, subtree: true });
+  addEventListener('resize', ajuster);
+  if (document.fonts) document.fonts.ready.then(ajuster);
+  ajuster();
+})();
+</script>
 </body>
 </html>
