@@ -287,6 +287,10 @@
     #zone{ grid-row:2; } #outils{ grid-row:3; } #barre{ height:auto; } #barre #titre{ display:none; }
   }
 </style>
+<style>/* Bouton Réglages : même forme que les autres boutons de la barre ; rempli quand le menu est ouvert ; absent sur grand écran */
+#btnReglages{--barre-bord:#2f6fde}
+#btnReglages[aria-expanded="true"]{background:#2f6fde!important;color:#fff!important}
+@media not all and (max-width:1450px){ #btnReglages{display:none!important} }</style>
 </head>
 <body>
 <div id="app">
@@ -300,7 +304,7 @@
         <button data-gomme="frotter">Frotter</button>
         <button data-gomme="rectangle">Zone</button>
       </div>
-      <button id="btnReglages" aria-expanded="false">Réglages</button>
+      <button id="btnReglages" class="barre-btn" aria-expanded="false">Réglages</button>
       <div id="reglages">
       <div class="groupe" id="choixQuadrillage">
         <button data-q="aucun">Blanc</button>
@@ -380,7 +384,7 @@
         </div>
       </div>
       <div id="info" hidden></div>
-      <div id="signature">M. Guitton<span class="app-version"> – v3.05</span></div>
+      <div id="signature">M. Guitton<span class="app-version"> – v3.06</span></div>
     </div>
   </div>
 
