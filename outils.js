@@ -147,7 +147,7 @@ self.OUTILS = [
   {
     dossier: 'duo-trio',
     domaine: 'maths',
-    version: '2.13',
+    version: '2.14',
     nom: 'Duo Trio',
     niveau: 'calcul mental · du CE2 au CM2',
     texte: 'Un jeu de calcul mental à projeter au tableau, sur une grille de nombres. En Duo, on cherche deux nombres voisins '

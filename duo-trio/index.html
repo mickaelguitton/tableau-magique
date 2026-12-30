@@ -114,7 +114,7 @@ html.dans-portail .portail-accueil{ display:inline-flex !important; align-items:
 
 /* Cible : rond de la couleur du jeu ; un clic permet de la choisir */
 .target{
-  --tw:min(84cqw, 36vh); --tw:min(84cqw, 36svh);
+  --tw:min(68cqw, 29vh); --tw:min(68cqw, 29svh);
   width:var(--tw); aspect-ratio:1; border-radius:50%; flex:none; margin-top:1.5vh; cursor:pointer;
   display:grid; place-items:center; color:#fff; font-weight:900; font-size:calc(var(--tw) * .46);
   background:var(--accent); box-shadow:0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
@@ -352,19 +352,54 @@ body #aPropos h2 .trio, body #aPropos h3.trio{ color:var(--trio); }
 body{--barre-acc:var(--accent);--barre-bord:var(--accent)}   /* barre, « ? » et À propos : couleur du jeu affiché (Duo ou Trio) */
 :root{--barre-h:clamp(32px,4.4vh,40px);--barre-fs:clamp(12px,0.95vw,16px)}
 .tools .barre-btn,.tools .barre-accueil{padding:0 .75em!important}
+/* Barre du haut commune : Accueil à gauche, « Duo / Trio » en titre, les boutons à droite */
+body{ display:flex; flex-direction:column; }
+.haut{ flex:none; height:52px; display:flex; align-items:center; gap:14px; padding:0 22px; background:#fff; box-shadow:0 2px 8px rgba(36,34,58,.08); }
+.haut > .portail-accueil{ flex:none; height:40px!important; font-size:17px!important; }
+.haut{ position:relative; }
+.haut .titlebar{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:380px; margin:0; container-type:inline-size; }
+.haut .modes{ background:var(--bg); box-shadow:none; padding:3px; }
+.haut .modes button{ font-size:36px; line-height:1; padding:4px 0; }
+@media (max-width:1100px){ .haut .titlebar{ width:300px; } .haut .modes button{ font-size:30px; } }
+.haut .tools{ margin-left:auto; }
+.app{ height:auto; flex:1; min-height:0; padding-top:12px; }
+.board{ width:min(calc(100vh - 84px), calc(100vw - 640px)); width:min(calc(100svh - 84px), calc(100vw - 640px)); }
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2) and (min-height:561px){
+  .app{ grid-template-rows:repeat(4, auto) 1fr auto; }
+  .board{ width:min(calc(100svh - 84px), calc(100vw - 310px)); }
+}
+@media (orientation:landscape) and (max-height:560px){
+  .haut{ height:48px; padding:0 10px; }
+  .haut .titlebar{ width:260px; } .haut .modes button{ font-size:25px; padding:1px 0; }
+  .app{ height:auto; padding:6px 10px; }
+  .board{ width:min(calc(100dvh - 60px), calc(100vw - 340px)); }
+}
 </style>
 </head>
 <body>
 
-<div class="app">
-  <!-- Gauche : plein écran, choix du jeu (sert de titre), cible, calcul, boutons -->
-  <aside class="side left">
+<header class="haut">
+      <button class="barre-accueil portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
     <div class="titlebar">
       <nav class="modes" id="modes">
         <button data-mode="duo">Duo</button>
         <button data-mode="trio">Trio</button>
       </nav>
     </div>
+    <div class="tools">
+      <button class="barre-btn ghost" id="btnSettings">Réglages</button>
+      <button class="barre-btn ghost" id="btnPrint" title="Fiches Word à imprimer">Imprimer</button>
+      <button class="barre-picto round" id="btnFull" title="Plein écran" aria-label="Plein écran">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+        </svg>
+      </button>
+    </div>
+</header>
+
+<div class="app">
+  <!-- Gauche : plein écran, choix du jeu (sert de titre), cible, calcul, boutons -->
+  <aside class="side left">
     <div class="target" id="target" title="Choisir la cible"></div>
     <div class="eq idle" id="eq"></div>
     <div class="count" id="count"></div>
@@ -381,19 +416,9 @@ body{--barre-acc:var(--accent);--barre-bord:var(--accent)}   /* barre, « ? » e
 
   <!-- Droite : outils, une case par solution, signature -->
   <aside class="side right">
-    <div class="tools">
-      <button class="barre-btn ghost" id="btnSettings">Réglages</button>
-      <button class="barre-btn ghost" id="btnPrint" title="Fiches Word à imprimer">Imprimer</button>
-      <button class="barre-accueil ghost portail-accueil" onclick="location.href='../'" title="Revenir à l'accueil du tableau magique">Accueil</button>
-      <button class="barre-picto round" id="btnFull" title="Plein écran" aria-label="Plein écran">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
-        </svg>
-      </button>
-    </div>
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.13</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.14</span></span>
     </div>
   </aside>
 </div>
@@ -1399,6 +1424,31 @@ setMode(settings.mode==='duo' ? 'duo' : 'trio');
 // La police Fredoka (intégrée au fichier) n'est prête qu'un instant après le premier affichage :
 // le calcul sous la cible et les cases des solutions, mesurés avec la police provisoire, sont alors recalculés
 document.fonts?.ready.then(() => { eqKey = ''; slotsSig = ''; render(); });
+</script>
+<script>
+/* Titre « Duo / Trio » toujours centré au-dessus de la grille (elle n'est pas au milieu sur les écrans 4/3). */
+(function(){
+  const grille=document.querySelector('.board'), titre=document.querySelector('.haut .titlebar');
+  function centrer(){ const g=grille.getBoundingClientRect(), h=titre.parentNode.getBoundingClientRect(); if(g.width) titre.style.left=((g.left+g.width/2-h.left)/h.width*100)+'%'; }
+  new ResizeObserver(centrer).observe(grille); addEventListener('resize',centrer); centrer();
+})();
+</script>
+<script>
+/* Écran large : le bloc cible, calcul, compteur est centré dans la place libre entre le haut de la grille et les boutons du bas. */
+(function(){
+  const q=s=>document.querySelector(s), grille=q('.board'), cible=q('.target'), compte=q('.count'), boutons=q('.actions');
+  const large=matchMedia('(min-aspect-ratio:3/2) and (min-height:561px)');
+  function caler(){
+    cible.style.marginTop='';
+    if(!large.matches) return;
+    cible.style.marginTop='0px';
+    const g=grille.getBoundingClientRect(), t=cible.getBoundingClientRect(), c=compte.getBoundingClientRect(), b=boutons.getBoundingClientRect();
+    const ecart=(g.top+b.top)/2-(t.top+c.bottom)/2;
+    cible.style.marginTop=Math.max(0,ecart)+'px';
+  }
+  const obs=new ResizeObserver(caler); [grille,q('.eq'),compte].forEach(e=>obs.observe(e)); addEventListener('resize',caler);
+  document.fonts?.ready.then(caler); caler();
+})();
 </script>
 </body>
 </html>
