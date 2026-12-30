@@ -418,7 +418,7 @@ body{ display:flex; flex-direction:column; }
   <aside class="side right">
     <div class="slots" id="slots"></div>
     <div class="foot">
-      <span class="sign">M. Guitton<span class="app-version"> – v2.14</span></span>
+      <span class="sign">M. Guitton<span class="app-version"> – v2.15</span></span>
     </div>
   </aside>
 </div>
@@ -1437,7 +1437,7 @@ document.fonts?.ready.then(() => { eqKey = ''; slotsSig = ''; render(); });
 /* Écran large : le bloc cible, calcul, compteur est centré dans la place libre entre le haut de la grille et les boutons du bas. */
 (function(){
   const q=s=>document.querySelector(s), grille=q('.board'), cible=q('.target'), compte=q('.count'), boutons=q('.actions');
-  const large=matchMedia('(min-aspect-ratio:3/2) and (min-height:561px)');
+  const large=matchMedia('(min-aspect-ratio:3/2), (orientation:landscape) and (max-height:560px)');   // écran large et téléphone à l'horizontale
   function caler(){
     cible.style.marginTop='';
     if(!large.matches) return;
