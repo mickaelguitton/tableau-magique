@@ -416,7 +416,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.23</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.24</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -636,7 +636,9 @@
         }
       }
     };
-    const tient = () => {
+    // tient : dans la hauteur, dans la largeur, et sans rangée qui déborde sur une ligne de plus
+    const tient = colonnes => {
+      if(new Set([...cartes].map(c => c.offsetTop)).size > nbLignes(colonnes)) return false;
       const r = [...cartes].map(c => c.getBoundingClientRect());
       return Math.max(...r.map(x => x.bottom)) - Math.min(...r.map(x => x.top)) <= H + 2   // l'ombre peut mordre sur la marge
           && Math.max(...r.map(x => x.right)) - Math.min(...r.map(x => x.left)) <= W + 1;
@@ -653,13 +655,13 @@
         // rangées équilibrées : jamais une carte seule sur sa rangée (2 colonnes et 7 outils donneraient 1 + 2 + 2 + 2)
         if(!parDomaine(colonnes) && lignes > 1 && Math.floor(n / lignes) < 2) continue;
         // largeur permise par la place en largeur, et par la place en hauteur (image 16/9 + texte ≈ « texte » × la largeur)
-        const parLargeur = (W - ecart * (colonnes - 1)) / colonnes;
+        const parLargeur = (W - 4 - ecart * (colonnes - 1)) / colonnes;   // 4 px de jeu : avec le zoom de Windows, la largeur réelle n'est pas entière
         const hTuile = (H - ecart * (lignes - 1)) / lignes - ombre;
         let l = Math.floor(Math.min(parLargeur, (hTuile - marge) / (9/16 + texte) + 24, maxL));
         if(l <= meilleur.l) continue;                        // ne peut pas faire mieux que la meilleure trouvée
         appliquer(colonnes, l);
-        while(!tient() && l > meilleur.l && l > 50) appliquer(colonnes, l = Math.floor(l * 0.95));
-        if(tient() && l > meilleur.l) meilleur = { l, colonnes };
+        while(!tient(colonnes) && l > meilleur.l && l > 50) appliquer(colonnes, l = Math.floor(l * 0.95));
+        if(tient(colonnes) && l > meilleur.l) meilleur = { l, colonnes };
       }
       return meilleur;
     };
@@ -854,6 +856,14 @@
     };
   })();
   addEventListener('resize', disposerTout);
+  /* La fenêtre de l'appli peut changer de taille sans prévenir (ouverture, réduction, autre écran) : on surveille aussi la page */
+  if (window.ResizeObserver) {
+    let vue = '';
+    new ResizeObserver(() => {
+      const t = document.body.clientWidth + 'x' + innerHeight;
+      if (t !== vue) { vue = t; requestAnimationFrame(disposerTout); }
+    }).observe(document.body);
+  }
   document.fonts && document.fonts.ready.then(disposerTout);   // le titre change de taille quand la police arrive
 </script>
 </body>
