@@ -272,13 +272,16 @@
     position: absolute; left: 10px; bottom: 10px; z-index: 36; max-width: min(420px, 80%);
     background: #fff4e5; border: 2px solid #ef7d00; border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 600;
   }
+  /* Téléphone (Android) : l'outil suit la hauteur réellement visible, barre d'adresse comprise */
+  #app{ position:fixed; top:0; left:0; right:0; bottom:0; height:auto; }
   /* Barre du haut commune : Accueil à gauche, titre, consigne, puis les boutons à droite */
   #app{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
-  #barre{ grid-column:1 / -1; height:64px; gap:14px; flex-wrap:nowrap; }
+  #barre{ grid-column:1 / -1; height:52px; gap:14px; flex-wrap:nowrap; }
   #outils, #zone{ min-height:0; }
   #barre #titre{ display:block; margin:0 10px; font-size:clamp(28px,2.66vw,34px); font-weight:900; line-height:1; white-space:nowrap; }
   @media (max-width:1100px){ #barre{ gap:8px; } #barre #titre{ font-size:25px; margin:0 4px; } }
-  #consigne{ flex:1; min-width:0; }
+  #consigne{ flex:1; min-width:0; position:relative; top:3px; line-height:1.15; }
+  @media (min-width:701px) and (max-width:1100px){ #consigne{ font-size:14px; line-height:1.1; top:2px; } }
   @media (max-width:700px){
     #app{ grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; }
     #zone{ grid-row:2; } #outils{ grid-row:3; } #barre{ height:auto; } #barre #titre{ display:none; }
@@ -377,7 +380,7 @@
         </div>
       </div>
       <div id="info" hidden></div>
-      <div id="signature">M. Guitton<span class="app-version"> – v3.04</span></div>
+      <div id="signature">M. Guitton<span class="app-version"> – v3.05</span></div>
     </div>
   </div>
 
