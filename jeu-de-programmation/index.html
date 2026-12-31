@@ -710,6 +710,10 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:var(--bleu);--barre-bord:var(--bleu);--barre-h:3.7rem;--barre-fs:1.5rem}
 .gros-bouton.barre-accueil{padding:.75rem 1.4rem!important}
+
+/* Ligne sous le titre : qui joue (et ses étoiles), comment on joue, puis « Créer un niveau » */
+.barre-modes #acc-modes, .barre-modes #acc-atelier{margin-left:1.5rem}
+@media (max-width:700px){ .barre-modes #acc-modes, .barre-modes #acc-atelier{margin-left:0} }
 </style>
 
 </head>
@@ -723,16 +727,16 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
     <h1 id="titre-anime">Code en chemin</h1>
     <span class="espace"></span>
 
-    <button class="gros-bouton" id="acc-atelier"></button>
     <button class="gros-bouton" id="acc-imprimer"></button>
     <button class="rond" data-action="musique" title="Musique" aria-label="Musique"></button>
     <button class="rond" data-action="son" title="Son" aria-label="Son"></button>
     <button class="rond" data-action="plein-ecran" title="Plein écran" aria-label="Plein écran"></button>
   </header>
   <div class="barre-modes">
-    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles, tous les niveaux ouverts">Jeu libre</button><button data-mode="mini" title="Niveaux dans l'ordre, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
-    <div class="total-etoiles" id="acc-total"></div>
     <button class="gros-bouton" id="acc-joueur" title="Choisir qui joue"></button>
+    <div class="total-etoiles" id="acc-total"></div>
+    <div class="modes" id="acc-modes"><button data-mode="libre" title="Pas de limite de blocs, pas d'étoiles, tous les niveaux ouverts">Jeu libre</button><button data-mode="mini" title="Niveaux dans l'ordre, trois étoiles pour le programme le plus court">Défi</button><button data-mode="lire" title="Lire des programmes : où arrive le robot ? quel programme ? trouver l'erreur. Pas d'étoiles.">Lire</button></div>
+    <button class="gros-bouton" id="acc-atelier"></button>
   </div>
   <main id="carte"></main>
   <div id="bandeau-choix" hidden></div>
@@ -856,7 +860,7 @@ html.dans-portail .portail-accueil{display:inline-flex !important;align-items:ce
 <dialog class="impr" id="imprimer" aria-labelledby="titreImpr"><article id="impr-contenu"></article>
   <div class="bas"><button type="button" data-fermer-impr>Annuler</button><button type="button" class="impr-go" id="btn-creer-word">Créer la fiche Word</button></div></dialog>
 <footer id="signature">
-  <span>M. Guitton<span class="app-version"> – v2.10</span></span>
+  <span>M. Guitton<span class="app-version"> – v2.11</span></span>
 </footer>
 
 <dialog id="aPropos" aria-labelledby="titreAPropos">
