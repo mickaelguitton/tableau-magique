@@ -282,7 +282,7 @@ self.OUTILS = [
   {
     dossier: 'tirage-au-sort',
     domaine: 'classe',
-    version: '2.06',
+    version: '2.07',
     nom: 'À qui le tour ?',
     niveau: 'tous niveaux',
     texte: 'Une roue colorée tire au sort un élève de la liste de la classe, avec l’historique des tirages.',

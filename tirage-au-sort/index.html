@@ -2138,9 +2138,22 @@ function alignerBarre(){
   document.querySelectorAll('.toolbar-left,.toolbar-right').forEach(g=>{ g.style.top=''; const b=g.getBoundingClientRect(); g.style.top=Math.max(4,Math.round(b.top+milieu-(b.top+b.height/2)))+'px'; });
 }
 addEventListener('resize',alignerBarre); addEventListener('load',alignerBarre); if(document.fonts) document.fonts.ready.then(alignerBarre);
+
+/* La roue prend la place qui reste, mesurée sur l'appareil : le prénom tiré au sort reste toujours visible dessous, sans défiler */
+function ajusterRoue(){
+  const roue=document.querySelector('.wheel-wrap'), nom=document.getElementById('winner');
+  const haut=roue.getBoundingClientRect().top+scrollY, hauteur=Math.min(innerHeight, document.documentElement.clientHeight);
+  const place=Math.floor(hauteur-haut-10-nom.offsetHeight-18);      // 10 = espace sous la roue, 18 = marge de sécurité en bas
+  const taille=Math.max(160, Math.min(roue.parentElement.clientWidth, place))+'px';
+  if(roue.style.width!==taille) roue.style.width=taille;
+}
+addEventListener('resize',ajusterRoue); addEventListener('load',ajusterRoue); document.addEventListener('fullscreenchange',()=>setTimeout(ajusterRoue,300));
+if(document.fonts) document.fonts.ready.then(ajusterRoue);
+if(window.ResizeObserver) new ResizeObserver(()=>requestAnimationFrame(ajusterRoue)).observe(document.getElementById('winner'));
+ajusterRoue();
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.06</span></div>
+<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.07</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
