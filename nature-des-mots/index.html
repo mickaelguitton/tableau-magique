@@ -300,6 +300,22 @@ h1,h2,p{margin:0}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:#12a596}
 #menu .btn.small.barre-accueil{background:var(--barre-acc)!important;color:#fff!important;border:none!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+
+/* ---------- jeu : Tour en bas à gauche, boutons au milieu ---------- */
+#controls{position:relative;align-items:stretch;min-height:2.5rem}
+#controls #mainBtn{min-width:170px}
+#controls #bNext{font-size:clamp(1rem,1.5vw,1.3rem);padding:.4em 1.2em;border-radius:16px}
+#controls #tourInfo{position:absolute;left:0;top:0;bottom:0;height:auto;font-size:clamp(1rem,1.5vw,1.3rem)}
+#controls #tourInfo:empty{display:none}
+body:has(#game:not(.hidden)) .bouton-aide{bottom:14px!important}
+@media (max-height:500px) and (orientation:landscape){
+  #controls{min-height:1.9rem}
+  #controls #bNext,#controls #tourInfo{font-size:.95rem;height:auto}
+}
+@media (max-width:760px){
+  #controls #mainBtn{min-width:120px}
+  #controls #tourInfo{position:static}
+}
 </style>
 <!-- Portail « Le tableau magique » : version, bouton Accueil, hors ligne et mise à jour (voir ../portail.js) -->
 <link rel="manifest" href="../manifest.webmanifest">
@@ -415,29 +431,30 @@ h1,h2,p{margin:0}
       <button class="btn small" type="button" id="sndTest">Écouter</button></div>
   </section>
   </div>
-  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.08</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
+  <div class="signature" style="margin-top:auto">M. Guitton<span class="app-version"> – v2.09</span><br>Inspiré de la grammaire gym du blog Charivari à l’école</div>
 </main>
 
 <!-- ======================= JEU ======================= -->
 <div id="game" class="hidden">
   <div class="topbar">
     <div class="grp">
-      <button class="btn small portail-accueil" type="button" onclick="location.href='../'">Accueil</button>
-      <button class="btn small" id="bFull" type="button" aria-label="Plein écran"></button>
-      <button class="btn small" id="bMenu" type="button">Menu</button>
+      <button class="btn small barre-accueil" id="bMenu" type="button">Menu</button>
     </div>
     <div class="ttl">
       <h1 class="gtitle" aria-label="La gym des mots"></h1>
     </div>
     <div class="grp r">
-      <div id="tourInfo"></div>
-      <button class="btn small" id="bNext" type="button">Autre phrase</button>
       <button class="btn small" id="bSnd" type="button" aria-label="Son activé"></button>
+      <button class="btn small" id="bFull" type="button" aria-label="Plein écran"></button>
     </div>
   </div>
   <div id="sentence" aria-live="polite"></div>
   <div id="band"></div>
-  <div id="controls"><button class="btn primary" id="mainBtn" type="button"></button></div>
+  <div id="controls">
+    <div id="tourInfo"></div>
+    <button class="btn primary" id="mainBtn" type="button"></button>
+    <button class="btn" id="bNext" type="button">Autre phrase</button>
+  </div>
   <div id="overlay" class="hidden"><div id="ovBox"></div></div>
 </div>
 
