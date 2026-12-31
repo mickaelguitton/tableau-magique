@@ -404,6 +404,17 @@ body.fs-active .history-panel { max-width:760px; padding:10px 16px; }
 .barre-picto{width:clamp(40px,5.6vh,52px)!important;min-width:0!important;padding:0!important}
 .barre-picto svg{width:50%!important;height:50%!important;flex:0 0 auto}
 :root{--barre-acc:var(--purple);--barre-bord:var(--purple)}
+
+/* ---------- Titre, boutons et roue remontés (hors écrans étroits) ---------- */
+@media (min-width:621px){
+  body, body.fs-active{padding-top:4px}
+  h1, body.fs-active h1{margin-top:10px;margin-bottom:6px}
+}
+@media (min-width:621px) and (min-height:501px){ :root, body.fs-active{--over:196px} }
+@media (min-width:621px) and (max-height:500px) and (orientation:landscape){
+  h1, body.fs-active h1{margin-top:8px;margin-bottom:2px}
+  :root, body.fs-active{--over:122px}
+}
 </style>
 
 <!-- Polices intégrées dans le fichier (licence SIL Open Font License) : aucune connexion Internet nécessaire.
@@ -2129,7 +2140,7 @@ function alignerBarre(){
 addEventListener('resize',alignerBarre); addEventListener('load',alignerBarre); if(document.fonts) document.fonts.ready.then(alignerBarre);
 </script>
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.05</span></div>
+<div class="signature-bas" style="color:#4b5563">M. Guitton<span class="app-version"> – v2.06</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
