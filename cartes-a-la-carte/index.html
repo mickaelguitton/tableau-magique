@@ -2123,7 +2123,21 @@ function drawBackground({ V }) {
 }
 
 /* --- Pays --- */
-function drawCountries({ V, VB, landClip, allLand }) {
+/* Russie : à cheval sur deux continents. Partie asiatique, à l'est de l'Oural (puis du fleuve Oural). */
+const RUSSIA_ASIA = (() => {
+  const pts = [[75, 85], [72, 76], [68, 69], [66, 67], [60.5, 65], [59.3, 62], [59.5, 59], [60, 56], [59, 54], [58.5, 51.5], [55, 49], [51.5, 47], [52, 44],
+    [60, 41], [90, 41], [120, 41], [150, 41], [180, 50], [195, 62], [195, 75], [180, 85], [150, 85], [120, 85], [90, 85], [75, 85]];
+  const ring = [];   // points rapprochés : les côtés suivent la carte au lieu de s'arrondir
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [a, b] = [pts[i], pts[i + 1]], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) / 2);
+    for (let k = 0; k < n; k++) ring.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+  }
+  ring.push(ring[0]);
+  const g = { type: 'Polygon', coordinates: [ring] };
+  if (d3.geoArea(g) > 2 * Math.PI) ring.reverse();   // sens attendu par d3
+  return g;
+})();
+function drawCountries({ V, VB, P, landClip, allLand }) {
   // en France, les voisins sont dessinés en haute résolution pour coller aux limites des départements
   const list = V === 'france'
     ? nbr.features.filter(f => countryById.has(f.properties.id)).map(f => ({ type: 'Feature', geometry: f.geometry, properties: countryById.get(f.properties.id).properties }))
@@ -2137,6 +2151,12 @@ function drawCountries({ V, VB, landClip, allLand }) {
     g.append('path').attr('class', 'ft').attr('d', d).attr('data-key', key)
       .attr('fill', V === 'france' ? 'var(--land-dim)' : (markFill(key) || countryFill(p)))
       .attr('stroke-opacity', V === 'france' || on('borders') ? 1 : 0);
+    const asie = p.id === 'RUS' && V === 'monde' && P.coloring === 'continents' && !markFill(key) && path(RUSSIA_ASIA);
+    if (asie) {
+      gZoom.append('clipPath').attr('id', 'clip-russie-asie').append('path').attr('d', asie);
+      g.append('path').attr('class', 'ft').attr('d', d).attr('data-key', key).attr('clip-path', 'url(#clip-russie-asie)')
+        .attr('fill', 'var(--ct-asi)').attr('stroke-opacity', on('borders') ? 1 : 0);
+    }
     INDEX.set(key, { kind: 'Pays', name: p.n, feature: p.id === 'FRA' && V !== 'france' ? frMetro(f) : f, info: countryInfo(p, VB) });
     // Malte, trop petite pour être vue sur la carte de l'UE : un petit disque de la couleur du pays la signale
     const tiny = V === 'ue' && p.id === 'MLT' && proj([14.42, 35.9]);
@@ -2155,7 +2175,7 @@ function drawCountries({ V, VB, landClip, allLand }) {
   }
 }
 function countryInfo(p, VB) {
-  const info = [['Continent', p.c]];
+  const info = [['Continent', p.id === 'RUS' ? 'Europe et Asie' : p.c]];
   if (p.cap) info.push(['Capitale', p.cap]);
   info.push(['Population', `${fmtPop(p.p)} (${p.py || 2019})`], ['Superficie', fmtArea(p.area)], ['Densité', nf(p.dens) + ' hab./km²']);
   const col = shown().coloring;
@@ -4424,7 +4444,7 @@ function sourcesHtml() {
     '<b>Climats du monde</b> : classification de Köppen-Geiger pour 1980-2016, Beck et al. (2018), <i>Scientific Data</i>, licence CC BY 4.0 ; les 30 classes sont regroupées en 11 familles adaptées à l’école (par exemple Af et Am : équatorial ; Cfb : océanique ; Dfa et Dw de l’est de l’Amérique du Nord et de l’Asie : tempéré des façades est ; Dfc et Dfd : continental froid). La même source sert pour la carte d’Europe, contours lissés à environ 25 km ; les montagnes de la carte sont ajoutées en climat montagnard.',
     '<b>Climats de France</b> : quatre climats (océanique, semi-continental, méditerranéen, montagnard) aux limites simplifiées ; Météo-France en distingue davantage.',
     '<b>Zones climatiques du monde</b> : bornées par les tropiques et les cercles polaires (schéma du programme), et non par les climats observés.',
-    '<b>Russie</b> rangée en Europe ; Turquie, Chypre, Géorgie, Arménie, Azerbaïdjan et Kazakhstan traités avec l’Europe pour les capitales et les climats.',
+    '<b>Russie</b> : coloration par continents coupée à l’Oural (Europe à l’ouest, Asie à l’est). Pour les capitales et les climats, la Russie, la Turquie, Chypre, Géorgie, Arménie, Azerbaïdjan et Kazakhstan traités avec l’Europe pour les capitales et les climats.',
     '<b>Les 3 plus longs fleuves</b> : Nil, Amazone, Mississippi-Missouri (compté comme un seul fleuve, comme dans le programme). Le classement Nil/Amazone dépend de la façon de mesurer.',
     '<b>Grandes villes de France</b> : plus de 100 000 habitants ; autres villes : plus de 5 000. <b>Mégapole</b> : plus de 10 millions d’habitants.',
     '<b>Densités</b> : par département (France) et par pays (monde), en tranches.',
@@ -4468,7 +4488,7 @@ new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout((
 </script>
 
 <!-- Signature, en bas à droite de l’écran comme dans les autres outils -->
-<div class="signature-bas" style="color:#5b6b70">M. Guitton<span class="app-version"> – v2.06</span></div>
+<div class="signature-bas" style="color:#5b6b70">M. Guitton<span class="app-version"> – v2.07</span></div>
 <!-- Présentation de l'outil : lisible par les collègues (lien « À propos de l'outil » de la signature)
      et par les moteurs de recherche. Mise en forme et ouverture : portail.js -->
 <dialog id="aPropos" aria-labelledby="titreAPropos">
