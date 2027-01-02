@@ -158,6 +158,22 @@
     background:none;border:none;cursor:pointer;color:var(--violet);padding:0;
     font:500 clamp(13px,1.7vh,16px) "Fredoka",system-ui,sans-serif;text-decoration:underline;
   }
+  /* Fenêtre « Installer » : tableau des navigateurs, quand le navigateur ne propose pas l'installation */
+  #aide-fenetre{margin:auto;max-height:94vh;overflow:auto;border:0;border-radius:24px;padding:22px 26px;width:min(94vw,860px);font-family:inherit;color:#2d2350;box-shadow:0 20px 60px #0004}
+  #aide-fenetre h2:focus{outline:none}#aide-fenetre::backdrop{background:#2d235099}#aide-fenetre h2{margin:0 6px 10px;text-align:center;font-size:32px;color:#fff;background:#8E6CEF;border-radius:16px;padding:10px}
+  #aide-fenetre table{width:100%;border-collapse:separate;border-spacing:6px;font-size:20px}
+  #aide-fenetre th{padding:8px;border-radius:12px;font-size:19px}
+  #aide-fenetre th.o{background:#2f7d46;color:#fff}#aide-fenetre th.n{background:#b3261e;color:#fff}
+  #aide-fenetre td{padding:7px 12px;border-radius:12px;font-weight:700;vertical-align:middle}
+  #aide-fenetre td.a{background:#ece7fb;width:150px}#aide-fenetre td.o{background:#e3f3e7}#aide-fenetre td.n{background:#fbe6e4}
+  #aide-fenetre h3{margin:14px 6px 10px;font-size:23px;text-align:center;color:#fff;background:#8E6CEF;border-radius:14px;padding:7px}#aide-fenetre p{margin:4px 6px;font-size:19px;line-height:1.35}
+  #aide-fenetre .f{display:block;margin:14px auto 0;font:inherit;font-weight:800;font-size:20px;background:#8E6CEF;color:#fff;border:0;border-radius:99px;padding:10px 34px}
+  @media(max-width:500px){#aide-fenetre{padding:14px 10px}#aide-fenetre table{font-size:14px;border-spacing:3px}#aide-fenetre th{font-size:13px}#aide-fenetre td{padding:7px 6px}#aide-fenetre td.a{width:70px}#aide-fenetre h2{font-size:21px}#aide-fenetre p{font-size:15px}}
+  /* Écran peu haut : on resserre pour tout voir sans défiler */
+  @media(max-height:800px){#aide-fenetre{padding-top:12px;padding-bottom:12px}#aide-fenetre h2{font-size:27px;padding:5px;margin-bottom:4px}
+    #aide-fenetre table{font-size:18px;border-spacing:4px}#aide-fenetre th{padding:5px}#aide-fenetre td{padding:4px 12px}
+    #aide-fenetre h3{margin:6px 4px;font-size:20px;padding:3px}#aide-fenetre p{font-size:17px;margin:2px 6px}#aide-fenetre .f{margin-top:8px;padding:6px 30px;font-size:18px}}
+  @media(max-width:500px){#aide-fenetre{padding:10px 8px}#aide-fenetre h2{font-size:19px}#aide-fenetre table{font-size:13px;border-spacing:3px}#aide-fenetre td{padding:4px 5px}#aide-fenetre h3{font-size:18px}#aide-fenetre p{font-size:14px;line-height:1.3}}
   #aide-install{
     flex:none;max-width:760px;margin-top:1.2vh;text-align:center;
     font-size:clamp(14px,1.8vh,17px);color:var(--encre-douce);line-height:1.4;
@@ -371,12 +387,27 @@
   <div class="choix">
     <button id="installer" class="gros" type="button">Installer l’application</button>
     <div id="etat-installee" hidden>
-      <b>Déjà installée sur cet appareil :</b> ouvre « Le tableau magique » depuis son icône.<br>
+      <b>Déjà installée sur cet appareil :</b> ouvrez « Le tableau magique » depuis son icône.<br>
       <button id="reinstaller" class="lien" type="button">Elle n’est plus installée ? L’installer à nouveau</button>
     </div>
     <button id="decouvrir" class="gros" type="button">Découvrir en ligne</button>
   </div>
   <div id="aide-install" role="status"></div>
+  <dialog id="aide-fenetre">
+<h2 tabindex="-1" autofocus>Installer Le tableau magique</h2><table>
+<tr><th></th><th class="o">✔ Compatibles</th><th class="n">✘ Non compatibles</th></tr>
+<tr><td class="a">Ordinateur Windows</td><td class="o">Chrome, Edge, Brave, Vivaldi, Firefox</td><td class="n">Opera, DuckDuckGo</td></tr>
+<tr><td class="a">Mac</td><td class="o">Safari, Chrome, Edge, Brave, Vivaldi</td><td class="n">Firefox, Opera, DuckDuckGo</td></tr>
+<tr><td class="a">Linux</td><td class="o">Chrome, Edge, Brave, Vivaldi</td><td class="n">Firefox, Opera</td></tr>
+<tr><td class="a">Android</td><td class="o">Chrome, Samsung Internet, Edge, Brave, Vivaldi</td><td class="n">DuckDuckGo</td></tr>
+<tr><td class="a">iPad, iPhone</td><td class="o">Safari</td><td class="n">Préférez Safari</td></tr></table>
+<h3>💡 Comment faire ?</h3>
+<p><b>Ordinateur :</b> icône d’installation dans la barre d’adresse, ou menu du navigateur.</p>
+<p><b>iPad, iPhone :</b> bouton Partager, puis « Sur l’écran d’accueil ».</p>
+<p><b>Android :</b> menu ⋮, puis « Installer » ou « Ajouter à l’écran d’accueil ».</p>
+<p><b>Après l’installation sur ordinateur :</b> si l’icône n’est pas sur le bureau, vous la trouverez dans le menu Démarrer (sur Mac, dans le Dock ou les Applications).</p>
+<button class="f" type="button">Fermer</button>
+  </dialog>
   <p class="consigne">Clique sur un outil pour en savoir plus.</p>
   <div id="apercus"></div>
 </section>
@@ -417,7 +448,7 @@
   <p id="donnees-message" role="status" hidden></p>
 </div>
 <button id="donnees" type="button" title="Données sur cet appareil" aria-expanded="false" aria-controls="donnees-carte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="texte">Données sur cet appareil</span></button>
-<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.27</span></footer>
+<footer>M. Guitton – <a href="mentions-legales.html" id="lien-mentions">mentions légales</a> – <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.fr" target="_blank" rel="noopener">licence CC BY-NC-ND 4.0</a><span class="app-version"> – v5.28</span></footer>
 
 <script>
   const OUTILS = self.OUTILS || [];
@@ -749,9 +780,7 @@
   });
   /* Petit bouton « Installer l'application » en haut à droite des tuiles en ligne */
   document.getElementById('installer-coin').addEventListener('click', () => {
-    if (window.propositionInstall) { document.getElementById('installer').click(); return; }
-    window.TableauMagique && TableauMagique.revenirAccueil();
-    requestAnimationFrame(disposerTout);
+    document.getElementById('installer').click();   // fenêtre du navigateur, sinon tableau des navigateurs
   });
   disposerTout();
 
@@ -793,6 +822,12 @@
     carte.addEventListener('click', e => e.stopPropagation());
     document.addEventListener('click', () => ouvrir(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrir(false); });
+  })();
+
+  /* Fermeture de la fenêtre des navigateurs : bouton « Fermer » ou clic à côté */
+  (function fenetreNavigateurs(){
+    const fen = document.getElementById('aide-fenetre');
+    fen.addEventListener('click', e => { if (e.target === fen || e.target.classList.contains('f')) fen.close(); });
   })();
 
   /* Bouton « Installer l'application » : ouvre la fenêtre d'installation de Chrome / Edge / Brave.
@@ -844,16 +879,10 @@
         p.prompt();
         const choix = await p.userChoice.catch(() => null);
         window.propositionInstall = null;
-        if(choix && choix.outcome === 'dismissed') aide.textContent = 'Installation annulée. Tu peux recliquer sur « Installer l’application » quand tu veux.';
+        if(choix && choix.outcome === 'dismissed') aide.textContent = 'Installation annulée. Vous pouvez recliquer sur « Installer l’application » quand vous voulez.';
         return;
       }
-      aide.innerHTML = '<b>Navigateurs compatibles</b> : Chrome, Edge ou Brave sur ordinateur · Safari sur iPad et iPhone · '
-                     + 'Chrome sur Android (<b style="color:#D01010;white-space:nowrap">pas Firefox</b>).<br>';   // Firefox ne sait pas installer les applications : en rouge et en gras
-      aide.append('Dans Chrome, Edge ou Brave : menu du navigateur (⋮, … ou ☰), puis « Installer Le tableau magique » '
-                       + '(ou petite icône d’installation à droite de la barre d’adresse). '
-                       + 'Sur iPad ou iPhone avec Safari : bouton Partager, puis « Sur l’écran d’accueil ». '
-                       + 'Si l’application est déjà installée, ouvre-la depuis son icône.');
-      if (cl.contains('en-ligne')) { TableauMagique.revenirAccueil(); requestAnimationFrame(disposerTout); }
+      document.getElementById('aide-fenetre').showModal();
     };
   })();
   addEventListener('resize', disposerTout);
